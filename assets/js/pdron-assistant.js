@@ -97,6 +97,33 @@
     },
     {
       keywords: [
+        'danismanlik tedbiri',
+        'danismanlik tedbir',
+        'dtk',
+        '5395',
+        'cocuk koruma',
+        'el kitabi',
+        'bosanma modulu',
+        'kayip ve yas',
+        'etkili ebeveynlik',
+        'guvenli iliskiler',
+        'bilincli teknoloji',
+        'siddet davranisi',
+      ],
+      answer:
+        '**MEB ÖRGM Yeni Danışmanlık Tedbiri Programları (40 Modül & 18 Resmî PDF):**\n' +
+        '• **OnlinePDR Duyuru & Doküman Rehberi:** [Danışmanlık Tedbiri Programları (40 Modül)](https://onlinepdr.com/danismanlik-tedbiri-programlari.html)\n' +
+        '• **Kapsam:** MEB ÖRGM tarafından ASHB iş birliği ve UNICEF desteğiyle 7-11 yaş, 12-18 yaş ve aileler (14 konu) için hazırlanan toplam **40 modül** (8 yeni program + 6 güncellenen program + 2026 El Kitabı ve 5395 sayılı mevzuat) yayımlandı.\n' +
+        '• **Yeni Başlıklar:** Hak ve Sorumluluklarını Bilme, Yaşam Becerileri, Kayıp ve Yas, Boşanma, Şiddet Davranışı, Güvenli İlişkiler, Bilinçli Teknoloji Kullanımı ve Etkili Ebeveynlik.\n' +
+        '• **Kullanım Alanı:** Programlar yalnızca 5395 sayılı Kanun kapsamındaki danışmanlık tedbiri kararlarında değil, okullardaki genel rehberlik ve psikososyal destek çalışmalarında da yararlanılabilecek şekilde tasarlanmıştır. Resmî kaynak: [orgm.meb.gov.tr DTK Sayfası](https://orgm.meb.gov.tr/www/danismanlik-tedbir-kararlari-dtk/icerik/3139).',
+      suggestions: [
+        'RİBA Otomasyonu nasıl çalışır?',
+        'Okul Risk Haritası & ŞÖK nedir?',
+        'Genel, Yerel ve Özel Hedefler nasıl belirlenir?',
+      ],
+    },
+    {
+      keywords: [
         'yerel hedef',
         'genel hedef',
         'selamlasma',
