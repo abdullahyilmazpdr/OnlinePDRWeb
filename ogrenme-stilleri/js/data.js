@@ -174,101 +174,112 @@ window.AppData = (function () {
     { label: "Yaptıkları şey konusunda söylediklerinin", percent: 90, color: "#22c55e", note: "Uygulama + anlatma" }
   ];
 
-  // Giriş Sunumu Sahne Senaryoları (Öğretmen Animasyonu + Dinamik Arkaplan Sunusu)
-  const INTRO_SCENES = [
-    {
-      id: "welcome",
-      badge: "Bölüm 1 / 5 • Hoş Geldiniz",
-      title: "Öğrenme Stilleri Keşif Stüdyosu",
-      subtitle: "Senin beynin bilgiyi en kolay nasıl işliyor?",
-      theme: "welcome",
-      gesture: "wave",
-      expression: "smile",
-      narration:
-        "Merhaba sevgili öğrenci! Öğrenme Stilleri Keşif Stüdyosuna hoş geldin. Ben Rehber Öğretmenin. Bugün birlikte çok önemli bir keşfe çıkacağız: Senin beynin yeni bilgileri en hızlı, en keyifli ve en kalıcı şekilde nasıl öğreniyor? Hazırsan birkaç dakika içinde öğrenme stillerini tanıyalım!",
-      highlights: [
-        { icon: "✨", title: "Kişisel Keşif", text: "Doğru ya da yanlış cevap yok; sadece seni tanımak var." },
-        { icon: "🎯", title: "Etkili Çalışma", text: "Daha az yorularak daha kalıcı öğrenmenin anahtarı." },
-        { icon: "🚀", title: "Kişisel Rapor", text: "Test sonunda sana özel sesli değerlendirme ve çalışma karnesi." }
-      ]
-    },
-    {
-      id: "three-styles",
-      badge: "Bölüm 2 / 5 • 3 Temel Stil",
-      title: "Üç Temel Öğrenme Kanalı",
-      subtitle: "Görsel, İşitsel ve Dokunsal öğrenme nasıl çalışır?",
-      theme: "pillars",
-      gesture: "explain",
-      expression: "engaged",
-      narration:
-        "Her öğrencinin bilgiyi alma ve işleme biçimi parmak izi kadar özeldir. Eğitim biliminde üç temel öğrenme stili öne çıkar: Görsel öğrenenler şemalar, renkler ve zihin haritalarıyla; İşitsel öğrenenler dinleyerek, tartışarak ve sesli tekrar ederek; Dokunsal yani Kinestetik öğrenenler ise yazarak, deneyerek ve hareket ederek bilgiyi zihinlerine kazırlar.",
-      pillars: [
-        {
-          code: "A",
-          title: "Görsel Stil",
-          color: "#38bdf8",
-          desc: "Renkli notlar, şemalar, tablolar ve zihninde canlandırma gücü."
-        },
-        {
-          code: "B",
-          title: "İşitsel Stil",
-          color: "#a855f7",
-          desc: "Sesli anlatım, ritim, tartışma ve dinleyerek derin kavrama."
-        },
-        {
-          code: "C",
-          title: "Dokunsal Stil",
-          color: "#f59e0b",
-          desc: "Yazma, uygulama, deney yapma ve aktif katılım enerjisi."
-        }
-      ]
-    },
-    {
-      id: "benefits",
-      badge: "Bölüm 3 / 5 • Neden Önemli?",
-      title: "Baskın Stilini Bilmek Sana Ne Kazandırır?",
-      subtitle: "Çok çalışmak değil, kendine uygun çalışmak fark yaratır.",
-      theme: "benefits",
-      gesture: "point",
-      expression: "enthusiastic",
-      narration:
-        "Peki baskın öğrenme stilini bilmenin sana katkısı ne olacak? Öncelikle, saatlerce aynı sayfaya bakıp yorulmak yerine kendi güçlü kanalına uygun taktikler kullanırsın. Böylece konuları daha kısa sürede anlar, sınavlarda hatırlama gücünü yükseltir, ders çalışırken sıkılmadan odaklanır ve özgüvenini artırırsın!",
-      benefits: [
-        { stat: "2x", label: "Daha Hızlı Kavrama", detail: "Beynine uygun yöntemle zaman kazanırsın." },
-        { stat: "↑", label: "Güçlü Hafıza", detail: "Sınav anında bilgileri çok daha rahat çağırırsın." },
-        { stat: "★", label: "Yüksek Motivasyon", detail: "Başardığını gördükçe ders çalışma isteğin artar." },
-        { stat: "⚡", label: "Kişisel Strateji", detail: "Başkalarının değil, kendi çalışma sistemini kurarsın." }
-      ]
-    },
-    {
-      id: "pyramid",
-      badge: "Bölüm 4 / 5 • Bilimsel Gerçek",
-      title: "Unutma! Öğrenme Piramidi",
-      subtitle: "Duyularını ne kadar çok katarsan, bilgi o kadar kalıcı olur.",
-      theme: "pyramid",
-      gesture: "explain",
-      expression: "engaged",
-      narration:
-        "Araştırmalar bize şunu gösteriyor: Sadece okuduklarımızın yüzde onunu, işittiklerimizin yüzde yirmi altısını, gördüklerimizin yüzde otuzunu hatırlıyoruz. Hem görüp hem işittiğimizde bu oran yüzde elliye, söylediğimizde yüzde yetmişe, uygulayıp anlattığımızda ise tam yüzde doksana çıkıyor! Baskın stilini diğer duyularla birleştirdiğinde öğrenmen durdurulamaz olur.",
-      retention: RETENTION_DATA
-    },
-    {
-      id: "cta",
-      badge: "Bölüm 5 / 5 • Sıra Sende!",
-      title: "Şimdi Kendi Öğrenme Stilini Keşfet!",
-      subtitle: "60 kısa ifadeden sana uyanları işaretle, sonucunu birlikte inceleyelim.",
-      theme: "cta",
-      gesture: "celebrate",
-      expression: "smile",
-      narration:
-        "Artık hazırız! Şimdi seni altmış maddelik etkileşimli Öğrenme Stilleri Testine yönlendiriyorum. Bu testte doğru ya da yanlış cevap yok; sadece kendini en iyi anlattığını düşündüğün ifadeleri işaretle. Testi bitirdiğinde ölçeği anında değerlendireceğim ve sonuçlarını sana özel bir sunumla tekrar ben anlatacağım. Haydi başlayalım!",
-      highlights: [
-        { icon: "📝", title: "6 Adım × 10 Madde", text: "Yormayan kart tasarımıyla yaklaşık 3-4 dakikada tamamlanır." },
-        { icon: "📊", title: "Anında Analiz", text: "Görsel, İşitsel ve Dokunsal puanların otomatik hesaplanır." },
-        { icon: "🎓", title: "Kişisel Karne", text: "Sesli anlatım sonrası PDF sonuç karneni kaydedebilirsin." }
-      ]
-    }
-  ];
+  // Giriş Sunumu Sahne Senaryoları (Öğrenci ismi girildiyse kişiselleştirilmiş, girilmediyse anonim)
+  function buildIntroScenes(studentName, studentClass) {
+    const cleanName = (studentName || "").trim();
+    const hasName = cleanName.length > 0;
+    const greeting = hasName ? `Merhaba ${cleanName}!` : "Merhaba sevgili öğrenci!";
+    const classMention = hasName && studentClass ? ` ${studentClass} sınıfındaki yolculuğunda` : "";
+    const addressPrefix = hasName ? `${cleanName}, ` : "";
+    const readyLead = hasName ? `Artık hazırız ${cleanName}!` : "Artık hazırız!";
+
+    return [
+      {
+        id: "welcome",
+        badge: "Bölüm 1 / 5 • Hoş Geldiniz",
+        title: hasName ? `Hoş Geldin ${cleanName}!` : "Öğrenme Stilleri Keşif Stüdyosu",
+        subtitle: "Senin beynin bilgiyi en kolay nasıl işliyor?",
+        theme: "welcome",
+        gesture: "wave",
+        expression: "smile",
+        narration:
+          `${greeting} Öğrenme Stilleri Keşif Stüdyosuna hoş geldin. Ben Rehber Öğretmenin. Bugün${classMention} birlikte çok önemli bir keşfe çıkacağız: Senin beynin yeni bilgileri en hızlı, en keyifli ve en kalıcı şekilde nasıl öğreniyor? Hazırsan birkaç dakika içinde öğrenme stillerini tanıyalım!`,
+        highlights: [
+          { icon: "✨", title: "Kişisel Keşif", text: "Doğru ya da yanlış cevap yok; sadece seni tanımak var." },
+          { icon: "🎯", title: "Etkili Çalışma", text: "Daha az yorularak daha kalıcı öğrenmenin anahtarı." },
+          { icon: "🚀", title: "Kişisel Rapor", text: "Test sonunda sana özel sesli değerlendirme ve çalışma karnesi." }
+        ]
+      },
+      {
+        id: "three-styles",
+        badge: "Bölüm 2 / 5 • 3 Temel Stil",
+        title: "Üç Temel Öğrenme Kanalı",
+        subtitle: "Görsel, İşitsel ve Dokunsal öğrenme nasıl çalışır?",
+        theme: "pillars",
+        gesture: "explain",
+        expression: "engaged",
+        narration:
+          `${addressPrefix}her öğrencinin bilgiyi alma ve işleme biçimi parmak izi kadar özeldir. Eğitim biliminde üç temel öğrenme stili öne çıkar: Görsel öğrenenler şemalar, renkler ve zihin haritalarıyla; İşitsel öğrenenler dinleyerek, tartışarak ve sesli tekrar ederek; Dokunsal yani Kinestetik öğrenenler ise yazarak, deneyerek ve hareket ederek bilgiyi zihinlerine kazırlar.`,
+        pillars: [
+          {
+            code: "A",
+            title: "Görsel Stil",
+            color: "#38bdf8",
+            desc: "Renkli notlar, şemalar, tablolar ve zihninde canlandırma gücü."
+          },
+          {
+            code: "B",
+            title: "İşitsel Stil",
+            color: "#a855f7",
+            desc: "Sesli anlatım, ritim, tartışma ve dinleyerek derin kavrama."
+          },
+          {
+            code: "C",
+            title: "Dokunsal Stil",
+            color: "#f59e0b",
+            desc: "Yazma, uygulama, deney yapma ve aktif katılım enerjisi."
+          }
+        ]
+      },
+      {
+        id: "benefits",
+        badge: "Bölüm 3 / 5 • Neden Önemli?",
+        title: "Baskın Stilini Bilmek Sana Ne Kazandırır?",
+        subtitle: "Çok çalışmak değil, kendine uygun çalışmak fark yaratır.",
+        theme: "benefits",
+        gesture: "point",
+        expression: "enthusiastic",
+        narration:
+          `Peki ${addressPrefix}baskın öğrenme stilini bilmenin sana katkısı ne olacak? Öncelikle, saatlerce aynı sayfaya bakıp yorulmak yerine kendi güçlü kanalına uygun taktikler kullanırsın. Böylece konuları daha kısa sürede anlar, sınavlarda hatırlama gücünü yükseltir, ders çalışırken sıkılmadan odaklanır ve özgüvenini artırırsın!`,
+        benefits: [
+          { stat: "2x", label: "Daha Hızlı Kavrama", detail: "Beynine uygun yöntemle zaman kazanırsın." },
+          { stat: "↑", label: "Güçlü Hafıza", detail: "Sınav anında bilgileri çok daha rahat çağırırsın." },
+          { stat: "★", label: "Yüksek Motivasyon", detail: "Başardığını gördükçe ders çalışma isteğin artar." },
+          { stat: "⚡", label: "Kişisel Strateji", detail: "Başkalarının değil, kendi çalışma sistemini kurarsın." }
+        ]
+      },
+      {
+        id: "pyramid",
+        badge: "Bölüm 4 / 5 • Bilimsel Gerçek",
+        title: "Unutma! Öğrenme Piramidi",
+        subtitle: "Duyularını ne kadar çok katarsan, bilgi o kadar kalıcı olur.",
+        theme: "pyramid",
+        gesture: "explain",
+        expression: "engaged",
+        narration:
+          `Araştırmalar bize şunu gösteriyor: Sadece okuduklarımızın yüzde onunu, işittiklerimizin yüzde yirmi altısını, gördüklerimizin yüzde otuzunu hatırlıyoruz. Hem görüp hem işittiğimizde bu oran yüzde elliye, söylediğimizde yüzde yetmişe, uygulayıp anlattığımızda ise tam yüzde doksana çıkıyor! ${addressPrefix}baskın stilini diğer duyularla birleştirdiğinde öğrenmen durdurulamaz olur.`,
+        retention: RETENTION_DATA
+      },
+      {
+        id: "cta",
+        badge: "Bölüm 5 / 5 • Sıra Sende!",
+        title: hasName ? `Şimdi Sıra Sende ${cleanName}!` : "Şimdi Kendi Öğrenme Stilini Keşfet!",
+        subtitle: "60 kısa ifadeden sana uyanları işaretle, sonucunu birlikte inceleyelim.",
+        theme: "cta",
+        gesture: "celebrate",
+        expression: "smile",
+        narration:
+          `${readyLead} Şimdi seni altmış maddelik etkileşimli Öğrenme Stilleri Testine yönlendiriyorum. Bu testte doğru ya da yanlış cevap yok; sadece kendini en iyi anlattığını düşündüğün ifadeleri işaretle. Testi bitirdiğinde ölçeği anında değerlendireceğim ve sonuçlarını sana özel bir sunumla tekrar ben anlatacağım. Haydi başlayalım!`,
+        highlights: [
+          { icon: "📝", title: "6 Adım × 10 Madde", text: "Yormayan kart tasarımıyla yaklaşık 3-4 dakikada tamamlanır." },
+          { icon: "📊", title: "Anında Analiz", text: "Görsel, İşitsel ve Dokunsal puanların otomatik hesaplanır." },
+          { icon: "🎓", title: "Kişisel Karne", text: "Sesli anlatım sonrası PDF sonuç karneni kaydedebilirsin." }
+        ]
+      }
+    ];
+  }
+
+  const INTRO_SCENES = buildIntroScenes("", "");
 
   // Kod.gs mantığıyla birebir puanlama fonksiyonu (her işaretli madde = 10 puan)
   function evaluateAnswers(selectedIdsSet) {
@@ -319,8 +330,9 @@ window.AppData = (function () {
 
   // Sonuç Animasyonu için Kişiselleştirilmiş Sahne Senaryoları
   function buildResultScenes(studentName, studentClass, evaluation) {
-    const cleanName = (studentName || "Sevgili Öğrenci").trim();
-    const firstName = cleanName.split(/\s+/)[0];
+    const cleanName = (studentName || "").trim();
+    const hasName = cleanName.length > 0;
+    const displayName = hasName ? cleanName : "Sevgili Öğrenci";
     const dom = evaluation.dominantStyle;
 
     let tieNote = "";
@@ -337,14 +349,14 @@ window.AppData = (function () {
       {
         id: "result-reveal",
         badge: "Değerlendirme 1 / 4 • Sonuç Açıklaması",
-        title: `Tebrikler ${firstName}!`,
+        title: hasName ? `Tebrikler ${cleanName}!` : "Tebrikler!",
         subtitle: `Baskın Öğrenme Stilin: ${dom.name}`,
         theme,
         gesture: "celebrate",
         expression: "enthusiastic",
         narration: evaluation.isEmpty
-          ? `Merhaba ${firstName}, testi tamamladın ancak hiçbir madde seçili görünmüyor. En doğru analiz için sana uyan maddeleri işaretleyerek tekrar deneyebilirsin.`
-          : `Harika iş çıkardın ${firstName}! Ölçeğini inceledim ve sonuçların hazır. Görsel alandan ${evaluation.scores.A}, İşitsel alandan ${evaluation.scores.B} ve Dokunsal alandan ${evaluation.scores.C} puan aldın. Bu sonuçlara göre baskın öğrenme stilin: ${dom.name}! ${tieNote}`,
+          ? `Merhaba ${hasName ? cleanName : "sevgili öğrenci"}, testi tamamladın ancak hiçbir madde seçili görünmüyor. En doğru analiz için sana uyan maddeleri işaretleyerek tekrar deneyebilirsin.`
+          : `Harika iş çıkardın${hasName ? " " + cleanName : ""}! Ölçeğini inceledim ve sonuçların hazır. Görsel alandan ${evaluation.scores.A}, İşitsel alandan ${evaluation.scores.B} ve Dokunsal alandan ${evaluation.scores.C} puan aldın. Bu sonuçlara göre baskın öğrenme stilin: ${dom.name}! ${tieNote}`,
         scores: evaluation.ranked,
         dominant: dom,
         isTie: evaluation.isTie,
@@ -358,7 +370,7 @@ window.AppData = (function () {
         theme,
         gesture: "explain",
         expression: "smile",
-        narration: `${firstName}, ${dom.name} grubundaki öğrencilerin çok güçlü özellikleri vardır. ${dom.traits.slice(0, 4).join(" ")} Bu özellikleri tanıdığında ders çalışma sürecin çok daha verimli hale gelir.`,
+        narration: `${hasName ? cleanName + ", " : ""}${dom.name} grubundaki öğrencilerin çok güçlü özellikleri vardır. ${dom.traits.slice(0, 4).join(" ")} Bu özellikleri tanıdığında ders çalışma sürecin çok daha verimli hale gelir.`,
         listTitle: "Öne Çıkan Özelliklerin",
         listItems: dom.traits,
         accentColor: dom.color
@@ -371,7 +383,7 @@ window.AppData = (function () {
         theme,
         gesture: "point",
         expression: "engaged",
-        narration: `Peki ders çalışırken bunları nasıl avantaja çevirebilirsin? İşte sana özel önerilerim: ${dom.tips.slice(0, 4).join(" ")} Bu yöntemleri denediğinde bilgiyi ne kadar rahat hatırladığına sen de şaşıracaksın!`,
+        narration: `Peki${hasName ? " " + cleanName : ""}, ders çalışırken bunları nasıl avantaja çevirebilirsin? İşte sana özel önerilerim: ${dom.tips.slice(0, 4).join(" ")} Bu yöntemleri denediğinde bilgiyi ne kadar rahat hatırladığına sen de şaşıracaksın!`,
         listTitle: "Uygulayabileceğin Öneriler",
         listItems: dom.tips,
         accentColor: dom.accent
@@ -380,11 +392,11 @@ window.AppData = (function () {
         id: "result-closing",
         badge: "Değerlendirme 4 / 4 • Unutma & Kapanış",
         title: "Çoklu Duyularla Başarıya Ulaş!",
-        subtitle: `${cleanName}${studentClass ? " • " + studentClass : ""} — Kişisel Öğrenme Karnen Hazır`,
+        subtitle: `${displayName}${studentClass ? " • " + studentClass : ""} — Kişisel Öğrenme Karnen Hazır`,
         theme: "pyramid",
         gesture: "wave",
         expression: "smile",
-        narration: `Son olarak şunu hiç unutma ${firstName}: Tek bir öğrenme stiline bağlı kalmak zorunda değilsin. Baskın stilini merkeze alıp diğer duyularını da kattığında, özellikle yaptığın şeyleri kendi cümlelerinle anlattığında öğrenme kalıcılığın yüzde doksana kadar yükselir! Aşağıdaki detaylı sonuç karneni inceleyebilir ve PDF olarak kaydedebilirsin. Eğitim öğretim hayatında üstün başarılar dilerim!`,
+        narration: `Son olarak şunu hiç unutma${hasName ? " " + cleanName : ""}: Tek bir öğrenme stiline bağlı kalmak zorunda değilsin. Baskın stilini merkeze alıp diğer duyularını da kattığında, özellikle yaptığın şeyleri kendi cümlelerinle anlattığında öğrenme kalıcılığın yüzde doksana kadar yükselir! Aşağıdaki detaylı sonuç karneni inceleyebilir ve PDF olarak kaydedebilirsin. Eğitim öğretim hayatında üstün başarılar dilerim!`,
         retention: RETENTION_DATA,
         closingNote:
           "Bireylerin tek bir öğrenme stiline sahip olması şart değildir. Birçok insan birden fazla algı kanalını kullanarak öğrenir; ancak baskın algı kanalı, öğrenme sürecini en etkili ve kalıcı hale getiren yöntemleri belirlemene rehberlik eder."
@@ -398,6 +410,7 @@ window.AppData = (function () {
     STYLES,
     RETENTION_DATA,
     INTRO_SCENES,
+    buildIntroScenes,
     evaluateAnswers,
     buildResultScenes
   };

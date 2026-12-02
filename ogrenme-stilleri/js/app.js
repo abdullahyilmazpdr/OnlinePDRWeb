@@ -73,7 +73,8 @@
     $("#btnStartIntro").addEventListener("click", () => {
       syncStudentFromWelcome();
       audio.startMusic();
-      startStagePresentation("intro", AppData.INTRO_SCENES, 0);
+      const introScenes = AppData.buildIntroScenes(state.studentName, state.studentClass);
+      startStagePresentation("intro", introScenes, 0);
     });
 
     $("#btnSkipToTest").addEventListener("click", () => {
@@ -127,7 +128,8 @@
 
     // Test navigasyonu
     $("#btnBackToIntro").addEventListener("click", () => {
-      startStagePresentation("intro", AppData.INTRO_SCENES, 0);
+      const introScenes = AppData.buildIntroScenes(state.studentName, state.studentClass);
+      startStagePresentation("intro", introScenes, 0);
     });
     $("#btnTestPrev").addEventListener("click", () => {
       if (state.testPage > 0) {
@@ -244,10 +246,8 @@
   }
 
   function syncStudentFromWelcome() {
-    const n = $("#welcomeName").value.trim();
-    const c = $("#welcomeClass").value;
-    if (n) state.studentName = n;
-    if (c) state.studentClass = c;
+    state.studentName = ($("#welcomeName").value || "").trim();
+    state.studentClass = $("#welcomeClass").value || "";
     $("#testName").value = state.studentName;
     $("#testClass").value = state.studentClass;
   }
@@ -494,7 +494,7 @@
   }
 
   function submitTest() {
-    state.studentName = ($("#testName").value || "").trim() || "Değerli Öğrenci";
+    state.studentName = ($("#testName").value || "").trim();
     state.studentClass = $("#testClass").value || "";
 
     if (state.selectedIds.size === 0) {
@@ -531,8 +531,9 @@
       year: "numeric"
     });
 
+    const displayName = (state.studentName || "").trim() || "Değerli Öğrenci";
     $("#resStudentMeta").textContent =
-      `${state.studentName}${state.studentClass ? " • " + state.studentClass : ""} • ${today}`;
+      `${displayName}${state.studentClass ? " • " + state.studentClass : ""} • ${today}`;
     $("#resDominantTitle").textContent = dom.name;
     $("#resDominantTagline").textContent = dom.tagline;
 
