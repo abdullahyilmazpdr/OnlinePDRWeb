@@ -17,3 +17,4 @@
 - **MEB Mesleki Rehberlik Envanterleri:** https://onlinepdr.com/meb-mesleki-rehberlik-envanterleri.html
 - **YÖK Atlas ve Tercih Robotu:** https://onlinepdr.com/yok-atlas-kullanim-rehberi.html
 - **Okul Kayıt Yaşı Hesaplama Aracı:** https://onlinepdr.com/okul-kayit-yasi-hesaplama.html
+- **Etkileşimli Öğrenme Stilleri Keşif Stüdyosu (Sesli & Animasyonlu Test):** https://onlinepdr.com/ogrenme-stilleri/ — Animasyonlu rehber öğretmen sunumu, 60 maddelik Dunn & Dunn etkileşimli Öğrenme Stilleri Testi, anında kişisel sesli değerlendirme, radar profil grafiği ve PDF sonuç karnesi.
