@@ -86,6 +86,24 @@ window.CinemaStage = (function () {
       });
     }
 
+    highlightPyramidRows(indices) {
+      if (!this.slideEl) return;
+      const rows = this.slideEl.querySelectorAll(".pyramid-row");
+      if (!rows.length) return;
+      const activeSet = Array.isArray(indices) && indices.length > 0 ? new Set(indices) : null;
+      rows.forEach((row, idx) => {
+        if (!activeSet) {
+          row.classList.remove("is-highlighted", "is-dimmed");
+        } else if (activeSet.has(idx)) {
+          row.classList.add("is-highlighted");
+          row.classList.remove("is-dimmed");
+        } else {
+          row.classList.remove("is-highlighted");
+          row.classList.add("is-dimmed");
+        }
+      });
+    }
+
     setCustomVideo(slot, url) {
       if (url) {
         this.customVideos[slot] = url;
@@ -187,7 +205,7 @@ window.CinemaStage = (function () {
             ${scene.retention
               .map(
                 (r, idx) => `
-              <div class="pyramid-row" style="--stagger:${idx}">
+              <div class="pyramid-row" data-row-idx="${idx}" style="--row-color:${r.color}; --stagger:${idx}">
                 <div class="pyramid-label">${r.label}</div>
                 <div class="pyramid-bar-track">
                   <div class="pyramid-bar-fill" style="width:${r.percent}%; background:${r.color}"></div>

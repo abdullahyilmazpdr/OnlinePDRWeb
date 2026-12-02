@@ -799,8 +799,41 @@ button, input, select {
   grid-template-columns: 215px 1fr 48px;
   align-items: center;
   gap: 12px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.38s ease,
+              border-color 0.38s ease,
+              box-shadow 0.38s ease,
+              opacity 0.38s ease;
   animation: cardPop 0.45s ease both;
   animation-delay: calc(var(--stagger, 0) * 85ms);
+}
+
+.pyramid-row.is-highlighted {
+  transform: scale(1.032) translateX(4px);
+  background: rgba(15, 23, 42, 0.78);
+  border-color: var(--row-color, var(--accent-sky));
+  box-shadow: 0 6px 20px rgba(2, 6, 23, 0.42), 0 0 18px color-mix(in srgb, var(--row-color, #38bdf8) 32%, transparent);
+}
+
+.pyramid-row.is-highlighted .pyramid-bar-track {
+  height: 15px;
+}
+
+.pyramid-row.is-highlighted .pyramid-bar-fill {
+  filter: brightness(1.18);
+  box-shadow: 0 0 14px var(--row-color, var(--accent-sky));
+}
+
+.pyramid-row.is-highlighted .pyramid-label {
+  color: #ffffff;
+}
+
+.pyramid-row.is-dimmed {
+  opacity: 0.48;
+  transform: scale(0.985);
 }
 
 .pyramid-label {

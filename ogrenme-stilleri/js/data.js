@@ -264,21 +264,23 @@ window.AppData = (function () {
         theme: "pyramid",
         gesture: "explain",
         expression: "engaged",
+        // Her cümlede ilgili piramit satırlarını sırayla öne çıkarır
+        pyramidHighlightMap: [null, [0, 1, 2], [3], [4], [5], null],
         narration:
-          `Araştırmalar bize şunu gösteriyor: Sadece okuduklarımızın yüzde onunu, işittiklerimizin yüzde yirmi altısını, gördüklerimizin yüzde otuzunu hatırlıyoruz. Hem görüp hem işittiğimizde bu oran yüzde elliye, söylediğimizde yüzde yetmişe, uygulayıp anlattığımızda ise tam yüzde doksana çıkıyor! ${addressPrefix}baskın stilini diğer duyularla birleştirdiğinde öğrenmen durdurulamaz olur.`,
+          `Araştırmalar öğrenme kalıcılığı konusunda çok çarpıcı bir gerçeği ortaya koyuyor. Sadece okuduklarımızın yüzde onunu, işittiklerimizin yüzde yirmi altısını ve gördüklerimizin yüzde otuzunu hatırlıyoruz. Hem görüp hem işittiğimizde bu oran yüzde elliye yükseliyor. Öğrendiklerimizi kendi cümlelerimizle söylediğimizde hatırlama oranımız yüzde yetmişe ulaşıyor. Uygulayıp yaptığımız şeyleri anlattığımızda ise bu oran tam yüzde doksana çıkıyor! ${addressPrefix}baskın stilini diğer duyularla birleştirdiğinde öğrenmen durdurulamaz olur.`,
         retention: RETENTION_DATA
       },
       {
         id: "cta",
         badge: "Bölüm 5 / 5 • Sıra Sende!",
         title: callName ? `Şimdi Sıra Sende ${callName}!` : "Şimdi Kendi Öğrenme Stilini Keşfet!",
-        subtitle: "Sağ alttaki Teste Başla butonuna tıkla, test sonunda sonuçlarını birlikte inceleyelim.",
+        subtitle: "Testi tamamladığında sonuçlarını sana özel sunumla anlatmak üzere geri döneceğim.",
         theme: "cta",
         gesture: "celebrate",
         expression: "smile",
         isFinalCta: true,
         narration:
-          `${readyLead} Şimdi sağ alttaki Teste Başla butonuna tıklamanı ve açılan altmış maddelik testi kendine en uygun şekilde doldurmanı bekliyorum. Bu testte doğru ya da yanlış cevap yok; sadece seni en iyi anlatan ifadeleri işaretle. Testi tamamladığında ölçeğini anında değerlendirip sonuçlarını sana özel bir sunumla anlatmak üzere geri döneceğim!`,
+          `${readyLead} Altmış maddelik bu testte doğru ya da yanlış cevap yok; sadece kendini en iyi anlattığını düşündüğün ifadeleri işaretle. Testi tamamladığında ölçeğini anında değerlendirip sonuçlarını sana özel bir sunumla anlatmak üzere geri döneceğim. Şimdi sağ alttaki Teste Başla butonuna tıkla!`,
         highlights: [
           { icon: "📝", title: "6 Adım × 10 Madde", text: "Yormayan kart tasarımıyla yaklaşık 3-4 dakikada tamamlanır." },
           { icon: "📊", title: "Anında Analiz", text: "Görsel, İşitsel ve Dokunsal puanların otomatik hesaplanır." },

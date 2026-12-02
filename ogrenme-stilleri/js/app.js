@@ -354,13 +354,10 @@
       d.classList.toggle("is-visited", i < idx);
     });
 
+    const isLastScene = idx === state.scenes.length - 1;
     $("#btnPrevScene").disabled = idx === 0;
-    $("#btnNextScene").textContent =
-      idx === state.scenes.length - 1
-        ? state.stageMode === "intro"
-          ? "Teste Başla →"
-          : "Karneme Geç →"
-        : "Sonraki Sahne →";
+    $("#btnNextScene").classList.toggle("hidden", isLastScene);
+    $("#btnNextScene").textContent = "Sonraki Sahne →";
 
     // Sahne ve avatarı güncelle
     stage.renderSlide(scene);
@@ -391,6 +388,7 @@
         avatar.startSpeaking();
         stage.setSpeaking(true);
         stage.highlightPillar(null);
+        stage.highlightPyramidRows(null);
       },
       onSentence: (sentence, idx) => {
         subtitleEl.textContent = sentence;
@@ -403,6 +401,12 @@
           const code = scene.pillarHighlightMap[idx] || null;
           stage.highlightPillar(code);
         }
+
+        // Öğrenme piramidi sahnesinde o an anlatılan oran satırlarını vurgula
+        if (Array.isArray(scene.pyramidHighlightMap)) {
+          const rows = scene.pyramidHighlightMap[idx] || null;
+          stage.highlightPyramidRows(rows);
+        }
       },
       onWord: () => {
         avatar.pulseWord();
@@ -412,6 +416,7 @@
         avatar.stopSpeaking();
         stage.setSpeaking(false);
         stage.highlightPillar(null);
+        stage.highlightPyramidRows(null);
         updatePlayPauseBtn();
 
         // Sonraki sahneye nazik otomatik geçiş
