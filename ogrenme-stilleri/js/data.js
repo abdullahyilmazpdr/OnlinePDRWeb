@@ -174,20 +174,26 @@ window.AppData = (function () {
     { label: "Yaptıkları şey konusunda söylediklerinin", percent: 90, color: "#22c55e", note: "Uygulama + anlatma" }
   ];
 
-  // Giriş Sunumu Sahne Senaryoları (Öğrenci ismi girildiyse kişiselleştirilmiş, girilmediyse anonim)
-  function buildIntroScenes(studentName, studentClass) {
-    const cleanName = (studentName || "").trim();
-    const hasName = cleanName.length > 0;
-    const greeting = hasName ? `Merhaba ${cleanName}!` : "Merhaba sevgili öğrenci!";
+  // Giriş Sunumu Sahne Senaryoları
+  // - İlk karşılamada Ad Soyad ile hitap edilir; sonraki cümlelerde sadece Ad kullanılır.
+  // - İsim girilmediyse tamamen anonim devam eder.
+  function buildIntroScenes(firstNameInput, lastNameInput, studentClass) {
+    const firstName = (firstNameInput || "").trim();
+    const lastName = (lastNameInput || "").trim();
+    const fullName = [firstName, lastName].filter(Boolean).join(" ").trim();
+    const hasName = fullName.length > 0;
+    const callName = firstName || fullName;
+
+    const greeting = hasName ? `Merhaba ${fullName}!` : "Merhaba sevgili öğrenci!";
     const classMention = hasName && studentClass ? ` ${studentClass} sınıfındaki yolculuğunda` : "";
-    const addressPrefix = hasName ? `${cleanName}, ` : "";
-    const readyLead = hasName ? `Artık hazırız ${cleanName}!` : "Artık hazırız!";
+    const addressPrefix = callName ? `${callName}, ` : "";
+    const readyLead = callName ? `Artık hazırız ${callName}!` : "Artık hazırız!";
 
     return [
       {
         id: "welcome",
         badge: "Bölüm 1 / 5 • Hoş Geldiniz",
-        title: hasName ? `Hoş Geldin ${cleanName}!` : "Öğrenme Stilleri Keşif Stüdyosu",
+        title: hasName ? `Hoş Geldin ${fullName}!` : "Öğrenme Stilleri Keşif Stüdyosu",
         subtitle: "Senin beynin bilgiyi en kolay nasıl işliyor?",
         theme: "welcome",
         gesture: "wave",
@@ -208,8 +214,10 @@ window.AppData = (function () {
         theme: "pillars",
         gesture: "explain",
         expression: "engaged",
+        // Her cümle sırasıyla ilgili kartı (null -> A -> B -> C) sahnede öne çıkarır
+        pillarHighlightMap: [null, "A", "B", "C"],
         narration:
-          `${addressPrefix}her öğrencinin bilgiyi alma ve işleme biçimi parmak izi kadar özeldir. Eğitim biliminde üç temel öğrenme stili öne çıkar: Görsel öğrenenler şemalar, renkler ve zihin haritalarıyla; İşitsel öğrenenler dinleyerek, tartışarak ve sesli tekrar ederek; Dokunsal yani Kinestetik öğrenenler ise yazarak, deneyerek ve hareket ederek bilgiyi zihinlerine kazırlar.`,
+          `${addressPrefix}her öğrencinin bilgiyi alma ve işleme biçimi parmak izi kadar özeldir; eğitim biliminde üç temel öğrenme stili öne çıkar. Görsel öğrenenler şemalar, renkler, grafikler ve zihin haritalarıyla bilgiyi zihinlerinde canlandırarak öğrenirler. İşitsel öğrenenler dinleyerek, tartışarak, ritim tutarak ve sesli tekrar ederek konuları çok daha derin kavrarlar. Dokunsal yani kinestetik öğrenenler ise yazarak, deneyerek, dokunarak ve hareket ederek bilgiyi kalıcı hale getirirler.`,
         pillars: [
           {
             code: "A",
@@ -263,23 +271,24 @@ window.AppData = (function () {
       {
         id: "cta",
         badge: "Bölüm 5 / 5 • Sıra Sende!",
-        title: hasName ? `Şimdi Sıra Sende ${cleanName}!` : "Şimdi Kendi Öğrenme Stilini Keşfet!",
-        subtitle: "60 kısa ifadeden sana uyanları işaretle, sonucunu birlikte inceleyelim.",
+        title: callName ? `Şimdi Sıra Sende ${callName}!` : "Şimdi Kendi Öğrenme Stilini Keşfet!",
+        subtitle: "Sağ alttaki Teste Başla butonuna tıkla, test sonunda sonuçlarını birlikte inceleyelim.",
         theme: "cta",
         gesture: "celebrate",
         expression: "smile",
+        isFinalCta: true,
         narration:
-          `${readyLead} Şimdi seni altmış maddelik etkileşimli Öğrenme Stilleri Testine yönlendiriyorum. Bu testte doğru ya da yanlış cevap yok; sadece kendini en iyi anlattığını düşündüğün ifadeleri işaretle. Testi bitirdiğinde ölçeği anında değerlendireceğim ve sonuçlarını sana özel bir sunumla tekrar ben anlatacağım. Haydi başlayalım!`,
+          `${readyLead} Şimdi sağ alttaki Teste Başla butonuna tıklamanı ve açılan altmış maddelik testi kendine en uygun şekilde doldurmanı bekliyorum. Bu testte doğru ya da yanlış cevap yok; sadece seni en iyi anlatan ifadeleri işaretle. Testi tamamladığında ölçeğini anında değerlendirip sonuçlarını sana özel bir sunumla anlatmak üzere geri döneceğim!`,
         highlights: [
           { icon: "📝", title: "6 Adım × 10 Madde", text: "Yormayan kart tasarımıyla yaklaşık 3-4 dakikada tamamlanır." },
           { icon: "📊", title: "Anında Analiz", text: "Görsel, İşitsel ve Dokunsal puanların otomatik hesaplanır." },
-          { icon: "🎓", title: "Kişisel Karne", text: "Sesli anlatım sonrası PDF sonuç karneni kaydedebilirsin." }
+          { icon: "🎓", title: "Kişisel Karne", text: "Testi bitirdiğinde sonuçlarını tekrar ben anlatacağım." }
         ]
       }
     ];
   }
 
-  const INTRO_SCENES = buildIntroScenes("", "");
+  const INTRO_SCENES = buildIntroScenes("", "", "");
 
   // Kod.gs mantığıyla birebir puanlama fonksiyonu (her işaretli madde = 10 puan)
   function evaluateAnswers(selectedIdsSet) {
@@ -328,11 +337,14 @@ window.AppData = (function () {
     };
   }
 
-  // Sonuç Animasyonu için Kişiselleştirilmiş Sahne Senaryoları
-  function buildResultScenes(studentName, studentClass, evaluation) {
-    const cleanName = (studentName || "").trim();
-    const hasName = cleanName.length > 0;
-    const displayName = hasName ? cleanName : "Sevgili Öğrenci";
+  // Sonuç Animasyonu için Kişiselleştirilmiş Sahne Senaryoları (Konuşmada sadece Ad, karnede Ad Soyad)
+  function buildResultScenes(firstNameInput, lastNameInput, studentClass, evaluation) {
+    const firstName = (firstNameInput || "").trim();
+    const lastName = (lastNameInput || "").trim();
+    const fullName = [firstName, lastName].filter(Boolean).join(" ").trim();
+    const callName = firstName || fullName;
+    const hasName = callName.length > 0;
+    const displayName = fullName || "Sevgili Öğrenci";
     const dom = evaluation.dominantStyle;
 
     let tieNote = "";
@@ -349,14 +361,14 @@ window.AppData = (function () {
       {
         id: "result-reveal",
         badge: "Değerlendirme 1 / 4 • Sonuç Açıklaması",
-        title: hasName ? `Tebrikler ${cleanName}!` : "Tebrikler!",
+        title: hasName ? `Tebrikler ${callName}!` : "Tebrikler!",
         subtitle: `Baskın Öğrenme Stilin: ${dom.name}`,
         theme,
         gesture: "celebrate",
         expression: "enthusiastic",
         narration: evaluation.isEmpty
-          ? `Merhaba ${hasName ? cleanName : "sevgili öğrenci"}, testi tamamladın ancak hiçbir madde seçili görünmüyor. En doğru analiz için sana uyan maddeleri işaretleyerek tekrar deneyebilirsin.`
-          : `Harika iş çıkardın${hasName ? " " + cleanName : ""}! Ölçeğini inceledim ve sonuçların hazır. Görsel alandan ${evaluation.scores.A}, İşitsel alandan ${evaluation.scores.B} ve Dokunsal alandan ${evaluation.scores.C} puan aldın. Bu sonuçlara göre baskın öğrenme stilin: ${dom.name}! ${tieNote}`,
+          ? `Merhaba ${hasName ? callName : "sevgili öğrenci"}, testi tamamladın ancak hiçbir madde seçili görünmüyor. En doğru analiz için sana uyan maddeleri işaretleyerek tekrar deneyebilirsin.`
+          : `Harika iş çıkardın${hasName ? " " + callName : ""}! Söz verdiğim gibi sonuçlarını anlatmak için geri döndüm. Ölçeğini inceledim: Görsel alandan ${evaluation.scores.A}, İşitsel alandan ${evaluation.scores.B} ve Dokunsal alandan ${evaluation.scores.C} puan aldın. Bu sonuçlara göre baskın öğrenme stilin: ${dom.name}! ${tieNote}`,
         scores: evaluation.ranked,
         dominant: dom,
         isTie: evaluation.isTie,
@@ -370,7 +382,7 @@ window.AppData = (function () {
         theme,
         gesture: "explain",
         expression: "smile",
-        narration: `${hasName ? cleanName + ", " : ""}${dom.name} grubundaki öğrencilerin çok güçlü özellikleri vardır. ${dom.traits.slice(0, 4).join(" ")} Bu özellikleri tanıdığında ders çalışma sürecin çok daha verimli hale gelir.`,
+        narration: `${hasName ? callName + ", " : ""}${dom.name} grubundaki öğrencilerin çok güçlü özellikleri vardır. ${dom.traits.slice(0, 4).join(" ")} Bu özellikleri tanıdığında ders çalışma sürecin çok daha verimli hale gelir.`,
         listTitle: "Öne Çıkan Özelliklerin",
         listItems: dom.traits,
         accentColor: dom.color
@@ -383,7 +395,7 @@ window.AppData = (function () {
         theme,
         gesture: "point",
         expression: "engaged",
-        narration: `Peki${hasName ? " " + cleanName : ""}, ders çalışırken bunları nasıl avantaja çevirebilirsin? İşte sana özel önerilerim: ${dom.tips.slice(0, 4).join(" ")} Bu yöntemleri denediğinde bilgiyi ne kadar rahat hatırladığına sen de şaşıracaksın!`,
+        narration: `Peki${hasName ? " " + callName : ""}, ders çalışırken bunları nasıl avantaja çevirebilirsin? İşte sana özel önerilerim: ${dom.tips.slice(0, 4).join(" ")} Bu yöntemleri denediğinde bilgiyi ne kadar rahat hatırladığına sen de şaşıracaksın!`,
         listTitle: "Uygulayabileceğin Öneriler",
         listItems: dom.tips,
         accentColor: dom.accent
@@ -396,7 +408,8 @@ window.AppData = (function () {
         theme: "pyramid",
         gesture: "wave",
         expression: "smile",
-        narration: `Son olarak şunu hiç unutma${hasName ? " " + cleanName : ""}: Tek bir öğrenme stiline bağlı kalmak zorunda değilsin. Baskın stilini merkeze alıp diğer duyularını da kattığında, özellikle yaptığın şeyleri kendi cümlelerinle anlattığında öğrenme kalıcılığın yüzde doksana kadar yükselir! Aşağıdaki detaylı sonuç karneni inceleyebilir ve PDF olarak kaydedebilirsin. Eğitim öğretim hayatında üstün başarılar dilerim!`,
+        isFinalCta: true,
+        narration: `Son olarak şunu hiç unutma${hasName ? " " + callName : ""}: Tek bir öğrenme stiline bağlı kalmak zorunda değilsin. Baskın stilini merkeze alıp diğer duyularını da kattığında, özellikle yaptığın şeyleri kendi cümlelerinle anlattığında öğrenme kalıcılığın yüzde doksana kadar yükselir! Şimdi sağ alttaki Detaylı Sonuç Karnemi Gör butonuna tıklayarak grafiklerini inceleyebilir ve PDF karneni kaydedebilirsin. Eğitim öğretim hayatında üstün başarılar dilerim!`,
         retention: RETENTION_DATA,
         closingNote:
           "Bireylerin tek bir öğrenme stiline sahip olması şart değildir. Birçok insan birden fazla algı kanalını kullanarak öğrenir; ancak baskın algı kanalı, öğrenme sürecini en etkili ve kalıcı hale getiren yöntemleri belirlemene rehberlik eder."

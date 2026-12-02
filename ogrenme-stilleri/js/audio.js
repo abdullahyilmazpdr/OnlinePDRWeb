@@ -171,6 +171,14 @@ window.AudioStudio = (function () {
           this.ctx = new AudioCtx();
           this.masterGain = this.ctx.createGain();
           this.masterGain.gain.value = 0.0001;
+
+          // Sıcak, yumuşak dinlendirici ana filtre (sert tizleri keser)
+          this.warmFilter = this.ctx.createBiquadFilter();
+          this.warmFilter.type = "lowpass";
+          this.warmFilter.frequency.value = 640;
+          this.warmFilter.Q.value = 0.6;
+
+          this.warmFilter.connect(this.masterGain);
           this.masterGain.connect(this.ctx.destination);
         }
         if (this.ctx.state === "suspended") {
@@ -180,47 +188,71 @@ window.AudioStudio = (function () {
 
         if (this.synthTimer) return;
 
-        // Sıcak, huzurlu akademik lo-fi akor dizisi (Cmaj9 -> Am9 -> Fmaj9 -> G6)
-        const chords = [
-          [261.63, 329.63, 392.00, 493.88, 587.33],
-          [220.00, 261.63, 329.63, 392.00, 493.88],
-          [174.61, 220.00, 261.63, 329.63, 392.00],
-          [196.00, 246.94, 293.66, 329.63, 392.00]
+        // Dinlendirici, huzurlu ambient fon müziği (Re Majör / Si Minör pentatonik sıcak pad + yumuşak piyano damlaları)
+        const progressions = [
+          { pad: [146.83, 220.00, 277.18, 329.63], melody: [587.33, 440.00, 369.99] }, // Dmaj9
+          { pad: [123.47, 185.00, 246.94, 293.66], melody: [493.88, 369.99, 329.63] }, // Bm9
+          { pad: [196.00, 246.94, 293.66, 369.99], melody: [587.33, 493.88, 369.99] }, // Gmaj7
+          { pad: [110.00, 164.81, 220.00, 293.66], melody: [440.00, 329.63, 293.66] }  // Asus4
         ];
 
-        const playChord = () => {
-          if (!this.musicEnabled || !this.ctx || !this.masterGain) return;
+        const playAmbientBar = () => {
+          if (!this.musicEnabled || !this.ctx || !this.warmFilter) return;
           const now = this.ctx.currentTime;
-          const notes = chords[this.chordIndex % chords.length];
+          const bar = progressions[this.chordIndex % progressions.length];
           this.chordIndex++;
 
-          notes.forEach((freq, idx) => {
+          // 1) Yavaş nefes alan sıcak ambient pad
+          bar.pad.forEach((freq, idx) => {
             const osc = this.ctx.createOscillator();
-            const filter = this.ctx.createBiquadFilter();
+            const gain = this.ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now);
+            // Çok hafif koro sıcaklığı
+            osc.detune.setValueAtTime((idx % 2 === 0 ? 1 : -1) * 3.5, now);
+
+            const peak = 0.14 / bar.pad.length;
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(peak, now + 2.4);
+            gain.gain.setValueAtTime(peak * 0.92, now + 4.4);
+            gain.gain.exponentialRampToValueAtTime(0.0006, now + 7.2);
+
+            osc.connect(gain);
+            gain.connect(this.warmFilter);
+
+            osc.start(now);
+            osc.stop(now + 7.4);
+          });
+
+          // 2) Yumuşak "felt piano" huzurlu melodi notaları
+          bar.melody.forEach((noteFreq, idx) => {
+            const start = now + 0.9 + idx * 1.95;
+            const osc = this.ctx.createOscillator();
+            const noteFilter = this.ctx.createBiquadFilter();
             const gain = this.ctx.createGain();
 
-            osc.type = idx === 0 ? "sine" : "triangle";
-            osc.frequency.setValueAtTime(freq, now);
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(noteFreq, start);
 
-            filter.type = "lowpass";
-            filter.frequency.setValueAtTime(920, now);
+            noteFilter.type = "lowpass";
+            noteFilter.frequency.setValueAtTime(780, start);
+            noteFilter.frequency.exponentialRampToValueAtTime(340, start + 2.6);
 
-            const startOffset = idx * 0.14;
-            gain.gain.setValueAtTime(0.0001, now + startOffset);
-            gain.gain.linearRampToValueAtTime(0.11 / notes.length, now + startOffset + 0.9);
-            gain.gain.exponentialRampToValueAtTime(0.0008, now + 4.8);
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.linearRampToValueAtTime(0.032, start + 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.0005, start + 2.8);
 
-            osc.connect(filter);
-            filter.connect(gain);
+            osc.connect(noteFilter);
+            noteFilter.connect(gain);
             gain.connect(this.masterGain);
 
-            osc.start(now + startOffset);
-            osc.stop(now + 5.0);
+            osc.start(start);
+            osc.stop(start + 2.95);
           });
         };
 
-        playChord();
-        this.synthTimer = setInterval(playChord, 4400);
+        playAmbientBar();
+        this.synthTimer = setInterval(playAmbientBar, 6400);
       } catch (e) {
         // Sessizce geç (tarayıcı izin vermezse)
       }

@@ -68,6 +68,24 @@ window.CinemaStage = (function () {
       this.isSpeaking = !!flag;
     }
 
+    highlightPillar(code) {
+      if (!this.slideEl) return;
+      const cards = this.slideEl.querySelectorAll(".slide-pillar-card");
+      if (!cards.length) return;
+      cards.forEach(card => {
+        const c = card.getAttribute("data-pillar-code");
+        if (!code) {
+          card.classList.remove("is-highlighted", "is-dimmed");
+        } else if (c === code) {
+          card.classList.add("is-highlighted");
+          card.classList.remove("is-dimmed");
+        } else {
+          card.classList.remove("is-highlighted");
+          card.classList.add("is-dimmed");
+        }
+      });
+    }
+
     setCustomVideo(slot, url) {
       if (url) {
         this.customVideos[slot] = url;
@@ -137,7 +155,7 @@ window.CinemaStage = (function () {
             ${scene.pillars
               .map(
                 (p, idx) => `
-              <div class="slide-pillar-card" style="--pillar-color:${p.color}; --stagger:${idx}">
+              <div class="slide-pillar-card" data-pillar-code="${p.code}" style="--pillar-color:${p.color}; --stagger:${idx}">
                 <div class="pillar-badge">${p.code}</div>
                 <h4>${p.title}</h4>
                 <p>${p.desc}</p>

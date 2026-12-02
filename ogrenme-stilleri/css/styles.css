@@ -294,6 +294,12 @@ button, input, select {
   margin-bottom: 14px;
 }
 
+.name-split-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
 .field-group label {
   display: block;
   font-size: 12.5px;
@@ -703,6 +709,39 @@ button, input, select {
 
 .slide-pillar-card {
   border-top: 3px solid var(--pillar-color, var(--accent-sky));
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.48s ease,
+              opacity 0.42s ease,
+              border-color 0.42s ease,
+              background 0.42s ease;
+}
+
+.slide-pillar-card.is-highlighted {
+  transform: translateY(-6px) scale(1.055);
+  border-color: var(--pillar-color, var(--accent-sky));
+  background: rgba(15, 23, 42, 0.84);
+  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.52), 0 0 0 2px var(--pillar-color, var(--accent-sky)), 0 0 26px color-mix(in srgb, var(--pillar-color, #38bdf8) 38%, transparent);
+  z-index: 2;
+  animation: pillarGentleFloat 2.8s ease-in-out infinite;
+}
+
+.slide-pillar-card.is-dimmed {
+  opacity: 0.62;
+  transform: scale(0.975);
+}
+
+@keyframes pillarGentleFloat {
+  0%, 100% { transform: translateY(-6px) scale(1.055); }
+  50% { transform: translateY(-10px) scale(1.065); }
+}
+
+.btn-primary.is-cta-pulse {
+  animation: ctaGentlePulse 2.2s ease-in-out infinite;
+}
+
+@keyframes ctaGentlePulse {
+  0%, 100% { box-shadow: 0 12px 28px rgba(14, 165, 233, 0.36), 0 0 0 0 rgba(56, 189, 248, 0.45); }
+  50% { box-shadow: 0 16px 36px rgba(99, 102, 241, 0.5), 0 0 0 10px rgba(56, 189, 248, 0); }
 }
 
 .pillar-badge {
@@ -999,7 +1038,7 @@ button, input, select {
 
 .student-inline-form {
   display: grid;
-  grid-template-columns: 1fr 220px auto;
+  grid-template-columns: 1fr 1fr 200px auto;
   gap: 12px;
   align-items: end;
   padding-top: 14px;

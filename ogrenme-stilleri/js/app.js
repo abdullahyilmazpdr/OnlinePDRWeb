@@ -21,7 +21,8 @@
     isPlaying: false,
 
     // Öğrenci bilgileri & yanıtlar
-    studentName: "",
+    studentFirstName: "",
+    studentLastName: "",
     studentClass: "",
     selectedIds: new Set(),
     testPage: 0,
@@ -73,7 +74,11 @@
     $("#btnStartIntro").addEventListener("click", () => {
       syncStudentFromWelcome();
       audio.startMusic();
-      const introScenes = AppData.buildIntroScenes(state.studentName, state.studentClass);
+      const introScenes = AppData.buildIntroScenes(
+        state.studentFirstName,
+        state.studentLastName,
+        state.studentClass
+      );
       startStagePresentation("intro", introScenes, 0);
     });
 
@@ -128,7 +133,11 @@
 
     // Test navigasyonu
     $("#btnBackToIntro").addEventListener("click", () => {
-      const introScenes = AppData.buildIntroScenes(state.studentName, state.studentClass);
+      const introScenes = AppData.buildIntroScenes(
+        state.studentFirstName,
+        state.studentLastName,
+        state.studentClass
+      );
       startStagePresentation("intro", introScenes, 0);
     });
     $("#btnTestPrev").addEventListener("click", () => {
@@ -149,8 +158,11 @@
     });
     $("#btnTestSubmitTop").addEventListener("click", () => submitTest());
 
-    $("#testName").addEventListener("input", e => {
-      state.studentName = e.target.value;
+    $("#testFirstName").addEventListener("input", e => {
+      state.studentFirstName = e.target.value;
+    });
+    $("#testLastName").addEventListener("input", e => {
+      state.studentLastName = e.target.value;
     });
     $("#testClass").addEventListener("change", e => {
       state.studentClass = e.target.value;
@@ -159,7 +171,12 @@
     // Sonuç sayfası butonları
     $("#btnReplayResultStage").addEventListener("click", () => {
       if (!state.evaluation) return;
-      const scenes = AppData.buildResultScenes(state.studentName, state.studentClass, state.evaluation);
+      const scenes = AppData.buildResultScenes(
+        state.studentFirstName,
+        state.studentLastName,
+        state.studentClass,
+        state.evaluation
+      );
       startStagePresentation("result", scenes, 0);
     });
     $("#btnPrintReport").addEventListener("click", () => window.print());
@@ -246,9 +263,11 @@
   }
 
   function syncStudentFromWelcome() {
-    state.studentName = ($("#welcomeName").value || "").trim();
+    state.studentFirstName = ($("#welcomeFirstName").value || "").trim();
+    state.studentLastName = ($("#welcomeLastName").value || "").trim();
     state.studentClass = $("#welcomeClass").value || "";
-    $("#testName").value = state.studentName;
+    $("#testFirstName").value = state.studentFirstName;
+    $("#testLastName").value = state.studentLastName;
     $("#testClass").value = state.studentClass;
   }
 
@@ -299,10 +318,11 @@
 
     const actionBtn = $("#btnStageAction");
     if (mode === "intro") {
-      actionBtn.textContent = "Teste Geç →";
+      actionBtn.textContent = "Teste Başla →";
     } else {
       actionBtn.textContent = "Detaylı Sonuç Karnemi Gör →";
     }
+    actionBtn.classList.remove("is-cta-pulse");
 
     renderSceneDots();
     goToScene(startIdx);
@@ -347,6 +367,11 @@
     avatar.setGesture(scene.gesture);
     avatar.setExpression(scene.expression);
 
+    const actionBtn = $("#btnStageAction");
+    if (actionBtn) {
+      actionBtn.classList.toggle("is-cta-pulse", !!scene.isFinalCta);
+    }
+
     playCurrentScene();
   }
 
@@ -365,12 +390,19 @@
       onStart: () => {
         avatar.startSpeaking();
         stage.setSpeaking(true);
+        stage.highlightPillar(null);
       },
-      onSentence: sentence => {
+      onSentence: (sentence, idx) => {
         subtitleEl.textContent = sentence;
         subtitleEl.classList.remove("sub-pop");
         void subtitleEl.offsetWidth;
         subtitleEl.classList.add("sub-pop");
+
+        // Öğrenme stilleri sahnesinde o an anlatılan kartı vurgula
+        if (Array.isArray(scene.pillarHighlightMap)) {
+          const code = scene.pillarHighlightMap[idx] || null;
+          stage.highlightPillar(code);
+        }
       },
       onWord: () => {
         avatar.pulseWord();
@@ -379,6 +411,7 @@
         state.isPlaying = false;
         avatar.stopSpeaking();
         stage.setSpeaking(false);
+        stage.highlightPillar(null);
         updatePlayPauseBtn();
 
         // Sonraki sahneye nazik otomatik geçiş
@@ -421,7 +454,8 @@
 
   // ---------- Etkileşimli 60 Maddelik Test ----------
   function openTestView() {
-    $("#testName").value = state.studentName;
+    $("#testFirstName").value = state.studentFirstName;
+    $("#testLastName").value = state.studentLastName;
     $("#testClass").value = state.studentClass;
     showView("test");
     renderTestPage();
@@ -494,7 +528,8 @@
   }
 
   function submitTest() {
-    state.studentName = ($("#testName").value || "").trim();
+    state.studentFirstName = ($("#testFirstName").value || "").trim();
+    state.studentLastName = ($("#testLastName").value || "").trim();
     state.studentClass = $("#testClass").value || "";
 
     if (state.selectedIds.size === 0) {
@@ -504,7 +539,8 @@
 
     state.evaluation = AppData.evaluateAnswers(state.selectedIds);
     const resultScenes = AppData.buildResultScenes(
-      state.studentName,
+      state.studentFirstName,
+      state.studentLastName,
       state.studentClass,
       state.evaluation
     );
@@ -531,7 +567,8 @@
       year: "numeric"
     });
 
-    const displayName = (state.studentName || "").trim() || "Değerli Öğrenci";
+    const fullName = [state.studentFirstName, state.studentLastName].filter(Boolean).join(" ").trim();
+    const displayName = fullName || "Değerli Öğrenci";
     $("#resStudentMeta").textContent =
       `${displayName}${state.studentClass ? " • " + state.studentClass : ""} • ${today}`;
     $("#resDominantTitle").textContent = dom.name;
@@ -656,38 +693,44 @@
     state.selectedIds.clear();
     const presets = {
       visual: {
-        name: "Zeynep Yılmaz",
+        firstName: "Zeynep",
+        lastName: "YILMAZ",
         cls: "10-B",
         ids: [2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 15, 16, 17, 18, 20, 24, 27, 42, 44, 52]
       },
       auditory: {
-        name: "Kerem Demir",
+        firstName: "Kerem",
+        lastName: "DEMİR",
         cls: "11-A",
         ids: [8, 16, 21, 22, 24, 27, 28, 29, 31, 33, 34, 36, 37, 39, 40, 42, 45, 52]
       },
       kinesthetic: {
-        name: "Ece Kaya",
+        firstName: "Ece",
+        lastName: "KAYA",
         cls: "9-C",
         ids: [5, 9, 24, 27, 41, 42, 43, 44, 45, 47, 49, 50, 52, 53, 54, 55, 56, 58, 59]
       }
     };
 
     const p = presets[profile] || presets.visual;
-    state.studentName = p.name;
+    state.studentFirstName = p.firstName;
+    state.studentLastName = p.lastName;
     state.studentClass = p.cls;
     p.ids.forEach(id => state.selectedIds.add(id));
 
-    $("#testName").value = p.name;
+    $("#testFirstName").value = p.firstName;
+    $("#testLastName").value = p.lastName;
     $("#testClass").value = p.cls;
-    $("#welcomeName").value = p.name;
+    $("#welcomeFirstName").value = p.firstName;
+    $("#welcomeLastName").value = p.lastName;
     $("#welcomeClass").value = p.cls;
 
     state.evaluation = AppData.evaluateAnswers(state.selectedIds);
-    const resultScenes = AppData.buildResultScenes(p.name, p.cls, state.evaluation);
+    const resultScenes = AppData.buildResultScenes(p.firstName, p.lastName, p.cls, state.evaluation);
     renderResultsContent();
     audio.startMusic();
     startStagePresentation("result", resultScenes, 0);
-    showToast(`Demo profili yüklendi: ${p.name} (${state.evaluation.dominantStyle.shortName})`);
+    showToast(`Demo profili yüklendi: ${p.firstName} ${p.lastName} (${state.evaluation.dominantStyle.shortName})`);
   }
 
   // ---------- Yardımcılar ----------

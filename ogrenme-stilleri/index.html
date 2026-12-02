@@ -75,7 +75,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/styles.css?v=2" />
+  <link rel="stylesheet" href="css/styles.css?v=3" />
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -144,9 +144,15 @@
           <h3>Keşfe Hazır mısın?</h3>
           <p>İsmini ve sınıfını yazarak başlayabilirsin; sunum sonunda sonuçlarını ismine özel hazırlayacağım.</p>
 
-          <div class="field-group">
-            <label for="welcomeName">Adınız Soyadınız</label>
-            <input type="text" id="welcomeName" class="input-control" placeholder="Örn: Ahmet YILMAZ" autocomplete="name" />
+          <div class="name-split-row">
+            <div class="field-group">
+              <label for="welcomeFirstName">Adınız</label>
+              <input type="text" id="welcomeFirstName" class="input-control" placeholder="Örn: Ahmet" autocomplete="given-name" />
+            </div>
+            <div class="field-group">
+              <label for="welcomeLastName">Soyadınız</label>
+              <input type="text" id="welcomeLastName" class="input-control" placeholder="Örn: YILMAZ" autocomplete="family-name" />
+            </div>
           </div>
 
           <div class="field-group">
@@ -212,7 +218,7 @@
 
             <div class="stage-ctrl-group">
               <button type="button" id="btnNextScene" class="btn-secondary">Sonraki Sahne →</button>
-              <button type="button" id="btnStageAction" class="btn-primary">Teste Geç →</button>
+              <button type="button" id="btnStageAction" class="btn-primary">Teste Başla →</button>
             </div>
           </div>
         </div>
@@ -234,8 +240,12 @@
 
         <div class="student-inline-form">
           <div>
-            <label for="testName" style="display:block;font-size:12px;font-weight:600;color:#cbd5e1;margin-bottom:5px;">Adınız Soyadınız</label>
-            <input type="text" id="testName" class="input-control" placeholder="Adınız Soyadınız" />
+            <label for="testFirstName" style="display:block;font-size:12px;font-weight:600;color:#cbd5e1;margin-bottom:5px;">Adınız</label>
+            <input type="text" id="testFirstName" class="input-control" placeholder="Adınız" />
+          </div>
+          <div>
+            <label for="testLastName" style="display:block;font-size:12px;font-weight:600;color:#cbd5e1;margin-bottom:5px;">Soyadınız</label>
+            <input type="text" id="testLastName" class="input-control" placeholder="Soyadınız" />
           </div>
           <div>
             <label for="testClass" style="display:block;font-size:12px;font-weight:600;color:#cbd5e1;margin-bottom:5px;">Sınıfınız</label>
@@ -423,10 +433,10 @@
 
   <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=2"></script>
-  <script src="js/avatar.js?v=2"></script>
-  <script src="js/stage.js?v=2"></script>
-  <script src="js/audio.js?v=2"></script>
-  <script src="js/app.js?v=2"></script>
+  <script src="js/data.js?v=3"></script>
+  <script src="js/avatar.js?v=3"></script>
+  <script src="js/stage.js?v=3"></script>
+  <script src="js/audio.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>
