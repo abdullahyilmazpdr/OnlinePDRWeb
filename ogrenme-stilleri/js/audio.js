@@ -39,7 +39,12 @@ window.AudioStudio = (function () {
       this.onEnd = null;
       this.onSentence = null;
       this.onVoiceGenderResolved = null;
-      this.resolvedGender = "male";
+      this.isMobile =
+        typeof navigator !== "undefined" &&
+        /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent || "");
+      // Mobil cihazlarda (Android/iOS) varsayılan sistem Türkçe sesi kadın sesidir
+      this.resolvedGender = this.isMobile ? "female" : "male";
+      this.persona = this.resolvedGender;
       this.userLockedPersona = false;
 
       this.loadVoices();
@@ -61,22 +66,24 @@ window.AudioStudio = (function () {
     }
 
     detectVoiceGender(voice) {
-      if (!voice) return null;
+      if (!voice) return this.isMobile ? "female" : null;
       const n = (voice.name || "").toLowerCase();
+      const uri = (voice.voiceURI || "").toLowerCase();
+      const combined = `${n} ${uri}`;
+
       const maleHints = [
-        "ahmet", "tolga", "mehmet", "murat", "cem", "kerem", "erkek", " male", "(male)", "man",
+        "ahmet", "tolga", "mehmet", "murat", "cem", "kerem", "erkek", " male", "(male)", "_male", "-male",
+        "tr-tr-x-mfm", "tr-tr-x-cfs",
         "tr-tr-standard-b", "tr-tr-standard-e", "tr-tr-wavenet-b", "tr-tr-wavenet-e"
       ];
-      const femaleHints = [
-        "emel", "yelda", "seda", "ayşe", "ayse", "zeynep", "filiz", "defne", "female", "kadın", "kadin", "woman",
-        "google türkçe", "google turkce", "google turkish",
-        "tr-tr-standard-a", "tr-tr-standard-c", "tr-tr-standard-d", "tr-tr-wavenet-a", "tr-tr-wavenet-c", "tr-tr-wavenet-d"
-      ];
-      if (femaleHints.some(h => n.includes(h))) return "female";
-      if (maleHints.some(h => n.includes(h))) return "male";
-      // Chrome / Android varsayılan isimsiz Google Türkçe sesleri kadın sesidir
-      if (n.includes("google")) return "female";
-      return null;
+      if (maleHints.some(h => combined.includes(h))) return "male";
+
+      // Android (Türkçe (Türkiye), tr-tr-x-ama, tr-tr-x-tmc, Samsung TTS), iOS (Yelda),
+      // Chrome (Google Türkçe) ve Edge (Emel) dahil diğer tüm Türkçe sistem sesleri kadın sesidir.
+      if ((voice.lang || "").toLowerCase().startsWith("tr") || combined.includes("türk") || combined.includes("turk")) {
+        return "female";
+      }
+      return this.isMobile ? "female" : null;
     }
 
     pickBestTurkishVoice() {
@@ -85,6 +92,13 @@ window.AudioStudio = (function () {
       );
       if (trVoices.length === 0) {
         this.selectedVoice = null;
+        if (this.isMobile && !this.userLockedPersona) {
+          this.resolvedGender = "female";
+          this.persona = "female";
+          if (typeof this.onVoiceGenderResolved === "function") {
+            this.onVoiceGenderResolved("female", "Mobil Varsayılan Türkçe Ses");
+          }
+        }
         return;
       }
 
@@ -100,7 +114,7 @@ window.AudioStudio = (function () {
       if (!match) {
         match = trVoices.find(matchesGender);
       }
-      // 3) Yoksa en doğal Türkçe ses (ör. Chrome'da sadece Google Türkçe kadın sesi vardır)
+      // 3) Yoksa en doğal Türkçe ses (ör. Chrome/Android/iOS kadın sesi)
       if (!match) {
         match = trVoices.find(v => {
           const n = v.name.toLowerCase();
@@ -109,14 +123,12 @@ window.AudioStudio = (function () {
       }
       this.selectedVoice = match || trVoices[0];
 
-      // Gerçek okuyucu sesinin cinsiyetini algıla ve avatarla eşitle
+      // Gerçek okuyucu sesinin cinsiyetini algıla ve avatarla kesin eşitle
       const detected = this.detectVoiceGender(this.selectedVoice);
       if (detected) {
         this.resolvedGender = detected;
-        // Eğer tarayıcıda istenen cinsiyetin sesi yoksa (ör. sadece kadın okuyucu varsa) persona da otomatik uyarlanır
-        if (!matchesGender(this.selectedVoice) || !this.userLockedPersona) {
-          this.persona = detected;
-        }
+        // Seçili gerçek sesin cinsiyeti neyse avatar her zaman o cinsiyette olur
+        this.persona = detected;
         if (typeof this.onVoiceGenderResolved === "function") {
           this.onVoiceGenderResolved(detected, this.selectedVoice.name);
         }
@@ -370,7 +382,8 @@ window.AudioStudio = (function () {
         const utt = new SpeechSynthesisUtterance(sentence);
         utt.lang = "tr-TR";
         utt.rate = this.speechRate;
-        utt.pitch = this.persona === "male" ? 0.94 : 1.08;
+        // Seçili gerçek sesin cinsiyetine doğal perde (pitch) ayarı
+        utt.pitch = this.resolvedGender === "female" ? 1.02 : 0.96;
         if (this.selectedVoice) {
           utt.voice = this.selectedVoice;
         }
