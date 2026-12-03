@@ -47,12 +47,30 @@
     stage = new CinemaStage.StageEngine($("#stageCanvas"), $("#stageVideo"), $("#slideContent"));
     audio = new AudioStudio.StudioAudio();
 
+    // Tarayıcıdaki gerçek Türkçe okuyucu sesinin cinsiyetine göre avatarı otomatik eşitle
+    audio.onVoiceGenderResolved = detectedGender => {
+      syncPersonaUI(detectedGender);
+    };
+    if (audio.resolvedGender) {
+      syncPersonaUI(audio.resolvedGender);
+    }
+
     populateClassSelect();
     bindEvents();
     showView("welcome");
 
     // Arka plan sahnesini ilk temayla başlat
     stage.setTheme("welcome");
+  }
+
+  function syncPersonaUI(gender) {
+    const target = gender === "female" ? "female" : "male";
+    if (state.persona !== target) {
+      state.persona = target;
+      if (avatar) avatar.setPersona(target);
+    }
+    const radio = document.querySelector(`input[name='personaChoice'][value='${target}']`);
+    if (radio) radio.checked = true;
   }
 
   function populateClassSelect() {
@@ -73,11 +91,13 @@
     // Karşılama ekranı başlatma
     $("#btnStartIntro").addEventListener("click", () => {
       syncStudentFromWelcome();
+      audio.loadVoices();
       audio.startMusic();
       const introScenes = AppData.buildIntroScenes(
         state.studentFirstName,
         state.studentLastName,
-        state.studentClass
+        state.studentClass,
+        state.persona
       );
       startStagePresentation("intro", introScenes, 0);
     });
@@ -136,7 +156,8 @@
       const introScenes = AppData.buildIntroScenes(
         state.studentFirstName,
         state.studentLastName,
-        state.studentClass
+        state.studentClass,
+        state.persona
       );
       startStagePresentation("intro", introScenes, 0);
     });
@@ -197,10 +218,17 @@
     // Medya Stüdyosu (Vids, Flow, Suno, NotebookLM + Öğretmen Seçimi + Demo Profilleri)
     $$("input[name='personaChoice']").forEach(radio => {
       radio.addEventListener("change", e => {
-        state.persona = e.target.value;
-        avatar.setPersona(state.persona);
-        audio.setPersona(state.persona);
-        showToast(state.persona === "male" ? "Abdullah Öğretmen (Erkek) seçildi." : "Rehber Öğretmen (Kadın) seçildi.");
+        const chosen = e.target.value;
+        state.persona = chosen;
+        avatar.setPersona(chosen);
+        audio.setPersona(chosen, true);
+        // Eğer tarayıcıda seçilen cinsiyette Türkçe ses yoksa avatar gerçek okuyucu sesine eşitlenir
+        const finalPersona = state.persona;
+        showToast(
+          finalPersona === "male"
+            ? "Abdullah Öğretmen (Erkek) aktif."
+            : "Ayşegül Öğretmen (Kadın) aktif."
+        );
       });
     });
 

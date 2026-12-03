@@ -177,12 +177,13 @@ window.AppData = (function () {
   // Giriş Sunumu Sahne Senaryoları
   // - İlk karşılamada Ad Soyad ile hitap edilir; sonraki cümlelerde sadece Ad kullanılır.
   // - İsim girilmediyse tamamen anonim devam eder.
-  function buildIntroScenes(firstNameInput, lastNameInput, studentClass) {
+  function buildIntroScenes(firstNameInput, lastNameInput, studentClass, persona) {
     const firstName = (firstNameInput || "").trim();
     const lastName = (lastNameInput || "").trim();
     const fullName = [firstName, lastName].filter(Boolean).join(" ").trim();
     const hasName = fullName.length > 0;
     const callName = firstName || fullName;
+    const teacherName = persona === "female" ? "Ayşegül" : "Abdullah";
 
     const greeting = hasName ? `Merhaba ${fullName}!` : "Merhaba sevgili öğrenci!";
     const classMention = hasName && studentClass ? ` ${studentClass} sınıfındaki yolculuğunda` : "";
@@ -199,7 +200,7 @@ window.AppData = (function () {
         gesture: "wave",
         expression: "smile",
         narration:
-          `${greeting} Öğrenme Stilleri Keşif Stüdyosuna hoş geldin. Ben Rehber Öğretmenin. Bugün${classMention} birlikte çok önemli bir keşfe çıkacağız: Senin beynin yeni bilgileri en hızlı, en keyifli ve en kalıcı şekilde nasıl öğreniyor? Hazırsan birkaç dakika içinde öğrenme stillerini tanıyalım!`,
+          `${greeting} Öğrenme Stilleri Keşif Stüdyosuna hoş geldin. Ben Rehber Öğretmenin ${teacherName}. Bugün${classMention} birlikte çok önemli bir keşfe çıkacağız: Senin beynin yeni bilgileri en hızlı, en keyifli ve en kalıcı şekilde nasıl öğreniyor? Hazırsan birkaç dakika içinde öğrenme stillerini tanıyalım!`,
         highlights: [
           { icon: "✨", title: "Kişisel Keşif", text: "Doğru ya da yanlış cevap yok; sadece seni tanımak var." },
           { icon: "🎯", title: "Etkili Çalışma", text: "Daha az yorularak daha kalıcı öğrenmenin anahtarı." },

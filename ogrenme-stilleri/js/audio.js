@@ -38,6 +38,9 @@ window.AudioStudio = (function () {
       this.onWord = null;
       this.onEnd = null;
       this.onSentence = null;
+      this.onVoiceGenderResolved = null;
+      this.resolvedGender = "male";
+      this.userLockedPersona = false;
 
       this.loadVoices();
       if (typeof window.speechSynthesis !== "undefined") {
@@ -51,9 +54,29 @@ window.AudioStudio = (function () {
       this.pickBestTurkishVoice();
     }
 
-    setPersona(persona) {
+    setPersona(persona, isManual = false) {
       this.persona = persona === "female" ? "female" : "male";
+      if (isManual) this.userLockedPersona = true;
       this.pickBestTurkishVoice();
+    }
+
+    detectVoiceGender(voice) {
+      if (!voice) return null;
+      const n = (voice.name || "").toLowerCase();
+      const maleHints = [
+        "ahmet", "tolga", "mehmet", "murat", "cem", "kerem", "erkek", " male", "(male)", "man",
+        "tr-tr-standard-b", "tr-tr-standard-e", "tr-tr-wavenet-b", "tr-tr-wavenet-e"
+      ];
+      const femaleHints = [
+        "emel", "yelda", "seda", "ayşe", "ayse", "zeynep", "filiz", "defne", "female", "kadın", "kadin", "woman",
+        "google türkçe", "google turkce", "google turkish",
+        "tr-tr-standard-a", "tr-tr-standard-c", "tr-tr-standard-d", "tr-tr-wavenet-a", "tr-tr-wavenet-c", "tr-tr-wavenet-d"
+      ];
+      if (femaleHints.some(h => n.includes(h))) return "female";
+      if (maleHints.some(h => n.includes(h))) return "male";
+      // Chrome / Android varsayılan isimsiz Google Türkçe sesleri kadın sesidir
+      if (n.includes("google")) return "female";
+      return null;
     }
 
     pickBestTurkishVoice() {
@@ -65,20 +88,19 @@ window.AudioStudio = (function () {
         return;
       }
 
-      const maleHints = ["ahmet", "tolga", "mehmet", "murat", "male", "erkek"];
-      const femaleHints = ["emel", "yelda", "seda", "female", "kadın", "google türkçe"];
-      const preferred = this.persona === "male" ? maleHints : femaleHints;
+      const targetGender = this.persona;
+      const matchesGender = v => this.detectVoiceGender(v) === targetGender;
 
-      // 1) Natural / Online + persona match
+      // 1) Natural / Online + istenen cinsiyet
       let match = trVoices.find(v => {
         const n = v.name.toLowerCase();
-        return (n.includes("natural") || n.includes("online")) && preferred.some(h => n.includes(h));
+        return (n.includes("natural") || n.includes("online")) && matchesGender(v);
       });
-      // 2) Persona match
+      // 2) İstenen cinsiyetle eşleşen herhangi bir Türkçe ses
       if (!match) {
-        match = trVoices.find(v => preferred.some(h => v.name.toLowerCase().includes(h)));
+        match = trVoices.find(matchesGender);
       }
-      // 3) Natural / Online / Google
+      // 3) Yoksa en doğal Türkçe ses (ör. Chrome'da sadece Google Türkçe kadın sesi vardır)
       if (!match) {
         match = trVoices.find(v => {
           const n = v.name.toLowerCase();
@@ -86,6 +108,19 @@ window.AudioStudio = (function () {
         });
       }
       this.selectedVoice = match || trVoices[0];
+
+      // Gerçek okuyucu sesinin cinsiyetini algıla ve avatarla eşitle
+      const detected = this.detectVoiceGender(this.selectedVoice);
+      if (detected) {
+        this.resolvedGender = detected;
+        // Eğer tarayıcıda istenen cinsiyetin sesi yoksa (ör. sadece kadın okuyucu varsa) persona da otomatik uyarlanır
+        if (!matchesGender(this.selectedVoice) || !this.userLockedPersona) {
+          this.persona = detected;
+        }
+        if (typeof this.onVoiceGenderResolved === "function") {
+          this.onVoiceGenderResolved(detected, this.selectedVoice.name);
+        }
+      }
     }
 
     getTurkishVoices() {

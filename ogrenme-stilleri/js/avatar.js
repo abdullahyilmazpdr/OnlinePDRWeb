@@ -42,20 +42,25 @@ window.TeacherAvatar = (function () {
 
       const hairBack = isMale
         ? `<path d="M 96 108 C 94 74 118 56 150 56 C 182 56 206 74 204 108 L 200 120 L 100 120 Z" fill="#1e293b"/>`
-        : `<path d="M 84 114 C 82 68 112 46 150 46 C 188 46 218 68 216 114 C 218 158 210 194 198 208 L 102 208 C 90 194 82 158 84 114 Z" fill="#3b2314"/>`;
+        : `<path d="M 80 116 C 78 66 110 42 150 42 C 190 42 222 66 220 116 C 224 166 218 208 202 224 C 186 218 176 214 150 214 C 124 214 114 218 98 224 C 82 208 76 166 80 116 Z" fill="#432312"/>`;
 
       const hairFront = isMale
         ? `<path d="M 98 106 C 102 72 128 60 154 62 C 178 64 198 76 202 106 C 194 92 180 86 164 87 C 145 88 132 82 122 86 C 110 90 103 98 98 106 Z" fill="#1e293b"/>
            <path d="M 118 68 C 134 62 156 62 172 68" stroke="#334155" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>`
-        : `<path d="M 94 110 C 98 68 124 54 150 54 C 176 54 202 68 206 110 C 194 88 176 80 158 82 C 144 84 134 74 120 82 C 107 89 99 98 94 110 Z" fill="#4a2c18"/>
-           <path d="M 116 66 C 134 58 164 58 182 68" stroke="#6b4226" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.6"/>`;
+        : `<path d="M 92 114 C 95 66 122 50 150 50 C 178 50 205 66 208 114 C 196 92 180 82 162 84 C 146 86 135 72 119 82 C 106 90 97 101 92 114 Z" fill="#542c16"/>
+           <!-- Yandan dökülen zarif saç tutamları -->
+           <path d="M 96 108 C 88 136 90 170 98 196 C 104 180 104 150 104 124 Z" fill="#432312"/>
+           <path d="M 204 108 C 212 136 210 170 202 196 C 196 180 196 150 196 124 Z" fill="#432312"/>
+           <path d="M 116 64 C 134 55 166 55 184 66" stroke="#7c4728" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.65"/>`;
 
       const facialDetail = isMale
         ? `<!-- Hafif bakımlı sakal gölgesi -->
            <path d="M 110 144 C 110 178 126 196 150 196 C 174 196 190 178 190 144 C 186 165 173 184 150 184 C 127 184 114 165 110 144 Z" fill="#334155" opacity="0.13"/>`
-        : `<!-- İnci küpeler -->
-           <circle cx="101" cy="146" r="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
-           <circle cx="199" cy="146" r="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>`;
+        : `<!-- İnci küpeler ve zarif kirpik vurgusu -->
+           <circle cx="101" cy="147" r="4.2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/>
+           <circle cx="199" cy="147" r="4.2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/>
+           <path d="M 121 124 L 118 121 M 124 122 L 122 119" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>
+           <path d="M 179 124 L 182 121 M 176 122 L 178 119" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>`;
 
       const outfit = isMale
         ? `<!-- Lacivert modern ceket, beyaz gömlek ve şık kravat -->
@@ -70,18 +75,19 @@ window.TeacherAvatar = (function () {
            <rect x="172" y="256" width="26" height="14" rx="3" fill="#e2e8f0" opacity="0.9"/>
            <rect x="175" y="260" width="14" height="3" rx="1.5" fill="#0ea5e9"/>
            <rect x="175" y="265" width="20" height="2" rx="1" fill="#64748b"/>`
-        : `<!-- Bordo-indigo modern ceket ve krem bluz -->
+        : `<!-- Zarif mürdüm-indigo ceket, krem bluz ve inci kolye -->
            <path d="M 70 320 C 74 246 98 220 150 220 C 202 220 226 246 230 320 Z" fill="url(#blazerGradFemale)"/>
-           <path d="M 126 220 C 134 254 166 254 174 220 Z" fill="#fffbeb"/>
-           <path d="M 124 220 L 112 254 L 142 276 L 128 222 Z" fill="#312e81"/>
-           <path d="M 176 220 L 188 254 L 158 276 L 172 222 Z" fill="#312e81"/>
+           <path d="M 126 220 C 134 258 166 258 174 220 Z" fill="#fffbeb"/>
+           <path d="M 134 232 Q 150 245 166 232" stroke="#fde68a" stroke-width="2.5" stroke-dasharray="1 5" stroke-linecap="round" fill="none"/>
+           <path d="M 124 220 L 112 254 L 142 276 L 128 222 Z" fill="#4c1d95"/>
+           <path d="M 176 220 L 188 254 L 158 276 L 172 222 Z" fill="#4c1d95"/>
            <!-- Yaka kartı -->
-           <rect x="172" y="256" width="26" height="14" rx="3" fill="#e2e8f0" opacity="0.9"/>
-           <rect x="175" y="260" width="14" height="3" rx="1.5" fill="#a855f7"/>
+           <rect x="172" y="256" width="26" height="14" rx="3" fill="#f5f3ff" opacity="0.94"/>
+           <rect x="175" y="260" width="14" height="3" rx="1.5" fill="#c084fc"/>
            <rect x="175" y="265" width="20" height="2" rx="1" fill="#64748b"/>`;
 
-      const blazerColor = isMale ? "#1e3a5f" : "#4338ca";
-      const labelName = isMale ? "Abdullah Öğretmen" : "Rehber Öğretmen";
+      const blazerColor = isMale ? "#1e3a5f" : "#5b21b6";
+      const labelName = isMale ? "Abdullah Öğretmen" : "Ayşegül Öğretmen";
 
       this.container.innerHTML = `
         <div class="avatar-stage-wrap" data-gesture="${this.gesture}" data-speaking="false">
@@ -97,8 +103,8 @@ window.TeacherAvatar = (function () {
                 <stop offset="100%" stop-color="#0f172a"/>
               </linearGradient>
               <linearGradient id="blazerGradFemale" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#4f46e5"/>
-                <stop offset="100%" stop-color="#312e81"/>
+                <stop offset="0%" stop-color="#7c3aed"/>
+                <stop offset="100%" stop-color="#4c1d95"/>
               </linearGradient>
               <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
                 <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#020617" flood-opacity="0.38"/>
