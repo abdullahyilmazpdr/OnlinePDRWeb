@@ -97,6 +97,31 @@
     },
     {
       keywords: [
+        'bilsem',
+        'zeka oyunu',
+        'zeka oyunlari',
+        'ozel yetenek',
+        'uzay akademisi',
+        'grup tarama',
+        'matris',
+        'oruntu',
+        'sekil cevirme',
+        'kup acilimi',
+      ],
+      answer:
+        '**OnlinePDR Ücretsiz BİLSEM Hazırlık ve Zeka Gelişim Oyunları:**\n' +
+        '• **Platform:** [onlinepdr.com/bilsem](https://onlinepdr.com/bilsem/) — %100 ücretsiz, reklamsız, üyelik gerektirmeyen ve internetsiz (PWA) çalışabilen BİLSEM Uzay Akademisi.\n' +
+        '• **Sınıf & Alan Kapsamı:** 1., 2. ve 3. sınıf düzeylerinde 4 ana kategoride (**Şekil ve Uzay**, **Mantık ve Örüntü**, **Görsel Zeka**, **Dikkat, Sayısal ve Bellek**) toplam **24 gerçek bilişsel alan** ve her alanda 10 seviye.\n' +
+        '• **Antrenman & Deneme Sınavları:** Günlük Akıllı Antrenman, 24 soruluk Alan Tarama Sınavı (18 dk) ve 30 soruluk Tam BİLSEM Denemesi (22 dk) ile alan bazlı Veli Paneli raporu.\n' +
+        '• **Çocuk Dostu Özellikler:** Sesli anlatım, 3 tema (Uzay, Ekoloji, Bulut Bahçesi), 11 başarı rozeti ve KVKK uyumlu güvenli yapı.',
+      suggestions: [
+        'RİBA Otomasyonu nasıl çalışır?',
+        'Akıllı BEP nedir?',
+        'Okul Risk Haritası & ŞÖK nedir?',
+      ],
+    },
+    {
+      keywords: [
         'danismanlik tedbiri',
         'danismanlik tedbir',
         'dtk',

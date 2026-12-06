@@ -5,6 +5,7 @@
 ## Ana Uygulamalarımız (Subdomainler)
 - **Online RİBA Sistemi:** https://riba.onlinepdr.com — MEB RİBA (Rehberlik İhtiyacı Belirleme Anketi) Okul Öncesi, İlkokul (3.-4. sınıflar Öğrenci; tümü Veli/Öğretmen), Ortaokul ve Lise formlarını otomatik üreten, öğrenci-veli-öğretmen bağlantılarını karıştırmadan dağıtan ve Sınıf/Okul Sonuç Çizelgelerini (.xlsx) hazırlayan Google Drive tabanlı sistem.
 - **Okul Risk Haritası ve ŞÖK Sistemi:** https://risk.onlinepdr.com — MEB standartlarında 36 risk faktörlü sınıf/okul risk haritası ve ŞÖK otomasyonu. Teacher/PDR şifreleri ve Google Drive E-Tablo altyapısı riba.onlinepdr.com ile ortak çalışır.
+- **Ücretsiz BİLSEM Hazırlık ve Zeka Oyunları (BİLSEM Uzay Akademisi):** https://onlinepdr.com/bilsem/ — 1., 2. ve 3. sınıf öğrencileri için ücretsiz, %100 reklamsız, üyelik gerektirmeyen ve internetsiz (PWA) çalışabilen 24 gerçek bilişsel alan (Şekil ve Uzay, Mantık ve Örüntü, Görsel Zeka, Dikkat/Sayısal/Bellek) × 10 seviye oyunu, günlük akıllı antrenman, 24 soruluk Alan Tarama ve 30 soruluk Tam BİLSEM tablet deneme sınavları ile veli raporu.
 
 ## Öne Çıkan Rehberlik & Planlama Sayfaları
 - **MEB ÖRGM Yeni Danışmanlık Tedbiri Programları (40 Modül & 18 Resmî PDF Duyurusu):** https://onlinepdr.com/danismanlik-tedbiri-programlari.html
