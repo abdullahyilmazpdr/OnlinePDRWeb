@@ -18,4 +18,5 @@
 - **MEB Mesleki Rehberlik Envanterleri:** https://onlinepdr.com/meb-mesleki-rehberlik-envanterleri.html
 - **YÖK Atlas ve Tercih Robotu:** https://onlinepdr.com/yok-atlas-kullanim-rehberi.html
 - **Okul Kayıt Yaşı Hesaplama Aracı:** https://onlinepdr.com/okul-kayit-yasi-hesaplama.html
+- **Gizlilik Politikası ve KVKK Veri Güvenliği:** https://onlinepdr.com/privacy.html — OnlinePDR ekosisteminde Risk Haritası & RİBA verileri okulun kendi Google Drive E-Tablosunda tutulur; BEP, Kaba Değerlendirme ve AkıllıBEP sunucuda öğrenci verisi saklamaz (AkıllıBEP yapay zekaya yalnızca sınıf bilgisi ve eğitsel istem gönderir); onlinepdr.com/bilsem/ %100 reklamsızdır ve yalnızca veli onayı ile oyun ilerleme verilerini tutar.
 - **Etkileşimli Öğrenme Stilleri Keşif Stüdyosu (Sesli & Animasyonlu Test):** https://onlinepdr.com/ogrenme-stilleri/ — Animasyonlu rehber öğretmen sunumu, 60 maddelik Dunn & Dunn etkileşimli Öğrenme Stilleri Testi, anında kişisel sesli değerlendirme, radar profil grafiği ve PDF sonuç karnesi.
