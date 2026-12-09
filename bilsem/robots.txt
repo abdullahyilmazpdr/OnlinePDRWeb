@@ -27,5 +27,5 @@ User-agent: Applebot-Extended
 Allow: /
 
 # Site Haritası ve LLM Bilgi Dosyası (Alt alan adı kullanılırsa URL'yi güncelleyin)
-Sitemap: https://www.onlinepdr.com/bilsem/sitemap.xml
-# LLMs-Txt: https://www.onlinepdr.com/bilsem/llms.txt
+Sitemap: https://onlinepdr.com/bilsem/sitemap.xml
+# LLMs-Txt: https://onlinepdr.com/bilsem/llms.txt

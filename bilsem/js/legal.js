@@ -86,7 +86,7 @@
       if (activeSection === 'kvkk') {
         content = `
           <h4>1. Veri Sorumlusu</h4>
-          <p>Bu eğitim uygulaması <strong>OnlinePDR</strong> (<a href="https://www.onlinepdr.com/" target="_blank" rel="noopener" style="color:var(--accent-primary)">www.onlinepdr.com</a> · Selçuklu, Konya · İletişim: <code>abdullahyilmazpdr@gmail.com</code>) tarafından 1., 2. ve 3. sınıf öğrencilerinin BİLSEM Grup Tarama Sınavı'na hazırlanmasına destek olmak amacıyla <strong>ücretsiz ve reklamsız</strong> olarak sunulmaktadır.</p>
+          <p>Bu eğitim uygulaması <strong>OnlinePDR</strong> (<a href="https://onlinepdr.com/" target="_blank" rel="noopener" style="color:var(--accent-primary)">onlinepdr.com</a> · Selçuklu, Konya · İletişim: <code>abdullahyilmazpdr@gmail.com</code>) tarafından 1., 2. ve 3. sınıf öğrencilerinin BİLSEM Grup Tarama Sınavı'na hazırlanmasına destek olmak amacıyla <strong>ücretsiz ve reklamsız</strong> olarak sunulmaktadır.</p>
 
           <h4>2. Hangi Veriler Saklanır? (Veri Minimizasyonu)</h4>
           <ul>
@@ -105,7 +105,7 @@
           <p>Eğitim ilerlemesi varsayılan olarak <strong>yalnızca kullanıcının kendi cihazında</strong> saklanır. Bu sayfada reklam gösterilmez ve reklam çerezi kullanılmaz. Yalnızca velinin isteğe bağlı onayıyla anonim trafik ölçümü (Google Analytics 4 — reklam sinyalleri kapalı) ve açık rızayla <em>Bulut Hesabı</em> oluşturulursa cihazlar arası eşitleme çalışır.</p>
 
           <h4>5. KVKK Madde 11 Kapsamındaki Haklarınız</h4>
-          <p>Dilediğiniz zaman verilerinize erişebilir, JSON olarak dışa aktarabilir, cihazdan tek tıkla silebilir veya <code>abdullahyilmazpdr@gmail.com</code> üzerinden bulut kaydınızın silinmesini talep edebilirsiniz. OnlinePDR genel gizlilik politikası: <a href="https://www.onlinepdr.com/privacy.html" target="_blank" rel="noopener" style="color:var(--accent-primary)">onlinepdr.com/privacy.html</a></p>
+          <p>Dilediğiniz zaman verilerinize erişebilir, JSON olarak dışa aktarabilir, cihazdan tek tıkla silebilir veya <code>abdullahyilmazpdr@gmail.com</code> üzerinden bulut kaydınızın silinmesini talep edebilirsiniz. OnlinePDR genel gizlilik politikası: <a href="https://onlinepdr.com/privacy.html" target="_blank" rel="noopener" style="color:var(--accent-primary)">onlinepdr.com/privacy.html</a></p>
         `;
       } else if (activeSection === 'privacy') {
         content = `
@@ -126,7 +126,7 @@
         content = `
           <h4>📋 Kullanım Koşulları ve Eğitim Sorumluluk Bildirimi</h4>
           <ul>
-            <li>Bu uygulama <strong>OnlinePDR</strong> (<a href="https://www.onlinepdr.com/" target="_blank" rel="noopener" style="color:var(--accent-primary)">www.onlinepdr.com</a>) tarafından sunulan bağımsız, ücretsiz ve reklamsız bir BİLSEM Grup Tarama Sınavı hazırlık aracıdır; T.C. Millî Eğitim Bakanlığı (MEB) resmi sınav uygulaması değildir.</li>
+            <li>Bu uygulama <strong>OnlinePDR</strong> (<a href="https://onlinepdr.com/" target="_blank" rel="noopener" style="color:var(--accent-primary)">onlinepdr.com</a>) tarafından sunulan bağımsız, ücretsiz ve reklamsız bir BİLSEM Grup Tarama Sınavı hazırlık aracıdır; T.C. Millî Eğitim Bakanlığı (MEB) resmi sınav uygulaması değildir.</li>
             <li>Sorular; 1., 2. ve 3. sınıf düzeyinde BİLSEM grup tarama sınavlarında yoklanan 24 bilişsel alanı geliştirmek üzere özgün algoritmalarla anlık olarak üretilir.</li>
             <li>Günlük 10–15 dakikalık ekran süresi ile veli rehberliğinde kullanılması önerilir. İletişim: <code>abdullahyilmazpdr@gmail.com</code></li>
           </ul>

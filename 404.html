@@ -3,7 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 - Sayfa Bulunamadı | onlinepdr.com</title>
+    <meta name="robots" content="noindex, follow">
+    <title>404 - Sayfa Bulunamadı | OnlinePDR</title>
+    <script>
+        (function () {
+            var explicitMap = {
+                '/Programlar.html': '/programlar.html',
+                '/Tercih-Robotu.html': '/tercih-robotu.html',
+                '/Yerel-Hedefler.html': '/yerel-hedefler.html',
+                '/KPSS-Arastirmasi.html': '/kpss-arastirmasi.html',
+                '/Sablon.html': '/sablon.html'
+            };
+            var path = window.location.pathname || '/';
+            var target = explicitMap[path];
+            if (!target && path !== path.toLowerCase() && !/^\/(assets|srp_sablonlar|forms)\//i.test(path)) {
+                target = path.toLowerCase();
+            }
+            if (target && target !== path) {
+                var canonicalUrl = 'https://onlinepdr.com' + target;
+                var linkEl = document.createElement('link');
+                linkEl.rel = 'canonical';
+                linkEl.href = canonicalUrl;
+                document.head.appendChild(linkEl);
+                var dest = window.location.origin + target + window.location.search + window.location.hash;
+                window.__onlinepdrRedirectTarget = dest;
+                window.location.replace(dest);
+            }
+        })();
+    </script>
     <style>
         * {
             box-sizing: border-box;
@@ -93,13 +120,21 @@
 </head>
 <body>
 
-    <div class="error-container">
+    <div class="error-container" id="error-box">
         <div class="icon-wrapper">🧭</div>
         <h1>404</h1>
         <h2>Bazen En İyi Rehberler Bile Kaybolabilir!</h2>
         <p>Aradığınız sayfa rehberlik arşivimizde bulunamadı, taşınmış veya artık mevcut olmayabilir. Doğru yönlendirme için ana sayfaya dönerek araçlarımızı kullanmaya devam edebilirsiniz.</p>
-        <a href="/" class="btn-home">Ana Sayfaya Dön</a>
+        <a href="/" class="btn-home" id="home-link">Ana Sayfaya Dön</a>
     </div>
+    <script>
+        if (window.__onlinepdrRedirectTarget) {
+            var box = document.getElementById('error-box');
+            if (box) {
+                box.innerHTML = '<div class="icon-wrapper">↪️</div><h2>Yönlendiriliyorsunuz...</h2><p>Bu sayfa kalıcı olarak küçük harfli adresine taşındı.</p><a href="' + window.__onlinepdrRedirectTarget + '" class="btn-home">Yeni Adrese Git</a>';
+            }
+        }
+    </script>
 
 </body>
 </html>

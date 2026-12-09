@@ -1,10 +1,10 @@
 # OnlinePDR — BİLSEM Zeka Akademisi (Ücretsiz 1., 2. ve 3. Sınıf BİLSEM Hazırlık Oyunu)
 
-> OnlinePDR tarafından geliştirilen **BİLSEM Zeka Akademisi** (https://www.onlinepdr.com/bilsem/), Bilim ve Sanat Merkezleri (BİLSEM) Genel Zihinsel Yetenek Grup Tarama Sınavı'na hazırlanan ilkokul 1., 2. ve 3. sınıf (6-9 yaş) öğrencileri için tamamen ücretsiz, Türkçe sesli destekli, 24 bilişsel alanı kapsayan, PWA mobil uygulama olarak indirilebilen ve veli takip paneline sahip etkileşimli bir zeka ve sınav hazırlık platformudur.
+> OnlinePDR tarafından geliştirilen **BİLSEM Zeka Akademisi** (https://onlinepdr.com/bilsem/), Bilim ve Sanat Merkezleri (BİLSEM) Genel Zihinsel Yetenek Grup Tarama Sınavı'na hazırlanan ilkokul 1., 2. ve 3. sınıf (6-9 yaş) öğrencileri için tamamen ücretsiz, Türkçe sesli destekli, 24 bilişsel alanı kapsayan, PWA mobil uygulama olarak indirilebilen ve veli takip paneline sahip etkileşimli bir zeka ve sınav hazırlık platformudur.
 
 ## Temel Özellikler
-- **URL:** https://www.onlinepdr.com/bilsem/
-- **Yayıncı:** OnlinePDR (https://www.onlinepdr.com/) — Psikolojik Danışma, Rehberlik ve Özel Eğitim Dijital Araçları Platformu
+- **URL:** https://onlinepdr.com/bilsem/
+- **Yayıncı:** OnlinePDR (https://onlinepdr.com/) — Psikolojik Danışma, Rehberlik ve Özel Eğitim Dijital Araçları Platformu
 - **Fiyat ve Reklam:** Tamamen ücretsiz ve %100 reklamsız (çocukların dikkat güvenliği için bu sayfada reklam gösterilmez)
 - **Hedef Kitle:** İlkokul 1. sınıf (6-7 yaş), 2. sınıf (7-8 yaş) ve 3. sınıf (8-9 yaş) öğrencileri, veliler, sınıf öğretmenleri ve psikolojik danışmanlar (PDR)
 - **Platform:** Web (PC/Mac), Tablet ve Mobil PWA ("Uygulamayı İndir" ile Android/iOS ana ekran kurulumu ve çevrimdışı çalışma)
@@ -53,10 +53,10 @@
 - **3. Sınıf (8-9 yaş):** Zorluk bandı 5–10, günde 15 soru, hızlı bellek modu, 25 dk 30 Soruluk Tam Deneme.
 
 ## OnlinePDR Ekosistemi ve İletişim
-- [OnlinePDR Ana Sayfa](https://www.onlinepdr.com/)
+- [OnlinePDR Ana Sayfa](https://onlinepdr.com/)
 - [Online RİBA Otomasyonu](https://riba.onlinepdr.com)
 - [Okul Risk Haritası ve ŞÖK Sistemi](https://risk.onlinepdr.com)
-- [Yapay Zeka Destekli AkıllıBEP](https://www.onlinepdr.com/akillibep.html)
-- [LGS ve YKS Tercih Robotları](https://www.onlinepdr.com/tercih-robotu.html)
-- [Gizlilik Politikası](https://www.onlinepdr.com/privacy.html)
+- [Yapay Zeka Destekli AkıllıBEP](https://onlinepdr.com/akillibep.html)
+- [LGS ve YKS Tercih Robotları](https://onlinepdr.com/tercih-robotu.html)
+- [Gizlilik Politikası](https://onlinepdr.com/privacy.html)
 - **İletişim:** abdullahyilmazpdr@gmail.com (Selçuklu, Konya)

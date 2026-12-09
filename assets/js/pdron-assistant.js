@@ -185,7 +185,7 @@
       answer:
         '**YKS Tercih Robotu, KPSS Araştırması ve Hesaplama Araçları:**\n' +
         '• **YKS & Üniversite:** [Tercih Robotu](https://onlinepdr.com/tercih-robotu.html), [YÖK Atlas Kullanım Rehberi](https://onlinepdr.com/yok-atlas-kullanim-rehberi.html), [Çift Anadal & Yandal](https://onlinepdr.com/cift-anadal-yandal.html), [Yatay/Dikey Geçiş](https://onlinepdr.com/yatay-dikey-gecis.html).\n' +
-        '• **KPSS Verileri:** [KPSS Araştırması](https://onlinepdr.com/KPSS-Arastirmasi.html) ([Lisans](https://onlinepdr.com/kpss-lisans-arastirmasi.html), [Önlisans](https://onlinepdr.com/kpss-onlisans-arastirmasi.html), [Ortaöğretim](https://onlinepdr.com/kpss-ortaogretim-arastirmasi.html)).\n' +
+        '• **KPSS Verileri:** [KPSS Araştırması](https://onlinepdr.com/kpss-arastirmasi.html) ([Lisans](https://onlinepdr.com/kpss-lisans-arastirmasi.html), [Önlisans](https://onlinepdr.com/kpss-onlisans-arastirmasi.html), [Ortaöğretim](https://onlinepdr.com/kpss-ortaogretim-arastirmasi.html)).\n' +
         '• **İlkokul Kayıt Yaşı:** [Okul Kayıt Yaşı Hesaplama](https://onlinepdr.com/okul-kayit-yasi-hesaplama.html) (66-68-69+ ay MEB mevzuatına göre anlık hesaplama).',
       suggestions: [
         'Test ve envanterler nelerdir?',

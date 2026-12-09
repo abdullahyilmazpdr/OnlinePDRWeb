@@ -453,7 +453,7 @@
           <button type="button" class="footer-link-btn" id="btn-footer-consent">⚙️ Veri Onay Ayarları</button>
         </div>
         <div>
-          <a href="https://www.onlinepdr.com/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">OnlinePDR (${App.SITE_BRAND})</a> · BİLSEM Grup Tarama Sınavı Hazırlık Akademisi (1., 2. ve 3. Sınıf · ${App.DOMAINS.length} Zeka Alanı) · Çocuk Dostu Eğitim Platformu
+          <a href="https://onlinepdr.com/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">OnlinePDR (${App.SITE_BRAND})</a> · BİLSEM Grup Tarama Sınavı Hazırlık Akademisi (1., 2. ve 3. Sınıf · ${App.DOMAINS.length} Zeka Alanı) · Çocuk Dostu Eğitim Platformu
         </div>
       </footer>
     `;

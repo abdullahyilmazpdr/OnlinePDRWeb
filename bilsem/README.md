@@ -1,6 +1,6 @@
 # 🚀 BİLSEM Zeka Akademisi — `OnlinePDR` (24 Alan · 1., 2. ve 3. Sınıf · KVKK & SEO/AI Uyumlu)
 
-**1., 2. ve 3. sınıf** öğrencilerinin gerçek **MEB BİLSEM Grup Tarama Sınavı**'na **24 bilişsel alanın tamamında** günlük olarak hazırlanması için **OnlinePDR** (`https://www.onlinepdr.com/bilsem/`) ekosistemine özel geliştirilmiş; **KVKK & Google Consent Mode v2 uyumlu**, **PWA mobil uygulama destekli**, **3 temalı**, **çift katmanlı kalıcı hafızalı**, **SEO ve Yapay Zeka Aramaları (GEO/AEO) optimize edilmiş** web uygulamasıdır.
+**1., 2. ve 3. sınıf** öğrencilerinin gerçek **MEB BİLSEM Grup Tarama Sınavı**'na **24 bilişsel alanın tamamında** günlük olarak hazırlanması için **OnlinePDR** (`https://onlinepdr.com/bilsem/`) ekosistemine özel geliştirilmiş; **KVKK & Google Consent Mode v2 uyumlu**, **PWA mobil uygulama destekli**, **3 temalı**, **çift katmanlı kalıcı hafızalı**, **SEO ve Yapay Zeka Aramaları (GEO/AEO) optimize edilmiş** web uygulamasıdır.
 
 ## 🛡️ KVKK, Çocuk Gizliliği ve Google Consent Mode v2
 - **İlk Açılışta Veli Bilgilendirme ve Onay Ekranı:** Verilerin neden ve nasıl saklandığı açıkça belirtilir; veli onaylamadan cihaza veri yazılmaz. Dileyenler **"Kayıt Tutulmadan İncele (Misafir Modu)"** ile cihaza sıfır veri yazarak inceleyebilir.
@@ -29,7 +29,7 @@ Her sınıf kendi içinde Seviye 1 → 10 sunar; soru motoru her sınıfı gerç
 - **3. Sınıf (8-9 yaş):** Zorluk bandı 5→10, 3×3 Latin matris, çift katlama, yandan perspektif, bileşik terazi, kenar-nokta sınıflama ve 5 katmanlı görsel takip, 15 soru/gün.
 
 ## 🌐 `onlinepdr.com`'a Yayınlama
-1. Tüm proje klasörünü (`index.html`, `manifest.json`, `sw.js`, `llms.txt`, `robots.txt`, `sitemap.xml`, `css/`, `js/`, `icons/`) sitenize (ör. `https://www.onlinepdr.com/bilsem/`) yükleyin.
-   - *Alt alan adına (`https://bilsem.onlinepdr.com/`) kuracaksanız `index.html`, `sitemap.xml`, `robots.txt` ve `llms.txt` içindeki `https://www.onlinepdr.com/bilsem/` adreslerini `https://bilsem.onlinepdr.com/` olarak değiştirmeniz yeterlidir.*
-2. Ana `onlinepdr.com/sitemap.xml` dosyanıza `https://www.onlinepdr.com/bilsem/` URL'sini ekleyin ve Google Search Console'da **URL Denetimi → Dizine Eklenmesini İste** adımını çalıştırın.
+1. Tüm proje klasörünü (`index.html`, `manifest.json`, `sw.js`, `llms.txt`, `robots.txt`, `sitemap.xml`, `css/`, `js/`, `icons/`) sitenize (ör. `https://onlinepdr.com/bilsem/`) yükleyin.
+   - *Alt alan adına (`https://bilsem.onlinepdr.com/`) kuracaksanız `index.html`, `sitemap.xml`, `robots.txt` ve `llms.txt` içindeki `https://onlinepdr.com/bilsem/` adreslerini `https://bilsem.onlinepdr.com/` olarak değiştirmeniz yeterlidir.*
+2. Ana `onlinepdr.com/sitemap.xml` dosyanıza `https://onlinepdr.com/bilsem/` URL'sini ekleyin ve Google Search Console'da **URL Denetimi → Dizine Eklenmesini İste** adımını çalıştırın.
 3. (İsteğe bağlı bulut veritabanı) `google-sheets-backend/KURULUM_REHBERI.md` adımlarını izleyip ücretsiz Google Apps Script Web App URL'sini `js/config.js` içindeki `App.DEFAULT_CLOUD_URL` alanına yapıştırın.
