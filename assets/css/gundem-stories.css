@@ -1,0 +1,570 @@
+/* ============================================================================
+   OnlinePDR Günlük Eğitim Gündemi — WhatsApp / Telegram / Instagram Durum Stili
+   ============================================================================ */
+
+.opdr-status-section {
+  padding: 26px 0 18px 0;
+  background: linear-gradient(180deg, #f4f8fc 0%, #ffffff 100%);
+  border-bottom: 1px solid #e5eef6;
+}
+
+.opdr-status-shell {
+  background: #ffffff;
+  border: 1px solid #e2ecf5;
+  border-radius: 18px;
+  padding: 18px 20px 16px 20px;
+  box-shadow: 0 10px 30px rgba(27, 47, 69, 0.06);
+}
+
+.opdr-status-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.opdr-status-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.opdr-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.opdr-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: opdrPulse 1.8s infinite;
+}
+
+@keyframes opdrPulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+  70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.opdr-status-heading {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #1b2f45;
+  letter-spacing: -0.2px;
+}
+
+.opdr-status-date {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+  background: #f1f5f9;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.opdr-status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.opdr-btn-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #1b2f45, #2980b9);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.opdr-btn-play:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(41, 128, 185, 0.3);
+  color: #ffffff;
+}
+
+.opdr-btn-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.16s ease;
+}
+
+.opdr-btn-sub:hover {
+  background: #ea580c;
+  color: #ffffff;
+  border-color: #ea580c;
+}
+
+.opdr-btn-archive {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #334155;
+  border: 1px solid #dbe4ee;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.opdr-btn-archive:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+/* Yatay Kaydırmalı Durum Halkaları Şeridi */
+.opdr-rings-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 6px 2px 10px 2px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.opdr-rings-track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.opdr-rings-track::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+.opdr-ring-item {
+  flex: 0 0 112px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+
+.opdr-ring-item:hover {
+  transform: translateY(-3px);
+}
+
+.opdr-ring-outer {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  padding: 3.5px;
+  background: linear-gradient(135deg, #25d366 0%, #0ea5e9 52%, #7c3aed 100%);
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.22);
+  margin-bottom: 8px;
+  transition: all 0.2s ease;
+}
+
+.opdr-ring-item.is-seen .opdr-ring-outer {
+  background: linear-gradient(135deg, #cbd5e1, #94a3b8);
+  box-shadow: none;
+}
+
+.opdr-ring-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.opdr-ring-emoji {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.opdr-ring-num {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #1b2f45;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.opdr-ring-cat {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #0369a1;
+  background: #e0f2fe;
+  padding: 1px 7px;
+  border-radius: 999px;
+  max-width: 108px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}
+
+.opdr-ring-caption {
+  font-size: 12px;
+  line-height: 1.28;
+  font-weight: 600;
+  color: #1e293b;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 112px;
+}
+
+.opdr-status-foot {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed #e2e8f0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* ============================================================================
+   TAM EKRAN WHATSAPP / TELEGRAM HİKAYE OKUYUCU (STORY VIEWER MODAL)
+   ============================================================================ */
+
+.opdr-story-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(7, 11, 24, 0.90);
+  backdrop-filter: blur(12px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  user-select: none;
+}
+
+.opdr-story-overlay.is-open {
+  display: flex;
+  animation: opdrFadeIn 0.18s ease-out;
+}
+
+@keyframes opdrFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.opdr-story-stage {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: min(88vh, 760px);
+  border-radius: 26px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+/* İlerleme Çubukları */
+.opdr-story-bars {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  gap: 4px;
+  padding: 14px 16px 8px 16px;
+}
+
+.opdr-story-bar {
+  flex: 1;
+  height: 3.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+}
+
+.opdr-story-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: #ffffff;
+  border-radius: 999px;
+}
+
+.opdr-story-bar.is-done .opdr-story-bar-fill {
+  width: 100%;
+}
+
+/* Üst Bilgi Çubuğu */
+.opdr-story-top {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 16px 10px 16px;
+}
+
+.opdr-story-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.opdr-story-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.opdr-story-brand {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.opdr-story-sub {
+  font-size: 12px;
+  opacity: 0.86;
+}
+
+.opdr-story-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.opdr-story-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.28);
+  color: #ffffff;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.opdr-story-icon-btn:hover {
+  background: rgba(0, 0, 0, 0.52);
+}
+
+/* Hikaye İçerik Gövdesi */
+.opdr-story-body {
+  position: relative;
+  z-index: 4;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 14px 26px 18px 26px;
+  overflow-y: auto;
+}
+
+.opdr-story-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(6px);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  margin-bottom: 16px;
+}
+
+.opdr-story-title {
+  font-size: 1.48rem;
+  line-height: 1.28;
+  font-weight: 800;
+  margin: 0 0 16px 0;
+  color: #ffffff;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+.opdr-story-summary {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.94);
+  background: rgba(8, 15, 34, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin: 0;
+}
+
+/* Alt Eylem Alanı */
+.opdr-story-bottom {
+  position: relative;
+  z-index: 5;
+  padding: 12px 20px 18px 20px;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.42) 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opdr-story-source-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 14.5px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  transition: transform 0.15s ease;
+}
+
+.opdr-story-source-btn:hover {
+  transform: translateY(-1px);
+  color: #0f172a;
+}
+
+.opdr-story-subrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.opdr-story-mini-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.opdr-story-mini-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+.opdr-story-legal {
+  text-align: center;
+  font-size: 11px;
+  opacity: 0.78;
+}
+
+/* Masaüstü Sol/Sağ Oklar */
+.opdr-story-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(15, 23, 42, 0.62);
+  color: #ffffff;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.opdr-story-nav:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.opdr-story-nav.prev { left: max(12px, calc(50% - 282px)); }
+.opdr-story-nav.next { right: max(12px, calc(50% - 282px)); }
+
+@media (max-width: 600px) {
+  .opdr-story-overlay { padding: 0; }
+  .opdr-story-stage {
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .opdr-story-nav { display: none; }
+  .opdr-story-title { font-size: 1.32rem; }
+  .opdr-story-summary { font-size: 0.96rem; }
+}

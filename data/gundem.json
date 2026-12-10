@@ -1,0 +1,183 @@
+{
+  "ok": true,
+  "updatedAt": "2026-12-10T23:09:00+03:00",
+  "schedule": "Hafta içi 07:30 · Hafta sonu 10:30",
+  "latest": {
+    "dateIso": "2026-12-10",
+    "dateLabel": "10 Aralık 2026",
+    "subject": "OnlinePDR Eğitim Gündemi | 10 Aralık 2026",
+    "publishedAt": "2026-12-10T23:09:00+03:00",
+    "items": [
+      {
+        "order": 1,
+        "category": "MEB",
+        "title": "MEB Millî Eğitim Akademisi 15 bin öğretmen adayı başvuruları başladı",
+        "summary": "2026 MEB-AGS sonuçlarıyla (en az 50 puan) 65 branşta 15 bin öğretmen adayı için elektronik başvurular 9 Aralık'ta başladı ve 15 Aralık 2026 saat 16.00'ya kadar akademibasvuru.meb.gov.tr üzerinden alınacak. En yüksek kontenjanlar Sınıf Öğretmenliği (3.976), Özel Eğitim (2.842), İngilizce (1.101) ve Rehberlik (1.059) branşlarına ayrıldı; sonuçlar 17 Aralık'ta ilan edilecek.",
+        "sourceName": "Anadolu Ajansı",
+        "sourceUrl": "https://www.aa.com.tr/tr/gundem/milli-egitim-akademisine-alinacak-15-bin-ogretmen-adayi-icin-basvurular-basladi/4152842"
+      },
+      {
+        "order": 2,
+        "category": "MEB / PDR",
+        "title": "Millî Eğitim Akademisi'ne Konya merkezi eklendi",
+        "summary": "MEB, Millî Eğitim Akademisi'nin 8. eğitim merkezini Konya'da açarak toplam kapasiteyi %20 artırdı. Konya'daki merkezde Psikolojik Danışmanlık ve Rehberlik (PDR) ile Özel Eğitim öğretmen adaylarına hazırlık eğitimi verilecek.",
+        "sourceName": "Mezun Kampüsü",
+        "sourceUrl": "https://mezunkampusu.com.tr/haberler/milli-egitim-akademisi-konya-merkezi"
+      },
+      {
+        "order": 3,
+        "category": "ÖSYM",
+        "title": "e-YDS 2026/12 (İngilizce) başvurularında son gün",
+        "summary": "19 Aralık 2026'da Ankara, İstanbul, İzmir ve Adana'da yapılacak elektronik yabancı dil sınavı için 2 Aralık'ta başlayan başvurular 10 Aralık 2026 itibarıyla sona eriyor. Adaylar kontenjan dolana kadar ödeme sırasına göre sınava dâhil ediliyor.",
+        "sourceName": "ÖSYM",
+        "sourceUrl": "https://osym.gov.tr/e-yds-202612-ingilizce-basvurularin-alinmasi"
+      },
+      {
+        "order": 4,
+        "category": "YÖK",
+        "title": "7592 sayılı Kanun kapsamında öğrenci affı başvuruları tamamlandı",
+        "summary": "Yükseköğretimde öğrenci affı başvuruları 9 Aralık 2026 itibarıyla sona erdi. Güncellenen düzenlemeyle hem ön lisans/lisans hem de lisansüstü eğitime dönme hakkı kazanan öğrencilere her iki düzeyde öğrenime devam etme imkânı tanındı.",
+        "sourceName": "YÖK",
+        "sourceUrl": "https://www.yok.gov.tr/tr/news/2026-yks-ile-universitelere-yerlesenler-de-ogrenci-affindan-yararlanabilecek-EAd9E"
+      },
+      {
+        "order": 5,
+        "category": "Eğitim Teknolojisi",
+        "title": "Microsoft Education'dan \"Study and Learn\" ajanı kilitleme özelliği",
+        "summary": "Microsoft Education Aralık 2026 güncellemesiyle okul BT yöneticileri, 13 yaş ve üzeri öğrenciler için Copilot Chat'i yalnızca adım adım öğrenmeyi destekleyen Study and Learn ajanına kilitleyebilecek. Öğretmenler hazır cevap yerine rehberlik sunan bu ajanı ödev olarak atayabilecek.",
+        "sourceName": "Microsoft Education Blog",
+        "sourceUrl": "https://techcommunity.microsoft.com/blog/educationblog/whats-new-in-microsoft-edu---december-2026/4576019"
+      },
+      {
+        "order": 6,
+        "category": "Eğitim Teknolojisi",
+        "title": "Digital Promise ücretsiz \"AI-Ready Learning Pathways\" kaynağını yayımladı",
+        "summary": "Küresel eğitim kuruluşu Digital Promise, ortaokuldan başlayarak öğrencilerde yapay zekâ okuryazarlığı, eleştirel düşünme ve kariyer becerilerini geliştirmeye yönelik ücretsiz öğrenme yollarını kullanıma sundu.",
+        "sourceName": "PR Newswire",
+        "sourceUrl": "https://www.prnewswire.com/news-releases/digital-promise-launches-free-ai-ready-learning-pathways-to-prepare-students-for-an-ai-driven-workforce-302961379.html"
+      },
+      {
+        "order": 7,
+        "category": "Uluslararası Eğitim",
+        "title": "UNESCO, UNICEF ve OECD'den erken çocukluk eğitimi finansmanı uyarısı",
+        "summary": "Üç kurumun ortak küresel raporunda, hükümetlerin okul öncesi eğitime GSYH'nin %0,5'inden az pay ayırmasının çocuk haklarını, eğitimde fırsat eşitliğini ve eğitim sistemlerinin sürdürülebilirliğini riske attığı vurgulandı.",
+        "sourceName": "Education International",
+        "sourceUrl": "https://www.ei-ie.org/en/item/33468:unesco-report-exposes-the-cost-of-underfunding-early-childhood-education"
+      },
+      {
+        "order": 8,
+        "category": "Eğitim & Yapay Zekâ",
+        "title": "Özel okullarda Maarif Modeli uyumu ve öğretmenin mentorluk rolü",
+        "summary": "Türkiye Yüzyılı Maarif Modeli uyum sürecine ilişkin değerlendirmede, yapay zekânın eğitim teknolojilerinde yardımcı bir asistan olarak kullanılabileceği; ancak öğrencilerin sorgulama becerisi ve insani değerler kazanmasında öğretmenlerin mentorluk ve rehberlik rolünün belirleyici olduğu belirtildi.",
+        "sourceName": "Anadolu Ajansı",
+        "sourceUrl": "https://www.aa.com.tr/tr/gundem/ozel-okullar-turkiye-yuzyili-maarif-modeline-uyum-sagliyor/4152871"
+      },
+      {
+        "order": 9,
+        "category": "Eğitim Teknolojisi",
+        "title": "Google'dan görsel üretim modeli Nano Banana 3 duyuruldu",
+        "summary": "Google, çok turlu hassas düzenleme, karakter tutarlılığı ve şeffaf arka plan desteği sunan yeni görsel modeli Nano Banana 3'ü tanıttı. Model, ders materyali ve etkinlik görseli hazırlayan eğitimciler için pratik tasarım olanakları sunuyor.",
+        "sourceName": "Google Blog",
+        "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+      },
+      {
+        "order": 10,
+        "category": "MEB / eTwinning",
+        "title": "eTwinning \"Dijital Araçlar\" webinarı ve EU Academy güncellemesi",
+        "summary": "Öğretmenlere yönelik \"Dijital Araçlar: İçerik Yüklemekten Birlikte Üretmeye\" webinarı 10 Aralık 2026 TSİ 19.00'da düzenleniyor. Güvenlik güncellemesi nedeniyle kapalı olan EU Academy'nin yeni sürümünün 14 Ocak 2027'de açılması planlanıyor.",
+        "sourceName": "MEB eTwinning",
+        "sourceUrl": "https://etwinning.meb.gov.tr/etwinning-haftalik-bulten/"
+      }
+    ]
+  },
+  "archive": [
+    {
+      "dateIso": "2026-12-10",
+      "dateLabel": "10 Aralık 2026",
+      "subject": "OnlinePDR Eğitim Gündemi | 10 Aralık 2026",
+      "publishedAt": "2026-12-10T23:09:00+03:00",
+      "items": [
+        {
+          "order": 1,
+          "category": "MEB",
+          "title": "MEB Millî Eğitim Akademisi 15 bin öğretmen adayı başvuruları başladı",
+          "summary": "2026 MEB-AGS sonuçlarıyla (en az 50 puan) 65 branşta 15 bin öğretmen adayı için elektronik başvurular 9 Aralık'ta başladı ve 15 Aralık 2026 saat 16.00'ya kadar akademibasvuru.meb.gov.tr üzerinden alınacak. En yüksek kontenjanlar Sınıf Öğretmenliği (3.976), Özel Eğitim (2.842), İngilizce (1.101) ve Rehberlik (1.059) branşlarına ayrıldı; sonuçlar 17 Aralık'ta ilan edilecek.",
+          "sourceName": "Anadolu Ajansı",
+          "sourceUrl": "https://www.aa.com.tr/tr/gundem/milli-egitim-akademisine-alinacak-15-bin-ogretmen-adayi-icin-basvurular-basladi/4152842"
+        },
+        {
+          "order": 2,
+          "category": "MEB / PDR",
+          "title": "Millî Eğitim Akademisi'ne Konya merkezi eklendi",
+          "summary": "MEB, Millî Eğitim Akademisi'nin 8. eğitim merkezini Konya'da açarak toplam kapasiteyi %20 artırdı. Konya'daki merkezde Psikolojik Danışmanlık ve Rehberlik (PDR) ile Özel Eğitim öğretmen adaylarına hazırlık eğitimi verilecek.",
+          "sourceName": "Mezun Kampüsü",
+          "sourceUrl": "https://mezunkampusu.com.tr/haberler/milli-egitim-akademisi-konya-merkezi"
+        },
+        {
+          "order": 3,
+          "category": "ÖSYM",
+          "title": "e-YDS 2026/12 (İngilizce) başvurularında son gün",
+          "summary": "19 Aralık 2026'da Ankara, İstanbul, İzmir ve Adana'da yapılacak elektronik yabancı dil sınavı için 2 Aralık'ta başlayan başvurular 10 Aralık 2026 itibarıyla sona eriyor. Adaylar kontenjan dolana kadar ödeme sırasına göre sınava dâhil ediliyor.",
+          "sourceName": "ÖSYM",
+          "sourceUrl": "https://osym.gov.tr/e-yds-202612-ingilizce-basvurularin-alinmasi"
+        },
+        {
+          "order": 4,
+          "category": "YÖK",
+          "title": "7592 sayılı Kanun kapsamında öğrenci affı başvuruları tamamlandı",
+          "summary": "Yükseköğretimde öğrenci affı başvuruları 9 Aralık 2026 itibarıyla sona erdi. Güncellenen düzenlemeyle hem ön lisans/lisans hem de lisansüstü eğitime dönme hakkı kazanan öğrencilere her iki düzeyde öğrenime devam etme imkânı tanındı.",
+          "sourceName": "YÖK",
+          "sourceUrl": "https://www.yok.gov.tr/tr/news/2026-yks-ile-universitelere-yerlesenler-de-ogrenci-affindan-yararlanabilecek-EAd9E"
+        },
+        {
+          "order": 5,
+          "category": "Eğitim Teknolojisi",
+          "title": "Microsoft Education'dan \"Study and Learn\" ajanı kilitleme özelliği",
+          "summary": "Microsoft Education Aralık 2026 güncellemesiyle okul BT yöneticileri, 13 yaş ve üzeri öğrenciler için Copilot Chat'i yalnızca adım adım öğrenmeyi destekleyen Study and Learn ajanına kilitleyebilecek. Öğretmenler hazır cevap yerine rehberlik sunan bu ajanı ödev olarak atayabilecek.",
+          "sourceName": "Microsoft Education Blog",
+          "sourceUrl": "https://techcommunity.microsoft.com/blog/educationblog/whats-new-in-microsoft-edu---december-2026/4576019"
+        },
+        {
+          "order": 6,
+          "category": "Eğitim Teknolojisi",
+          "title": "Digital Promise ücretsiz \"AI-Ready Learning Pathways\" kaynağını yayımladı",
+          "summary": "Küresel eğitim kuruluşu Digital Promise, ortaokuldan başlayarak öğrencilerde yapay zekâ okuryazarlığı, eleştirel düşünme ve kariyer becerilerini geliştirmeye yönelik ücretsiz öğrenme yollarını kullanıma sundu.",
+          "sourceName": "PR Newswire",
+          "sourceUrl": "https://www.prnewswire.com/news-releases/digital-promise-launches-free-ai-ready-learning-pathways-to-prepare-students-for-an-ai-driven-workforce-302961379.html"
+        },
+        {
+          "order": 7,
+          "category": "Uluslararası Eğitim",
+          "title": "UNESCO, UNICEF ve OECD'den erken çocukluk eğitimi finansmanı uyarısı",
+          "summary": "Üç kurumun ortak küresel raporunda, hükümetlerin okul öncesi eğitime GSYH'nin %0,5'inden az pay ayırmasının çocuk haklarını, eğitimde fırsat eşitliğini ve eğitim sistemlerinin sürdürülebilirliğini riske attığı vurgulandı.",
+          "sourceName": "Education International",
+          "sourceUrl": "https://www.ei-ie.org/en/item/33468:unesco-report-exposes-the-cost-of-underfunding-early-childhood-education"
+        },
+        {
+          "order": 8,
+          "category": "Eğitim & Yapay Zekâ",
+          "title": "Özel okullarda Maarif Modeli uyumu ve öğretmenin mentorluk rolü",
+          "summary": "Türkiye Yüzyılı Maarif Modeli uyum sürecine ilişkin değerlendirmede, yapay zekânın eğitim teknolojilerinde yardımcı bir asistan olarak kullanılabileceği; ancak öğrencilerin sorgulama becerisi ve insani değerler kazanmasında öğretmenlerin mentorluk ve rehberlik rolünün belirleyici olduğu belirtildi.",
+          "sourceName": "Anadolu Ajansı",
+          "sourceUrl": "https://www.aa.com.tr/tr/gundem/ozel-okullar-turkiye-yuzyili-maarif-modeline-uyum-sagliyor/4152871"
+        },
+        {
+          "order": 9,
+          "category": "Eğitim Teknolojisi",
+          "title": "Google'dan görsel üretim modeli Nano Banana 3 duyuruldu",
+          "summary": "Google, çok turlu hassas düzenleme, karakter tutarlılığı ve şeffaf arka plan desteği sunan yeni görsel modeli Nano Banana 3'ü tanıttı. Model, ders materyali ve etkinlik görseli hazırlayan eğitimciler için pratik tasarım olanakları sunuyor.",
+          "sourceName": "Google Blog",
+          "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+        },
+        {
+          "order": 10,
+          "category": "MEB / eTwinning",
+          "title": "eTwinning \"Dijital Araçlar\" webinarı ve EU Academy güncellemesi",
+          "summary": "Öğretmenlere yönelik \"Dijital Araçlar: İçerik Yüklemekten Birlikte Üretmeye\" webinarı 10 Aralık 2026 TSİ 19.00'da düzenleniyor. Güvenlik güncellemesi nedeniyle kapalı olan EU Academy'nin yeni sürümünün 14 Ocak 2027'de açılması planlanıyor.",
+          "sourceName": "MEB eTwinning",
+          "sourceUrl": "https://etwinning.meb.gov.tr/etwinning-haftalik-bulten/"
+        }
+      ]
+    }
+  ]
+}

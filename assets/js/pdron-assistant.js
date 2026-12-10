@@ -97,6 +97,28 @@
     },
     {
       keywords: [
+        'gundem',
+        'egitim gundemi',
+        'bulten',
+        'abone',
+        'e-posta bulteni',
+        'gunluk haber',
+        'durum karti',
+        'bulten@onlinepdr',
+      ],
+      answer:
+        '**OnlinePDR Günlük Eğitim ve PDR Gündemi:**\n' +
+        '• **Gündem & Durum Okuyucu:** [onlinepdr.com/gundem.html](https://onlinepdr.com/gundem.html) — MEB, PDR, Özel Eğitim, ÖSYM, YÖK ve eğitim teknolojilerindeki günlük gelişmeleri WhatsApp/Telegram durumu gibi hızlı kartlarla okuyabilirsiniz.\n' +
+        '• **Ücretsiz E-Posta Bülteni:** Hafta içi **07:30**, hafta sonu **10:30** sonrası `bulten@onlinepdr.com` adresinden gelen kutunuza ulaşır. [Abone Ol](https://onlinepdr.com/gundem.html#abone-ol) formundan KVKK + Çift Onaylı olarak ücretsiz katılabilir, her mailde tek tıkla çıkabilirsiniz.\n' +
+        '• **Kaynak & Telif İlkesi:** 5846 FSEK uyumlu özgün kısa özetler ve her başlık altında doğrudan resmî/haber kaynak bağlantısı sunulur.',
+      suggestions: [
+        'BİLSEM Hazırlık Oyunları nedir?',
+        'MEB Yeni Danışmanlık Tedbiri Programları',
+        'RİBA Otomasyonu nasıl çalışır?',
+      ],
+    },
+    {
+      keywords: [
         'bilsem',
         'zeka oyunu',
         'zeka oyunlari',
