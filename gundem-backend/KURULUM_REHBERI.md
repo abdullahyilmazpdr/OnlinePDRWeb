@@ -64,4 +64,14 @@ Bu kurulum sayesinde `onlinepdr42@gmail.com` adresinize gelen günlük **"Online
    ```
 4. `git push origin main` ile yayınlayın!
 
-> **Not:** `GUNDEM_API_URL` henüz boşken bile web siteniz `data/gundem.json` yedek dosyasından son yayını anında sorunsuz gösterir. URL eklendiği anda hem canlı günlük yayınlar hem de Çift Onaylı e-posta aboneliği otomatik aktifleşir!
+## 5. Adım: Sıfır Manuel Push — GitHub Pages Otomatik `data/gundem.json` Güncellemesi
+
+Web sitesi zaten canlı Google Apps Script URL'nizden her gün otomatik beslenir (hiçbir gün manuel `git push` yapmanız gerekmez!). Buna ek olarak Apps Script'in her sabah **`data/gundem.json` dosyasını da otomatik GitHub'a commit/push etmesini** isterseniz (site `<50ms` statik hızda açılır ve günlük arşiv GitHub'da yedeklenir):
+
+1. GitHub'da [Settings → Developer settings → Fine-grained personal access tokens → Generate new token](https://github.com/settings/personal-access-tokens/new) sayfasını açın.
+2. **Repository access:** `Only select repositories` → **`OnlinePDRWeb`** seçin.
+3. **Permissions → Repository permissions → Contents:** **`Read and write`** seçip **Generate token** diyerek token'ı kopyalayın.
+4. Apps Script **Proje Ayarları (⚙️) → Komut Dosyası Özellikleri (Script Properties)** içine şu tek anahtarı ekleyin:
+   - `GITHUB_TOKEN` → kopyaladığınız `github_pat_...` token'ı
+5. Editörde **`testGithubPush`** fonksiyonunu 1 kez çalıştırın — `data/gundem.json` dosyasının otomatik commit edilip GitHub'a pushlandığını göreceksiniz. Bundan sonra her sabah gelen mail otomatik okunur, Brevo'dan abonelere gider ve GitHub'a kendiliğinden pushlanır!
+

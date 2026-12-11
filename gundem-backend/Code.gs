@@ -24,7 +24,11 @@ var CONFIG_DEFAULTS = {
   GMAIL_LABEL: 'OnlinePDR-Islendi',
   AUTO_SEND_BREVO: 'false', // Test sonrası Script Özellikleri'nde 'true' yapın
   TEST_EMAIL: 'onlinepdr42@gmail.com',
-  ARCHIVE_DAYS_LIMIT: '14'
+  ARCHIVE_DAYS_LIMIT: '14',
+  GITHUB_OWNER: 'abdullahyilmazpdr',
+  GITHUB_REPO: 'OnlinePDRWeb',
+  GITHUB_BRANCH: 'main',
+  GITHUB_FILE_PATH: 'data/gundem.json'
 };
 
 var SHEETS = {
@@ -219,6 +223,95 @@ function sheetTemizleVeYenile() {
   }
 
   CacheService.getScriptCache().remove(CACHE_KEY_FEED);
+  // GITHUB_TOKEN tanımlıysa güncel temiz data/gundem.json'u GitHub'a otomatik pushla
+  tryPushFeedToGithubIfConfigured_();
+}
+
+/**
+ * GitHub otomatik push bağlantısını tek tıkla test etmek için çalıştırın.
+ * Script Özellikleri (Script Properties) içinde GITHUB_TOKEN tanımlı olmalıdır.
+ */
+function testGithubPush() {
+  ensureSheets_();
+  var feed = buildFeedPayload_();
+  if (!feed.latest) {
+    throw new Error('E-Tabloda henüz yayın bulunamadı.');
+  }
+  var res = pushGundemJsonToGithub_(feed);
+  Logger.log('GitHub otomatik push başarılı! Commit SHA: ' + (res && res.commit && res.commit.sha));
+}
+
+function tryPushFeedToGithubIfConfigured_() {
+  var token = getCfg_('GITHUB_TOKEN');
+  if (!token) return null;
+  try {
+    var feed = buildFeedPayload_();
+    if (!feed.latest || !feed.latest.items || !feed.latest.items.length) return null;
+    var res = pushGundemJsonToGithub_(feed);
+    var sha = (res && res.commit && res.commit.sha) ? String(res.commit.sha).slice(0, 7) : 'ok';
+    logEvent_('GITHUB_PUSH', feed.latest.dateIso + ' -> data/gundem.json pushlandı (' + sha + ')');
+    return res;
+  } catch (err) {
+    logEvent_('GITHUB_PUSH_ERROR', String(err));
+    return null;
+  }
+}
+
+function pushGundemJsonToGithub_(feed) {
+  var token = getCfg_('GITHUB_TOKEN');
+  if (!token) {
+    throw new Error('GITHUB_TOKEN Script Özellikleri içinde tanımlı değil.');
+  }
+  var owner = getCfg_('GITHUB_OWNER');
+  var repo = getCfg_('GITHUB_REPO');
+  var branch = getCfg_('GITHUB_BRANCH') || 'main';
+  var filePath = getCfg_('GITHUB_FILE_PATH') || 'data/gundem.json';
+  var apiUrl = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + filePath;
+
+  var headers = {
+    'Authorization': 'Bearer ' + token,
+    'Accept': 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    'User-Agent': 'OnlinePDR-Gundem-Bot'
+  };
+
+  // 1. Mevcut dosyanın SHA bilgisini al (güncelleme için zorunlu)
+  var sha = '';
+  var getRes = UrlFetchApp.fetch(apiUrl + '?ref=' + encodeURIComponent(branch), {
+    method: 'get',
+    headers: headers,
+    muteHttpExceptions: true
+  });
+  if (getRes.getResponseCode() === 200) {
+    var existing = JSON.parse(getRes.getContentText() || '{}');
+    sha = existing.sha || '';
+  }
+
+  // 2. UTF-8 güvenli Base64 kodlama (Türkçe karakterler bozulmaz)
+  var jsonStr = JSON.stringify(feed, null, 2) + '\n';
+  var b64 = Utilities.base64Encode(jsonStr, Utilities.Charset.UTF_8);
+
+  var label = (feed.latest && feed.latest.dateLabel) ? feed.latest.dateLabel : new Date().toISOString().slice(0, 10);
+  var payload = {
+    message: 'chore(gundem): otomatik gunluk egitim gundemi (' + label + ')',
+    content: b64,
+    branch: branch
+  };
+  if (sha) payload.sha = sha;
+
+  var putRes = UrlFetchApp.fetch(apiUrl, {
+    method: 'put',
+    contentType: 'application/json',
+    headers: headers,
+    payload: JSON.stringify(payload),
+    muteHttpExceptions: true
+  });
+  var code = putRes.getResponseCode();
+  var text = putRes.getContentText() || '{}';
+  if (code < 200 || code >= 300) {
+    throw new Error('GitHub HTTP ' + code + ': ' + text.slice(0, 300));
+  }
+  return JSON.parse(text);
 }
 
 /**
@@ -263,7 +356,7 @@ function testSadeceBanaBrevoGonder() {
 }
 
 // ----------------------------------------------------------------------------
-// 2. OTOMATİK GMAIL TARAMA & BREVO DAĞITIM (10 Dakikalık Tetikleyici)
+// 2. OTOMATİK GMAIL TARAMA, BREVO DAĞITIM & GITHUB AUTO-PUSH (Günlük Tetikleyici)
 // ----------------------------------------------------------------------------
 
 function syncDailyDigest() {
@@ -279,6 +372,7 @@ function syncDailyDigest() {
 
   var existingMsgIds = getExistingMsgIds_();
   var autoSend = getCfg_('AUTO_SEND_BREVO').toLowerCase() === 'true';
+  var anyNewSaved = false;
 
   for (var t = threads.length - 1; t >= 0; t--) {
     var thread = threads[t];
@@ -329,6 +423,7 @@ function syncDailyDigest() {
       saveEditionToSheet_(edition, campaignId, brevoStatus);
       existingMsgIds[msgId] = true;
       processedAny = true;
+      anyNewSaved = true;
     }
 
     if (processedAny) {
@@ -337,6 +432,9 @@ function syncDailyDigest() {
   }
 
   CacheService.getScriptCache().remove(CACHE_KEY_FEED);
+  if (anyNewSaved) {
+    tryPushFeedToGithubIfConfigured_();
+  }
 }
 
 function getOrCreateLabel_(name) {

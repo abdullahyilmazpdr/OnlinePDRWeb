@@ -23,7 +23,8 @@
     rafId: null,
     lastTick: 0,
     selectedCategory: 'Tümü',
-    searchQuery: ''
+    searchQuery: '',
+    userPickedDate: false
   };
 
   // Kategori renk & ikon haritası (telifli haber fotoğrafı yerine özgün temalı kartlar)
@@ -193,42 +194,74 @@
   }
 
   // --------------------------------------------------------------------------
-  // VERİ YÜKLEME (Canlı GAS API + 5 dk LocalStorage Önbellek + data/gundem.json Yedek)
+  // VERİ YÜKLEME (Anında Statik data/gundem.json + Arka Planda Canlı GAS Eşitleme)
+  // Böylece sayfa <50ms'de açılır ve hiçbir gün manuel git push gerekmez!
   // --------------------------------------------------------------------------
-  function loadFeedData() {
-    var cached = null;
+  function fetchStaticFeed() {
+    var hourBucket = new Date().toISOString().slice(0, 13);
+    return fetch(FALLBACK_JSON_URL + '?v=' + encodeURIComponent(hourBucket))
+      .then(function (r) { return r.json(); })
+      .then(sanitizeFeed);
+  }
+
+  function fetchLiveGasFeed() {
+    if (!GUNDEM_API_URL) return Promise.reject(new Error('no api url'));
+    return fetch(GUNDEM_API_URL + (GUNDEM_API_URL.indexOf('?') === -1 ? '?action=feed' : '&action=feed'))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var clean = sanitizeFeed(d);
+        if (clean && clean.ok && clean.latest && clean.latest.items && clean.latest.items.length) {
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: clean })); } catch (e) {}
+          return clean;
+        }
+        throw new Error('empty live feed');
+      });
+  }
+
+  function isNewerFeed(candidate, current) {
+    if (!candidate || !candidate.latest) return false;
+    if (!current || !current.latest) return true;
+    if (candidate.latest.dateIso > current.latest.dateIso) return true;
+    if (candidate.latest.dateIso === current.latest.dateIso && (candidate.archive || []).length > (current.archive || []).length) {
+      return true;
+    }
+    return false;
+  }
+
+  function loadFeedWithInstantPaint(onFeed) {
+    var painted = null;
+
+    // 1. Varsa LocalStorage önbelleğini anında çiz
     try {
       var raw = localStorage.getItem(CACHE_KEY);
       if (raw) {
         var parsed = JSON.parse(raw);
-        if (parsed && parsed.data && parsed.data.latest && (Date.now() - parsed.ts) < 5 * 60 * 1000) {
-          cached = sanitizeFeed(parsed.data);
+        if (parsed && parsed.data && parsed.data.latest) {
+          painted = sanitizeFeed(parsed.data);
+          onFeed(painted);
         }
       }
     } catch (e) {}
 
-    var livePromise;
-    if (GUNDEM_API_URL) {
-      livePromise = fetch(GUNDEM_API_URL + (GUNDEM_API_URL.indexOf('?') === -1 ? '?action=feed' : '&action=feed'))
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          var clean = sanitizeFeed(d);
-          if (clean && clean.ok && clean.latest && clean.latest.items && clean.latest.items.length) {
-            try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: clean })); } catch (e) {}
-            return clean;
-          }
-          throw new Error('empty live feed');
-        });
-    } else {
-      livePromise = Promise.reject(new Error('no api url yet'));
-    }
+    // 2. GitHub Pages üzerindeki statik data/gundem.json dosyasını (<50ms) yükle
+    fetchStaticFeed()
+      .then(function (staticFeed) {
+        if (isNewerFeed(staticFeed, painted) || !painted) {
+          painted = staticFeed;
+          onFeed(staticFeed);
+        }
+      })
+      .catch(function () {});
 
-    return livePromise.catch(function () {
-      if (cached) return cached;
-      return fetch(FALLBACK_JSON_URL)
-        .then(function (r) { return r.json(); })
-        .then(sanitizeFeed);
-    });
+    // 3. Canlı Google Apps Script API'den en güncel veriyi kontrol et (daha yeniyse anında güncelle)
+    fetchLiveGasFeed()
+      .then(function (liveFeed) {
+        if (isNewerFeed(liveFeed, painted) || !painted) {
+          painted = liveFeed;
+          onFeed(liveFeed);
+        }
+      })
+      .catch(function () {});
   }
 
   // --------------------------------------------------------------------------
@@ -567,6 +600,7 @@
           var iso = btn.getAttribute('data-date-iso');
           var found = feed.archive.find(function (x) { return x.dateIso === iso; });
           if (found) {
+            state.userPickedDate = true;
             state.activeEdition = found;
             state.selectedCategory = 'Tümü';
             var strip = document.getElementById('onlinepdr-gundem-status-strip');
@@ -767,15 +801,15 @@
 
     if (!stripEl && !isFullPage) return;
 
-    loadFeedData()
-      .then(function (feed) {
-        if (!feed || !feed.latest) return;
-        state.feed = feed;
-        state.activeEdition = feed.latest;
-        if (stripEl) renderStatusStrip(stripEl, feed.latest, isFullPage);
-        if (isFullPage) renderFullPage(feed);
-      })
-      .catch(function () {});
+    loadFeedWithInstantPaint(function (feed) {
+      if (!feed || !feed.latest) return;
+      state.feed = feed;
+      var keepDate = state.userPickedDate && state.activeEdition && state.activeEdition.dateIso;
+      var matched = keepDate && (feed.archive || []).find(function (x) { return x.dateIso === keepDate; });
+      state.activeEdition = matched || feed.latest;
+      if (stripEl) renderStatusStrip(stripEl, state.activeEdition, isFullPage);
+      if (isFullPage) renderFullPage(feed);
+    });
   }
 
   if (document.readyState === 'loading') {
