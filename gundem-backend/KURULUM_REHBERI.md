@@ -21,6 +21,7 @@ Bu kurulum sayesinde `onlinepdr42@gmail.com` adresinize gelen günlük **"Online
    - **From Email:** `bulten@onlinepdr.com` *(Cloudflare Email Routing ile `onlinepdr42@gmail.com`'a yönlendiği için doğrulama maili doğrudan gelen kutunuza düşer!)*
 4. **CRM → Contacts → Lists → Create a list** diyerek **`OnlinePDR Eğitim Gündemi`** adında bir liste oluşturun ve **List ID** numarasını not alın (ör. `2`).
 5. Sağ üst profil menüsünden **SMTP & API → API Keys → Generate a new API key** diyerek API anahtarınızı kopyalayın (`xkeysib-...`).
+6. **Önemli (Dinamik IP İzni):** Google Apps Script her çalışmada farklı bir Google Cloud IP'si kullandığı için [app.brevo.com/security/authorised_ips](https://app.brevo.com/security/authorised_ips) ekranında **"Deactivate blocking"** (*IP engellemeyi devre dışı bırak*) seçeneğini onaylayın.
 
 ---
 
@@ -36,7 +37,7 @@ Bu kurulum sayesinde `onlinepdr42@gmail.com` adresinize gelen günlük **"Online
    - `BREVO_LIST_ID` → Brevo Liste ID numaranız (ör. `2`)
    - *(Opsiyonel — test tamamlandıktan sonra)* `AUTO_SEND_BREVO` → `true`
 5. Editörde üst açılır listeden **`ilkKurulumVeTetikleyiciKur`** fonksiyonunu seçip **Çalıştır** deyin (ilk seferde Google izin ekranı gelir: *Gelişmiş → Projeye git → İzin ver*).
-   - Bu işlem 4 E-Tablo sekmesini (`Yayinlar`, `Haberler`, `Aboneler`, `Log`), `OnlinePDR-Islendi` Gmail etiketini ve **her 10 dakikada bir çalışan otomatik tetikleyiciyi** tek seferde kurar!
+   - Bu işlem 4 E-Tablo sekmesini (`Yayinlar`, `Haberler`, `Aboneler`, `Log`), `OnlinePDR-Islendi` Gmail etiketini ve günde yalnızca bülten saatinden hemen sonra çalışan **günlük tetikleyicileri** (hafta içi `08:00`, hafta sonu `11:00` — varsa eski 10 dk tetikleyiciyi otomatik silerek) tek seferde kurar ve eski `[TEST]` satırlarını temizler!
 
 ---
 

@@ -20,7 +20,7 @@ var CONFIG_DEFAULTS = {
   SENDER_NAME: 'OnlinePDR Eğitim Gündemi',
   REPLY_TO_EMAIL: 'bulten@onlinepdr.com',
   SITE_URL: 'https://onlinepdr.com/gundem.html',
-  GMAIL_QUERY: 'subject:"OnlinePDR Eğitim Gündemi" -label:OnlinePDR-Islendi newer_than:2d',
+  GMAIL_QUERY: 'subject:"OnlinePDR Eğitim Gündemi" -subject:"[TEST]" -from:bulten@onlinepdr.com -label:OnlinePDR-Islendi newer_than:2d',
   GMAIL_LABEL: 'OnlinePDR-Islendi',
   AUTO_SEND_BREVO: 'false', // Test sonrası Script Özellikleri'nde 'true' yapın
   TEST_EMAIL: 'onlinepdr42@gmail.com',
@@ -101,27 +101,124 @@ function jsonOut_(obj) {
 // ----------------------------------------------------------------------------
 
 /**
- * İlk kurulumda bir kez çalıştırın:
+ * İlk kurulumda veya güncellemede bir kez çalıştırın:
  * - Gerekli E-Tablo sekmelerini ve Gmail etiketini oluşturur.
- * - Her 10 dakikada bir çalışan otomatik bülten takip tetikleyicisini kurar.
+ * - Varsa eski 10 dakikalık tetikleyiciyi siler; yerine günde yalnızca 1 kez
+ *   bülten saatine uygun çalışan günlük tetikleyicileri (hafta içi 08:00, hafta sonu 11:00) kurar.
+ * - Varsa eski [TEST] satırlarını ve tarih biçimlerini otomatik temizler.
  */
 function ilkKurulumVeTetikleyiciKur() {
   ensureSheets_();
   getOrCreateLabel_(getCfg_('GMAIL_LABEL'));
 
+  // Eski 10 dk ve günlük tetikleyicileri temizle
+  var managed = { syncDailyDigest: true, syncWeekdayDigest: true, syncWeekendDigest: true };
   var triggers = ScriptApp.getProjectTriggers();
   for (var i = 0; i < triggers.length; i++) {
-    if (triggers[i].getHandlerFunction() === 'syncDailyDigest') {
+    if (managed[triggers[i].getHandlerFunction()]) {
       ScriptApp.deleteTrigger(triggers[i]);
     }
   }
-  ScriptApp.newTrigger('syncDailyDigest')
+
+  // Hafta içi 07:30 sonrası -> 08:00-09:00 arası (Cumartesi/Pazar atlar)
+  ScriptApp.newTrigger('syncWeekdayDigest')
     .timeBased()
-    .everyMinutes(10)
+    .everyDays(1)
+    .atHour(8)
+    .inTimezone('Europe/Istanbul')
     .create();
 
-  logEvent_('SETUP', 'E-Tablo sekmeleri, Gmail etiketi ve 10 dk tetikleyici kuruldu.');
-  Logger.log('Kurulum tamamlandı! Şimdi Script Özellikleri içine BREVO_API_KEY ve BREVO_LIST_ID ekleyin.');
+  // Hafta sonu 10:30 sonrası -> 11:00-12:00 arası (hafta içi gecikme olursa da yedek yakalar)
+  ScriptApp.newTrigger('syncWeekendDigest')
+    .timeBased()
+    .everyDays(1)
+    .atHour(11)
+    .inTimezone('Europe/Istanbul')
+    .create();
+
+  sheetTemizleVeYenile();
+  logEvent_('SETUP', 'Günlük tetikleyiciler (hafta içi 08:00, hafta sonu 11:00) kuruldu ve tablo temizlendi.');
+  Logger.log('Kurulum tamamlandı! Eski 10 dk tetikleyici kaldırıldı, günlük tetikleyiciler aktif.');
+}
+
+function syncWeekdayDigest() {
+  var day = parseInt(Utilities.formatDate(new Date(), 'Europe/Istanbul', 'u'), 10); // 1=Pzt .. 7=Paz
+  if (day >= 6) return; // Hafta sonu çalışma
+  syncDailyDigest();
+}
+
+function syncWeekendDigest() {
+  // Hafta sonu 10:30 mailini yakalar; hafta içi 08:00'da geciken mail olursa da yedek görevi görür
+  syncDailyDigest();
+}
+
+/**
+ * E-Tablodaki [TEST] yayınlarını, mükerrer satırları ve Date nesnesine dönüşmüş tarih hücrelerini temizler.
+ */
+function sheetTemizleVeYenile() {
+  ensureSheets_();
+  var ss = getSs_();
+  var edSh = ss.getSheetByName(SHEETS.EDITIONS);
+  var itSh = ss.getSheetByName(SHEETS.ITEMS);
+
+  // Tarih sütunlarını düz metin (@) formatına sabitle
+  edSh.getRange('A:B').setNumberFormat('@');
+  itSh.getRange('A:B').setNumberFormat('@');
+
+  // 1. Yayinlar sekmesini temizle
+  var edLast = edSh.getLastRow();
+  var validDates = {};
+  if (edLast >= 2) {
+    var edRows = edSh.getRange(2, 1, edLast - 1, 8).getValues();
+    var keptEdByDate = {};
+    for (var i = 0; i < edRows.length; i++) {
+      var subj = String(edRows[i][2] || '');
+      if (/^\s*(\[TEST\]|Re:|Fwd:|Ynt:|İlt:)/i.test(subj)) continue;
+      var iso = normalizeCellDateIso_(edRows[i][0], edRows[i][7]);
+      if (!iso) continue;
+      var lbl = normalizeCellDateLabel_(edRows[i][1], iso, subj);
+      edRows[i][0] = iso;
+      edRows[i][1] = lbl;
+      keptEdByDate[iso] = edRows[i];
+      validDates[iso] = lbl;
+    }
+    edSh.getRange(2, 1, edLast - 1, 8).clearContent();
+    var cleanEds = Object.keys(keptEdByDate).sort().map(function (k) { return keptEdByDate[k]; });
+    if (cleanEds.length) {
+      edSh.getRange(2, 1, cleanEds.length, 8).setValues(cleanEds);
+    }
+  }
+
+  // 2. Haberler sekmesini temizle (tarih normalize + mükerrer / TEST kaynaklı genel satır temizliği)
+  var itLast = itSh.getLastRow();
+  if (itLast >= 2) {
+    var itRows = itSh.getRange(2, 1, itLast - 1, 8).getValues();
+    var seenKey = {};
+    var cleanItems = [];
+    for (var j = 0; j < itRows.length; j++) {
+      var iso2 = normalizeCellDateIso_(itRows[j][0], '');
+      if (!iso2 || !validDates[iso2]) continue;
+      var cat = String(itRows[j][3] || '').trim();
+      var title = String(itRows[j][4] || '').trim();
+      if (!title) continue;
+      // Eski [TEST] Brevo maili 'Eğitim Gündemi' varsayılan kategorisiyle başka güne sızdıysa atla
+      var titleKey = title.toLowerCase();
+      if (cat === 'Eğitim Gündemi' && seenKey['TITLE:' + titleKey]) continue;
+      var dedupKey = iso2 + '|' + titleKey;
+      if (seenKey[dedupKey]) continue;
+      seenKey[dedupKey] = true;
+      seenKey['TITLE:' + titleKey] = true;
+      itRows[j][0] = iso2;
+      itRows[j][1] = validDates[iso2];
+      cleanItems.push(itRows[j]);
+    }
+    itSh.getRange(2, 1, itLast - 1, 8).clearContent();
+    if (cleanItems.length) {
+      itSh.getRange(2, 1, cleanItems.length, 8).setValues(cleanItems);
+    }
+  }
+
+  CacheService.getScriptCache().remove(CACHE_KEY_FEED);
 }
 
 /**
@@ -197,7 +294,14 @@ function syncDailyDigest() {
       }
 
       var subject = msg.getSubject() || '';
+      var fromAddr = String(msg.getFrom() || '').toLowerCase();
       if (subject.toLowerCase().indexOf('onlinepdr') === -1) {
+        continue;
+      }
+      if (/^\s*(\[TEST\]|Re:|Fwd:|Ynt:|İlt:)/i.test(subject)) {
+        continue;
+      }
+      if (fromAddr.indexOf('bulten@onlinepdr.com') !== -1) {
         continue;
       }
 
@@ -464,6 +568,43 @@ function formatTurkishDate_(d) {
   return day + ' ' + (months[mon] || '') + ' ' + yr;
 }
 
+function normalizeCellDateIso_(val, fallbackIso) {
+  if (val instanceof Date && !isNaN(val.getTime())) {
+    return Utilities.formatDate(val, 'Europe/Istanbul', 'yyyy-MM-dd');
+  }
+  var s = String(val || '').trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  var parsed = new Date(s);
+  if (s && !isNaN(parsed.getTime())) {
+    return Utilities.formatDate(parsed, 'Europe/Istanbul', 'yyyy-MM-dd');
+  }
+  var fb = String(fallbackIso || '').match(/^(\d{4}-\d{2}-\d{2})/);
+  return fb ? fb[1] : '';
+}
+
+function normalizeCellDateLabel_(val, dateIso, subject) {
+  var subMatch = String(subject || '').match(/\|\s*(.+)$/);
+  if (subMatch && subMatch[1]) {
+    return subMatch[1].trim();
+  }
+  if (val instanceof Date && !isNaN(val.getTime())) {
+    return formatTurkishDate_(val);
+  }
+  var s = String(val || '').trim();
+  if (s && !/GMT|^\w{3}\s+\w{3}\s+\d{2}/i.test(s)) {
+    return s;
+  }
+  if (/^\d{4}-\d{2}-\d{2}$/.test(dateIso)) {
+    var parts = dateIso.split('-');
+    var months = [
+      'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+      'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
+    ];
+    return parseInt(parts[2], 10) + ' ' + (months[parseInt(parts[1], 10) - 1] || '') + ' ' + parts[0];
+  }
+  return dateIso || s;
+}
+
 // ----------------------------------------------------------------------------
 // 4. GOOGLE E-TABLO KAYIT & CANLI JSON FEED OLUŞTURMA
 // ----------------------------------------------------------------------------
@@ -473,27 +614,32 @@ function saveEditionToSheet_(edition, campaignId, brevoStatus) {
   var edSh = ss.getSheetByName(SHEETS.EDITIONS);
   var itSh = ss.getSheetByName(SHEETS.ITEMS);
 
+  // Tarih sütunlarını metin formatında tut (Google Sheets Date dönüşümünü önler)
+  edSh.getRange('A:B').setNumberFormat('@');
+  itSh.getRange('A:B').setNumberFormat('@');
+
   // Aynı günün eski satırlarını güncelle (mükerrer gün kaydı olmasın)
   deleteRowsByDateIso_(edSh, edition.dateIso);
   deleteRowsByDateIso_(itSh, edition.dateIso);
 
-  edSh.appendRow([
-    edition.dateIso,
-    edition.dateLabel,
+  var nextEdRow = edSh.getLastRow() + 1;
+  edSh.getRange(nextEdRow, 1, 1, 8).setValues([[
+    String(edition.dateIso),
+    String(edition.dateLabel),
     edition.subject,
     edition.msgId,
     edition.items.length,
     campaignId,
     brevoStatus,
     edition.publishedAt
-  ]);
+  ]]);
 
   var rows = [];
   for (var i = 0; i < edition.items.length; i++) {
     var it = edition.items[i];
     rows.push([
-      edition.dateIso,
-      edition.dateLabel,
+      String(edition.dateIso),
+      String(edition.dateLabel),
       it.order,
       it.category,
       it.title,
@@ -512,7 +658,7 @@ function deleteRowsByDateIso_(sheet, dateIso) {
   if (lastRow < 2) return;
   var vals = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
   for (var r = vals.length - 1; r >= 0; r--) {
-    if (String(vals[r][0]) === String(dateIso)) {
+    if (normalizeCellDateIso_(vals[r][0], '') === String(dateIso)) {
       sheet.deleteRow(r + 2);
     }
   }
@@ -528,34 +674,44 @@ function buildFeedPayload_() {
   var itRows = itSh.getLastRow() >= 2 ? itSh.getRange(2, 1, itSh.getLastRow() - 1, 8).getValues() : [];
 
   var itemsByDate = {};
+  var seenPerDate = {};
   for (var i = 0; i < itRows.length; i++) {
-    var dIso = String(itRows[i][0] || '');
+    var dIso = normalizeCellDateIso_(itRows[i][0], '');
     if (!dIso) continue;
+    var title = String(itRows[i][4] || '').trim();
+    if (!title) continue;
+    var dedup = dIso + '|' + title.toLowerCase();
+    if (seenPerDate[dedup]) continue;
+    seenPerDate[dedup] = true;
     if (!itemsByDate[dIso]) itemsByDate[dIso] = [];
     itemsByDate[dIso].push({
       order: Number(itRows[i][2]) || (itemsByDate[dIso].length + 1),
       category: String(itRows[i][3] || 'Eğitim'),
-      title: String(itRows[i][4] || ''),
+      title: title,
       summary: String(itRows[i][5] || ''),
       sourceName: String(itRows[i][6] || ''),
       sourceUrl: String(itRows[i][7] || '')
     });
   }
 
-  var editions = [];
+  var editionsByDate = {};
   for (var j = 0; j < edRows.length; j++) {
-    var iso = String(edRows[j][0] || '');
+    var subj = String(edRows[j][2] || '');
+    if (/^\s*(\[TEST\]|Re:|Fwd:|Ynt:|İlt:)/i.test(subj)) continue;
+    var iso = normalizeCellDateIso_(edRows[j][0], edRows[j][7]);
     if (!iso || !itemsByDate[iso] || !itemsByDate[iso].length) continue;
+    var lbl = normalizeCellDateLabel_(edRows[j][1], iso, subj);
     itemsByDate[iso].sort(function (a, b) { return a.order - b.order; });
-    editions.push({
+    editionsByDate[iso] = {
       dateIso: iso,
-      dateLabel: String(edRows[j][1] || iso),
-      subject: String(edRows[j][2] || ('OnlinePDR Eğitim Gündemi | ' + edRows[j][1])),
+      dateLabel: lbl,
+      subject: subj || ('OnlinePDR Eğitim Gündemi | ' + lbl),
       publishedAt: String(edRows[j][7] || ''),
       items: itemsByDate[iso]
-    });
+    };
   }
 
+  var editions = Object.keys(editionsByDate).map(function (k) { return editionsByDate[k]; });
   editions.sort(function (a, b) {
     return a.dateIso < b.dateIso ? 1 : (a.dateIso > b.dateIso ? -1 : 0);
   });

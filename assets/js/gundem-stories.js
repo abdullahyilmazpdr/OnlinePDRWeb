@@ -7,9 +7,9 @@
 (function (global) {
   'use strict';
 
-  var GUNDEM_API_URL = global.ONLINEPDR_GUNDEM_API || '';
+  var GUNDEM_API_URL = 'https://script.google.com/macros/s/AKfycbwMxL2DK0UkOKfK8D3HBK19qtBLL-3w6r3PzPvzfGbzl_lm0jtc3PuqCuXtCQD9ydb4/exec';
   var FALLBACK_JSON_URL = 'data/gundem.json';
-  var CACHE_KEY = 'onlinepdr_gundem_cache_v1';
+  var CACHE_KEY = 'onlinepdr_gundem_cache_v2';
   var SEEN_KEY = 'onlinepdr_gundem_seen_v1';
   var STORY_DURATION_MS = 9000;
 
@@ -98,6 +98,101 @@
   }
 
   // --------------------------------------------------------------------------
+  // VERİ TEMİZLEME & NORMALİZASYON (Sheets Date/TEST koruması)
+  // --------------------------------------------------------------------------
+  function normalizeDateIsoClient(rawIso, publishedAt) {
+    var s = String(rawIso || '').trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    var pubMatch = String(publishedAt || '').match(/^(\d{4}-\d{2}-\d{2})/);
+    if (pubMatch) return pubMatch[1];
+    var parsed = new Date(s);
+    if (s && !isNaN(parsed.getTime())) {
+      var y = parsed.getFullYear();
+      var m = String(parsed.getMonth() + 1).padStart(2, '0');
+      var d = String(parsed.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + d;
+    }
+    return s;
+  }
+
+  function formatTurkishDateLabelClient(rawLabel, dateIso, subject) {
+    var subMatch = String(subject || '').match(/\|\s*(.+)$/);
+    if (subMatch && subMatch[1]) return subMatch[1].trim();
+    var s = String(rawLabel || '').trim();
+    if (s && !/GMT|^\w{3}\s+\w{3}\s+\d{2}/i.test(s)) return s;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateIso)) {
+      var parts = dateIso.split('-');
+      var months = [
+        'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+        'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
+      ];
+      return parseInt(parts[2], 10) + ' ' + (months[parseInt(parts[1], 10) - 1] || '') + ' ' + parts[0];
+    }
+    return dateIso || s;
+  }
+
+  function sanitizeFeed(rawFeed) {
+    if (!rawFeed || !rawFeed.ok) return rawFeed;
+    var rawList = (rawFeed.archive && rawFeed.archive.length)
+      ? rawFeed.archive.slice()
+      : (rawFeed.latest ? [rawFeed.latest] : []);
+
+    var byDate = {};
+    for (var i = 0; i < rawList.length; i++) {
+      var ed = rawList[i];
+      if (!ed || !ed.items || !ed.items.length) continue;
+      var subj = String(ed.subject || '');
+      if (/^\s*(\[TEST\]|Re:|Fwd:|Ynt:|İlt:)/i.test(subj)) continue;
+      var iso = normalizeDateIsoClient(ed.dateIso, ed.publishedAt);
+      if (!iso) continue;
+      var lbl = formatTurkishDateLabelClient(ed.dateLabel, iso, subj);
+      byDate[iso] = {
+        dateIso: iso,
+        dateLabel: lbl,
+        subject: subj || ('OnlinePDR Eğitim Gündemi | ' + lbl),
+        publishedAt: ed.publishedAt || '',
+        items: ed.items.slice()
+      };
+    }
+
+    // Eskiden yeniye doğru cross-day [TEST] sızıntılarını temizle
+    var ascDates = Object.keys(byDate).sort();
+    var seenOlderTitles = {};
+    for (var d = 0; d < ascDates.length; d++) {
+      var edition = byDate[ascDates[d]];
+      var seenInDay = {};
+      var cleaned = [];
+      for (var k = 0; k < edition.items.length; k++) {
+        var it = edition.items[k];
+        if (!it || !it.title) continue;
+        var tKey = String(it.title).trim().toLowerCase();
+        if (it.category === 'Eğitim Gündemi' && seenOlderTitles[tKey]) continue;
+        if (seenInDay[tKey]) continue;
+        seenInDay[tKey] = true;
+        cleaned.push(it);
+      }
+      cleaned.sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+      for (var n = 0; n < cleaned.length; n++) {
+        seenOlderTitles[String(cleaned[n].title).trim().toLowerCase()] = true;
+      }
+      edition.items = cleaned;
+    }
+
+    var archive = ascDates
+      .map(function (iso) { return byDate[iso]; })
+      .filter(function (ed) { return ed.items && ed.items.length > 0; })
+      .sort(function (a, b) { return a.dateIso < b.dateIso ? 1 : (a.dateIso > b.dateIso ? -1 : 0); });
+
+    return {
+      ok: true,
+      updatedAt: rawFeed.updatedAt || new Date().toISOString(),
+      schedule: rawFeed.schedule || 'Hafta içi 07:30 · Hafta sonu 10:30',
+      latest: archive.length ? archive[0] : null,
+      archive: archive
+    };
+  }
+
+  // --------------------------------------------------------------------------
   // VERİ YÜKLEME (Canlı GAS API + 5 dk LocalStorage Önbellek + data/gundem.json Yedek)
   // --------------------------------------------------------------------------
   function loadFeedData() {
@@ -107,7 +202,7 @@
       if (raw) {
         var parsed = JSON.parse(raw);
         if (parsed && parsed.data && parsed.data.latest && (Date.now() - parsed.ts) < 5 * 60 * 1000) {
-          cached = parsed.data;
+          cached = sanitizeFeed(parsed.data);
         }
       }
     } catch (e) {}
@@ -117,9 +212,10 @@
       livePromise = fetch(GUNDEM_API_URL + (GUNDEM_API_URL.indexOf('?') === -1 ? '?action=feed' : '&action=feed'))
         .then(function (r) { return r.json(); })
         .then(function (d) {
-          if (d && d.ok && d.latest && d.latest.items && d.latest.items.length) {
-            try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: d })); } catch (e) {}
-            return d;
+          var clean = sanitizeFeed(d);
+          if (clean && clean.ok && clean.latest && clean.latest.items && clean.latest.items.length) {
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: clean })); } catch (e) {}
+            return clean;
           }
           throw new Error('empty live feed');
         });
@@ -130,7 +226,8 @@
     return livePromise.catch(function () {
       if (cached) return cached;
       return fetch(FALLBACK_JSON_URL)
-        .then(function (r) { return r.json(); });
+        .then(function (r) { return r.json(); })
+        .then(sanitizeFeed);
     });
   }
 
