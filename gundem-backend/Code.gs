@@ -24,7 +24,7 @@ var CONFIG_DEFAULTS = {
   GMAIL_LABEL: 'OnlinePDR-Islendi',
   AUTO_SEND_BREVO: 'false', // Test sonrası Script Özellikleri'nde 'true' yapın
   TEST_EMAIL: 'onlinepdr42@gmail.com',
-  ARCHIVE_DAYS_LIMIT: '14',
+  ARCHIVE_DAYS_LIMIT: '7',
   GITHUB_OWNER: 'abdullahyilmazpdr',
   GITHUB_REPO: 'OnlinePDRWeb',
   GITHUB_BRANCH: 'main',
@@ -814,15 +814,92 @@ function buildFeedPayload_() {
     return a.dateIso < b.dateIso ? 1 : (a.dateIso > b.dateIso ? -1 : 0);
   });
 
-  var limit = parseInt(getCfg_('ARCHIVE_DAYS_LIMIT'), 10) || 14;
+  var limit = parseInt(getCfg_('ARCHIVE_DAYS_LIMIT'), 10) || 7;
   var sliced = editions.slice(0, limit);
+  var availableDates = editions.map(function (ed) {
+    return {
+      dateIso: ed.dateIso,
+      dateLabel: ed.dateLabel,
+      itemCount: ed.items.length
+    };
+  });
 
   return {
     ok: true,
     updatedAt: new Date().toISOString(),
     schedule: 'Hafta içi 07:30 · Hafta sonu 10:30',
+    totalDays: editions.length,
     latest: sliced.length ? sliced[0] : null,
-    archive: sliced
+    archive: sliced,
+    availableDates: availableDates
+  };
+}
+
+/**
+ * Tek bir geçmiş günün (YYYY-MM-DD) tüm haber kartlarını isteğe bağlı (on-demand) döndürür.
+ * Böylece 365+ günlük arşiv olsa bile ana yükleme hafif kalır, eski gün seçilince anında gelir.
+ */
+function buildSingleDayPayload_(targetIso) {
+  var iso = String(targetIso || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+    return { ok: false, error: 'Geçersiz tarih formatı (YYYY-MM-DD bekleniyor).' };
+  }
+  ensureSheets_();
+  var ss = getSs_();
+  var edSh = ss.getSheetByName(SHEETS.EDITIONS);
+  var itSh = ss.getSheetByName(SHEETS.ITEMS);
+
+  var edRows = edSh.getLastRow() >= 2 ? edSh.getRange(2, 1, edSh.getLastRow() - 1, 8).getValues() : [];
+  var itRows = itSh.getLastRow() >= 2 ? itSh.getRange(2, 1, itSh.getLastRow() - 1, 8).getValues() : [];
+
+  var meta = null;
+  for (var j = 0; j < edRows.length; j++) {
+    var subj = String(edRows[j][2] || '');
+    if (/^\s*(\[TEST\]|Re:|Fwd:|Ynt:|İlt:)/i.test(subj)) continue;
+    if (normalizeCellDateIso_(edRows[j][0], edRows[j][7]) === iso) {
+      meta = {
+        dateIso: iso,
+        dateLabel: normalizeCellDateLabel_(edRows[j][1], iso, subj),
+        subject: subj || ('OnlinePDR Eğitim Gündemi | ' + normalizeCellDateLabel_(edRows[j][1], iso, subj)),
+        publishedAt: String(edRows[j][7] || '')
+      };
+    }
+  }
+
+  var items = [];
+  var seen = {};
+  for (var i = 0; i < itRows.length; i++) {
+    if (normalizeCellDateIso_(itRows[i][0], '') !== iso) continue;
+    var title = String(itRows[i][4] || '').trim();
+    if (!title) continue;
+    var k = title.toLowerCase();
+    if (seen[k]) continue;
+    seen[k] = true;
+    items.push({
+      order: Number(itRows[i][2]) || (items.length + 1),
+      category: String(itRows[i][3] || 'Eğitim'),
+      title: title,
+      summary: String(itRows[i][5] || ''),
+      sourceName: String(itRows[i][6] || ''),
+      sourceUrl: String(itRows[i][7] || '')
+    });
+  }
+
+  if (!items.length) {
+    return { ok: false, error: 'Bu tarihe ait bülten bulunamadı.' };
+  }
+  items.sort(function (a, b) { return a.order - b.order; });
+
+  var fallbackLabel = normalizeCellDateLabel_('', iso, '');
+  return {
+    ok: true,
+    edition: {
+      dateIso: iso,
+      dateLabel: meta ? meta.dateLabel : fallbackLabel,
+      subject: meta ? meta.subject : ('OnlinePDR Eğitim Gündemi | ' + fallbackLabel),
+      publishedAt: meta ? meta.publishedAt : '',
+      items: items
+    }
   };
 }
 
@@ -957,6 +1034,25 @@ function doGet(e) {
         cache.put(CACHE_KEY_FEED, serialized, 300); // 5 dk önbellek
       }
       return ContentService.createTextOutput(serialized).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (action === 'day') {
+      var reqDate = String(params.date || '').trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(reqDate)) {
+        return jsonOut_({ ok: false, error: 'Geçersiz tarih parametresi.' });
+      }
+      var dayCache = CacheService.getScriptCache();
+      var dayKey = 'onlinepdr_gundem_day_' + reqDate;
+      var cachedDay = dayCache.get(dayKey);
+      if (cachedDay && params.nocache !== '1') {
+        return ContentService.createTextOutput(cachedDay).setMimeType(ContentService.MimeType.JSON);
+      }
+      var dayPayload = buildSingleDayPayload_(reqDate);
+      var daySerialized = JSON.stringify(dayPayload);
+      if (dayPayload.ok && daySerialized.length < 95000) {
+        dayCache.put(dayKey, daySerialized, 3600); // Geçmiş gün 1 saat önbellekte
+      }
+      return ContentService.createTextOutput(daySerialized).setMimeType(ContentService.MimeType.JSON);
     }
 
     if (action === 'confirm') {

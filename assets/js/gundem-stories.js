@@ -9,13 +9,19 @@
 
   var GUNDEM_API_URL = 'https://script.google.com/macros/s/AKfycbwMxL2DK0UkOKfK8D3HBK19qtBLL-3w6r3PzPvzfGbzl_lm0jtc3PuqCuXtCQD9ydb4/exec';
   var FALLBACK_JSON_URL = 'data/gundem.json';
-  var CACHE_KEY = 'onlinepdr_gundem_cache_v2';
+  var CACHE_KEY = 'onlinepdr_gundem_cache_v3';
+  var DAY_CACHE_PREFIX = 'onlinepdr_gundem_day_v1_';
   var SEEN_KEY = 'onlinepdr_gundem_seen_v1';
   var STORY_DURATION_MS = 9000;
+  var VISIBLE_RECENT_DAYS = 5;
+  var OLDER_PAGE_SIZE = 15;
+  var AUTO_REFRESH_THROTTLE_MS = 60 * 1000;
+  var AUTO_POLL_INTERVAL_MS = 10 * 60 * 1000;
 
   var state = {
     feed: null,
     activeEdition: null,
+    loadedDays: {},
     storyIndex: 0,
     isOpen: false,
     isPaused: false,
@@ -24,7 +30,14 @@
     lastTick: 0,
     selectedCategory: 'Tümü',
     searchQuery: '',
-    userPickedDate: false
+    userPickedDate: false,
+    archiveDrawerOpen: false,
+    archiveMonthFilter: 'ALL',
+    archiveSearch: '',
+    archiveLimit: OLDER_PAGE_SIZE,
+    isRefreshing: false,
+    lastRefreshAt: 0,
+    loadingDayIso: ''
   };
 
   // Kategori renk & ikon haritası (telifli haber fotoğrafı yerine özgün temalı kartlar)
@@ -184,29 +197,56 @@
       .filter(function (ed) { return ed.items && ed.items.length > 0; })
       .sort(function (a, b) { return a.dateIso < b.dateIso ? 1 : (a.dateIso > b.dateIso ? -1 : 0); });
 
+    // Tüm geçmiş tarih indeksi (Code.gs availableDates veya mevcut archive'dan oluştur)
+    var availMap = {};
+    var rawAvail = Array.isArray(rawFeed.availableDates) ? rawFeed.availableDates : [];
+    for (var a = 0; a < rawAvail.length; a++) {
+      var r = rawAvail[a];
+      if (!r) continue;
+      var aIso = normalizeDateIsoClient(r.dateIso, '');
+      if (!aIso) continue;
+      availMap[aIso] = {
+        dateIso: aIso,
+        dateLabel: formatTurkishDateLabelClient(r.dateLabel, aIso, ''),
+        itemCount: Number(r.itemCount) || 0
+      };
+    }
+    for (var b = 0; b < archive.length; b++) {
+      availMap[archive[b].dateIso] = {
+        dateIso: archive[b].dateIso,
+        dateLabel: archive[b].dateLabel,
+        itemCount: archive[b].items.length
+      };
+    }
+    var availableDates = Object.keys(availMap)
+      .sort(function (x, y) { return x < y ? 1 : (x > y ? -1 : 0); })
+      .map(function (k) { return availMap[k]; });
+
     return {
       ok: true,
       updatedAt: rawFeed.updatedAt || new Date().toISOString(),
       schedule: rawFeed.schedule || 'Hafta içi 07:30 · Hafta sonu 10:30',
+      totalDays: availableDates.length,
       latest: archive.length ? archive[0] : null,
-      archive: archive
+      archive: archive,
+      availableDates: availableDates
     };
   }
 
   // --------------------------------------------------------------------------
-  // VERİ YÜKLEME (Anında Statik data/gundem.json + Arka Planda Canlı GAS Eşitleme)
-  // Böylece sayfa <50ms'de açılır ve hiçbir gün manuel git push gerekmez!
+  // VERİ YÜKLEME & ÖNBELLEK ATLAYAN OTOMATİK YENİLEME (Ctrl+F5 Gerektirmez!)
   // --------------------------------------------------------------------------
   function fetchStaticFeed() {
-    var hourBucket = new Date().toISOString().slice(0, 13);
-    return fetch(FALLBACK_JSON_URL + '?v=' + encodeURIComponent(hourBucket))
+    return fetch(FALLBACK_JSON_URL + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(sanitizeFeed);
   }
 
-  function fetchLiveGasFeed() {
+  function fetchLiveGasFeed(forceNoCache) {
     if (!GUNDEM_API_URL) return Promise.reject(new Error('no api url'));
-    return fetch(GUNDEM_API_URL + (GUNDEM_API_URL.indexOf('?') === -1 ? '?action=feed' : '&action=feed'))
+    var sep = GUNDEM_API_URL.indexOf('?') === -1 ? '?' : '&';
+    var url = GUNDEM_API_URL + sep + 'action=feed&t=' + Date.now() + (forceNoCache ? '&nocache=1' : '');
+    return fetch(url, { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         var clean = sanitizeFeed(d);
@@ -218,50 +258,157 @@
       });
   }
 
-  function isNewerFeed(candidate, current) {
-    if (!candidate || !candidate.latest) return false;
-    if (!current || !current.latest) return true;
-    if (candidate.latest.dateIso > current.latest.dateIso) return true;
-    if (candidate.latest.dateIso === current.latest.dateIso && (candidate.archive || []).length > (current.archive || []).length) {
-      return true;
-    }
-    return false;
+  function fetchOlderDayFromApi(dateIso) {
+    if (!GUNDEM_API_URL) return Promise.reject(new Error('no api url'));
+    var sep = GUNDEM_API_URL.indexOf('?') === -1 ? '?' : '&';
+    var url = GUNDEM_API_URL + sep + 'action=day&date=' + encodeURIComponent(dateIso) + '&t=' + Date.now();
+    return fetch(url, { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res && res.ok && res.edition && res.edition.items && res.edition.items.length) {
+          var norm = sanitizeFeed({ ok: true, latest: res.edition, archive: [res.edition] });
+          var ed = norm && norm.latest;
+          if (ed) {
+            try { localStorage.setItem(DAY_CACHE_PREFIX + dateIso, JSON.stringify(ed)); } catch (e) {}
+            return ed;
+          }
+        }
+        throw new Error((res && res.error) || 'Geçmiş gün yüklenemedi.');
+      });
   }
 
-  function loadFeedWithInstantPaint(onFeed) {
-    var painted = null;
+  function feedFingerprint(feed) {
+    if (!feed || !feed.latest) return '';
+    var titles = (feed.latest.items || []).map(function (x) { return x.order + ':' + x.title; }).join('|');
+    return [
+      feed.latest.dateIso,
+      feed.latest.publishedAt || '',
+      (feed.archive || []).length,
+      (feed.availableDates || []).length,
+      titles
+    ].join('||');
+  }
 
-    // 1. Varsa LocalStorage önbelleğini anında çiz
+  function shouldAdoptFeed(candidate, current) {
+    if (!candidate || !candidate.latest) return false;
+    if (!current || !current.latest) return true;
+    // Asla daha eski bir tarihe geri dönme
+    if (candidate.latest.dateIso < current.latest.dateIso) return false;
+    if (candidate.latest.dateIso > current.latest.dateIso) return true;
+    // Aynı gün içinde yeni/güncel içerik veya daha zengin arşiv varsa güncelle
+    if ((candidate.availableDates || []).length > (current.availableDates || []).length) return true;
+    return feedFingerprint(candidate) !== feedFingerprint(current);
+  }
+
+  function applyFeedToUi(feed) {
+    if (!feed || !feed.latest) return;
+    state.feed = feed;
+    (feed.archive || []).forEach(function (ed) {
+      state.loadedDays[ed.dateIso] = ed;
+    });
+
+    var keepDate = state.userPickedDate && state.activeEdition && state.activeEdition.dateIso;
+    var matched = keepDate ? state.loadedDays[keepDate] : null;
+    state.activeEdition = matched || feed.latest;
+
+    // Hikaye okuyucu açıksa kullanıcının okumasını bölme; kapanınca yeni şerit görünür
+    var stripEl = document.getElementById('onlinepdr-gundem-status-strip');
+    var isFullPage = Boolean(document.getElementById('gundem-cards-list'));
+    if (stripEl) renderStatusStrip(stripEl, state.activeEdition, isFullPage);
+    if (isFullPage) renderFullPage(feed);
+
     try {
-      var raw = localStorage.getItem(CACHE_KEY);
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        if (parsed && parsed.data && parsed.data.latest) {
-          painted = sanitizeFeed(parsed.data);
-          onFeed(painted);
+      window.dispatchEvent(new CustomEvent('onlinepdr:gundem-updated', { detail: feed }));
+    } catch (e) {}
+  }
+
+  function refreshFeed(forceNoCache) {
+    if (state.isRefreshing) return Promise.resolve(state.feed);
+    state.isRefreshing = true;
+    state.lastRefreshAt = Date.now();
+    setRefreshButtonBusy(true);
+
+    var promises = [
+      fetchStaticFeed()
+        .then(function (staticFeed) {
+          if (shouldAdoptFeed(staticFeed, state.feed)) {
+            applyFeedToUi(staticFeed);
+          }
+          return staticFeed;
+        })
+        .catch(function () { return null; }),
+      fetchLiveGasFeed(Boolean(forceNoCache))
+        .then(function (liveFeed) {
+          if (shouldAdoptFeed(liveFeed, state.feed)) {
+            applyFeedToUi(liveFeed);
+          }
+          return liveFeed;
+        })
+        .catch(function () { return null; })
+    ];
+
+    return Promise.all(promises).then(function () {
+      state.isRefreshing = false;
+      setRefreshButtonBusy(false, Boolean(forceNoCache));
+      return state.feed;
+    });
+  }
+
+  function setRefreshButtonBusy(busy, showUpdatedHint) {
+    document.querySelectorAll('[data-story-refresh]').forEach(function (btn) {
+      btn.disabled = busy;
+      if (busy) {
+        btn.classList.add('is-spinning');
+        btn.innerHTML = '<i class="bi bi-arrow-clockwise"></i> Yenileniyor...';
+      } else {
+        btn.classList.remove('is-spinning');
+        if (showUpdatedHint) {
+          btn.innerHTML = '<i class="bi bi-check2-circle text-success"></i> Güncel';
+          setTimeout(function () {
+            btn.innerHTML = '<i class="bi bi-arrow-clockwise"></i> Yenile';
+          }, 2200);
+        } else {
+          btn.innerHTML = '<i class="bi bi-arrow-clockwise"></i> Yenile';
         }
       }
-    } catch (e) {}
+    });
+  }
 
-    // 2. GitHub Pages üzerindeki statik data/gundem.json dosyasını (<50ms) yükle
-    fetchStaticFeed()
-      .then(function (staticFeed) {
-        if (isNewerFeed(staticFeed, painted) || !painted) {
-          painted = staticFeed;
-          onFeed(staticFeed);
-        }
-      })
-      .catch(function () {});
+  function bindAutoRefreshEvents() {
+    // 1. Geri/İleri tarayıcı önbelleğinden (bfcache) dönünce anında tazele
+    window.addEventListener('pageshow', function (ev) {
+      if (ev && ev.persisted) {
+        refreshFeed(false);
+      }
+    });
 
-    // 3. Canlı Google Apps Script API'den en güncel veriyi kontrol et (daha yeniyse anında güncelle)
-    fetchLiveGasFeed()
-      .then(function (liveFeed) {
-        if (isNewerFeed(liveFeed, painted) || !painted) {
-          painted = liveFeed;
-          onFeed(liveFeed);
+    // 2. Açık sekmeye veya telefon ekranına geri dönünce sessizce kontrol et (60 sn koruma)
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && !state.isOpen) {
+        if (Date.now() - state.lastRefreshAt >= AUTO_REFRESH_THROTTLE_MS) {
+          refreshFeed(false);
         }
-      })
-      .catch(function () {});
+      }
+    });
+
+    // 3. Pencere odağı geri gelince kontrol et
+    window.addEventListener('focus', function () {
+      if (!state.isOpen && (Date.now() - state.lastRefreshAt >= AUTO_REFRESH_THROTTLE_MS)) {
+        refreshFeed(false);
+      }
+    });
+
+    // 4. İnternet bağlantısı geri gelince anında kontrol et
+    window.addEventListener('online', function () {
+      if (!state.isOpen) refreshFeed(false);
+    });
+
+    // 5. Sayfa uzun süre açık kalırsa 10 dakikada bir yeni bülteni otomatik yakala
+    setInterval(function () {
+      if (document.visibilityState === 'visible' && !state.isOpen) {
+        refreshFeed(false);
+      }
+    }, AUTO_POLL_INTERVAL_MS);
   }
 
   // --------------------------------------------------------------------------
@@ -302,6 +449,7 @@
       '</div>' +
       '<div class="opdr-status-actions">' +
       '<button type="button" class="opdr-btn-play" data-story-open-first="1"><i class="bi bi-play-circle-fill"></i> Durumları İzle</button>' +
+      '<button type="button" class="opdr-btn-refresh" data-story-refresh="1" title="Yeni bülteni anında kontrol et"><i class="bi bi-arrow-clockwise"></i> Yenile</button>' +
       '<a href="' + subHref + '" class="opdr-btn-sub"><i class="bi bi-envelope-paper-heart"></i> Ücretsiz Abone Ol</a>' +
       archiveBtn +
       '</div>' +
@@ -323,6 +471,13 @@
     if (playFirst) {
       playFirst.addEventListener('click', function () {
         openStoryViewer(edition, 0);
+      });
+    }
+
+    var refreshBtn = container.querySelector('[data-story-refresh]');
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', function () {
+        refreshFeed(true);
       });
     }
   }
@@ -576,8 +731,173 @@
   }
 
   // --------------------------------------------------------------------------
-  // GUNDEM.HTML SAYFA MANTIĞI (Arşiv, Kategori Filtresi, Çift Onaylı Abonelik)
+  // GUNDEM.HTML SAYFA MANTIĞI (Son 5 Gün + Daha Eski Arşiv Paneli + Filtre + Abonelik)
   // --------------------------------------------------------------------------
+  function getMonthKey(dateIso) {
+    return String(dateIso || '').slice(0, 7); // YYYY-MM
+  }
+
+  function formatMonthLabel(ym) {
+    var parts = String(ym || '').split('-');
+    if (parts.length !== 2) return ym;
+    var months = [
+      'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+      'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
+    ];
+    return (months[parseInt(parts[1], 10) - 1] || parts[1]) + ' ' + parts[0];
+  }
+
+  function selectArchiveDate(dateIso) {
+    if (!state.feed || !dateIso) return;
+    state.userPickedDate = true;
+    state.selectedCategory = 'Tümü';
+
+    // 1. Zaten bellekteyse anında göster
+    if (state.loadedDays[dateIso]) {
+      state.activeEdition = state.loadedDays[dateIso];
+      state.loadingDayIso = '';
+      var strip0 = document.getElementById('onlinepdr-gundem-status-strip');
+      if (strip0) renderStatusStrip(strip0, state.activeEdition, true);
+      renderFullPage(state.feed);
+      return;
+    }
+
+    // 2. Tarayıcı LocalStorage gün önbelleğinde varsa anında göster
+    try {
+      var cachedDay = localStorage.getItem(DAY_CACHE_PREFIX + dateIso);
+      if (cachedDay) {
+        var parsedDay = JSON.parse(cachedDay);
+        if (parsedDay && parsedDay.items && parsedDay.items.length) {
+          state.loadedDays[dateIso] = parsedDay;
+          state.activeEdition = parsedDay;
+          state.loadingDayIso = '';
+          var strip1 = document.getElementById('onlinepdr-gundem-status-strip');
+          if (strip1) renderStatusStrip(strip1, state.activeEdition, true);
+          renderFullPage(state.feed);
+          return;
+        }
+      }
+    } catch (e) {}
+
+    // 3. Daha eski gün: Apps Script ?action=day&date=YYYY-MM-DD üzerinden anında çek
+    state.loadingDayIso = dateIso;
+    renderFullPage(state.feed);
+
+    fetchOlderDayFromApi(dateIso)
+      .then(function (edition) {
+        state.loadedDays[dateIso] = edition;
+        state.activeEdition = edition;
+        state.loadingDayIso = '';
+        state.archiveDrawerOpen = false;
+        var strip2 = document.getElementById('onlinepdr-gundem-status-strip');
+        if (strip2) renderStatusStrip(strip2, edition, true);
+        renderFullPage(state.feed);
+      })
+      .catch(function (err) {
+        state.loadingDayIso = '';
+        var listEl = document.getElementById('gundem-cards-list');
+        if (listEl) {
+          listEl.innerHTML =
+            '<div class="col-12"><div class="alert alert-warning border">' +
+            'Seçilen tarih (' + escapeHtml(dateIso) + ') yüklenemedi: ' + escapeHtml((err && err.message) || 'Bağlantı hatası') +
+            '</div></div>';
+        }
+      });
+  }
+
+  function renderArchiveDrawer(feed, activeIso) {
+    var drawer = document.getElementById('gundem-archive-drawer');
+    if (!drawer) return;
+    if (!state.archiveDrawerOpen) {
+      drawer.style.display = 'none';
+      return;
+    }
+
+    var allDates = (feed.availableDates && feed.availableDates.length)
+      ? feed.availableDates
+      : (feed.archive || []).map(function (e) {
+          return { dateIso: e.dateIso, dateLabel: e.dateLabel, itemCount: (e.items || []).length };
+        });
+
+    var months = [];
+    allDates.forEach(function (d) {
+      var m = getMonthKey(d.dateIso);
+      if (m && months.indexOf(m) === -1) months.push(m);
+    });
+
+    var q = normalizeTr(state.archiveSearch);
+    var filteredDates = allDates.filter(function (d) {
+      var mOk = state.archiveMonthFilter === 'ALL' || getMonthKey(d.dateIso) === state.archiveMonthFilter;
+      var qOk = !q || normalizeTr(d.dateLabel + ' ' + d.dateIso).indexOf(q) !== -1;
+      return mOk && qOk;
+    });
+
+    var visibleSlice = filteredDates.slice(0, state.archiveLimit);
+    var hasMore = filteredDates.length > visibleSlice.length;
+
+    var monthOptions = '<option value="ALL">Tüm Aylar (' + allDates.length + ' Gün)</option>' +
+      months.map(function (ym) {
+        var sel = ym === state.archiveMonthFilter ? ' selected' : '';
+        return '<option value="' + escapeHtml(ym) + '"' + sel + '>' + escapeHtml(formatMonthLabel(ym)) + '</option>';
+      }).join('');
+
+    var itemsHtml = visibleSlice.length
+      ? visibleSlice.map(function (d) {
+          var act = d.dateIso === activeIso ? ' active' : '';
+          var badge = d.itemCount ? '<span class="count-pill">' + d.itemCount + ' haber</span>' : '';
+          return '<button type="button" class="gundem-older-item' + act + '" data-pick-old="' + escapeHtml(d.dateIso) + '"><span>📅 ' + escapeHtml(d.dateLabel) + '</span>' + badge + '</button>';
+        }).join('')
+      : '<div class="text-muted small py-2">Seçilen filtrede kayıtlı bülten günü bulunamadı.</div>';
+
+    var moreBtn = hasMore
+      ? '<div class="text-center mt-3"><button type="button" class="gundem-older-btn" id="gundem-older-more">Daha Fazla Göster (' + (filteredDates.length - visibleSlice.length) + ' gün daha)</button></div>'
+      : '';
+
+    drawer.style.display = 'block';
+    drawer.innerHTML =
+      '<div class="gundem-older-controls">' +
+      '<div class="fw-bold small text-dark"><i class="bi bi-archive me-1 text-primary"></i> Geçmiş Eğitim Gündemi Arşivi</div>' +
+      '<div class="d-flex flex-wrap gap-2">' +
+      '<select id="gundem-month-select" aria-label="Ay seçin">' + monthOptions + '</select>' +
+      '<input type="search" id="gundem-date-search" placeholder="Tarih ara (ör. 10 Aralık)..." value="' + escapeHtml(state.archiveSearch) + '">' +
+      '</div>' +
+      '</div>' +
+      '<div class="gundem-older-grid">' + itemsHtml + '</div>' +
+      moreBtn;
+
+    var monthSel = drawer.querySelector('#gundem-month-select');
+    if (monthSel) {
+      monthSel.addEventListener('change', function () {
+        state.archiveMonthFilter = monthSel.value;
+        state.archiveLimit = OLDER_PAGE_SIZE;
+        renderArchiveDrawer(feed, activeIso);
+      });
+    }
+
+    var dateSearch = drawer.querySelector('#gundem-date-search');
+    if (dateSearch) {
+      dateSearch.addEventListener('input', function () {
+        state.archiveSearch = dateSearch.value || '';
+        state.archiveLimit = OLDER_PAGE_SIZE;
+        renderArchiveDrawer(feed, activeIso);
+      });
+    }
+
+    var moreEl = drawer.querySelector('#gundem-older-more');
+    if (moreEl) {
+      moreEl.addEventListener('click', function () {
+        state.archiveLimit += OLDER_PAGE_SIZE;
+        renderArchiveDrawer(feed, activeIso);
+      });
+    }
+
+    drawer.querySelectorAll('[data-pick-old]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectArchiveDate(btn.getAttribute('data-pick-old'));
+      });
+    });
+  }
+
   function renderFullPage(feed) {
     var listEl = document.getElementById('gundem-cards-list');
     if (!listEl) return;
@@ -588,27 +908,69 @@
       return;
     }
 
-    // Arşiv tarih seçici
+    var allDates = (feed.availableDates && feed.availableDates.length)
+      ? feed.availableDates
+      : (feed.archive || []).map(function (e) {
+          return { dateIso: e.dateIso, dateLabel: e.dateLabel, itemCount: (e.items || []).length };
+        });
+
+    var recentFive = allDates.slice(0, VISIBLE_RECENT_DAYS);
+    var inRecentFive = recentFive.some(function (d) { return d.dateIso === edition.dateIso; });
+    var olderCount = Math.max(0, allDates.length - VISIBLE_RECENT_DAYS);
+
+    // Son 5 Gün Tarih Şeridi + Daha Eski Günler Seçicisi
     var archiveBar = document.getElementById('gundem-archive-tabs');
-    if (archiveBar && feed.archive && feed.archive.length) {
-      archiveBar.innerHTML = feed.archive.map(function (ed) {
-        var active = ed.dateIso === edition.dateIso ? ' active' : '';
-        return '<button type="button" class="gundem-date-pill' + active + '" data-date-iso="' + escapeHtml(ed.dateIso) + '">📅 ' + escapeHtml(ed.dateLabel) + ' <span class="badge bg-light text-dark ms-1">' + ed.items.length + '</span></button>';
+    if (archiveBar && recentFive.length) {
+      var pillsHtml = recentFive.map(function (d) {
+        var active = d.dateIso === edition.dateIso ? ' active' : '';
+        var cnt = d.itemCount ? ' <span class="badge bg-light text-dark ms-1">' + d.itemCount + '</span>' : '';
+        return '<button type="button" class="gundem-date-pill' + active + '" data-date-iso="' + escapeHtml(d.dateIso) + '">📅 ' + escapeHtml(d.dateLabel) + cnt + '</button>';
       }).join('');
+
+      // Kullanıcı 5 günden daha eski bir tarih seçtiyse aktif pille + Bugüne Dön düğmesiyle göster
+      if (!inRecentFive) {
+        pillsHtml +=
+          '<button type="button" class="gundem-date-pill active" data-date-iso="' + escapeHtml(edition.dateIso) + '">📌 ' + escapeHtml(edition.dateLabel) + ' <span class="badge bg-light text-dark ms-1">' + edition.items.length + '</span></button>' +
+          '<button type="button" class="gundem-today-btn" id="gundem-back-today">← En Güncel</button>';
+      }
+
+      var olderLabel = olderCount > 0
+        ? ('Daha Eski Günler (+' + olderCount + ')')
+        : ('Tüm Arşiv (' + allDates.length + ' Gün)');
+      var openCls = state.archiveDrawerOpen ? ' is-open' : '';
+      pillsHtml += '<button type="button" class="gundem-older-btn' + openCls + '" id="gundem-toggle-older"><i class="bi bi-calendar-range"></i> ' + olderLabel + ' <i class="bi bi-chevron-' + (state.archiveDrawerOpen ? 'up' : 'down') + '"></i></button>';
+
+      archiveBar.innerHTML = pillsHtml;
+
       archiveBar.querySelectorAll('[data-date-iso]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var iso = btn.getAttribute('data-date-iso');
-          var found = feed.archive.find(function (x) { return x.dateIso === iso; });
-          if (found) {
-            state.userPickedDate = true;
-            state.activeEdition = found;
-            state.selectedCategory = 'Tümü';
-            var strip = document.getElementById('onlinepdr-gundem-status-strip');
-            if (strip) renderStatusStrip(strip, found, true);
-            renderFullPage(feed);
-          }
+          selectArchiveDate(btn.getAttribute('data-date-iso'));
         });
       });
+
+      var backToday = archiveBar.querySelector('#gundem-back-today');
+      if (backToday && feed.latest) {
+        backToday.addEventListener('click', function () {
+          state.userPickedDate = false;
+          state.archiveDrawerOpen = false;
+          selectArchiveDate(feed.latest.dateIso);
+        });
+      }
+
+      var toggleOlder = archiveBar.querySelector('#gundem-toggle-older');
+      if (toggleOlder) {
+        toggleOlder.addEventListener('click', function () {
+          state.archiveDrawerOpen = !state.archiveDrawerOpen;
+          renderFullPage(feed);
+        });
+      }
+    }
+
+    renderArchiveDrawer(feed, edition.dateIso);
+
+    if (state.loadingDayIso) {
+      listEl.innerHTML = '<div class="col-12"><div class="alert alert-light border text-center py-4"><span class="spinner-border spinner-border-sm text-primary me-2"></span> ' + escapeHtml(state.loadingDayIso) + ' tarihli bülten arşivden yükleniyor...</div></div>';
+      return;
     }
 
     // Kategori filtreleri
@@ -801,15 +1163,28 @@
 
     if (!stripEl && !isFullPage) return;
 
-    loadFeedWithInstantPaint(function (feed) {
-      if (!feed || !feed.latest) return;
-      state.feed = feed;
-      var keepDate = state.userPickedDate && state.activeEdition && state.activeEdition.dateIso;
-      var matched = keepDate && (feed.archive || []).find(function (x) { return x.dateIso === keepDate; });
-      state.activeEdition = matched || feed.latest;
-      if (stripEl) renderStatusStrip(stripEl, state.activeEdition, isFullPage);
-      if (isFullPage) renderFullPage(feed);
-    });
+    // 1. Varsa LocalStorage önbelleğini anında göster (sıfır bekleme)
+    try {
+      var raw = localStorage.getItem(CACHE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.data && parsed.data.latest) {
+          applyFeedToUi(sanitizeFeed(parsed.data));
+        }
+      }
+    } catch (e) {}
+
+    // 2. Önbelleği atlayarak (no-store + timestamp) statik + canlı kaynaktan tazele
+    refreshFeed(false);
+
+    // 3. DOM olaylarıyla (pageshow/bfcache, visibilitychange, focus, online, 10 dk aralık) otomatik yenile
+    bindAutoRefreshEvents();
+
+    // Dışarıdan programatik yenileme kancası
+    global.OnlinePDRGundem = {
+      refresh: function () { return refreshFeed(true); },
+      selectDate: selectArchiveDate
+    };
   }
 
   if (document.readyState === 'loading') {

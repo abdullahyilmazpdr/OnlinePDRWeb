@@ -146,6 +146,151 @@
   color: #0f172a;
 }
 
+.opdr-btn-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #1b2f45;
+  border: 1px solid #cbd5e1;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.opdr-btn-refresh:hover {
+  background: #e2e8f0;
+}
+
+.opdr-btn-refresh:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.opdr-btn-refresh.is-spinning i {
+  display: inline-block;
+  animation: opdrSpin 0.8s linear infinite;
+}
+
+@keyframes opdrSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 5 Günlük Şerit + Daha Eski Günler Arşiv Paneli */
+.gundem-older-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px dashed #2980b9;
+  background: #f0f7ff;
+  color: #1b2f45;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.16s ease;
+}
+
+.gundem-older-btn:hover,
+.gundem-older-btn.is-open {
+  background: #2980b9;
+  color: #ffffff;
+  border-style: solid;
+}
+
+.gundem-today-btn {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid #10b981;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gundem-today-btn:hover {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.gundem-older-panel {
+  background: #ffffff;
+  border: 1px solid #d7e5f2;
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 26px rgba(27, 47, 69, 0.08);
+}
+
+.gundem-older-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.gundem-older-controls select,
+.gundem-older-controls input {
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  font-size: 13px;
+  color: #1e293b;
+  background: #f8fafc;
+}
+
+.gundem-older-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 8px;
+}
+
+.gundem-older-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 11px;
+  border: 1px solid #e2ecf5;
+  background: #f8fafc;
+  color: #1b2f45;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.gundem-older-item:hover,
+.gundem-older-item.active {
+  background: #1b2f45;
+  color: #ffffff;
+  border-color: #1b2f45;
+}
+
+.gundem-older-item .count-pill {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(41, 128, 185, 0.14);
+  color: #0369a1;
+}
+
+.gundem-older-item:hover .count-pill,
+.gundem-older-item.active .count-pill {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
 /* Yatay Kaydırmalı Durum Halkaları Şeridi */
 .opdr-rings-track {
   display: flex;
