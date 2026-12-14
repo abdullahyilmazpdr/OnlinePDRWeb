@@ -751,6 +751,9 @@
     if (!state.feed || !dateIso) return;
     state.userPickedDate = true;
     state.selectedCategory = 'Tümü';
+    state.searchQuery = '';
+    var searchInputEl = document.getElementById('gundem-search-input');
+    if (searchInputEl) searchInputEl.value = '';
 
     // 1. Zaten bellekteyse anında göster
     if (state.loadedDays[dateIso]) {
@@ -859,7 +862,7 @@
       '<div class="fw-bold small text-dark"><i class="bi bi-archive me-1 text-primary"></i> Geçmiş Eğitim Gündemi Arşivi</div>' +
       '<div class="d-flex flex-wrap gap-2">' +
       '<select id="gundem-month-select" aria-label="Ay seçin">' + monthOptions + '</select>' +
-      '<input type="search" id="gundem-date-search" placeholder="Tarih ara (ör. 10 Aralık)..." value="' + escapeHtml(state.archiveSearch) + '">' +
+      '<input type="search" id="gundem-date-search" name="gundem_archive_date_filter" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute(\'readonly\')" placeholder="Tarih ara (ör. 10 Aralık)..." value="' + escapeHtml(state.archiveSearch) + '">' +
       '</div>' +
       '</div>' +
       '<div class="gundem-older-grid">' + itemsHtml + '</div>' +
@@ -1001,7 +1004,24 @@
     });
 
     if (!filtered.length) {
-      listEl.innerHTML = '<div class="col-12"><div class="alert alert-light border text-center py-4">Aramanızla eşleşen başlık bulunamadı.</div></div>';
+      var activeFilterHint = state.searchQuery
+        ? (' ("' + escapeHtml(state.searchQuery) + '")')
+        : '';
+      listEl.innerHTML =
+        '<div class="col-12"><div class="alert alert-light border text-center py-4">' +
+        '<div class="mb-2">Aramanızla eşleşen başlık bulunamadı' + activeFilterHint + '.</div>' +
+        '<button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" id="gundem-clear-filters"><i class="bi bi-x-circle me-1"></i>Filtreleri Temizle ve Tüm Haberleri Göster</button>' +
+        '</div></div>';
+      var clrBtn = listEl.querySelector('#gundem-clear-filters');
+      if (clrBtn) {
+        clrBtn.addEventListener('click', function () {
+          state.searchQuery = '';
+          state.selectedCategory = 'Tümü';
+          var si = document.getElementById('gundem-search-input');
+          if (si) si.value = '';
+          renderFullPage(feed);
+        });
+      }
       return;
     }
 
@@ -1154,6 +1174,9 @@
       initSubscribeForm();
       var searchInput = document.getElementById('gundem-search-input');
       if (searchInput) {
+        // Tarayıcı otomatik doldurmasını (ör. e-posta autofill) sıfırla
+        searchInput.value = '';
+        state.searchQuery = '';
         searchInput.addEventListener('input', function () {
           state.searchQuery = searchInput.value || '';
           if (state.feed) renderFullPage(state.feed);
