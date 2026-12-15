@@ -1,73 +1,185 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-14T17:37:36.524Z",
+  "updatedAt": "2026-12-15T05:14:21.734Z",
   "schedule": "Hafta içi 07:30 · Hafta sonu 10:30",
-  "totalDays": 5,
+  "totalDays": 6,
   "latest": {
-    "dateIso": "2026-12-14",
-    "dateLabel": "14 Aralık 2026",
-    "subject": "OnlinePDR Eğitim Gündemi | 14 Aralık 2026",
-    "publishedAt": "2026-12-14T08:26:08+03:00",
+    "dateIso": "2026-12-15",
+    "dateLabel": "15 Aralık 2026",
+    "subject": "OnlinePDR Eğitim Gündemi | 15 Aralık 2026",
+    "publishedAt": "2026-12-15T07:12:49+03:00",
     "items": [
       {
         "order": 1,
-        "category": "MEB / Öğretmen Atamaları",
-        "title": "Bakan Tekin: Engelli öğretmen atamaları şubat sonuna kadar yürütülecek",
-        "summary": "TBMM Genel Kurulu'ndaki 2027 bütçe görüşmelerinde konuşan Millî Eğitim Bakanı Yusuf Tekin, engelli öğretmen atamalarının şubat ayı sonuna kadar yürütüleceğini açıkladı. Sınıf mevcutlarına ilişkin verileri de paylaşan Tekin, 40'ın üzerinde öğrencisi bulunan sınıfların deprem güçlendirme ve arsa temini kaynaklı olduğunu, eğitim yatırımlarının toplam eğitim harcamaları içindeki payının Türkiye'de %14 olduğunu bildirdi.",
-        "sourceName": "Memurlar.net",
-        "sourceUrl": "https://www.memurlar.net/haber/1187147/milli-egitim-bakani-tekin-den-ogretmen-atamalari-aciklamasi.html"
+        "category": "MEB / Akademi",
+        "title": "MEB 15 bin öğretmen adayı başvurularında bugün saat 16.00 son",
+        "summary": "Millî Eğitim Akademisi hazırlık eğitimine alınacak 15 bin öğretmen adayı için 9 Aralık'ta başlayan elektronik başvurular 15 Aralık 2026 Salı saat 16.00'da akademibasvuru.meb.gov.tr üzerinden sona eriyor. Başvuruların ilgili il veya ilçe millî eğitim müdürlüklerince elektronik ortamda onaylanması gerekiyor; asıl ve yedek adaylar 17 Aralık'ta ilan edilecek.",
+        "sourceName": "Sabah",
+        "sourceUrl": "https://www.sabah.com.tr/galeri/yasam/meb-15-bin-ogretmen-atamasi-basvuru-sonuclari-ne-zaman-aciklanacak-sonuc-tarihi-belli-oldu"
       },
       {
         "order": 2,
-        "category": "TÜBİTAK",
-        "title": "TÜBİTAK 4004 ve 4005 eğitim projeleri başvurularında bugün son gün",
-        "summary": "TÜBİTAK Bilim ve Toplum Başkanlığı'nın 4004 Doğa Eğitimi ve Bilim Okulları ile 4005 Yenilikçi Eğitim Uygulamaları destek programlarına başvurular 14 Aralık 2026 saat 17.30'da sona eriyor. 2026 çağrısında destek üst limiti, PTİ ve etüt-bilirkişi ücretleri artırılırken eğitimcilere aynı dönemde farklı programlara da proje sunma imkânı tanındı.",
-        "sourceName": "TÜBİTAK",
-        "sourceUrl": "https://tubitak.gov.tr/tr/duyuru/4005-yenilikci-egitim-uygulamalari-destekleme-programinin-14-cagrisi-yayinlandi"
+        "category": "MEB / ORGM / BİLSEM",
+        "title": "BİLSEM 2026–2027 ön değerlendirme giriş belgeleri bugün e-Okul'da yayımlanıyor",
+        "summary": "İlkokul 1, 2 ve 3. sınıf öğrencilerini kapsayan 2026–2027 BİLSEM ön değerlendirme uygulamalarının sınav giriş belgeleri 15 Aralık 2026 itibarıyla e-Okul üzerinden erişime açılıyor. Tablet üzerinden 21 Aralık 2026–26 Şubat 2027 arasında yapılacak uygulamaların ardından bireysel değerlendirmeye hak kazananlar 5 Mart 2027'de, kesin sonuçlar ise 9 Temmuz 2027'de açıklanacak.",
+        "sourceName": "Manşet Haber",
+        "sourceUrl": "https://mansethaber.com/egitim/bilsem-2026-2027-sinav-takvimi-aciklandi-giris-belgeleri-15-aralikta-yayimlanacak"
       },
       {
         "order": 3,
-        "category": "MEB / BİLSEM",
-        "title": "BİLSEM ön değerlendirme sınav giriş belgeleri yarın erişime açılıyor",
-        "summary": "2026-2027 BİLSEM ön değerlendirme uygulamasına katılacak öğrencilerin gün, saat ve merkez bilgilerini içeren sınav giriş belgeleri 15 Aralık 2026 tarihinde e-Okul üzerinden erişime açılacak. Veliler ve öğrenciler belgeleri okul müdürlükleri aracılığıyla temin edebilecek.",
-        "sourceName": "Yeni Şafak",
-        "sourceUrl": "https://www.yenisafak.com/gundem/meb-2026-bilsem-sinav-yerleri-belli-oldu-mu-bilsem-sinav-giris-belgesi-yayimlandi-mi-4882134"
+        "category": "MEB / Personel",
+        "title": "MEB görevde yükselme sözlü sınavı giriş belgeleri bugün erişime açılıyor",
+        "summary": "Millî Eğitim Bakanlığı görevde yükselme sınavı kapsamında 22–28 Aralık 2026 tarihlerinde Ankara'da uygulanacak sözlü sınavlara katılacak adayların fotoğraflı sınav giriş belgeleri 15 Aralık 2026 tarihinde yayımlanıyor. Sözlü sınav sonuçlarının 8 Ocak 2027 tarihinde ilan edilmesi planlanıyor.",
+        "sourceName": "Haber7",
+        "sourceUrl": "https://m.haber7.com/guncel/haber/3683299-mebden-gorevde-yukselme-sinavi-duyurusu-sozlu-sinav-tarihleri-belli-oldu"
       },
       {
         "order": 4,
-        "category": "Resmî Gazete / Yükseköğretim",
-        "title": "Üç üniversitenin eğitim-öğretim yönetmeliğinde düzenleme yapıldı",
-        "summary": "14 Aralık 2026 tarihli ve 33460 sayılı Resmî Gazete'de Abdullah Gül Üniversitesi Lisans Eğitim Öğretim ve Sınav Yönetmeliği ile Nuh Naci Yazgan Üniversitesi Diş Hekimliği Fakültesi yönetmeliğinde değişikliğe gidildi. Aynı sayıda İstanbul Sabahattin Zaim Üniversitesi Lisans Eğitim ve Öğretim Yönetmeliği de yayımlandı.",
-        "sourceName": "Manşet Haber",
-        "sourceUrl": "https://mansethaber.com/gundem/14-aralik-2026-resmi-gazete-kararlari-yayimlandi"
+        "category": "ERG / Öğretmenlik",
+        "title": "Eğitim Reformu Girişimi'nden \"Öğretmenlerin Deneyimiyle Okulda Gündelik Şiddet\" yazısı",
+        "summary": "Eğitim Reformu Girişimi (ERG), 2025–2026 döneminde öğretmenlik mesleğine ve okulun bir çalışma ve yaşam alanı olarak işleyişine odaklandığı \"Öğretmenliğin İtibarı\" yazı dizisinin 14 Aralık tarihli bölümünde öğretmenlerin deneyimleri üzerinden okulda gündelik şiddeti ele aldı.",
+        "sourceName": "Eğitim Reformu Girişimi",
+        "sourceUrl": "https://egitimreformugirisimi.org/"
       },
       {
         "order": 5,
-        "category": "Eğitim Teknolojisi / Yapay Zekâ",
-        "title": "Okullarda yapay zekâda \"hem birlikte hem bağımsız öğret ve ölç\" yaklaşımı",
-        "summary": "Gresham College'dan Prof. Daniel Susskind'in analizinde, okullarda yapay zekâyı tamamen yasaklamak yerine hesap makinesi sürecinde benimsenen \"hem araçla hem araçsız öğret ve değerlendir\" modelinin uygulanması gerektiği vurgulandı. Bu yaklaşımın temel okuryazarlık ve matematik becerilerini korurken öğrencileri yapay zekâ destekli iş dünyasına daha sağlıklı hazırlayacağı belirtildi.",
-        "sourceName": "Welcome.AI",
-        "sourceUrl": "https://welcome.ai/content/schools-should-teach-ai-alongside-core-literacy-and-numeracy"
+        "category": "Eğitim Teknolojisi / EdSurge",
+        "title": "53 eğitim kuruluşundan Google'a okullarda yapay zekâ arama sonuçlarını kapatma çağrısı",
+        "summary": "Eğitimcileri, aileleri ve eğitim teknolojisi kurumlarını temsil eden 53 kuruluş, okulların Google Arama'yı kullanmaya devam ederken yapay zekâ tarafından üretilen arama sonuçlarını devre dışı bırakabilmesi için ortak mektup yayımladı. Haberde Google'ın doğrudan hazır cevap vermek yerine öğrencilere karmaşık problemlerde rehberlik eden \"Guided Learning\" özelliğini pilot olarak test ettiği aktarıldı.",
+        "sourceName": "EdSurge",
+        "sourceUrl": "https://www.edsurge.com/news/pressure-mounts-on-google-to-allow-schools-to-opt-out-of-ai-features"
       },
       {
         "order": 6,
-        "category": "Eğitim Teknolojisi / Erişilebilirlik",
-        "title": "Aralık 2026 EdTech trendleri: Erişilebilirlik ve insan denetimli yapay zekâ",
-        "summary": "Aralık 2026 EdTech değerlendirmesinde genel sohbet botlarının yerini öğretmen denetimli yapay zekâ eğitmenleri ve öğrenme analitiğinin aldığı belirtildi. Ses-metin dönüşümü, ekran okuyucu uyumu, çok dillilik ve yardımcı gezinme gibi erişilebilirlik özelliklerinin artık eğitim teknolojilerinde temel kriter hâline geldiği vurgulandı.",
-        "sourceName": "Mean CEO Blog",
-        "sourceUrl": "https://blog.mean.ceo/edtech-trends-december-2026/"
+        "category": "Eğitim Teknolojisi / Veli & Öğretmen",
+        "title": "Sınıflarda yapay zekâ için 4 yeni güven ve pedagoji standardı",
+        "summary": "EdSurge'te 14 Aralık'ta yayımlanan değerlendirmede, okullarda kullanılan yapay zekâ araçlarının yalnızca ekran etkileşimi değil kanıtlanabilir öğrenme başarısı sunması, öğretmen-öğrenci ilişkisini koruması, öğrenci verisi gizliliğinde şeffaf olması ve pedagojik önerilerinin gerekçelerini öğretmenlere açıkça göstermesi gerektiği vurgulandı.",
+        "sourceName": "EdSurge",
+        "sourceUrl": "https://www.edsurge.com/news/parents-who-distrust-ai-in-classrooms-have-a-point-heres-the-bar-edtech-should-clear"
       },
       {
         "order": 7,
-        "category": "DergiPark / Kariyer",
-        "title": "Dijitalin oluşturduğu meslekler: Gamer örneği araştırması yayımlandı",
-        "summary": "Anadolu Üniversitesi Sosyal Bilimler Dergisi'nin 14 Aralık 2026 tarihli sayısında Aslı Aydemir'in \"Dijitalin Oluşturduğu Meslekler: Gamer Örneği\" başlıklı çalışması yayımlandı. Araştırma, dijitalleşme ile birlikte gençlerin ilgi gösterdiği yeni kariyer ve meslek alanlarını ele alıyor.",
+        "category": "APA / Psikoloji",
+        "title": "APA'dan bugün \"Yapay Zekâ ve Eğitim\" sanal ustalık sınıfı",
+        "summary": "Amerikan Psikoloji Derneği (APA), 15 Aralık 2026 tarihinde \"AI and Education\" başlıklı çevrim içi ustalık sınıfı (Virtual Masterclass) düzenliyor. Programda eğitimde yapay zekâ kullanımının psikolojik ve pedagojik boyutları ele alınıyor.",
+        "sourceName": "American Psychological Association (APA)",
+        "sourceUrl": "https://www.apa.org/"
+      },
+      {
+        "order": 8,
+        "category": "Edutopia / Öğretmen İyi Oluşu",
+        "title": "Öğretmen tükenmişliğiyle mücadele için küçük alışkanlıklar oturumu",
+        "summary": "Edutopia'nın 15 Aralık'a kadar devam eden \"Battling Burnout\" oturumunda eğitimciler, yoğun okul günlerinde eve iş götürmemek, gün içinde kısa yenilenme molaları oluşturmak ve dönem sonu tükenmişliğini önlemek için uygulanabilir küçük alışkanlıkları paylaşıyor.",
+        "sourceName": "Edutopia",
+        "sourceUrl": "https://www.edutopia.org/teacher2teacher/december-2026-jam-session-battling-burnout-small-shifts-to-protect-your-well-being/"
+      },
+      {
+        "order": 9,
+        "category": "DergiPark / Akademik",
+        "title": "Öğretmen adayları ve akademisyenlerin acil uzaktan öğretim deneyimleri yayımlandı",
+        "summary": "Uluslararası Sosyal ve Eğitim Bilimleri Dergisi'nde 15 Aralık 2026'da yayımlanan çalışmada, öğretmen adayları ve akademisyenlerin acil uzaktan öğretim süreçlerindeki deneyimleri program temelli değerlendirme yaklaşımıyla incelendi.",
         "sourceName": "DergiPark",
-        "sourceUrl": "https://dergipark.org.tr/tr/pub/ausbd/article/1846726"
+        "sourceUrl": "https://dergipark.org.tr/tr/pub/ijoses/article/2049920"
+      },
+      {
+        "order": 10,
+        "category": "Uluslararası Eğitim / UNICEF & UNESCO",
+        "title": "Gençlik istihdamında U-Talent programı ve ücretsiz kuantum atölyesi",
+        "summary": "UNICEF ve Yunanistan Kamu İstihdam Kurumu (DYPA), 14 Aralık'ta gençlerin beceri ve istihdam kapasitesini güçlendiren U-Talent programının kapanış sonuçlarını paylaştı. Aynı gün UNESCO ve Groningen Üniversitesi iş birliğiyle ücretsiz çevrim içi Kuantum Algılama Atölyesi duyuruldu.",
+        "sourceName": "UNICEF",
+        "sourceUrl": "https://www.unicef.org/greece/en/press-releases/utalent-closing-event"
       }
     ]
   },
   "archive": [
+    {
+      "dateIso": "2026-12-15",
+      "dateLabel": "15 Aralık 2026",
+      "subject": "OnlinePDR Eğitim Gündemi | 15 Aralık 2026",
+      "publishedAt": "2026-12-15T07:12:49+03:00",
+      "items": [
+        {
+          "order": 1,
+          "category": "MEB / Akademi",
+          "title": "MEB 15 bin öğretmen adayı başvurularında bugün saat 16.00 son",
+          "summary": "Millî Eğitim Akademisi hazırlık eğitimine alınacak 15 bin öğretmen adayı için 9 Aralık'ta başlayan elektronik başvurular 15 Aralık 2026 Salı saat 16.00'da akademibasvuru.meb.gov.tr üzerinden sona eriyor. Başvuruların ilgili il veya ilçe millî eğitim müdürlüklerince elektronik ortamda onaylanması gerekiyor; asıl ve yedek adaylar 17 Aralık'ta ilan edilecek.",
+          "sourceName": "Sabah",
+          "sourceUrl": "https://www.sabah.com.tr/galeri/yasam/meb-15-bin-ogretmen-atamasi-basvuru-sonuclari-ne-zaman-aciklanacak-sonuc-tarihi-belli-oldu"
+        },
+        {
+          "order": 2,
+          "category": "MEB / ORGM / BİLSEM",
+          "title": "BİLSEM 2026–2027 ön değerlendirme giriş belgeleri bugün e-Okul'da yayımlanıyor",
+          "summary": "İlkokul 1, 2 ve 3. sınıf öğrencilerini kapsayan 2026–2027 BİLSEM ön değerlendirme uygulamalarının sınav giriş belgeleri 15 Aralık 2026 itibarıyla e-Okul üzerinden erişime açılıyor. Tablet üzerinden 21 Aralık 2026–26 Şubat 2027 arasında yapılacak uygulamaların ardından bireysel değerlendirmeye hak kazananlar 5 Mart 2027'de, kesin sonuçlar ise 9 Temmuz 2027'de açıklanacak.",
+          "sourceName": "Manşet Haber",
+          "sourceUrl": "https://mansethaber.com/egitim/bilsem-2026-2027-sinav-takvimi-aciklandi-giris-belgeleri-15-aralikta-yayimlanacak"
+        },
+        {
+          "order": 3,
+          "category": "MEB / Personel",
+          "title": "MEB görevde yükselme sözlü sınavı giriş belgeleri bugün erişime açılıyor",
+          "summary": "Millî Eğitim Bakanlığı görevde yükselme sınavı kapsamında 22–28 Aralık 2026 tarihlerinde Ankara'da uygulanacak sözlü sınavlara katılacak adayların fotoğraflı sınav giriş belgeleri 15 Aralık 2026 tarihinde yayımlanıyor. Sözlü sınav sonuçlarının 8 Ocak 2027 tarihinde ilan edilmesi planlanıyor.",
+          "sourceName": "Haber7",
+          "sourceUrl": "https://m.haber7.com/guncel/haber/3683299-mebden-gorevde-yukselme-sinavi-duyurusu-sozlu-sinav-tarihleri-belli-oldu"
+        },
+        {
+          "order": 4,
+          "category": "ERG / Öğretmenlik",
+          "title": "Eğitim Reformu Girişimi'nden \"Öğretmenlerin Deneyimiyle Okulda Gündelik Şiddet\" yazısı",
+          "summary": "Eğitim Reformu Girişimi (ERG), 2025–2026 döneminde öğretmenlik mesleğine ve okulun bir çalışma ve yaşam alanı olarak işleyişine odaklandığı \"Öğretmenliğin İtibarı\" yazı dizisinin 14 Aralık tarihli bölümünde öğretmenlerin deneyimleri üzerinden okulda gündelik şiddeti ele aldı.",
+          "sourceName": "Eğitim Reformu Girişimi",
+          "sourceUrl": "https://egitimreformugirisimi.org/"
+        },
+        {
+          "order": 5,
+          "category": "Eğitim Teknolojisi / EdSurge",
+          "title": "53 eğitim kuruluşundan Google'a okullarda yapay zekâ arama sonuçlarını kapatma çağrısı",
+          "summary": "Eğitimcileri, aileleri ve eğitim teknolojisi kurumlarını temsil eden 53 kuruluş, okulların Google Arama'yı kullanmaya devam ederken yapay zekâ tarafından üretilen arama sonuçlarını devre dışı bırakabilmesi için ortak mektup yayımladı. Haberde Google'ın doğrudan hazır cevap vermek yerine öğrencilere karmaşık problemlerde rehberlik eden \"Guided Learning\" özelliğini pilot olarak test ettiği aktarıldı.",
+          "sourceName": "EdSurge",
+          "sourceUrl": "https://www.edsurge.com/news/pressure-mounts-on-google-to-allow-schools-to-opt-out-of-ai-features"
+        },
+        {
+          "order": 6,
+          "category": "Eğitim Teknolojisi / Veli & Öğretmen",
+          "title": "Sınıflarda yapay zekâ için 4 yeni güven ve pedagoji standardı",
+          "summary": "EdSurge'te 14 Aralık'ta yayımlanan değerlendirmede, okullarda kullanılan yapay zekâ araçlarının yalnızca ekran etkileşimi değil kanıtlanabilir öğrenme başarısı sunması, öğretmen-öğrenci ilişkisini koruması, öğrenci verisi gizliliğinde şeffaf olması ve pedagojik önerilerinin gerekçelerini öğretmenlere açıkça göstermesi gerektiği vurgulandı.",
+          "sourceName": "EdSurge",
+          "sourceUrl": "https://www.edsurge.com/news/parents-who-distrust-ai-in-classrooms-have-a-point-heres-the-bar-edtech-should-clear"
+        },
+        {
+          "order": 7,
+          "category": "APA / Psikoloji",
+          "title": "APA'dan bugün \"Yapay Zekâ ve Eğitim\" sanal ustalık sınıfı",
+          "summary": "Amerikan Psikoloji Derneği (APA), 15 Aralık 2026 tarihinde \"AI and Education\" başlıklı çevrim içi ustalık sınıfı (Virtual Masterclass) düzenliyor. Programda eğitimde yapay zekâ kullanımının psikolojik ve pedagojik boyutları ele alınıyor.",
+          "sourceName": "American Psychological Association (APA)",
+          "sourceUrl": "https://www.apa.org/"
+        },
+        {
+          "order": 8,
+          "category": "Edutopia / Öğretmen İyi Oluşu",
+          "title": "Öğretmen tükenmişliğiyle mücadele için küçük alışkanlıklar oturumu",
+          "summary": "Edutopia'nın 15 Aralık'a kadar devam eden \"Battling Burnout\" oturumunda eğitimciler, yoğun okul günlerinde eve iş götürmemek, gün içinde kısa yenilenme molaları oluşturmak ve dönem sonu tükenmişliğini önlemek için uygulanabilir küçük alışkanlıkları paylaşıyor.",
+          "sourceName": "Edutopia",
+          "sourceUrl": "https://www.edutopia.org/teacher2teacher/december-2026-jam-session-battling-burnout-small-shifts-to-protect-your-well-being/"
+        },
+        {
+          "order": 9,
+          "category": "DergiPark / Akademik",
+          "title": "Öğretmen adayları ve akademisyenlerin acil uzaktan öğretim deneyimleri yayımlandı",
+          "summary": "Uluslararası Sosyal ve Eğitim Bilimleri Dergisi'nde 15 Aralık 2026'da yayımlanan çalışmada, öğretmen adayları ve akademisyenlerin acil uzaktan öğretim süreçlerindeki deneyimleri program temelli değerlendirme yaklaşımıyla incelendi.",
+          "sourceName": "DergiPark",
+          "sourceUrl": "https://dergipark.org.tr/tr/pub/ijoses/article/2049920"
+        },
+        {
+          "order": 10,
+          "category": "Uluslararası Eğitim / UNICEF & UNESCO",
+          "title": "Gençlik istihdamında U-Talent programı ve ücretsiz kuantum atölyesi",
+          "summary": "UNICEF ve Yunanistan Kamu İstihdam Kurumu (DYPA), 14 Aralık'ta gençlerin beceri ve istihdam kapasitesini güçlendiren U-Talent programının kapanış sonuçlarını paylaştı. Aynı gün UNESCO ve Groningen Üniversitesi iş birliğiyle ücretsiz çevrim içi Kuantum Algılama Atölyesi duyuruldu.",
+          "sourceName": "UNICEF",
+          "sourceUrl": "https://www.unicef.org/greece/en/press-releases/utalent-closing-event"
+        }
+      ]
+    },
     {
       "dateIso": "2026-12-14",
       "dateLabel": "14 Aralık 2026",
@@ -438,6 +550,11 @@
     }
   ],
   "availableDates": [
+    {
+      "dateIso": "2026-12-15",
+      "dateLabel": "15 Aralık 2026",
+      "itemCount": 10
+    },
     {
       "dateIso": "2026-12-14",
       "dateLabel": "14 Aralık 2026",
