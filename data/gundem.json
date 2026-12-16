@@ -1,97 +1,169 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-15T05:14:21.734Z",
+  "updatedAt": "2026-12-16T05:14:21.388Z",
   "schedule": "Hafta içi 07:30 · Hafta sonu 10:30",
-  "totalDays": 6,
+  "totalDays": 7,
   "latest": {
-    "dateIso": "2026-12-15",
-    "dateLabel": "15 Aralık 2026",
-    "subject": "OnlinePDR Eğitim Gündemi | 15 Aralık 2026",
-    "publishedAt": "2026-12-15T07:12:49+03:00",
+    "dateIso": "2026-12-16",
+    "dateLabel": "16 Aralık 2026",
+    "subject": "OnlinePDR Eğitim Gündemi | 16 Aralık 2026",
+    "publishedAt": "2026-12-16T07:49:48+03:00",
     "items": [
       {
         "order": 1,
-        "category": "MEB / Akademi",
-        "title": "MEB 15 bin öğretmen adayı başvurularında bugün saat 16.00 son",
-        "summary": "Millî Eğitim Akademisi hazırlık eğitimine alınacak 15 bin öğretmen adayı için 9 Aralık'ta başlayan elektronik başvurular 15 Aralık 2026 Salı saat 16.00'da akademibasvuru.meb.gov.tr üzerinden sona eriyor. Başvuruların ilgili il veya ilçe millî eğitim müdürlüklerince elektronik ortamda onaylanması gerekiyor; asıl ve yedek adaylar 17 Aralık'ta ilan edilecek.",
-        "sourceName": "Sabah",
-        "sourceUrl": "https://www.sabah.com.tr/galeri/yasam/meb-15-bin-ogretmen-atamasi-basvuru-sonuclari-ne-zaman-aciklanacak-sonuc-tarihi-belli-oldu"
+        "category": "MEB / Norm Kadro",
+        "title": "MEB Norm Kadro Yönetmeliği Çalıştayı bugün başlıyor: Her okula rehber öğretmen talebi masada",
+        "summary": "Millî Eğitim Bakanlığı, 16–17 Aralık 2026 tarihlerinde sendika temsilcilerinin katılımıyla Norm Kadro Yönetmeliği Çalıştayı düzenliyor. Çalıştayda öne çıkan başlıklar arasında öğrenci sayısına bakılmaksızın her eğitim kurumuna en az bir rehber öğretmen normu verilmesi, yöneticilerin derse girme zorunluluğunun kaldırılması ve norm fazlası öğretmenlerin bir sonraki güncellemeye kadar görev yerlerinin korunması yer alıyor.",
+        "sourceName": "Memurlar.net",
+        "sourceUrl": "https://www.memurlar.net/haber/1187323/meb-den-norm-kadro-hamlesi-calistay-yarin-basliyor.html"
       },
       {
         "order": 2,
-        "category": "MEB / ORGM / BİLSEM",
-        "title": "BİLSEM 2026–2027 ön değerlendirme giriş belgeleri bugün e-Okul'da yayımlanıyor",
-        "summary": "İlkokul 1, 2 ve 3. sınıf öğrencilerini kapsayan 2026–2027 BİLSEM ön değerlendirme uygulamalarının sınav giriş belgeleri 15 Aralık 2026 itibarıyla e-Okul üzerinden erişime açılıyor. Tablet üzerinden 21 Aralık 2026–26 Şubat 2027 arasında yapılacak uygulamaların ardından bireysel değerlendirmeye hak kazananlar 5 Mart 2027'de, kesin sonuçlar ise 9 Temmuz 2027'de açıklanacak.",
-        "sourceName": "Manşet Haber",
-        "sourceUrl": "https://mansethaber.com/egitim/bilsem-2026-2027-sinav-takvimi-aciklandi-giris-belgeleri-15-aralikta-yayimlanacak"
+        "category": "MEB / Akademi",
+        "title": "15 bin öğretmen adayı başvuruları tamamlandı; sonuçlar yarın açıklanıyor",
+        "summary": "Millî Eğitim Akademisi hazırlık eğitimine alınacak 15 bin öğretmen adayı için 9 Aralık'ta başlayan başvurular 15 Aralık saat 16.00 itibarıyla sona erdi. MEB-AGS puan üstünlüğüne göre belirlenen 15 bin asıl ve %10 yedek aday yarın (17 Aralık 2026) ilan edilecek; kayıt ve ek duyurular personel.meb.gov.tr ve akademi.meb.gov.tr üzerinden takip edilecek.",
+        "sourceName": "TRT Haber",
+        "sourceUrl": "https://www.trthaber.com/haber/gundem/15-bin-ogretmen-adayi-icin-kontenjanlar-ve-basvuru-takvimi-aciklandi-964617.html"
       },
       {
         "order": 3,
-        "category": "MEB / Personel",
-        "title": "MEB görevde yükselme sözlü sınavı giriş belgeleri bugün erişime açılıyor",
-        "summary": "Millî Eğitim Bakanlığı görevde yükselme sınavı kapsamında 22–28 Aralık 2026 tarihlerinde Ankara'da uygulanacak sözlü sınavlara katılacak adayların fotoğraflı sınav giriş belgeleri 15 Aralık 2026 tarihinde yayımlanıyor. Sözlü sınav sonuçlarının 8 Ocak 2027 tarihinde ilan edilmesi planlanıyor.",
-        "sourceName": "Haber7",
-        "sourceUrl": "https://m.haber7.com/guncel/haber/3683299-mebden-gorevde-yukselme-sinavi-duyurusu-sozlu-sinav-tarihleri-belli-oldu"
+        "category": "Resmî Gazete / Yükseköğretim",
+        "title": "Millî Savunma Üniversitesi Harp Okulları Yönetmeliğinde değişiklik yapıldı",
+        "summary": "16 Aralık 2026 tarihli ve 33462 sayılı Resmî Gazete'de yürürlüğe giren değişiklikle bütünleme, çift ders ve 2,00 SANO altı not yükseltme sınavı kuralları yeniden düzenlendi. Yönetmelikte ayrıca olağanüstü durumlarda çevrim içi eğitim ve süre kısaltma yetkisi ile sınav ve proje evraklarının beş yıl süreyle saklanması hükme bağlandı.",
+        "sourceName": "Çanakkale Kalem",
+        "sourceUrl": "https://www.canakkalekalem.com/haber/29342179/milli-savunma-universitesi-harp-okullarinda-egitim-sistemi-degisti"
       },
       {
         "order": 4,
-        "category": "ERG / Öğretmenlik",
-        "title": "Eğitim Reformu Girişimi'nden \"Öğretmenlerin Deneyimiyle Okulda Gündelik Şiddet\" yazısı",
-        "summary": "Eğitim Reformu Girişimi (ERG), 2025–2026 döneminde öğretmenlik mesleğine ve okulun bir çalışma ve yaşam alanı olarak işleyişine odaklandığı \"Öğretmenliğin İtibarı\" yazı dizisinin 14 Aralık tarihli bölümünde öğretmenlerin deneyimleri üzerinden okulda gündelik şiddeti ele aldı.",
-        "sourceName": "Eğitim Reformu Girişimi",
-        "sourceUrl": "https://egitimreformugirisimi.org/"
+        "category": "TÜBİTAK",
+        "title": "Uluslararası Lider ve Genç Araştırmacılar Programları 2026 çağrıları açıldı",
+        "summary": "TÜBİTAK tarafından yürütülen Uluslararası Lider Araştırmacılar Programı ve Uluslararası Genç Araştırmacılar Programı'nın 2026 yılı çağrıları 15 Aralık'ta başvuruya açıldı. Adaylar başvurularını 22 Şubat 2027 tarihine kadar TÜBİTAK Yönetim Bilgi Sistemi (TYBS) üzerinden çevrim içi olarak yapabilecek.",
+        "sourceName": "Memurlar.net",
+        "sourceUrl": "https://www.memurlar.net/haber/1187335/tubitak-in-2026-yili-arastirmaci-programlari-basvurulari-basladi.html"
       },
       {
         "order": 5,
-        "category": "Eğitim Teknolojisi / EdSurge",
-        "title": "53 eğitim kuruluşundan Google'a okullarda yapay zekâ arama sonuçlarını kapatma çağrısı",
-        "summary": "Eğitimcileri, aileleri ve eğitim teknolojisi kurumlarını temsil eden 53 kuruluş, okulların Google Arama'yı kullanmaya devam ederken yapay zekâ tarafından üretilen arama sonuçlarını devre dışı bırakabilmesi için ortak mektup yayımladı. Haberde Google'ın doğrudan hazır cevap vermek yerine öğrencilere karmaşık problemlerde rehberlik eden \"Guided Learning\" özelliğini pilot olarak test ettiği aktarıldı.",
-        "sourceName": "EdSurge",
-        "sourceUrl": "https://www.edsurge.com/news/pressure-mounts-on-google-to-allow-schools-to-opt-out-of-ai-features"
+        "category": "Resmî Gazete / Dijital Mevzuat",
+        "title": "6563 sayılı Elektronik Ticaret Kanunu 2027 idari para cezaları yayımlandı",
+        "summary": "16 Aralık 2026 tarihli Resmî Gazete'de, ticari elektronik ileti ve dijital platform yükümlülüklerini düzenleyen 6563 sayılı Kanun'un 12. maddesi kapsamında 2027 yılında uygulanacak idari para cezalarına ilişkin tebliğ yayımlandı. Tebliğ, e-bülten ve dijital bildirim sistemleri işleten eğitim platformları açısından yasal uyumun önemini bir kez daha öne çıkarıyor.",
+        "sourceName": "Samsun Gazetesi",
+        "sourceUrl": "https://www.samsungazetesi.com/16-aralik-2026-resmi-gazete-kararlari-yayimlandi"
       },
       {
         "order": 6,
-        "category": "Eğitim Teknolojisi / Veli & Öğretmen",
-        "title": "Sınıflarda yapay zekâ için 4 yeni güven ve pedagoji standardı",
-        "summary": "EdSurge'te 14 Aralık'ta yayımlanan değerlendirmede, okullarda kullanılan yapay zekâ araçlarının yalnızca ekran etkileşimi değil kanıtlanabilir öğrenme başarısı sunması, öğretmen-öğrenci ilişkisini koruması, öğrenci verisi gizliliğinde şeffaf olması ve pedagojik önerilerinin gerekçelerini öğretmenlere açıkça göstermesi gerektiği vurgulandı.",
+        "category": "Eğitim Teknolojisi / EdSurge",
+        "title": "Okullarda telefon yasağını uygulamak için yeni teknolojiler ve maliyet tartışması",
+        "summary": "EdSurge'ün 15 Aralık tarihli incelemesine göre okullar telefon yasaklarını uygulamak için RFID destekli sinyal engelleyici kilitli çantalar ve okul sınırında uygulamaları kısıtlayan coğrafi çit (geofencing) yazılımlarını deniyor. Buna karşın 2026 NBER araştırması öğrencilerin %49'unun hâlâ maliyetsiz çanta/cep kuralı ile, yalnızca %8'inin kilitli kılıf uygulamasıyla karşılaştığını ortaya koydu.",
         "sourceName": "EdSurge",
-        "sourceUrl": "https://www.edsurge.com/news/parents-who-distrust-ai-in-classrooms-have-a-point-heres-the-bar-edtech-should-clear"
+        "sourceUrl": "https://www.edsurge.com/news/phone-bans-bring-new-edtech-challenge-for-administrators-whats-the-best-way-to-enforce-the-rules"
       },
       {
         "order": 7,
-        "category": "APA / Psikoloji",
-        "title": "APA'dan bugün \"Yapay Zekâ ve Eğitim\" sanal ustalık sınıfı",
-        "summary": "Amerikan Psikoloji Derneği (APA), 15 Aralık 2026 tarihinde \"AI and Education\" başlıklı çevrim içi ustalık sınıfı (Virtual Masterclass) düzenliyor. Programda eğitimde yapay zekâ kullanımının psikolojik ve pedagojik boyutları ele alınıyor.",
-        "sourceName": "American Psychological Association (APA)",
-        "sourceUrl": "https://www.apa.org/"
+        "category": "DergiPark / Özel Yetenek",
+        "title": "Öğretmenlerin üstün yetenek ve üstün zekâ kavramlarına yönelik metaforik algıları",
+        "summary": "Cumhuriyet İlahiyat Dergisi'nin 15 Aralık 2026 tarihli sayısında yayımlanan çalışmada, öğretmenlerin üstün yetenek ve üstün zekâ kavramlarına ilişkin metaforik algıları analiz edildi. Araştırma, BİLSEM tanılama süreci devam ederken öğretmenlerin özel yetenekli öğrencilere yönelik bakış açılarına ışık tutuyor.",
+        "sourceName": "DergiPark",
+        "sourceUrl": "https://dergipark.org.tr/tr/pub/cuid/article/1995836"
       },
       {
         "order": 8,
-        "category": "Edutopia / Öğretmen İyi Oluşu",
-        "title": "Öğretmen tükenmişliğiyle mücadele için küçük alışkanlıklar oturumu",
-        "summary": "Edutopia'nın 15 Aralık'a kadar devam eden \"Battling Burnout\" oturumunda eğitimciler, yoğun okul günlerinde eve iş götürmemek, gün içinde kısa yenilenme molaları oluşturmak ve dönem sonu tükenmişliğini önlemek için uygulanabilir küçük alışkanlıkları paylaşıyor.",
-        "sourceName": "Edutopia",
-        "sourceUrl": "https://www.edutopia.org/teacher2teacher/december-2026-jam-session-battling-burnout-small-shifts-to-protect-your-well-being/"
+        "category": "DergiPark / Kapsayıcı Eğitim",
+        "title": "Mültecilerin eğitim bağlamında yaşadıkları ayrımcılık araştırması yayımlandı",
+        "summary": "Memleket Siyaset Yönetim dergisinin 15 Aralık 2026 tarihli açık erişim sayısında, mülteci öğrencilerin eğitim ortamlarında karşılaştıkları ayrımcılık ve sosyal uyum sorunlarını inceleyen güncel akademik çalışma yayımlandı.",
+        "sourceName": "DergiPark",
+        "sourceUrl": "https://dergipark.org.tr/tr/pub/msydergi/issue/109241"
       },
       {
         "order": 9,
-        "category": "DergiPark / Akademik",
-        "title": "Öğretmen adayları ve akademisyenlerin acil uzaktan öğretim deneyimleri yayımlandı",
-        "summary": "Uluslararası Sosyal ve Eğitim Bilimleri Dergisi'nde 15 Aralık 2026'da yayımlanan çalışmada, öğretmen adayları ve akademisyenlerin acil uzaktan öğretim süreçlerindeki deneyimleri program temelli değerlendirme yaklaşımıyla incelendi.",
-        "sourceName": "DergiPark",
-        "sourceUrl": "https://dergipark.org.tr/tr/pub/ijoses/article/2049920"
-      },
-      {
-        "order": 10,
-        "category": "Uluslararası Eğitim / UNICEF & UNESCO",
-        "title": "Gençlik istihdamında U-Talent programı ve ücretsiz kuantum atölyesi",
-        "summary": "UNICEF ve Yunanistan Kamu İstihdam Kurumu (DYPA), 14 Aralık'ta gençlerin beceri ve istihdam kapasitesini güçlendiren U-Talent programının kapanış sonuçlarını paylaştı. Aynı gün UNESCO ve Groningen Üniversitesi iş birliğiyle ücretsiz çevrim içi Kuantum Algılama Atölyesi duyuruldu.",
-        "sourceName": "UNICEF",
-        "sourceUrl": "https://www.unicef.org/greece/en/press-releases/utalent-closing-event"
+        "category": "Üniversite / PDR",
+        "title": "Selçuk Üniversitesi PDR Merkezi'nden \"İletişim ve Psikolojik İyi Oluş\" semineri",
+        "summary": "Selçuk Üniversitesi Psikolojik Danışmanlık ve Rehberlik Uygulama ve Araştırma Merkezi Müdürlüğü tarafından 15 Aralık'ta üniversite öğrencileri ve eğitim paydaşlarına yönelik \"İletişim ve Psikolojik İyi Oluş\" semineri gerçekleştirildi.",
+        "sourceName": "Selçuk Üniversitesi",
+        "sourceUrl": "https://etkinlik.selcuk.edu.tr/etkinlikler?tur=seminer"
       }
     ]
   },
   "archive": [
+    {
+      "dateIso": "2026-12-16",
+      "dateLabel": "16 Aralık 2026",
+      "subject": "OnlinePDR Eğitim Gündemi | 16 Aralık 2026",
+      "publishedAt": "2026-12-16T07:49:48+03:00",
+      "items": [
+        {
+          "order": 1,
+          "category": "MEB / Norm Kadro",
+          "title": "MEB Norm Kadro Yönetmeliği Çalıştayı bugün başlıyor: Her okula rehber öğretmen talebi masada",
+          "summary": "Millî Eğitim Bakanlığı, 16–17 Aralık 2026 tarihlerinde sendika temsilcilerinin katılımıyla Norm Kadro Yönetmeliği Çalıştayı düzenliyor. Çalıştayda öne çıkan başlıklar arasında öğrenci sayısına bakılmaksızın her eğitim kurumuna en az bir rehber öğretmen normu verilmesi, yöneticilerin derse girme zorunluluğunun kaldırılması ve norm fazlası öğretmenlerin bir sonraki güncellemeye kadar görev yerlerinin korunması yer alıyor.",
+          "sourceName": "Memurlar.net",
+          "sourceUrl": "https://www.memurlar.net/haber/1187323/meb-den-norm-kadro-hamlesi-calistay-yarin-basliyor.html"
+        },
+        {
+          "order": 2,
+          "category": "MEB / Akademi",
+          "title": "15 bin öğretmen adayı başvuruları tamamlandı; sonuçlar yarın açıklanıyor",
+          "summary": "Millî Eğitim Akademisi hazırlık eğitimine alınacak 15 bin öğretmen adayı için 9 Aralık'ta başlayan başvurular 15 Aralık saat 16.00 itibarıyla sona erdi. MEB-AGS puan üstünlüğüne göre belirlenen 15 bin asıl ve %10 yedek aday yarın (17 Aralık 2026) ilan edilecek; kayıt ve ek duyurular personel.meb.gov.tr ve akademi.meb.gov.tr üzerinden takip edilecek.",
+          "sourceName": "TRT Haber",
+          "sourceUrl": "https://www.trthaber.com/haber/gundem/15-bin-ogretmen-adayi-icin-kontenjanlar-ve-basvuru-takvimi-aciklandi-964617.html"
+        },
+        {
+          "order": 3,
+          "category": "Resmî Gazete / Yükseköğretim",
+          "title": "Millî Savunma Üniversitesi Harp Okulları Yönetmeliğinde değişiklik yapıldı",
+          "summary": "16 Aralık 2026 tarihli ve 33462 sayılı Resmî Gazete'de yürürlüğe giren değişiklikle bütünleme, çift ders ve 2,00 SANO altı not yükseltme sınavı kuralları yeniden düzenlendi. Yönetmelikte ayrıca olağanüstü durumlarda çevrim içi eğitim ve süre kısaltma yetkisi ile sınav ve proje evraklarının beş yıl süreyle saklanması hükme bağlandı.",
+          "sourceName": "Çanakkale Kalem",
+          "sourceUrl": "https://www.canakkalekalem.com/haber/29342179/milli-savunma-universitesi-harp-okullarinda-egitim-sistemi-degisti"
+        },
+        {
+          "order": 4,
+          "category": "TÜBİTAK",
+          "title": "Uluslararası Lider ve Genç Araştırmacılar Programları 2026 çağrıları açıldı",
+          "summary": "TÜBİTAK tarafından yürütülen Uluslararası Lider Araştırmacılar Programı ve Uluslararası Genç Araştırmacılar Programı'nın 2026 yılı çağrıları 15 Aralık'ta başvuruya açıldı. Adaylar başvurularını 22 Şubat 2027 tarihine kadar TÜBİTAK Yönetim Bilgi Sistemi (TYBS) üzerinden çevrim içi olarak yapabilecek.",
+          "sourceName": "Memurlar.net",
+          "sourceUrl": "https://www.memurlar.net/haber/1187335/tubitak-in-2026-yili-arastirmaci-programlari-basvurulari-basladi.html"
+        },
+        {
+          "order": 5,
+          "category": "Resmî Gazete / Dijital Mevzuat",
+          "title": "6563 sayılı Elektronik Ticaret Kanunu 2027 idari para cezaları yayımlandı",
+          "summary": "16 Aralık 2026 tarihli Resmî Gazete'de, ticari elektronik ileti ve dijital platform yükümlülüklerini düzenleyen 6563 sayılı Kanun'un 12. maddesi kapsamında 2027 yılında uygulanacak idari para cezalarına ilişkin tebliğ yayımlandı. Tebliğ, e-bülten ve dijital bildirim sistemleri işleten eğitim platformları açısından yasal uyumun önemini bir kez daha öne çıkarıyor.",
+          "sourceName": "Samsun Gazetesi",
+          "sourceUrl": "https://www.samsungazetesi.com/16-aralik-2026-resmi-gazete-kararlari-yayimlandi"
+        },
+        {
+          "order": 6,
+          "category": "Eğitim Teknolojisi / EdSurge",
+          "title": "Okullarda telefon yasağını uygulamak için yeni teknolojiler ve maliyet tartışması",
+          "summary": "EdSurge'ün 15 Aralık tarihli incelemesine göre okullar telefon yasaklarını uygulamak için RFID destekli sinyal engelleyici kilitli çantalar ve okul sınırında uygulamaları kısıtlayan coğrafi çit (geofencing) yazılımlarını deniyor. Buna karşın 2026 NBER araştırması öğrencilerin %49'unun hâlâ maliyetsiz çanta/cep kuralı ile, yalnızca %8'inin kilitli kılıf uygulamasıyla karşılaştığını ortaya koydu.",
+          "sourceName": "EdSurge",
+          "sourceUrl": "https://www.edsurge.com/news/phone-bans-bring-new-edtech-challenge-for-administrators-whats-the-best-way-to-enforce-the-rules"
+        },
+        {
+          "order": 7,
+          "category": "DergiPark / Özel Yetenek",
+          "title": "Öğretmenlerin üstün yetenek ve üstün zekâ kavramlarına yönelik metaforik algıları",
+          "summary": "Cumhuriyet İlahiyat Dergisi'nin 15 Aralık 2026 tarihli sayısında yayımlanan çalışmada, öğretmenlerin üstün yetenek ve üstün zekâ kavramlarına ilişkin metaforik algıları analiz edildi. Araştırma, BİLSEM tanılama süreci devam ederken öğretmenlerin özel yetenekli öğrencilere yönelik bakış açılarına ışık tutuyor.",
+          "sourceName": "DergiPark",
+          "sourceUrl": "https://dergipark.org.tr/tr/pub/cuid/article/1995836"
+        },
+        {
+          "order": 8,
+          "category": "DergiPark / Kapsayıcı Eğitim",
+          "title": "Mültecilerin eğitim bağlamında yaşadıkları ayrımcılık araştırması yayımlandı",
+          "summary": "Memleket Siyaset Yönetim dergisinin 15 Aralık 2026 tarihli açık erişim sayısında, mülteci öğrencilerin eğitim ortamlarında karşılaştıkları ayrımcılık ve sosyal uyum sorunlarını inceleyen güncel akademik çalışma yayımlandı.",
+          "sourceName": "DergiPark",
+          "sourceUrl": "https://dergipark.org.tr/tr/pub/msydergi/issue/109241"
+        },
+        {
+          "order": 9,
+          "category": "Üniversite / PDR",
+          "title": "Selçuk Üniversitesi PDR Merkezi'nden \"İletişim ve Psikolojik İyi Oluş\" semineri",
+          "summary": "Selçuk Üniversitesi Psikolojik Danışmanlık ve Rehberlik Uygulama ve Araştırma Merkezi Müdürlüğü tarafından 15 Aralık'ta üniversite öğrencileri ve eğitim paydaşlarına yönelik \"İletişim ve Psikolojik İyi Oluş\" semineri gerçekleştirildi.",
+          "sourceName": "Selçuk Üniversitesi",
+          "sourceUrl": "https://etkinlik.selcuk.edu.tr/etkinlikler?tur=seminer"
+        }
+      ]
+    },
     {
       "dateIso": "2026-12-15",
       "dateLabel": "15 Aralık 2026",
@@ -550,6 +622,11 @@
     }
   ],
   "availableDates": [
+    {
+      "dateIso": "2026-12-16",
+      "dateLabel": "16 Aralık 2026",
+      "itemCount": 9
+    },
     {
       "dateIso": "2026-12-15",
       "dateLabel": "15 Aralık 2026",
