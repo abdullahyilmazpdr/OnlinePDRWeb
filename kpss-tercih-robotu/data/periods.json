@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-12-18 10:08",
+  "defaultPeriod": "2026-2",
+  "periods": [
+    {
+      "id": "2026-2",
+      "label": "KPSS 2026/2",
+      "updatedAt": "2026-12-18 09:32",
+      "toplamKadro": 1822,
+      "toplamKontenjan": 3778,
+      "duzeyler": {
+        "lisans": {
+          "kadroSayisi": 982,
+          "toplamKontenjan": 2180,
+          "mezuniyetSayisi": 1247,
+          "nitelikSayisi": 527,
+          "ilSayisi": 81,
+          "kurumSayisi": 86
+        },
+        "onlisans": {
+          "kadroSayisi": 656,
+          "toplamKontenjan": 1030,
+          "mezuniyetSayisi": 873,
+          "nitelikSayisi": 334,
+          "ilSayisi": 80,
+          "kurumSayisi": 51
+        },
+        "ortaogretim": {
+          "kadroSayisi": 184,
+          "toplamKontenjan": 568,
+          "mezuniyetSayisi": 671,
+          "nitelikSayisi": 99,
+          "ilSayisi": 62,
+          "kurumSayisi": 43
+        }
+      }
+    }
+  ]
+}

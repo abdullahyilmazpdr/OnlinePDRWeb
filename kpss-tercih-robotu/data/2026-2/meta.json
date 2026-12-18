@@ -1,0 +1,61 @@
+{
+  "id": "2026-2",
+  "label": "KPSS 2026/2",
+  "updatedAt": "2026-12-18 09:32",
+  "fingerprint": "f571e9aca8f70efc",
+  "toplamKadro": 1822,
+  "toplamKontenjan": 3778,
+  "ozelKosulSayisi": 263,
+  "duzeyler": {
+    "lisans": {
+      "kadroSayisi": 982,
+      "toplamKontenjan": 2180,
+      "mezuniyetSayisi": 1247,
+      "nitelikSayisi": 527,
+      "ilSayisi": 81,
+      "kurumSayisi": 86
+    },
+    "onlisans": {
+      "kadroSayisi": 656,
+      "toplamKontenjan": 1030,
+      "mezuniyetSayisi": 873,
+      "nitelikSayisi": 334,
+      "ilSayisi": 80,
+      "kurumSayisi": 51
+    },
+    "ortaogretim": {
+      "kadroSayisi": 184,
+      "toplamKontenjan": 568,
+      "mezuniyetSayisi": 671,
+      "nitelikSayisi": 99,
+      "ilSayisi": 62,
+      "kurumSayisi": 43
+    }
+  },
+  "kaynakPdfler": {
+    "mezun_lisans": "mezun-olunan-lisans-programi-vupe3v-16152004.pdf",
+    "mezun_onlisans": "mezun-olunan-on-lisans-programi-5t9dup-16152004.pdf",
+    "mezun_ortaogretim": "mezun-olunan-ortaogretim-alandallar-koco44-16152004.pdf",
+    "nitelik_lisans": "lisans-mezunlari-cin-nitelik-kodlari-yas7q7-16152004.pdf",
+    "nitelik_onlisans": "on-lisans-mezunlari-cin-nitelik-kodlari-18mp6i-16152004.pdf",
+    "nitelik_ortaogretim": "ortaogretim-mezunlari-cin-nitelik-kodlari-0a88qq-16151653.pdf",
+    "ozel_kosullar": "ozel-kosullar-5mwc6p-16151653.pdf",
+    "tablo_1": "tablo-1ortaogretim-mezunlarinin-tercihleri-arasinda-gosterebilecegi-kadro-ve-pozisyonlar-wc0ydr-16151005.pdf",
+    "tablo_2": "tablo-2on-lisans-mezunlarinin-tercihleri-arasinda-gosterebilecegi-kadro-ve-pozisyonlar-mbv6da-16151005.pdf",
+    "tablo_3": "tablo-3-lisans-mezunlarinin-tercihleri-arasinda-gosterebilecegi-kadro-ve-pozisyonlar-9h81io-16151244.pdf"
+  },
+  "dogrulama": {
+    "lisans": {
+      "eksikNitelikKodlari": {},
+      "eslesmeyenMezunReferansSayisi": 0
+    },
+    "onlisans": {
+      "eksikNitelikKodlari": {},
+      "eslesmeyenMezunReferansSayisi": 0
+    },
+    "ortaogretim": {
+      "eksikNitelikKodlari": {},
+      "eslesmeyenMezunReferansSayisi": 0
+    }
+  }
+}

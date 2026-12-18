@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <link rel="canonical" href="https://onlinepdr.com/kpss-tercih-robotu/" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XVH8NX75JE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XVH8NX75JE');
+  </script>
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PFZ4T344');</script>
+  <!-- End Google Tag Manager -->
+
+  <!-- AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-6640600529852358" />
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KPSS Tercih Robotu | OnlinePDR</title>
+  <meta name="description" content="ÖSYM KPSS Merkezi Yerleştirme Tercih Robotu — Lisans, Ön Lisans ve Ortaöğretim mezuniyet koduna göre tercih edilebilecek kadrolar, nitelik kodları, özel koşullar ve 2022-2025 taban puan istatistikleri." />
+  <meta name="keywords" content="KPSS tercih robotu, KPSS 2026/2, KPSS nitelik kodları, KPSS mezuniyet kodu, KPSS özel koşullar, Lisans KPSS, Önlisans KPSS, Ortaöğretim KPSS, OnlinePDR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OnlinePDR" />
+  <meta property="og:url" content="https://onlinepdr.com/kpss-tercih-robotu/" />
+  <meta property="og:title" content="KPSS Tercih Robotu (Lisans, Ön Lisans, Ortaöğretim) | OnlinePDR" />
+  <meta property="og:description" content="Mezuniyet kodunuza göre tercih edebileceğiniz KPSS kadrolarını, nitelik kodlarını, özel koşulları ve geçmiş yıl taban puanlarını tek ekranda inceleyin." />
+  <meta property="og:locale" content="tr_TR" />
+
+  <link href="../assets/img/favicon.png" rel="icon" />
+  <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PFZ4T344" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- Üst Gezinme Çubuğu -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="../index.html" class="brand-logo" title="OnlinePDR Ana Sayfa">
+          <span class="brand-mark" aria-hidden="true">PDR</span>
+          <span class="brand-text">
+            <strong>OnlinePDR</strong>
+            <small>KPSS Tercih Robotu</small>
+          </span>
+        </a>
+        <nav class="site-back-links" aria-label="OnlinePDR Gezinme">
+          <a href="../index.html">Ana Sayfa</a>
+          <a href="../tercih-robotu.html">Tercih Robotları</a>
+        </nav>
+      </div>
+
+      <div class="header-controls">
+        <div class="period-picker-wrap">
+          <label for="periodSelect" class="sr-only">KPSS Tercih Dönemi</label>
+          <span class="period-dot" aria-hidden="true"></span>
+          <select id="periodSelect" class="period-select" aria-label="KPSS Tercih Dönemi"></select>
+        </div>
+
+        <button type="button" class="btn-shortlist-trigger" id="openShortlistBtn" aria-label="Tercih Listemi Aç">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+          <span>Tercih Listem</span>
+          <span class="shortlist-badge" id="shortlistCountBadge">0/30</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ana Kahraman & Öğrenim Düzeyi Seçici -->
+  <section class="hero-band">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <div class="hero-eyebrow" id="heroEyebrow">ÖSYM Resmî Kılavuz Verileri</div>
+          <h1 class="hero-title" id="heroTitle">KPSS Tercih Robotu</h1>
+          <p class="hero-subtitle">
+            Öğrenim düzeyinizi ve mezuniyet bölümünüzü seçin; nitelik kodlarınızı, tercih edebileceğiniz tüm kadroları ve aranan özel koşulları tek ekranda kolayca inceleyin.
+          </p>
+        </div>
+        <div class="hero-period-stats">
+          <div id="heroPeriodStats" class="hero-stats-group">
+            <!-- JS ile doldurulur -->
+          </div>
+          <a
+            id="heroHistoricalLink"
+            href="https://onlinepdr.com/kpss-lisans-arastirmasi.html"
+            target="_blank"
+            rel="noopener"
+            class="hero-stat-pill hero-hist-card"
+            title="OnlinePDR 2022-2025 KPSS Geçmiş Yıllar Atama İstatistikleri ve Taban Puanları"
+          >
+            <span class="hero-hist-eyebrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span id="heroHistoricalRange">2022–2025 Araştırması</span>
+            </span>
+            <strong id="heroHistoricalLinkText">Lisans Geçmiş Yıllar &#8599;</strong>
+          </a>
+        </div>
+      </div>
+
+      <!-- Öğrenim Düzeyi Seçimi -->
+      <div class="level-switcher" role="tablist" aria-label="Öğrenim Düzeyi Seçimi">
+        <button type="button" class="level-card active" data-level="lisans" role="tab" aria-selected="true">
+          <div class="level-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div class="level-info">
+            <span class="level-name">Lisans</span>
+            <span class="level-meta" id="levelMetaLisans">Tablo-3 · Yükleniyor...</span>
+          </div>
+          <span class="level-pill">4xxx</span>
+        </button>
+
+        <button type="button" class="level-card" data-level="onlisans" role="tab" aria-selected="false">
+          <div class="level-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <div class="level-info">
+            <span class="level-name">Ön Lisans</span>
+            <span class="level-meta" id="levelMetaOnlisans">Tablo-2 · Yükleniyor...</span>
+          </div>
+          <span class="level-pill">3xxx</span>
+        </button>
+
+        <button type="button" class="level-card" data-level="ortaogretim" role="tab" aria-selected="false">
+          <div class="level-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
+          </div>
+          <div class="level-info">
+            <span class="level-name">Ortaöğretim (Lise)</span>
+            <span class="level-meta" id="levelMetaOrtaogretim">Tablo-1 · Yükleniyor...</span>
+          </div>
+          <span class="level-pill">2xxx</span>
+        </button>
+      </div>
+
+      <!-- Çalışma Alanı Sekmeleri -->
+      <nav class="workspace-tabs" role="tablist" aria-label="Araç Sekmeleri">
+        <button type="button" class="ws-tab active" data-tab="robot" role="tab" aria-selected="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Kadro &amp; Tercih Robotu</span>
+        </button>
+        <button type="button" class="ws-tab" data-tab="mezuniyet" role="tab" aria-selected="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Mezuniyet &rarr; Nitelik Kodu Sorgula</span>
+        </button>
+        <button type="button" class="ws-tab" data-tab="kosullar" role="tab" aria-selected="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Özel Koşullar &amp; Nitelik Sözlüğü</span>
+        </button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Ana İçerik Alanı -->
+  <main class="container main-content">
+    <!-- Yükleniyor / Hata Durumu -->
+    <div id="loadingBanner" class="state-banner">
+      <div class="spinner" aria-hidden="true"></div>
+      <span>KPSS verileri yükleniyor...</span>
+    </div>
+
+    <div id="errorBanner" class="state-banner error hidden" role="alert"></div>
+
+    <!-- ===================================================================== -->
+    <!-- SEKME 1: KADRO & TERCİH ROBOTU                                        -->
+    <!-- ===================================================================== -->
+    <section id="tab-robot" class="tab-panel active">
+      <!-- Mezuniyet Seçim Kartı -->
+      <div class="card mezuniyet-hero-card">
+        <div class="mezuniyet-header">
+          <div>
+            <h2 class="section-heading">
+              <span class="step-badge">1</span>
+              Mezuniyet Kodunuza veya Bölümünüze Göre Filtreleyin
+            </h2>
+            <p class="section-desc" id="mezuniyetHelpText">
+              Mezuniyet kodunuzu (örn. 3290, 3226, 3124) ya da bölüm adınızı yazın; tercih edebileceğiniz nitelik kodları ve tüm uygun kadrolar otomatik listelensin.
+            </p>
+          </div>
+          <button type="button" class="btn-ghost-sm hidden" id="clearMezuniyetBtn">
+            Mezuniyet Seçimini Kaldır &times;
+          </button>
+        </div>
+
+        <div class="combobox-wrap" id="robotMezunCombobox">
+          <div class="search-input-box">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <input
+              type="text"
+              id="robotMezunInput"
+              class="text-input has-icon"
+              placeholder="Mezuniyet kodu veya bölüm adı yazın (örn. 3226, İşletme, Psikoloji, Bilgisayar...)"
+              autocomplete="off"
+              aria-autocomplete="list"
+              aria-expanded="false"
+            />
+            <button type="button" class="input-clear-btn hidden" id="robotMezunInputClear" aria-label="Temizle">&times;</button>
+          </div>
+          <div class="combobox-dropdown hidden" id="robotMezunDropdown" role="listbox"></div>
+        </div>
+
+        <!-- Seçilen Mezuniyetin Nitelik Kodları Özeti -->
+        <div id="selectedMezunSummary" class="selected-mezun-box hidden">
+          <div class="selected-mezun-top">
+            <div class="selected-mezun-title">
+              <span class="badge-mezun-code" id="selMezunCodeBadge"></span>
+              <strong id="selMezunName"></strong>
+            </div>
+            <div class="scope-segmented" role="group" aria-label="Genel Nitelik Kodu Kapsamı">
+              <button type="button" class="scope-btn active" data-scope="all">Bölüme Özel + Genel (<span class="uni-code-label">4001</span>)</button>
+              <button type="button" class="scope-btn" data-scope="specific">Sadece Bölümüme Özel</button>
+              <button type="button" class="scope-btn" data-scope="universal">Sadece Genel (<span class="uni-code-label">4001</span>)</button>
+            </div>
+          </div>
+          <div class="eligible-nits-label">
+            Bu mezuniyetle tercih edebileceğiniz nitelik kodları (bir koda tıklayarak sadece o koda göre filtreleyebilirsiniz):
+          </div>
+          <div class="eligible-nits-list" id="eligibleNitsPills"></div>
+          <div id="eligibleHistoricalStrip" class="hist-summary-strip hidden"></div>
+        </div>
+      </div>
+
+      <!-- Gelişmiş Arama ve Filtre Paneli -->
+      <div class="card filter-card">
+        <div class="filter-header">
+          <h2 class="section-heading">
+            <span class="step-badge">2</span>
+            Tercih Kodu, İl, Kurum ve Özel Koşul Filtreleri
+          </h2>
+          <div class="filter-header-actions">
+            <button type="button" class="btn-ghost-sm" id="resetAllFiltersBtn">Tüm Filtreleri Sıfırla</button>
+          </div>
+        </div>
+
+        <!-- Çapraz Düzey Tercih Kodu Uyarısı -->
+        <div id="crossLevelHint" class="cross-level-hint hidden"></div>
+
+        <div class="filter-grid">
+          <div class="field field-wide">
+            <label for="searchQueryInput">Tercih Kodu / Kurum / Unvan / Nitelik Kodu Ara</label>
+            <div class="search-input-box">
+              <svg class="input-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input
+                type="text"
+                id="searchQueryInput"
+                class="text-input has-icon"
+                placeholder="9 haneli ÖSYM kodu (302010101), kurum, unvan, ilçe veya 4 haneli kod (4431, 6225)..."
+                autocomplete="off"
+              />
+              <button type="button" class="input-clear-btn hidden" id="searchQueryClear" aria-label="Aramayı temizle">&times;</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="filterIl">İl</label>
+            <select id="filterIl" class="select-input">
+              <option value="">Tüm İller</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filterKurum">Kurum</label>
+            <select id="filterKurum" class="select-input">
+              <option value="">Tüm Kurumlar</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filterUnvan">Kadro / Pozisyon Unvanı</label>
+            <select id="filterUnvan" class="select-input">
+              <option value="">Tüm Unvanlar</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filterIstihdam">İstihdam Şekli</label>
+            <select id="filterIstihdam" class="select-input">
+              <option value="">Tümü (Memur / Sözleşmeli / KİT)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filterCinsiyet">Cinsiyet Koşulu</label>
+            <select id="filterCinsiyet" class="select-input">
+              <option value="">Tümü (Ayrım Yapma)</option>
+              <option value="erkek">Erkek Adaylar (1103 Kadın şartlıları gizle)</option>
+              <option value="kadin">Kadın Adaylar (1101 Erkek şartlıları gizle)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filterOzelDurum">Özel Koşul Filtresi</label>
+            <select id="filterOzelDurum" class="select-input">
+              <option value="">Tüm Kadrolar</option>
+              <option value="none">Sadece Özel Koşulsuz (Ek şart aramayan)</option>
+              <option value="has">Özel Koşul İçerenler</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filterOzelKod">Belirli Özel Koşul / Nitelik Kodu</label>
+            <select id="filterOzelKod" class="select-input">
+              <option value="">Seçiniz (Bu dönem kullanılanlar)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Aktif Filtre Etiketleri -->
+        <div id="activeFilterChips" class="active-chips hidden"></div>
+      </div>
+
+      <!-- Sonuç Özet Şeridi & Görünüm Araçları -->
+      <div class="results-toolbar">
+        <div class="kpi-strip">
+          <div class="kpi-item">
+            <span class="kpi-val" id="resKadroCount">0</span>
+            <span class="kpi-lbl">Uygun Kadro</span>
+          </div>
+          <div class="kpi-divider"></div>
+          <div class="kpi-item">
+            <span class="kpi-val accent" id="resKontenjanCount">0</span>
+            <span class="kpi-lbl">Toplam Kontenjan</span>
+          </div>
+          <div class="kpi-divider"></div>
+          <div class="kpi-item">
+            <span class="kpi-val" id="resKurumCount">0</span>
+            <span class="kpi-lbl">Kurum</span>
+          </div>
+          <div class="kpi-divider"></div>
+          <div class="kpi-item">
+            <span class="kpi-val" id="resIlCount">0</span>
+            <span class="kpi-lbl">İl</span>
+          </div>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="sort-wrap">
+            <label for="sortSelect" class="sr-only">Sıralama</label>
+            <select id="sortSelect" class="select-input select-sm">
+              <option value="kod_asc">ÖSYM Koduna Göre (Artan)</option>
+              <option value="adet_desc">Kontenjan (Çoktan Aza)</option>
+              <option value="il_asc">İl (A - Z)</option>
+              <option value="kurum_asc">Kurum (A - Z)</option>
+              <option value="ozel_asc">Özel Koşul (Azdan Çoğa)</option>
+            </select>
+          </div>
+
+          <div class="view-toggle" role="group" aria-label="Görünüm Modu">
+            <button type="button" class="view-btn active" data-view="cards" title="Kart Görünümü">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="7" rx="1"/><rect x="3" y="14" width="18" height="7" rx="1"/></svg>
+              <span>Kart</span>
+            </button>
+            <button type="button" class="view-btn" data-view="table" title="Tablo Görünümü">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              <span>Tablo</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kadro Sonuçları -->
+      <div id="resultsContainer" class="results-list"></div>
+
+      <!-- Sayfalama -->
+      <div id="paginationBar" class="pagination-bar hidden"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEKME 2: MEZUNİYET KODU -> NİTELİK KODU SORGULAMA                     -->
+    <!-- ===================================================================== -->
+    <section id="tab-mezuniyet" class="tab-panel">
+      <div class="card lookup-hero-card">
+        <h2 class="section-heading">Mezuniyet Koduna Göre Tercih Edebileceğiniz Nitelik Kodları</h2>
+        <p class="section-desc" id="lookupMezunDesc">
+          Mezun olduğunuz programın kodunu (örn. 3290, 3226, 3124) ya da adını yazarak hangi nitelik kodlarıyla tercih yapabileceğinizi ve bu dönem o kodlarda kaç kadro açıldığını anında öğrenin.
+        </p>
+
+        <div class="lookup-search-row">
+          <div class="search-input-box">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input
+              type="text"
+              id="lookupMezunInput"
+              class="text-input has-icon"
+              placeholder="Mezuniyet kodu veya program/alan adı yazın..."
+              autocomplete="off"
+            />
+            <button type="button" class="input-clear-btn hidden" id="lookupMezunClear" aria-label="Temizle">&times;</button>
+          </div>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="lookupOnlyActiveCheck" />
+            <span>Sadece bu dönem özel kadro açılan bölümler</span>
+          </label>
+        </div>
+
+        <div class="lookup-stats-line" id="lookupMezunStats"></div>
+      </div>
+
+      <div id="lookupMezunDetail" class="lookup-detail-panel hidden"></div>
+      <div id="lookupMezunList" class="lookup-grid"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEKME 3: ÖZEL KOŞULLAR & NİTELİK KODLARI SÖZLÜĞÜ                      -->
+    <!-- ===================================================================== -->
+    <section id="tab-kosullar" class="tab-panel">
+      <div class="card lookup-hero-card">
+        <div class="dict-header-row">
+          <div>
+            <h2 class="section-heading">Özel Koşullar ve Nitelik Kodları Sözlüğü</h2>
+            <p class="section-desc">
+              Tercih tablolarında geçen 4 haneli özel koşul (1101, 6xxx, 7xxx) ve öğrenim nitelik kodlarının (2xxx, 3xxx, 4xxx) açıklamalarını kolayca okuyun.
+            </p>
+          </div>
+          <div class="scope-segmented" role="tablist" aria-label="Sözlük Türü">
+            <button type="button" class="scope-btn active" data-dict="ozel">Özel Koşullar (1101, 6xxx, 7xxx)</button>
+            <button type="button" class="scope-btn" data-dict="nitelik">Öğrenim Nitelikleri (<span class="dict-level-range">4xxx</span>)</button>
+          </div>
+        </div>
+
+        <div class="lookup-search-row">
+          <div class="search-input-box">
+            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input
+              type="text"
+              id="dictSearchInput"
+              class="text-input has-icon"
+              placeholder="Kod (örn. 6225, 7300, 4431) veya anahtar kelime (sertifika, sürücü, vardiya, YDS...)"
+              autocomplete="off"
+            />
+            <button type="button" class="input-clear-btn hidden" id="dictSearchClear" aria-label="Temizle">&times;</button>
+          </div>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="dictOnlyUsedCheck" checked />
+            <span>Sadece bu dönemde kadrosu olan kodlar</span>
+          </label>
+        </div>
+
+        <div class="category-pills" id="dictCategoryPills">
+          <button type="button" class="cat-pill active" data-cat="">Tümü</button>
+          <button type="button" class="cat-pill" data-cat="cinsiyet">Cinsiyet</button>
+          <button type="button" class="cat-pill" data-cat="belge">Sertifika / Belge</button>
+          <button type="button" class="cat-pill" data-cat="ehliyet">Sürücü Belgesi</button>
+          <button type="button" class="cat-pill" data-cat="dil">YDS / Yabancı Dil</button>
+          <button type="button" class="cat-pill" data-cat="calisma">Çalışma &amp; Sağlık Şartı</button>
+          <button type="button" class="cat-pill" data-cat="kilavuz">Kılavuz Başvurma Özel Şartı</button>
+        </div>
+
+        <div class="lookup-stats-line" id="dictStatsLine"></div>
+      </div>
+
+      <div id="dictResultsList" class="dict-grid"></div>
+    </section>
+  </main>
+
+  <!-- Alt Bilgi -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="container">
+      <div class="footer-hist-links">
+        <span>Geçmiş Yıllar KPSS Atama İstatistikleri (2022–2025):</span>
+        <a href="https://onlinepdr.com/kpss-lisans-arastirmasi.html" target="_blank" rel="noopener">KPSS Lisans İstatistikleri &#8599;</a>
+        <a href="https://onlinepdr.com/kpss-onlisans-arastirmasi.html" target="_blank" rel="noopener">KPSS Ön Lisans İstatistikleri &#8599;</a>
+        <a href="https://onlinepdr.com/kpss-ortaogretim-arastirmasi.html" target="_blank" rel="noopener">KPSS Ortaöğretim İstatistikleri &#8599;</a>
+      </div>
+      <div class="footer-inner">
+        <p>
+          <strong>Bilgilendirme:</strong> Bu tercih robotu, ÖSYM tarafından yayımlanan resmî KPSS Tercih Kılavuzu tabloları esas alınarak ve yapay zekâ desteğinden faydalanılarak
+          <a href="https://onlinepdr.com" target="_blank" rel="noopener">onlinepdr.com</a> için hazırlanmıştır. Veri aktarımında olası hata veya güncellemeler bulunabileceğinden, tercihlerinizi ÖSYM AİS üzerinden onaylamadan önce tüm kadro, nitelik kodu, <em>Genel Bilgiler</em> ve <em>Başvurma Özel Şartları</em> bilgilerini resmî ÖSYM kılavuzundan mutlaka kontrol ediniz.
+        </p>
+        <div class="footer-meta" id="footerMeta"></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- KADRO DETAY & ÖZEL KOŞULLAR MODALI                                      -->
+  <!-- ======================================================================= -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="modal-code-row">
+            <span class="osym-code-lg" id="detailOsymCode"></span>
+            <button type="button" class="btn-copy-sm" id="detailCopyCodeBtn">Kodu Kopyala</button>
+            <span class="sbb-pill" id="detailSbbNo"></span>
+          </div>
+          <h3 id="detailModalTitle" class="modal-title"></h3>
+          <p id="detailModalSub" class="modal-sub"></p>
+        </div>
+        <button type="button" class="modal-close" id="closeDetailModal" aria-label="Kapat">&times;</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="detailCloseBtn">Kapat</button>
+        <button type="button" class="btn-primary" id="detailToggleShortlistBtn">Tercih Listeme Ekle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- 30'LU KİŞİSEL TERCİH LİSTESİ ÇEKMECESİ                                  -->
+  <!-- ======================================================================= -->
+  <div class="drawer-backdrop hidden" id="shortlistDrawer" role="dialog" aria-modal="true" aria-labelledby="shortlistTitle">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h3 id="shortlistTitle">Tercih Listem <span class="shortlist-drawer-count" id="shortlistDrawerCount">0 / 30</span></h3>
+          <p class="drawer-sub" id="shortlistDrawerSub">Seçtiğiniz tercihler bu tarayıcıda otomatik saklanır.</p>
+        </div>
+        <button type="button" class="modal-close" id="closeShortlistBtn" aria-label="Kapat">&times;</button>
+      </div>
+
+      <div class="drawer-actions-bar">
+        <button type="button" class="btn-action" id="exportCsvBtn" title="Microsoft Excel ile uyumlu CSV indir">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Excel / CSV
+        </button>
+        <button type="button" class="btn-action" id="printListBtn" title="Yazdır veya PDF olarak kaydet">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Yazdır / PDF
+        </button>
+        <button type="button" class="btn-action" id="copyCodesBtn" title="ÖSYM kodlarını sırayla panoya kopyala">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Kodları Kopyala
+        </button>
+        <button type="button" class="btn-action danger" id="clearShortlistBtn">
+          Temizle
+        </button>
+      </div>
+
+      <div class="drawer-body" id="shortlistItemsContainer"></div>
+    </div>
+  </div>
+
+  <!-- Yazdırma İçin Özel Tercih Taslak Formu -->
+  <section id="printSheet" class="print-sheet" aria-hidden="true"></section>
+
+  <!-- Bildirim Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
