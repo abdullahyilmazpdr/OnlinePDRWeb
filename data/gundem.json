@@ -1,97 +1,185 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-17T05:15:15.679Z",
+  "updatedAt": "2026-12-18T05:14:22.356Z",
   "schedule": "Hafta içi 07:30 · Hafta sonu 10:30",
-  "totalDays": 8,
+  "totalDays": 9,
   "latest": {
-    "dateIso": "2026-12-17",
-    "dateLabel": "17 Aralık 2026",
-    "subject": "OnlinePDR Eğitim Gündemi | 17 Aralık 2026",
-    "publishedAt": "2026-12-17T07:59:41+03:00",
+    "dateIso": "2026-12-18",
+    "dateLabel": "18 Aralık 2026",
+    "subject": "OnlinePDR Eğitim Gündemi | 18 Aralık 2026",
+    "publishedAt": "2026-12-18T07:49:46+03:00",
     "items": [
       {
         "order": 1,
         "category": "MEB / Akademi",
-        "title": "MEB 15 bin öğretmen adayı yerleştirme sonuçları bugün açıklanıyor",
-        "summary": "Millî Eğitim Akademisi hazırlık eğitimi için 15 bin öğretmen adayının yerleştirme sonuçları 17 Aralık 2026 Perşembe günü personel.meb.gov.tr üzerinden ilan ediliyor. Asıl ve %10 yedek adayların güvenlik soruşturmasının ardından kayıt hakkı kazanan asıl adaylar 4 Şubat 2027'de açıklanacak, hazırlık eğitimi ise 22 Şubat 2027'de başlayacak.",
-        "sourceName": "Sabah",
-        "sourceUrl": "https://www.sabah.com.tr/yasam/meb-15-bin-ogretmen-atamasi-sonuclari-sorgulama-meb-ags-basvuru-sonuclari-ne-zaman-aciklanacak-7723731"
+        "title": "Millî Eğitim Akademisi 15 bin öğretmen adayı asıl ve yedek listeleri açıklandı",
+        "summary": "Millî Eğitim Bakanlığı, 2026-MEB-AGS puan üstünlüğüne göre hazırlık eğitimine alınacak 15 bin asıl ve asıl sayısının %10'u kadar yedek öğretmen adayının yerleştirme sonuçlarını 17 Aralık'ta duyurdu. Adaylar sonuçlarını Bakanlığın personel duyuru ekranı üzerinden sorgulayabiliyor.",
+        "sourceName": "Yeni Şafak",
+        "sourceUrl": "https://www.yenisafak.com/gundem/milli-egitim-akademisi-sonuclari-aciklandi-meb-asil-ve-yedek-aday-listesi-belli-oldu-4883686"
       },
       {
         "order": 2,
         "category": "ÖSYM / KPSS",
-        "title": "KPSS-2026/2 merkezi yerleştirme tercihleri bugün başlıyor",
-        "summary": "ÖSYM takvimine göre kamuya 2026 yılının ikinci merkezi yerleştirme süreci olan KPSS-2026/2 tercihleri 17 Aralık 2026 Perşembe günü başlıyor. Adaylar sekiz gün sürecek tercih işlemlerini 24 Aralık 2026 tarihine kadar ÖSYM Aday İşlemleri Sistemi (AİS) üzerinden elektronik ortamda tamamlayabilecek.",
-        "sourceName": "Habertürk",
-        "sourceUrl": "https://www.haberturk.com/bilgi/foto/kpss-merkezi-atama-tarihleri-2026-osym-ile-kpss-tercihleri-ne-zaman-basliyor-tercih-kilavuzu-yayimlandi-mi-3935525"
+        "title": "KPSS-2026/2 Tercih Kılavuzu ve kadro tabloları yayımlandı",
+        "summary": "ÖSYM, 2026 yılının ikinci merkezi yerleştirme süreci için KPSS-2026/2 Tercih Kılavuzu ile kadro ve pozisyon tablolarını yayımladı. Adaylar 17 Aralık saat 14.45'te açılan ais.osym.gov.tr ekranından 24 Aralık 2026 saat 23.59'a kadar tercihlerini bireysel olarak gerçekleştirebilecek.",
+        "sourceName": "Memurlar.net",
+        "sourceUrl": "https://www.memurlar.net/haber/1187529/kpss-2026-2-tercihleri-basliyor-osym-kilavuzu-yayimladi.html"
       },
       {
         "order": 3,
-        "category": "MEB / Norm Kadro",
-        "title": "MEB Norm Kadro Çalıştayı'nda TTK 9 sayılı Karar ve rehberlik öğrenci sınırı masada",
-        "summary": "16–17 Aralık tarihlerinde süren MEB Norm Kadro Yönetmeliği Çalıştayı'nda il-ilçe grupları ile Talim ve Terbiye Kurulu'nun (TTK) 9 sayılı Kararı da değerlendiriliyor. Gündemde rehber öğretmen normunda esas alınan öğrenci sayısının düşürülmesi ve branş öğretmenlerinde norm hesabının 21 saatten 15 saate çekilmesi başlıkları öne çıkıyor.",
-        "sourceName": "Eğitimge",
-        "sourceUrl": "https://www.egitimge.com/mebden-norm-kadro-yonetmeligi-icin-calistay-karari-16-17-aralik-2026da-kritik-basliklar-masada/"
+        "category": "Eğitim Teknolojisi / Yapay Zekâ",
+        "title": "Google geri adım attı: Okullar Aramayı yapay zekâdan ayırabilecek",
+        "summary": "53 eğitim kuruluşunun çağrısı ve ABD Federal Ticaret Komisyonu (FTC) ile çocuk hesaplarındaki yapay zekâ özelliklerine ilişkin 1 milyar dolarlık uzlaşma sonrasında Google, dünya genelindeki K-12 okul yöneticilerine AI Overviews, AI Mode ve Lens olmadan Google Arama kullanma seçeneği sunacağını duyurdu. Karar, eğitimciler ve veli örgütleri tarafından okul içi dijital kontrol açısından önemli bir kazanım olarak değerlendirildi.",
+        "sourceName": "EdSurge",
+        "sourceUrl": "https://www.edsurge.com/news/google-reverses-course-and-will-allow-schools-to-separate-ai-from-search"
       },
       {
         "order": 4,
-        "category": "MEB / Tebliğler Dergisi",
-        "title": "MEB Aralık 2026 Tebliğler Dergisi: İYEP ve öğrenci servisi yönergeleri güncellendi",
-        "summary": "2829 sayılı Aralık 2026 Tebliğler Dergisi'nde İlkokullarda Yetiştirme Programı (İYEP), Destek Hizmetleri GM Öğrenci Servisi Takip Sistemi ve MTEGM İç Hizmet yönergeleri güncellendi. Yeni İYEP düzenlemesinde grup büyüklüğü 1–6 öğrenci (en fazla 10), haftalık ders sınırı 10 saat olarak belirlenirken 2026–2027'de 3. sınıflara hem 2. hem 3. sınıf İYEP uygulanacağı hükme bağlandı.",
-        "sourceName": "Eğitimge",
-        "sourceUrl": "https://www.egitimge.com/aralik-2026-tebligler-dergisi-yayimlandi/"
+        "category": "ÖSYM / Sınavlar",
+        "title": "ÖSYM e-YDS 2026/12 giriş belgelerini ve 2026-ALES/3 cevap kâğıtlarını erişime açtı",
+        "summary": "ÖSYM, 17 Aralık tarihli duyurularıyla e-YDS 2026/12 (İngilizce) sınava giriş belgelerini ve sınav günü açık tutulacak il/ilçe nüfus müdürlüklerini yayımladı. Aynı gün 2026-ALES/3 sınavına katılan adayların cevap kâğıtları ve aday cevapları da erişime açıldı.",
+        "sourceName": "ÖSYM",
+        "sourceUrl": "https://www.osym.gov.tr/Duyurular/Index"
       },
       {
         "order": 5,
-        "category": "ÖSYM / EUS & DUS",
-        "title": "ÖSYM 2026-EUS ve 2026-DUS 2. Dönem tercihlerinde bugün son gün",
-        "summary": "Eczacılıkta Uzmanlık Eğitimi (2026-EUS) ve Diş Hekimliğinde Uzmanlık Eğitimi (2026-DUS 2. Dönem) için 11 Aralık'ta başlayan tercih işlemleri 17 Aralık 2026 saat 23.59'da sona eriyor. Adaylar listelerini ÖSYM Aday İşlemleri Sistemi üzerinden güncelleyebiliyor.",
-        "sourceName": "Mezun Kampüsü",
-        "sourceUrl": "https://mezunkampusu.com.tr/haberler/eus-tercihleri-2026"
+        "category": "Sendika / Norm Kadro",
+        "title": "Eğitim-İş'ten Norm Kadro Yönetmeliği görüş ve değişiklik önerileri raporu",
+        "summary": "MEB'in 16–17 Aralık Norm Kadro Yönetmeliği Çalıştayı ile eş zamanlı olarak Eğitim-İş, 17 Aralık 2026 tarihinde yönetmeliğe ilişkin görüş ve değişiklik önerilerini içeren raporunu kamuoyuyla paylaştı.",
+        "sourceName": "Eğitim-İş",
+        "sourceUrl": "https://www.egitimis.org.tr/raporlar/norm-kadro-yonetmeligi-hakkinda-gorus-ve-degisiklik-onerileri-17-12-2026"
       },
       {
         "order": 6,
-        "category": "MEB / Yarışma",
-        "title": "Uluslararası Sıfır Atık ve Sürdürülebilirlik Yarışması (SAS2027) başvuruları uzatıldı",
-        "summary": "MEB ve Sıfır Atık Vakfı iş birliğiyle tüm eğitim kademelerindeki öğrencilere yönelik düzenlenen SAS2027 yarışmasının başvuru süresi 15 Ocak 2027 tarihine kadar uzatıldı. Yarışma, öğrencilerin geri dönüşüm ve ileri dönüşümle özgün sanat ve tasarım projeleri üretmesini amaçlıyor.",
-        "sourceName": "Haberci TV",
-        "sourceUrl": "https://www.habercitv.com.tr/sifir-atik-yarismasi-basvurusu-ne-zaman-bitiyor-sure-uzatildi"
+        "category": "DergiPark / Özel Eğitim",
+        "title": "BEP hazırlamada dijital araçlar üzerine öğretmen görüşleri yayımlandı",
+        "summary": "Ordu Üniversitesi Sosyal Bilimler Araştırmaları Dergisi'nin 17 Aralık 2026 tarihli sayısında, öğretmenlerin Bireyselleştirilmiş Eğitim Programı (BEP) geliştirme süreçlerinde dijital araç kullanımına yönelik görüş ve deneyimlerini inceleyen çalışma yayımlandı.",
+        "sourceName": "DergiPark",
+        "sourceUrl": "https://dergipark.org.tr/tr/pub/odusobiad/article/1959235"
       },
       {
         "order": 7,
-        "category": "DergiPark / Okul Öncesi",
-        "title": "Türkiye Yüzyılı Maarif Modeli Okul Öncesi Programı üzerine yeni araştırma yayımlandı",
-        "summary": "Araştırma ve Deneyim Dergisi'nin 17 Aralık 2026 tarihli sayısında, Millî Eğitim Bakanlığı tarafından yenilenen Türkiye Yüzyılı Maarif Modeli Okul Öncesi Eğitim Programı'nı gelişimsel açıdan ele alan yeni akademik çalışma erişime açıldı.",
+        "category": "DergiPark / PDR",
+        "title": "Okul rehberlik hizmetlerinde yabancı uyruklu öğrencilerin erişimi incelendi",
+        "summary": "Turkish Journal of Educational Studies'in 17 Aralık 2026 tarihli sayısında, okul rehberlik ve psikolojik danışma hizmetleri bağlamında yabancı uyruklu öğrencilerin hizmetlere erişimi ve karşılaştıkları güçlükler ele alındı.",
         "sourceName": "DergiPark",
-        "sourceUrl": "https://dergipark.org.tr/tr/pub/adeder/article/2052301"
+        "sourceUrl": "https://dergipark.org.tr/tr/pub/turkjes/article/1862719"
       },
       {
         "order": 8,
-        "category": "DergiPark / Yükseköğretim",
-        "title": "İŞKUR Gençlik Programı'ndaki üniversite öğrencilerinin akademik motivasyonu incelendi",
-        "summary": "16 Aralık 2026'da DergiPark'ta yayımlanan araştırmada, İŞKUR Gençlik Programı'nda görev alan üniversite öğrencilerinin bağlılık, akademik motivasyon ve program katılım düzeyleri analiz edildi.",
-        "sourceName": "DergiPark",
-        "sourceUrl": "https://dergipark.org.tr/tr/pub/sgd/article/2109044"
+        "category": "Eğitim Teknolojisi / Değerlendirme",
+        "title": "Yapay zekâ çağında yazılı ödevlerin geleceği ve kalıcı beceriler",
+        "summary": "EdSurge'te 17 Aralık'ta yayımlanan incelemede, klasik kompozisyon ödevlerinin her zaman daha derin bilişsel becerilerin bir göstergesi olduğu vurgulandı. Yapay zekâ araçları karşısında ödevlerin geçici teknolojilere değil öğrencilerin yaşam boyu kullanacağı eleştirel düşünme ve problem çözme yetkinliklerine göre yeniden tasarlanması gerektiği belirtildi.",
+        "sourceName": "EdSurge",
+        "sourceUrl": "https://www.edsurge.com/news/after-reading-and-writing-why-the-essay-was-always-a-proxy-for-something-else"
       },
       {
         "order": 9,
-        "category": "Eğitim Teknolojisi / EdSurge",
-        "title": "Yapay zekânın ölçemediği değer: Okullarda aidiyet ve topluluk inşası",
-        "summary": "EdSurge'te 16 Aralık'ta yayımlanan değerlendirmede, yapay zekâ çağında öğrencileri geleceğe hazırlamanın yalnızca teknolojik hızla ölçülemeyeceği vurgulandı. Öğrencilerin daha az teknoloji ve öğretmenle daha fazla etkileşim talep ettiğine dikkat çekilerek okul içi aidiyet, empati ve insan odaklı rehberliğin önemi öne çıkarıldı.",
-        "sourceName": "EdSurge",
-        "sourceUrl": "https://www.edsurge.com/news/what-ai-cant-measure-building-belonging-in-a-new-kind-of-school"
+        "category": "DergiPark / Fen Eğitimi",
+        "title": "Fen eğitiminde yaratıcı dramanın bilimsel meraka etkisi araştırıldı",
+        "summary": "Necmettin Erbakan Üniversitesi Ereğli Eğitim Fakültesi Dergisi'nin 17 Aralık 2026 tarihli sayısında, fen eğitiminde yaratıcı drama ve destekleyici etkinliklerin öğrencilerin bilimsel merak düzeyine etkisini inceleyen araştırma yayımlandı.",
+        "sourceName": "DergiPark",
+        "sourceUrl": "https://dergipark.org.tr/tr/pub/neueefd/article/2053216"
       },
       {
         "order": 10,
-        "category": "Resmî Gazete / Akademik",
-        "title": "17 Aralık Resmî Gazete'de üniversite akademik personel alım ilanı yayımlandı",
-        "summary": "17 Aralık 2026 tarihli ve 33463 sayılı Resmî Gazete'de İstanbul Gelişim Üniversitesi profesör, doçent ve doktor öğretim üyesi kadrolarına yönelik 31 Aralık 2026 son başvuru tarihli akademik personel alım ilanı yayımlandı.",
-        "sourceName": "Hürriyet",
-        "sourceUrl": "https://www.hurriyet.com.tr/bilgi/galeri/bugun-resmi-gazete-kararlari-17-aralik-2026-resmi-gazete-atama-kararlari-neler-istanbul-gelisim-universitesi-akademik-personel-alimi-43416860"
+        "category": "Uluslararası Eğitim / UNICEF",
+        "title": "UNICEF'ten şiddeti önleme ve yaşam becerileri programında yeni adım",
+        "summary": "UNICEF ve Guatemala Kültür ve Spor Bakanlığı, eğitim, yaşam becerileri geliştirme ve çocuklara yönelik şiddeti önleme odaklı Juego Limpio programını yeni spor disiplinlerini kapsayacak şekilde genişlettiklerini 17 Aralık'ta duyurdu.",
+        "sourceName": "UNICEF",
+        "sourceUrl": "https://www.unicef.org/guatemala/en/press-releases/ministry-culture-and-sports-and-unicef-expand-juego-limpio-new-sports-disciplines"
       }
     ]
   },
   "archive": [
+    {
+      "dateIso": "2026-12-18",
+      "dateLabel": "18 Aralık 2026",
+      "subject": "OnlinePDR Eğitim Gündemi | 18 Aralık 2026",
+      "publishedAt": "2026-12-18T07:49:46+03:00",
+      "items": [
+        {
+          "order": 1,
+          "category": "MEB / Akademi",
+          "title": "Millî Eğitim Akademisi 15 bin öğretmen adayı asıl ve yedek listeleri açıklandı",
+          "summary": "Millî Eğitim Bakanlığı, 2026-MEB-AGS puan üstünlüğüne göre hazırlık eğitimine alınacak 15 bin asıl ve asıl sayısının %10'u kadar yedek öğretmen adayının yerleştirme sonuçlarını 17 Aralık'ta duyurdu. Adaylar sonuçlarını Bakanlığın personel duyuru ekranı üzerinden sorgulayabiliyor.",
+          "sourceName": "Yeni Şafak",
+          "sourceUrl": "https://www.yenisafak.com/gundem/milli-egitim-akademisi-sonuclari-aciklandi-meb-asil-ve-yedek-aday-listesi-belli-oldu-4883686"
+        },
+        {
+          "order": 2,
+          "category": "ÖSYM / KPSS",
+          "title": "KPSS-2026/2 Tercih Kılavuzu ve kadro tabloları yayımlandı",
+          "summary": "ÖSYM, 2026 yılının ikinci merkezi yerleştirme süreci için KPSS-2026/2 Tercih Kılavuzu ile kadro ve pozisyon tablolarını yayımladı. Adaylar 17 Aralık saat 14.45'te açılan ais.osym.gov.tr ekranından 24 Aralık 2026 saat 23.59'a kadar tercihlerini bireysel olarak gerçekleştirebilecek.",
+          "sourceName": "Memurlar.net",
+          "sourceUrl": "https://www.memurlar.net/haber/1187529/kpss-2026-2-tercihleri-basliyor-osym-kilavuzu-yayimladi.html"
+        },
+        {
+          "order": 3,
+          "category": "Eğitim Teknolojisi / Yapay Zekâ",
+          "title": "Google geri adım attı: Okullar Aramayı yapay zekâdan ayırabilecek",
+          "summary": "53 eğitim kuruluşunun çağrısı ve ABD Federal Ticaret Komisyonu (FTC) ile çocuk hesaplarındaki yapay zekâ özelliklerine ilişkin 1 milyar dolarlık uzlaşma sonrasında Google, dünya genelindeki K-12 okul yöneticilerine AI Overviews, AI Mode ve Lens olmadan Google Arama kullanma seçeneği sunacağını duyurdu. Karar, eğitimciler ve veli örgütleri tarafından okul içi dijital kontrol açısından önemli bir kazanım olarak değerlendirildi.",
+          "sourceName": "EdSurge",
+          "sourceUrl": "https://www.edsurge.com/news/google-reverses-course-and-will-allow-schools-to-separate-ai-from-search"
+        },
+        {
+          "order": 4,
+          "category": "ÖSYM / Sınavlar",
+          "title": "ÖSYM e-YDS 2026/12 giriş belgelerini ve 2026-ALES/3 cevap kâğıtlarını erişime açtı",
+          "summary": "ÖSYM, 17 Aralık tarihli duyurularıyla e-YDS 2026/12 (İngilizce) sınava giriş belgelerini ve sınav günü açık tutulacak il/ilçe nüfus müdürlüklerini yayımladı. Aynı gün 2026-ALES/3 sınavına katılan adayların cevap kâğıtları ve aday cevapları da erişime açıldı.",
+          "sourceName": "ÖSYM",
+          "sourceUrl": "https://www.osym.gov.tr/Duyurular/Index"
+        },
+        {
+          "order": 5,
+          "category": "Sendika / Norm Kadro",
+          "title": "Eğitim-İş'ten Norm Kadro Yönetmeliği görüş ve değişiklik önerileri raporu",
+          "summary": "MEB'in 16–17 Aralık Norm Kadro Yönetmeliği Çalıştayı ile eş zamanlı olarak Eğitim-İş, 17 Aralık 2026 tarihinde yönetmeliğe ilişkin görüş ve değişiklik önerilerini içeren raporunu kamuoyuyla paylaştı.",
+          "sourceName": "Eğitim-İş",
+          "sourceUrl": "https://www.egitimis.org.tr/raporlar/norm-kadro-yonetmeligi-hakkinda-gorus-ve-degisiklik-onerileri-17-12-2026"
+        },
+        {
+          "order": 6,
+          "category": "DergiPark / Özel Eğitim",
+          "title": "BEP hazırlamada dijital araçlar üzerine öğretmen görüşleri yayımlandı",
+          "summary": "Ordu Üniversitesi Sosyal Bilimler Araştırmaları Dergisi'nin 17 Aralık 2026 tarihli sayısında, öğretmenlerin Bireyselleştirilmiş Eğitim Programı (BEP) geliştirme süreçlerinde dijital araç kullanımına yönelik görüş ve deneyimlerini inceleyen çalışma yayımlandı.",
+          "sourceName": "DergiPark",
+          "sourceUrl": "https://dergipark.org.tr/tr/pub/odusobiad/article/1959235"
+        },
+        {
+          "order": 7,
+          "category": "DergiPark / PDR",
+          "title": "Okul rehberlik hizmetlerinde yabancı uyruklu öğrencilerin erişimi incelendi",
+          "summary": "Turkish Journal of Educational Studies'in 17 Aralık 2026 tarihli sayısında, okul rehberlik ve psikolojik danışma hizmetleri bağlamında yabancı uyruklu öğrencilerin hizmetlere erişimi ve karşılaştıkları güçlükler ele alındı.",
+          "sourceName": "DergiPark",
+          "sourceUrl": "https://dergipark.org.tr/tr/pub/turkjes/article/1862719"
+        },
+        {
+          "order": 8,
+          "category": "Eğitim Teknolojisi / Değerlendirme",
+          "title": "Yapay zekâ çağında yazılı ödevlerin geleceği ve kalıcı beceriler",
+          "summary": "EdSurge'te 17 Aralık'ta yayımlanan incelemede, klasik kompozisyon ödevlerinin her zaman daha derin bilişsel becerilerin bir göstergesi olduğu vurgulandı. Yapay zekâ araçları karşısında ödevlerin geçici teknolojilere değil öğrencilerin yaşam boyu kullanacağı eleştirel düşünme ve problem çözme yetkinliklerine göre yeniden tasarlanması gerektiği belirtildi.",
+          "sourceName": "EdSurge",
+          "sourceUrl": "https://www.edsurge.com/news/after-reading-and-writing-why-the-essay-was-always-a-proxy-for-something-else"
+        },
+        {
+          "order": 9,
+          "category": "DergiPark / Fen Eğitimi",
+          "title": "Fen eğitiminde yaratıcı dramanın bilimsel meraka etkisi araştırıldı",
+          "summary": "Necmettin Erbakan Üniversitesi Ereğli Eğitim Fakültesi Dergisi'nin 17 Aralık 2026 tarihli sayısında, fen eğitiminde yaratıcı drama ve destekleyici etkinliklerin öğrencilerin bilimsel merak düzeyine etkisini inceleyen araştırma yayımlandı.",
+          "sourceName": "DergiPark",
+          "sourceUrl": "https://dergipark.org.tr/tr/pub/neueefd/article/2053216"
+        },
+        {
+          "order": 10,
+          "category": "Uluslararası Eğitim / UNICEF",
+          "title": "UNICEF'ten şiddeti önleme ve yaşam becerileri programında yeni adım",
+          "summary": "UNICEF ve Guatemala Kültür ve Spor Bakanlığı, eğitim, yaşam becerileri geliştirme ve çocuklara yönelik şiddeti önleme odaklı Juego Limpio programını yeni spor disiplinlerini kapsayacak şekilde genişlettiklerini 17 Aralık'ta duyurdu.",
+          "sourceName": "UNICEF",
+          "sourceUrl": "https://www.unicef.org/guatemala/en/press-releases/ministry-culture-and-sports-and-unicef-expand-juego-limpio-new-sports-disciplines"
+        }
+      ]
+    },
     {
       "dateIso": "2026-12-17",
       "dateLabel": "17 Aralık 2026",
@@ -539,97 +627,14 @@
           "sourceUrl": "https://ideal.worlded.org/edtech-strategy-sessions"
         }
       ]
-    },
-    {
-      "dateIso": "2026-12-11",
-      "dateLabel": "11 Aralık 2026",
-      "subject": "OnlinePDR Eğitim Gündemi | 11 Aralık 2026",
-      "publishedAt": "2026-12-11T07:47:10+03:00",
-      "items": [
-        {
-          "order": 1,
-          "category": "TEDMEM / PISA 2025",
-          "title": "TEDMEM, PISA 2025 Türkiye değerlendirme raporunu yayımladı",
-          "summary": "TEDMEM'in raporuna göre Türkiye, PISA 2022'den 2025'e fen (494), okuma (472) ve matematik (462) alanlarının üçünde de istatistiksel olarak anlamlı puan artışı kaydeden tek OECD ülkesi oldu ve 2003'ten bu yana ilk kez fen ile okumada OECD ortalamasını aştı. Buna karşın raporda öğrencilerin yaşam memnuniyeti, okul güvenliği algısı ve eğitimde fırsat eşitliği alanlarındaki yapısal sorunların sürdüğü vurgulandı.",
-          "sourceName": "BHA",
-          "sourceUrl": "https://www.bha.net.tr/egitim/tedmem-pisa-2025-turkiye-raporunu-acikladi-basari-artti-sorunlar-suruyor/471404"
-        },
-        {
-          "order": 2,
-          "category": "TÜBİTAK / Yapay Zekâ",
-          "title": "TÜBİTAK BİLGE Türkçe büyük dil modeli ailesi bugün erişime açılıyor",
-          "summary": "TÜBİTAK BİLGEM tarafından yaklaşık 1 trilyon Türkçe kelimelik veriyle geliştirilen 1, 9 ve 27 milyar parametreli BİLGE dil modeli ailesi 11 Aralık saat 12.00'de ücretsiz indirilip yerel sistemlere kurulabilecek şekilde genel kullanıma açılıyor. Beş modelden oluşan aile; metin üretimi, komut yürütme, Türkçe–İngilizce çeviri ve belge analizi alanlarında eğitimciler ve araştırmacılar için yerli bir alternatif sunuyor.",
-          "sourceName": "Mezun Kampüsü",
-          "sourceUrl": "https://mezunkampusu.com.tr/haberler/tubitak-bilge-dil-modeli-erisim"
-        },
-        {
-          "order": 3,
-          "category": "MEB / Kar Tatili",
-          "title": "Ankara ve Eskişehir dâhil 6 ilde bugün eğitime ara verildi",
-          "summary": "Yoğun kar yağışı, buzlanma ve don riski nedeniyle Ankara, Eskişehir, Van, Kastamonu, Kütahya ve Sinop valilikleri 11 Aralık 2026 Cuma günü eğitim öğretime bir gün ara verildiğini duyurdu. Karar kapsamında kamu kurumlarında görevli engelli, hamile ve ağır kronik rahatsızlığı bulunan personel ile çocuğu kreş, anaokulu veya ilkokula devam eden kadın çalışanlar da idari izinli sayılıyor.",
-          "sourceName": "Memurlar.net",
-          "sourceUrl": "https://www.memurlar.net/haber/1186823/ankara-dahil-6-ilde-cuma-gunu-icin-egitime-ara-verildi.html"
-        },
-        {
-          "order": 4,
-          "category": "MEB / MTEGM",
-          "title": "Meslek lisesi ders materyali komisyon dosyalarında bugün son gün",
-          "summary": "MEB Mesleki ve Teknik Eğitim Genel Müdürlüğü'nün mesleki ortaöğretim ders materyallerini hazırlayacak ve inceleyecek komisyonlar için il millî eğitim müdürlüklerinin onaylı başvuru dosyalarını iletme süresi 11 Aralık 2026'da sona eriyor. Komisyonlarda atölye ve laboratuvar öğretmenlerinin yanı sıra program geliştirme ve ölçme-değerlendirme alanında lisans veya lisansüstü eğitimini belgelendiren ilk ve ortaöğretim öğretmenleri de görev alabiliyor.",
-          "sourceName": "Öğretmenin Rotası",
-          "sourceUrl": "https://ogretmeninrotasi.com.tr/haberler/meslek-lisesi-ders-materyalleri-il-mem-ler-dosyalari-11-aralik-a-kadar-gonderecek-swoc"
-        },
-        {
-          "order": 5,
-          "category": "MEB Akademi",
-          "title": "Sözleşmeli eğitim personeli alımında değerlendirme süreci bugün tamamlanıyor",
-          "summary": "MEB Akademi Bilişim Sistemi (MEBAKBİS) takvimine göre 2026-2027 dönemi 35 alanda sözleşmeli eğitim personeli ve öğretim üyesi alımına ilişkin başvuru değerlendirmeleri 11 Aralık 2026 itibarıyla tamamlanıyor.",
-          "sourceName": "MEB Akademi Bilişim Sistemi",
-          "sourceUrl": "https://mebakbis.meb.gov.tr/basvuru"
-        },
-        {
-          "order": 6,
-          "category": "Resmî Gazete / Mevzuat",
-          "title": "Polis ve jandarma okullarına alım şartları değişti",
-          "summary": "10 Aralık tarihli Resmî Gazete düzenlemesiyle subay adaylarının başvuru sıralamasında KPSS puanının %60'ı ile ALES puanının %40'ının esas alınması, astsubay adaylarında ise KPSS puanının kullanılması kararlaştırıldı. Seçme süreçlerinde fiziki yeterlilik ve mülakat sınavlarının her birinden en az 60 puan alma şartı getirildi.",
-          "sourceName": "Medyascope",
-          "sourceUrl": "https://medyascope.tv/2026/12/10/resmi-gazetede-yayimlandi-2017-oncesi-gss-borclari-silindi-polis-ve-jandarma-okullarina-alim-sartlari-degisti/"
-        },
-        {
-          "order": 7,
-          "category": "Uluslararası Eğitim / UNICEF",
-          "title": "UNICEF 2027 için 7,63 milyar dolarlık çocuk ve eğitim çağrısı başlattı",
-          "summary": "UNICEF, 2027 yılında dünya genelinde 73 milyon çocuğa sağlık, beslenme, çocuk koruma ve eğitim desteği ulaştırmak amacıyla 7,63 milyar dolarlık insani yardım çağrısı yayımladı. Kurum, 2027'de 203 milyon çocuğun doğrudan desteğe ihtiyaç duyacağını öngörürken donör yardımlarının %35,8 gerilediğine dikkat çekti.",
-          "sourceName": "Global Issues",
-          "sourceUrl": "https://www.globalissues.org/amp/news/2026/12/10/44818"
-        },
-        {
-          "order": 8,
-          "category": "Eğitim Teknolojisi / EdSurge",
-          "title": "Empati ve sosyal-duygusal öğrenme odaklı yapay zekâ öğretimi",
-          "summary": "EdSurge'te yayımlanan incelemede, ISTE iş birliğiyle yürütülen inovasyon programındaki eğitimcilerin üretken yapay zekâyı öğrencilerde kaygı yerine özgüven, iş birliği, aidiyet duygusu ve eleştirel düşünme geliştirecek şekilde sınıf içi sosyal-duygusal öğrenme etkinliklerine nasıl entegre ettiği aktarıldı.",
-          "sourceName": "EdSurge",
-          "sourceUrl": "https://www.edsurge.com/news/teaching-ai-with-empathy-and-an-eye-on-the-future"
-        },
-        {
-          "order": 9,
-          "category": "Eğitim Teknolojisi / Pazar",
-          "title": "Yapay zekâ destekli kişiselleştirilmiş öğrenme pazarı 2030'da 23,42 milyar dolara ulaşacak",
-          "summary": "Research and Markets raporuna göre yapay zekâ tabanlı kişiselleştirilmiş öğrenme ve akıllı öğretim platformları pazarının 2026'daki 10,03 milyar dolardan 2030'da 23,42 milyar dolara yükselmesi bekleniyor. Okul ve üniversitelerde öğrenme analitiği ile akıllı rehberlik sistemlerine olan talep büyümenin temel itici gücü olarak öne çıkıyor.",
-          "sourceName": "GlobeNewswire",
-          "sourceUrl": "https://www.globenewswire.com/news-release/2026/12/10/3419257/28124/en/ai-powered-personalized-learning-and-edtech-tutoring-platforms-market-forecast-to-grow-from-10-03-billion-2026-to-23-42-billion-by-2030-profiling-alphabet-microsoft-pearson-22-othe.html"
-        },
-        {
-          "order": 10,
-          "category": "MEB / EBA",
-          "title": "EBA \"Haberimiz Olsun\" 11 Aralık 2026 bülteni yayımlandı",
-          "summary": "Millî Eğitim Bakanlığı Eğitim Bilişim Ağı (EBA) üzerindeki haftalık eğitim haber videosu \"Haberimiz Olsun\"un 11 Aralık 2026 tarihli yeni bölümü erişime açıldı.",
-          "sourceName": "EBA",
-          "sourceUrl": "https://eba.gov.tr/haberimiz-olsun"
-        }
-      ]
     }
   ],
   "availableDates": [
+    {
+      "dateIso": "2026-12-18",
+      "dateLabel": "18 Aralık 2026",
+      "itemCount": 10
+    },
     {
       "dateIso": "2026-12-17",
       "dateLabel": "17 Aralık 2026",
