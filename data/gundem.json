@@ -1,97 +1,153 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-19T08:20:22.715Z",
+  "updatedAt": "2026-12-20T08:20:34.596Z",
   "schedule": "Hafta içi 07:30 · Hafta sonu 10:30",
-  "totalDays": 10,
+  "totalDays": 11,
   "latest": {
-    "dateIso": "2026-12-19",
-    "dateLabel": "19 Aralık 2026",
-    "subject": "OnlinePDR Eğitim Gündemi | 19 Aralık 2026",
-    "publishedAt": "2026-12-19T07:20:52+03:00",
+    "dateIso": "2026-12-20",
+    "dateLabel": "20 Aralık 2026",
+    "subject": "OnlinePDR Eğitim Gündemi | 20 Aralık 2026",
+    "publishedAt": "2026-12-20T07:16:49+03:00",
     "items": [
       {
         "order": 1,
-        "category": "MEB / Akademi",
-        "title": "MEB'den Millî Eğitim Akademisi sağlık raporlarına ilişkin açıklama",
-        "summary": "Millî Eğitim Bakanlığı, Millî Eğitim Akademisinde öğretmenlik mesleğine hazırlık eğitimi için kayıt hakkı kazanan adayların sağlık kurulu raporlarında öğretmenlik mesleğinin yapılıp yapılamayacağına ilişkin özel bir ibare aranmayacağını bildirdi. Açıklama, sonuçların ilanının ardından sağlık raporu sürecinde tereddüt yaşayan adaylar için uygulamaya açıklık getirdi.",
-        "sourceName": "Anadolu Ajansı",
-        "sourceUrl": "https://aa.com.tr/tr/gundem/mebden-milli-egitim-akademisi-saglik-raporlarina-iliskin-aciklama/4163947"
+        "category": "Türk PDR Derneği",
+        "title": "8. PDR Zirvesi kayıtları bugün (20 Aralık) başlıyor",
+        "summary": "Türk Psikolojik Danışma ve Rehberlik Derneği tarafından 10 Nisan 2027 tarihinde Yıldız Teknik Üniversitesi'nde düzenlenecek 8. PDR Zirvesi için kayıtlar 20 Aralık 2026 itibarıyla başlıyor. Zirve takvimi ve kayıt adımları zirve.pdr.org.tr üzerinden takip edilebiliyor.",
+        "sourceName": "Türk PDR Derneği",
+        "sourceUrl": "https://zirve.pdr.org.tr/onemli-tarihler"
       },
       {
         "order": 2,
-        "category": "MEB / ÖBA",
-        "title": "Uzman öğretmenlik ve başöğretmenlik ÖBA eğitim süreci tamamlandı",
-        "summary": "2026/3 Kariyer Basamakları Kılavuzu kapsamında 4 Eylül 2026'da başlayan 80 ders saatlik uzaktan uzman öğretmenlik ve başöğretmenlik eğitim programlarına ÖBA ( oba.gov.tr ) üzerinden erişim 18 Aralık 2026 itibarıyla sona erdi. Tüm modülleri eksiksiz tamamlayan öğretmenler için sertifika süreci başlıyor.",
-        "sourceName": "Memurlar.net",
-        "sourceUrl": "https://www.memurlar.net/haber/1182886/uzman-ve-basogretmenlik-ek-basvurusu-6-kasim-da-bitiyor.html"
+        "category": "MEB / Açık Öğretim",
+        "title": "MEB Açık Öğretim Kurumları 1. dönem yazılı sınavları bugün uygulanıyor",
+        "summary": "Millî Eğitim Bakanlığı'na bağlı Açık Öğretim Ortaokulu, AÖL, MAÖL ve AÖİHL 2026–2027 1. dönem yazılı sınavları 20 Aralık 2026 Pazar günü 81 ilde ve yurt dışı merkezlerde saat 10.00 ve 14.00 oturumlarıyla gerçekleştiriliyor. Yazılı sınav sonuçlarının 21 Ocak 2027 tarihinde açıklanması planlanıyor.",
+        "sourceName": "Gazete Vatan",
+        "sourceUrl": "https://www.gazetevatan.com/galeri/bu-hafta-sonu-ne-sinavi-var-19-20-aralik-2026-osym-ve-meb-sinav-takvimi-2477914"
       },
       {
         "order": 3,
-        "category": "ÖSYM / YÖK",
-        "title": "2026-YÖK-YKDS doktora sınav sonuçları açıklandı",
-        "summary": "ÖSYM, 28 Kasım'da uygulanan 2026 Yükseköğretim Kurumlarının Öncelikli Alanlardaki Doktora Programlarına Öğrenci Seçme Sınavı (2026-YÖK-YKDS) sonuçlarını 18 Aralık saat 16.00 itibarıyla açıkladı. Adaylar sonuçlarını sonuc.osym.gov.tr üzerinden T.C. kimlik numaraları ve şifreleriyle sorgulayabiliyor.",
-        "sourceName": "Memurlar.net",
-        "sourceUrl": "https://www.memurlar.net/haber/1187643/2026-yok-ykds-sinav-sonuclari-aciklandi.html"
+        "category": "ÖSYM / e-YDS",
+        "title": "ÖSYM e-YDS 2026/12 (İngilizce) sınav sonuçlarını aynı gün açıkladı",
+        "summary": "ÖSYM, 19 Aralık Cumartesi günü dört ildeki e-Sınav merkezlerinde uygulanan yılın son Elektronik Yabancı Dil Sınavı (e-YDS 2026/12 İngilizce) sonuçlarını aynı gün saat 17.55'te erişime açtı. Adaylar sonuçlarını sonuc.osym.gov.tr adresinden T.C. kimlik numaraları ve şifreleriyle görüntüleyebiliyor.",
+        "sourceName": "CNN Türk",
+        "sourceUrl": "https://www.cnnturk.com/egitim/osym-duyurdu-e-yds-2026-12-sinav-sonuclari-aciklandi-3509324"
       },
       {
         "order": 4,
-        "category": "MEB / Sendika",
-        "title": "Norm Kadro Çalıştayı teklifleri ve BİLSEM sınav görevlendirmeleri",
-        "summary": "16–17 Aralık'taki MEB Norm Kadro Yönetmeliği Çalıştayı'nın ardından Eğitim-Bir-Sen 18 Aralık'ta öğretmen ve yönetici normlarına yönelik kapsamlı tekliflerini paylaştı. Aynı gün Eğitim-İş, 21 Aralık'ta başlayacak BİLSEM ön değerlendirme sınav görevlendirmeleri konusunda MEB'e resmî başvuru yaptığını duyurdu.",
-        "sourceName": "Türkiye Eğitim",
-        "sourceUrl": "https://www.turkiyeegitim.com/egitim-bir-senden-norm-kadro-icin-kapsamli-teklifler-ogretmen-ve-yonetici-normlari-144146h.htm"
+        "category": "MEB / Haftanın Başlangıcı",
+        "title": "21 Aralık Pazartesi kritik gün: BİLSEM ön değerlendirme ve mazeret tayini ön başvuruları başlıyor",
+        "summary": "21 Aralık 2026 Pazartesi itibarıyla 1–3. sınıf öğrencilerinin tablet üzerinden katılacağı 2026–2027 BİLSEM ön değerlendirme uygulamaları (26 Şubat'a kadar) ile öğretmenlerin 2027 yarıyıl mazerete bağlı yer değiştirme ön başvuruları (21–30 Aralık) aynı gün başlıyor. Mazeret tayininde hizmet puanı ve süresi hesabında 30 Aralık 2026 tarihi esas alınacak.",
+        "sourceName": "Memurlar.net",
+        "sourceUrl": "https://www.memurlar.net/haber/1186918/ogretmenlerin-mazerete-bagli-yer-degistirme-takvimi-aciklandi.html"
       },
       {
         "order": 5,
-        "category": "MEB / EBA",
-        "title": "MEB \"Haberimiz Olsun\" 18 Aralık bülteni yayımlandı",
-        "summary": "Millî Eğitim Bakanlığı'nın haftalık eğitim gelişmelerini ve özel eğitim ihtiyacı olan öğrencilere yönelik çalışmaları aktaran \"Haberimiz Olsun\" bülteninin 18 Aralık 2026 tarihli yeni bölümü EBA ve Bakanlık kanallarında yayına girdi.",
-        "sourceName": "MEB",
-        "sourceUrl": "https://meb.ai/9A1EOm"
+        "category": "Resmî Gazete / Yükseköğretim",
+        "title": "Kahramanmaraş Sütçü İmam Üniversitesi lisansüstü yönetmeliğinde değişiklik yapıldı",
+        "summary": "20 Aralık 2026 tarihli Resmî Gazete'de Kahramanmaraş Sütçü İmam Üniversitesi Lisansüstü Eğitim-Öğretim Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik yayımlandı.",
+        "sourceName": "Genç Gazete",
+        "sourceUrl": "https://www.gencgazete.net/resmi-gazetede-bugun-neler-var-20-aralik-2026-kararlari"
       },
       {
         "order": 6,
-        "category": "Education Week / Yapay Zekâ",
-        "title": "Hızla gelişen yapay zekâ öğretmen yetiştirme programlarını zorluyor",
-        "summary": "Education Week'in 18 Aralık tarihli dosya ve yıl sonu değerlendirmesine göre öğretmen yetiştirme programlarının çoğu yapay zekâya yer verse de hızlı değişime ayak uydurmakta zorlanıyor. Araştırmada yapay zekânın öğretmen yargısının yerini alamayacağı ve hizmet içi eğitimlerde uygulamalı rehberliğin eksik kaldığı vurgulandı.",
-        "sourceName": "Education Week",
-        "sourceUrl": "https://www.edweek.org/"
+        "category": "Eğitim Teknolojisi / Yapay Zekâ",
+        "title": "Yeni rapor: Eğitimcilerin yalnızca %6,1'i kurum destekli yapay zekâ eğitimi alıyor",
+        "summary": "19 Aralık'ta paylaşılan yeni rapora göre sınıflarda ve yükseköğretimde yapay zekâ araçlarının yaygınlaşmasına rağmen eğitimcilerin yalnızca %6,1'i kurumları tarafından sunulan yapılandırılmış yapay zekâ eğitimine erişebiliyor. Bulgular, öğretmenlerin büyük çoğunluğunun yapay zekâ becerilerini kendi imkânlarıyla geliştirmek zorunda kaldığına işaret ediyor.",
+        "sourceName": "ANI News",
+        "sourceUrl": "https://www.aninews.in/news/business/only-61-of-educators-receive-institution-led-ai-training-despite-widespread-classroom-adoption-report20261218140130/"
       },
       {
         "order": 7,
-        "category": "EdSurge / Öğretmen Yetiştirme",
-        "title": "Geleceğin öğretmenlerine öğretilen \"örtük müfredat\"",
-        "summary": "EdSurge'te 18 Aralık'ta yayımlanan değerlendirmede, öğretmen adaylarının yalnızca açık ders içeriğinden değil, öğretim kararları ve sınıf içi tutumlardan oluşan örtük müfredattan da derinden etkilendiği vurgulandı.",
-        "sourceName": "EdSurge",
-        "sourceUrl": "https://www.edsurge.com/news/the-lesson-i-didnt-know-i-was-teaching-future-teachers-the-hidden-curriculum-of-instructional-decisions"
+        "category": "DergiPark / Yapay Zekâ & Mesleki Eğitim",
+        "title": "Mesleki eğitim öğrenci günlüklerinin yapay zekâ ile sınıflandırılması",
+        "summary": "DergiPark'ta 19 Aralık 2026'da yayımlanan ICAIAME 2026 çalışmasında, mesleki eğitim öğrencilerinin günlük uygulama kayıtlarının yapay zekâ yöntemleriyle alan bazlı sınıflandırılması ve izlenmesi incelendi.",
+        "sourceName": "DergiPark",
+        "sourceUrl": "https://dergipark.org.tr/tr/pub/aair/article/2084732"
       },
       {
         "order": 8,
-        "category": "DergiPark / Eğitim Bilimleri",
-        "title": "Eğitimde ihtiyaç analizi üzerine bibliyometrik araştırma yayımlandı",
-        "summary": "Sakarya Üniversitesi Eğitim Fakültesi Dergisi'nin 19 Aralık 2026 tarihli erken görünüm sayısında \"Eğitimde İhtiyaç Analizi: Bibliyometrik Bir Analiz\" başlıklı çalışma yayımlandı. Araştırma, eğitim planlaması ve program geliştirmede ihtiyaç belirleme eğilimlerini ortaya koyuyor.",
-        "sourceName": "DergiPark",
-        "sourceUrl": "https://dergipark.org.tr/tr/pub/sakaefd/article/2064411"
-      },
-      {
-        "order": 9,
-        "category": "DergiPark / Spor Psikolojisi",
-        "title": "Sporcularda sportmenlik yönelimi ve durumluk kaygı ilişkisi incelendi",
-        "summary": "Uluslararası Spor Egzersiz ve Antrenman Bilimi Dergisi'nin 18 Aralık tarihli sayısında sporcularda sportmenlik yönelimleri ile durumluk kaygı düzeyi arasındaki ilişkiyi ele alan akademik araştırma erişime açıldı.",
-        "sourceName": "DergiPark",
-        "sourceUrl": "https://dergipark.org.tr/tr/pub/useeabd/article/2084506"
-      },
-      {
-        "order": 10,
-        "category": "Uluslararası / UNICEF",
-        "title": "UNICEF: Afganistan'da fon kesintileri kız çocuklarının gelişim ve eğitimini tehdit ediyor",
-        "summary": "UNICEF, 18 Aralık'ta yaptığı açıklamada 2026'nın ilk 11 ayında Afganistan'da 1 milyon çocuğun akut yetersiz beslenme nedeniyle tedavi edildiğini bildirdi. Fon kesintilerinin sağlık merkezlerini kapanmaya zorladığı ve kız çocuklarının gelişim ile eğitim hakkını daha da ağırlaştırdığı uyarısı yapıldı.",
-        "sourceName": "UNICEF USA",
-        "sourceUrl": "https://www.unicefusa.org/press/afghanistans-girls-face-impossible-odds-world-adding-them"
+        "category": "Üniversite / Eğitim Teknolojisi",
+        "title": "İTÜ ve IATEFL LTSIG'den eğitimde yapay zekâ oturumu",
+        "summary": "İstanbul Teknik Üniversitesi Mesleki Gelişim Birimi (PDU) bülteninde duyurulan IATEFL Öğrenme Teknolojileri Özel İlgi Grubu (LTSIG) etkinliğinde 19 Aralık'ta dil öğretimi ve yükseköğretimde yapay zekânın pedagojik kullanımı ele alındı.",
+        "sourceName": "İTÜ PDU",
+        "sourceUrl": "https://pdu.itu.edu.tr/cpd-for-instructors/newsletter-2026-2027"
       }
     ]
   },
   "archive": [
+    {
+      "dateIso": "2026-12-20",
+      "dateLabel": "20 Aralık 2026",
+      "subject": "OnlinePDR Eğitim Gündemi | 20 Aralık 2026",
+      "publishedAt": "2026-12-20T07:16:49+03:00",
+      "items": [
+        {
+          "order": 1,
+          "category": "Türk PDR Derneği",
+          "title": "8. PDR Zirvesi kayıtları bugün (20 Aralık) başlıyor",
+          "summary": "Türk Psikolojik Danışma ve Rehberlik Derneği tarafından 10 Nisan 2027 tarihinde Yıldız Teknik Üniversitesi'nde düzenlenecek 8. PDR Zirvesi için kayıtlar 20 Aralık 2026 itibarıyla başlıyor. Zirve takvimi ve kayıt adımları zirve.pdr.org.tr üzerinden takip edilebiliyor.",
+          "sourceName": "Türk PDR Derneği",
+          "sourceUrl": "https://zirve.pdr.org.tr/onemli-tarihler"
+        },
+        {
+          "order": 2,
+          "category": "MEB / Açık Öğretim",
+          "title": "MEB Açık Öğretim Kurumları 1. dönem yazılı sınavları bugün uygulanıyor",
+          "summary": "Millî Eğitim Bakanlığı'na bağlı Açık Öğretim Ortaokulu, AÖL, MAÖL ve AÖİHL 2026–2027 1. dönem yazılı sınavları 20 Aralık 2026 Pazar günü 81 ilde ve yurt dışı merkezlerde saat 10.00 ve 14.00 oturumlarıyla gerçekleştiriliyor. Yazılı sınav sonuçlarının 21 Ocak 2027 tarihinde açıklanması planlanıyor.",
+          "sourceName": "Gazete Vatan",
+          "sourceUrl": "https://www.gazetevatan.com/galeri/bu-hafta-sonu-ne-sinavi-var-19-20-aralik-2026-osym-ve-meb-sinav-takvimi-2477914"
+        },
+        {
+          "order": 3,
+          "category": "ÖSYM / e-YDS",
+          "title": "ÖSYM e-YDS 2026/12 (İngilizce) sınav sonuçlarını aynı gün açıkladı",
+          "summary": "ÖSYM, 19 Aralık Cumartesi günü dört ildeki e-Sınav merkezlerinde uygulanan yılın son Elektronik Yabancı Dil Sınavı (e-YDS 2026/12 İngilizce) sonuçlarını aynı gün saat 17.55'te erişime açtı. Adaylar sonuçlarını sonuc.osym.gov.tr adresinden T.C. kimlik numaraları ve şifreleriyle görüntüleyebiliyor.",
+          "sourceName": "CNN Türk",
+          "sourceUrl": "https://www.cnnturk.com/egitim/osym-duyurdu-e-yds-2026-12-sinav-sonuclari-aciklandi-3509324"
+        },
+        {
+          "order": 4,
+          "category": "MEB / Haftanın Başlangıcı",
+          "title": "21 Aralık Pazartesi kritik gün: BİLSEM ön değerlendirme ve mazeret tayini ön başvuruları başlıyor",
+          "summary": "21 Aralık 2026 Pazartesi itibarıyla 1–3. sınıf öğrencilerinin tablet üzerinden katılacağı 2026–2027 BİLSEM ön değerlendirme uygulamaları (26 Şubat'a kadar) ile öğretmenlerin 2027 yarıyıl mazerete bağlı yer değiştirme ön başvuruları (21–30 Aralık) aynı gün başlıyor. Mazeret tayininde hizmet puanı ve süresi hesabında 30 Aralık 2026 tarihi esas alınacak.",
+          "sourceName": "Memurlar.net",
+          "sourceUrl": "https://www.memurlar.net/haber/1186918/ogretmenlerin-mazerete-bagli-yer-degistirme-takvimi-aciklandi.html"
+        },
+        {
+          "order": 5,
+          "category": "Resmî Gazete / Yükseköğretim",
+          "title": "Kahramanmaraş Sütçü İmam Üniversitesi lisansüstü yönetmeliğinde değişiklik yapıldı",
+          "summary": "20 Aralık 2026 tarihli Resmî Gazete'de Kahramanmaraş Sütçü İmam Üniversitesi Lisansüstü Eğitim-Öğretim Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik yayımlandı.",
+          "sourceName": "Genç Gazete",
+          "sourceUrl": "https://www.gencgazete.net/resmi-gazetede-bugun-neler-var-20-aralik-2026-kararlari"
+        },
+        {
+          "order": 6,
+          "category": "Eğitim Teknolojisi / Yapay Zekâ",
+          "title": "Yeni rapor: Eğitimcilerin yalnızca %6,1'i kurum destekli yapay zekâ eğitimi alıyor",
+          "summary": "19 Aralık'ta paylaşılan yeni rapora göre sınıflarda ve yükseköğretimde yapay zekâ araçlarının yaygınlaşmasına rağmen eğitimcilerin yalnızca %6,1'i kurumları tarafından sunulan yapılandırılmış yapay zekâ eğitimine erişebiliyor. Bulgular, öğretmenlerin büyük çoğunluğunun yapay zekâ becerilerini kendi imkânlarıyla geliştirmek zorunda kaldığına işaret ediyor.",
+          "sourceName": "ANI News",
+          "sourceUrl": "https://www.aninews.in/news/business/only-61-of-educators-receive-institution-led-ai-training-despite-widespread-classroom-adoption-report20261218140130/"
+        },
+        {
+          "order": 7,
+          "category": "DergiPark / Yapay Zekâ & Mesleki Eğitim",
+          "title": "Mesleki eğitim öğrenci günlüklerinin yapay zekâ ile sınıflandırılması",
+          "summary": "DergiPark'ta 19 Aralık 2026'da yayımlanan ICAIAME 2026 çalışmasında, mesleki eğitim öğrencilerinin günlük uygulama kayıtlarının yapay zekâ yöntemleriyle alan bazlı sınıflandırılması ve izlenmesi incelendi.",
+          "sourceName": "DergiPark",
+          "sourceUrl": "https://dergipark.org.tr/tr/pub/aair/article/2084732"
+        },
+        {
+          "order": 8,
+          "category": "Üniversite / Eğitim Teknolojisi",
+          "title": "İTÜ ve IATEFL LTSIG'den eğitimde yapay zekâ oturumu",
+          "summary": "İstanbul Teknik Üniversitesi Mesleki Gelişim Birimi (PDU) bülteninde duyurulan IATEFL Öğrenme Teknolojileri Özel İlgi Grubu (LTSIG) etkinliğinde 19 Aralık'ta dil öğretimi ve yükseköğretimde yapay zekânın pedagojik kullanımı ele alındı.",
+          "sourceName": "İTÜ PDU",
+          "sourceUrl": "https://pdu.itu.edu.tr/cpd-for-instructors/newsletter-2026-2027"
+        }
+      ]
+    },
     {
       "dateIso": "2026-12-19",
       "dateLabel": "19 Aralık 2026",
@@ -587,73 +643,14 @@
           "sourceUrl": "https://dergipark.org.tr/tr/pub/ausbd/article/1846726"
         }
       ]
-    },
-    {
-      "dateIso": "2026-12-13",
-      "dateLabel": "13 Aralık 2026",
-      "subject": "OnlinePDR Eğitim Gündemi | 13 Aralık 2026",
-      "publishedAt": "2026-12-13T10:42:07+03:00",
-      "items": [
-        {
-          "order": 1,
-          "category": "MEB / Müfredat",
-          "title": "Bakan Tekin: Müfredatta \"Orta Asya\" yerine \"Türkistan\" ifadesi ve 12 yeni kurs",
-          "summary": "Millî Eğitim Bakanı Yusuf Tekin, eğitim müfredatında ilkokul birinci sınıftan itibaren kavram güncellemesine gidilerek \"Orta Asya\" yerine \"Türkistan\" ifadesinin yerleştirildiğini ve geleneksel çocuk oyunlarının programlara dâhil edildiğini açıkladı. Tekin ayrıca Alevi-Bektaşi kültürünün çocuklara aktarılmasına yönelik 12 kurs programının hayata geçirildiğini belirtti.",
-          "sourceName": "A Haber",
-          "sourceUrl": "https://www.ahaber.com.tr/gundem/2026/12/12/bakan-tekinden-mufredat-aciklamasi-orta-asya-yerine-turkistan"
-        },
-        {
-          "order": 2,
-          "category": "TÜBİTAK / Yapay Zekâ",
-          "title": "Yerli büyük dil modeli ailesi BİLGE bilge.gov.tr üzerinden erişime açıldı",
-          "summary": "Cumhurbaşkanlığı İletişim Başkanlığı, TÜBİTAK BİLGEM tarafından 1 trilyon kelimelik Türkçe veri havuzundan seçilen 250 milyar tokenlik içerikle eğitilen 5 modelli BİLGE ailesinin bilge.gov.tr adresinden kullanıma sunulduğunu duyurdu. BİLGE'nin Türkçe metinleri yaklaşık yarı maliyetle, daha hızlı ve daha az enerjiyle işlediği ve verilerin yurt dışına çıkmadan Türkiye'de saklanmasını sağladığı vurgulandı.",
-          "sourceName": "Anadolu Ajansı",
-          "sourceUrl": "https://www.aa.com.tr/tr/gundem/cumhurbaskanligi-iletisim-baskanligindan-bilge-paylasimi/4156744"
-        },
-        {
-          "order": 3,
-          "category": "Resmî Gazete / Meslek Standartları",
-          "title": "Ulusal Meslek Standartları ve lisansüstü yönetmelik değişikliği yayımlandı",
-          "summary": "13 Aralık 2026 tarihli ve 33459 sayılı Resmî Gazete'de \"Ulusal Meslek Standartlarına Dair Tebliğde Değişiklik Yapılmasına İlişkin Tebliğ (No: 2026/14)\" yayımlandı. Aynı sayıda İstanbul Medeniyet Üniversitesi Lisansüstü Eğitim Enstitüsü Eğitim ve Öğretim Yönetmeliğinde de değişikliğe gidildi.",
-          "sourceName": "Hürriyet",
-          "sourceUrl": "https://www.hurriyet.com.tr/bilgi/galeri/bugun-resmi-gazete-kararlari-13-aralik-2026-resmi-gazete-atama-kararlari-neler-cumhurbaskanligina-cevdet-yilmazin-vekalet-etmesine-43412206"
-        },
-        {
-          "order": 4,
-          "category": "DergiPark / PDR",
-          "title": "Mükemmeliyetçilik ve şefkat odaklı vaka formülasyonu makalesi yayımlandı",
-          "summary": "UMAY Sanat ve Sosyal Bilimler Dergisi'nin 13 Aralık 2026 tarihli sayısında, Eda Öztürk Belet tarafından kaleme alınan \"Black Swan Filminde Mükemmeliyetçilik: Şefkat Odaklı Kurgusal Bir Vaka Formülasyonu\" çalışması yayımlandı. Makale, mükemmeliyetçilik dinamiklerini şefkat odaklı terapi perspektifiyle somut bir vaka üzerinden analiz ediyor.",
-          "sourceName": "DergiPark",
-          "sourceUrl": "https://dergipark.org.tr/tr/pub/umay/article/2069184"
-        },
-        {
-          "order": 5,
-          "category": "Uluslararası Eğitim / UNESCO",
-          "title": "UNESCO: Sudan'da 5,5 milyon çocuk eğitimden mahrum kaldı",
-          "summary": "UNESCO, 2023'ten bu yana devam eden çatışmalar nedeniyle Sudan'da 5,5 milyon çocuğun eğitime erişemediğini açıkladı. Kuruluş, en kırılgan bölgelerdeki çocuklara ulaşabilmek için eğitim sisteminin yeniden inşasına yönelik uluslararası destek çağrısını yineledi.",
-          "sourceName": "SANA",
-          "sourceUrl": "https://sana.sy/en/international/2367618/"
-        },
-        {
-          "order": 6,
-          "category": "Eğitim Teknolojisi / Siber Güvenlik",
-          "title": "Okullarda yapay zekâ benimsenme hızı siber güvenlik kapasitesini aşıyor",
-          "summary": "IBL News'in 12 Aralık tarihli eğitimde yapay zekâ derlemesinde, K-12 okulları ve üniversitelerin yapay zekâ araçlarını güvenlik açıklarına karşı koruma kapasitelerinden çok daha hızlı benimsediği vurgulandı. Okulların bu idari ve pedagojik geçişi güvenli yönetebilmesi için Harvard bünyesinde yeni bir destek projesinin başlatıldığı aktarıldı.",
-          "sourceName": "IBL News",
-          "sourceUrl": "https://iblnews.org/summary?topic=18&date=12122026"
-        },
-        {
-          "order": 7,
-          "category": "Uluslararası Eğitim Teknolojisi",
-          "title": "İlköğretimde yerel dil tabanlı yapay zekâ ve veli katılımı yaklaşımı",
-          "summary": "Dünya Bankası iş birliğiyle 12 Aralık'ta düzenlenen eğitim forumunda, yapay zekânın öğretmenlerin yerini almak yerine ders planlama, gelişim takibi ve bireysel öğrenci desteğini tespit etmede yardımcı araç olarak kullanılacağı vurgulandı. Ayrıca yerel dil tabanlı büyük dil modeli geliştirilmesi ve devlet okullarında veli katılımının artırılması hedefleri paylaşıldı.",
-          "sourceName": "The Business Daily",
-          "sourceUrl": "https://www.thebusinessdaily.net/english/country/news/4051"
-        }
-      ]
     }
   ],
   "availableDates": [
+    {
+      "dateIso": "2026-12-20",
+      "dateLabel": "20 Aralık 2026",
+      "itemCount": 8
+    },
     {
       "dateIso": "2026-12-19",
       "dateLabel": "19 Aralık 2026",
