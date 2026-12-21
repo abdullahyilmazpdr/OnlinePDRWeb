@@ -15,8 +15,8 @@
       universalCode: "4001",
       rangeLabel: "4xxx",
       osymPrefix: "3",
-      placeholder: "Mezuniyet kodu veya lisans programı yazın (örn. 3226, İşletme, Psikoloji, Bilgisayar...)",
-      helpText: "Mezuniyet kodunuzu (örn. 3290, 3226, 3124) ya da lisans bölüm adınızı yazın; tercih edebileceğiniz nitelik kodları ve tüm uygun kadrolar otomatik listelensin.",
+      placeholder: "Mezuniyet kodu, lisans bölümü veya 4001 yazın (örn. 3226, İşletme, Psikoloji, 4001...)",
+      helpText: "Mezuniyet kodunuzu (örn. 3290, 3226), lisans bölüm adınızı veya genel kod olan 4001'i yazın; tercih edebileceğiniz nitelik kodları ve uygun kadrolar otomatik listelensin.",
       lookupDesc: "Lisans mezuniyet program kodunuzu veya bölüm adınızı yazarak hangi 4xxx nitelik kodlarıyla tercih yapabileceğinizi ve bu dönem kaç kadro açıldığını öğrenin."
     },
     onlisans: {
@@ -25,8 +25,8 @@
       universalCode: "3001",
       rangeLabel: "3xxx",
       osymPrefix: "2",
-      placeholder: "Mezuniyet kodu veya ön lisans programı yazın (örn. 1102, Adalet, Bilgisayar, Sağlık...)",
-      helpText: "Mezuniyet kodunuzu (örn. 1102, 1121, 1329) ya da ön lisans program adınızı yazın; tercih edebileceğiniz 3xxx nitelik kodları ve kadrolar anında listelensin.",
+      placeholder: "Mezuniyet kodu, ön lisans programı veya 3001 yazın (örn. 1102, Adalet, Bilgisayar, 3001...)",
+      helpText: "Mezuniyet kodunuzu (örn. 1102, 1121), ön lisans program adınızı veya genel kod olan 3001'i yazın; tercih edebileceğiniz 3xxx nitelik kodları ve kadrolar anında listelensin.",
       lookupDesc: "Ön lisans mezuniyet program kodunuzu veya bölüm adınızı yazarak hangi 3xxx nitelik kodlarıyla tercih yapabileceğinizi ve bu dönem kaç kadro açıldığını öğrenin."
     },
     ortaogretim: {
@@ -35,10 +35,16 @@
       universalCode: "2001",
       rangeLabel: "2xxx",
       osymPrefix: "1",
-      placeholder: "Alan kodu, alan veya dal adı yazın (örn. 6001, Adalet, Elektrik, 6008 Hukuk Sekreterliği, 9008 Alani Yok...)",
-      helpText: "Ortaöğretim alan kodunuzu (örn. 6001, 6013, 9008) veya alan/dal adınızı yazın; dalınıza özel nitelik kodlarını ve 2001 genel kadrolarını görün.",
+      placeholder: "Alan kodu, alan/dal adı veya 2001 yazın (örn. 6001, Adalet, Elektrik, 9008, 2001...)",
+      helpText: "Ortaöğretim alan kodunuzu (örn. 6001, 6013, 9008), alan/dal adınızı veya genel kod olan 2001'i yazın; dalınıza özel nitelik kodlarını ve 2001 genel kadrolarını görün.",
       lookupDesc: "Lise alan kodunuzu veya alan/dal adınızı yazarak hangi 2xxx nitelik kodlarıyla tercih yapabileceğinizi (dal bazlı farklarla birlikte) anında öğrenin."
     }
+  };
+
+  const UNIVERSAL_CODE_TO_LEVEL = {
+    "4001": "lisans",
+    "3001": "onlisans",
+    "2001": "ortaogretim"
   };
 
   const OZEL_CAT_LABELS = {
@@ -79,6 +85,8 @@
 
     // Robot filters
     selectedMezunId: null,
+    selectedDirectNit: null,
+    transientUniversalNit: null,
     mezunScope: "all", // 'all' | 'specific' | 'universal'
     selectedSingleNit: null,
     query: "",
@@ -89,6 +97,9 @@
     cinsiyet: "",
     ozelDurum: "",
     ozelKod: "",
+    excludedOzelKodlar: new Set(),
+    excludeOzelQuery: "",
+    levelOzelCounts: {},
     sort: "kod_asc",
     viewMode: "cards",
     page: 1,
@@ -105,9 +116,13 @@
     dictCategory: "",
     dictOnlyUsed: true,
 
-    // Modal & Shortlist
+    // Modal & Shortlist & AIS Transfer
     activeDetailKod: null,
-    shortlist: [] // [{ kod, note }]
+    shortlist: [], // [{ kod, note }]
+    aisModeOpen: false,
+    aisStepIdx: 0,
+    aisCopiedSet: new Set(),
+    aisPipWin: null
   };
 
   // =========================================================================
@@ -489,10 +504,11 @@
 
       const label = getMezunDisplayName(m);
       const codeLabel = getMezunCodeLabel(m);
+      // Genel nitelik kodunu (4001/3001/2001) bölüm arama indeksine ekleme; aksi halde 4001 yazılınca tüm bölümler eşleşir.
       const searchBlob = normSearch(
         state.level === "ortaogretim"
-          ? `${m.alanKod} ${m.dalKod} ${m.alanAd} ${m.dalAd} ${nits.join(" ")}`
-          : `${m.kod} ${m.ad} ${nits.join(" ")}`
+          ? `${m.alanKod} ${m.dalKod} ${m.alanAd} ${m.dalAd} ${specNits.join(" ")}`
+          : `${m.kod} ${m.ad} ${specNits.join(" ")}`
       );
 
       return {
@@ -511,6 +527,8 @@
 
   function resetFiltersForLevelChange(keepQuery) {
     state.selectedMezunId = null;
+    state.selectedDirectNit = null;
+    state.transientUniversalNit = null;
     state.mezunScope = "all";
     state.selectedSingleNit = null;
     if (!keepQuery) {
@@ -525,21 +543,32 @@
     state.cinsiyet = "";
     state.ozelDurum = "";
     state.ozelKod = "";
+    state.excludedOzelKodlar.clear();
+    state.excludeOzelQuery = "";
     state.page = 1;
     state.lookupQuery = "";
     state.lookupSelectedId = null;
+    state.aisStepIdx = 0;
+    state.aisCopiedSet.clear();
 
     document.getElementById("robotMezunInput").value = "";
     document.getElementById("robotMezunInputClear").classList.add("hidden");
+    document.getElementById("mezunUniversalHint").classList.add("hidden");
     document.getElementById("selectedMezunSummary").classList.add("hidden");
     document.getElementById("clearMezuniyetBtn").classList.add("hidden");
     document.getElementById("lookupMezunInput").value = "";
     document.getElementById("lookupMezunClear").classList.add("hidden");
     document.getElementById("lookupMezunDetail").classList.add("hidden");
+    document.getElementById("lookupUniversalBanner").classList.add("hidden");
+
+    const exclSearch = document.getElementById("excludeOzelSearchInput");
+    if (exclSearch) exclSearch.value = "";
+    closeExcludeOzelPopover();
 
     document.getElementById("filterCinsiyet").value = "";
     document.getElementById("filterOzelDurum").value = "";
     updateScopeButtonsUI();
+    syncAisPipWindow();
   }
 
   function updateLevelUITexts() {
@@ -578,6 +607,7 @@
     const unvanCounts = {};
     const istihdamCounts = {};
     const ozelCounts = {};
+    const ozelDetailCounts = {};
 
     for (const k of kadrolar) {
       if (k.il) ilCounts[k.il] = (ilCounts[k.il] || 0) + 1;
@@ -586,8 +616,12 @@
       if (k.istihdam) istihdamCounts[k.istihdam] = (istihdamCounts[k.istihdam] || 0) + 1;
       for (const oc of k.ozel) {
         ozelCounts[oc] = (ozelCounts[oc] || 0) + 1;
+        if (!ozelDetailCounts[oc]) ozelDetailCounts[oc] = { kadro: 0, kont: 0 };
+        ozelDetailCounts[oc].kadro += 1;
+        ozelDetailCounts[oc].kont += k.adet;
       }
     }
+    state.levelOzelCounts = ozelDetailCounts;
 
     const fillSelect = (id, defaultLabel, countsMap, labelFn) => {
       const sel = document.getElementById(id);
@@ -610,9 +644,192 @@
     fillSelect("filterOzelKod", "Seçiniz (Bu dönem kullanılanlar)", ozelCounts, (code) => {
       const o = state.ozelData[code];
       const txt = o ? o.aciklama : "";
-      const shortTxt = txt.length > 44 ? txt.slice(0, 44) + "…" : txt;
+      const shortTxt = txt.length > 64 ? txt.slice(0, 64) + "…" : txt;
       return `${code} — ${shortTxt}`;
     });
+
+    updateExcludeOzelTriggerUI();
+    renderExcludeOzelPopover();
+  }
+
+  // =========================================================================
+  // Multi-Select Exclude Special Qualification Codes
+  // =========================================================================
+
+  const OZEL_CAT_ORDER = {
+    ehliyet: 1,
+    belge: 2,
+    dil: 3,
+    calisma: 4,
+    cinsiyet: 5,
+    diger: 6,
+    kilavuz: 7
+  };
+
+  function getExcludeOzelPresets() {
+    const usedCodes = Object.keys(state.levelOzelCounts || {});
+    if (!usedCodes.length || !state.ozelData) return [];
+
+    const ehliyetCodes = usedCodes.filter((c) => state.ozelData[c] && state.ozelData[c].kategori === "ehliyet");
+    const dilCodes = usedCodes.filter((c) => state.ozelData[c] && state.ozelData[c].kategori === "dil");
+    const vardiyaCodes = usedCodes.filter((c) => c === "7248" || c === "7300");
+    const presets = [];
+
+    if (ehliyetCodes.length) {
+      presets.push({ id: "ehliyet", label: "Tüm Sürücü Belgeleri", codes: ehliyetCodes });
+    }
+    if (dilCodes.length) {
+      presets.push({ id: "dil", label: "YDS / Yabancı Dil", codes: dilCodes });
+    }
+    if (state.levelOzelCounts["6551"]) {
+      presets.push({ id: "6551", label: "ÖGG Kimlik Kartı (6551)", codes: ["6551"] });
+    }
+    if (state.levelOzelCounts["6225"]) {
+      presets.push({ id: "6225", label: "Bilgisayar Sertifikası (6225)", codes: ["6225"] });
+    }
+    if (vardiyaCodes.length) {
+      presets.push({ id: "vardiya", label: "Vardiya Şartları", codes: vardiyaCodes });
+    }
+    return presets;
+  }
+
+  function updateExcludeOzelTriggerUI() {
+    const btn = document.getElementById("excludeOzelTrigger");
+    const txtEl = document.getElementById("excludeOzelTriggerText");
+    const badgeEl = document.getElementById("excludeOzelCountBadge");
+    const clearBtn = document.getElementById("clearExcludedOzelBtn");
+    if (!btn || !txtEl || !badgeEl) return;
+
+    const codes = Array.from(state.excludedOzelKodlar);
+    if (!codes.length) {
+      btn.classList.remove("has-excluded");
+      txtEl.textContent = "Hariç tutmak için seçin (örn. D Sınıfı Ehliyet, YDS, ÖGG, Vardiya...)";
+      badgeEl.classList.add("hidden");
+      if (clearBtn) clearBtn.classList.add("hidden");
+      return;
+    }
+
+    btn.classList.add("has-excluded");
+    badgeEl.textContent = String(codes.length);
+    badgeEl.classList.remove("hidden");
+    if (clearBtn) clearBtn.classList.remove("hidden");
+
+    const preview = codes
+      .slice(0, 2)
+      .map((c) => {
+        const o = state.ozelData && state.ozelData[c];
+        if (!o) return c;
+        const short = o.aciklama.length > 26 ? o.aciklama.slice(0, 26) + "…" : o.aciklama;
+        return `${c} (${short})`;
+      })
+      .join(", ");
+    txtEl.textContent =
+      codes.length > 2
+        ? `${codes.length} özel koşul hariç tutuldu: ${preview} +${codes.length - 2}`
+        : `Hariç tutulan: ${preview}`;
+  }
+
+  function renderExcludeOzelPopover() {
+    const listEl = document.getElementById("excludeOzelList");
+    const presetsEl = document.getElementById("excludeOzelPresets");
+    if (!listEl || !presetsEl || !state.ozelData) return;
+
+    const presets = getExcludeOzelPresets();
+    if (presets.length) {
+      presetsEl.classList.remove("hidden");
+      presetsEl.innerHTML = presets
+        .map((p) => {
+          const allSelected = p.codes.every((c) => state.excludedOzelKodlar.has(c));
+          return `<button type="button" class="exclude-preset-pill ${allSelected ? "active" : ""}" data-exclude-preset="${escapeHtml(p.id)}" title="Bu gruptaki koşulları topluca hariç tut / geri al">
+            ${allSelected ? "✓ " : "✕ "}${escapeHtml(p.label)}
+          </button>`;
+        })
+        .join("");
+    } else {
+      presetsEl.classList.add("hidden");
+      presetsEl.innerHTML = "";
+    }
+
+    const usedCodes = Object.keys(state.levelOzelCounts || {});
+    const qTokens = normSearch(state.excludeOzelQuery).split(" ").filter(Boolean);
+
+    const items = usedCodes
+      .map((code) => {
+        const o = state.ozelData[code] || { kod: code, aciklama: "Özel koşul", kategori: "diger" };
+        const usage = state.levelOzelCounts[code] || { kadro: 0, kont: 0 };
+        const catLabel = OZEL_CAT_LABELS[o.kategori] || "";
+        const blob = normSearch(`${code} ${o.aciklama} ${catLabel}`);
+        return { code, o, usage, blob };
+      })
+      .filter((item) => qTokens.every((t) => item.blob.includes(t)))
+      .sort((a, b) => {
+        const ca = OZEL_CAT_ORDER[a.o.kategori] || 99;
+        const cb = OZEL_CAT_ORDER[b.o.kategori] || 99;
+        return ca - cb || compareTr(a.code, b.code);
+      });
+
+    if (!items.length) {
+      listEl.innerHTML = `<div class="combo-empty">Aramanızla eşleşen özel koşul bulunamadı.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = items
+      .map(({ code, o, usage }) => {
+        const checked = state.excludedOzelKodlar.has(code);
+        const cat = o.kategori || "diger";
+        return `
+          <label class="exclude-option-row ${checked ? "is-excluded" : ""}">
+            <input type="checkbox" data-exclude-check="${escapeHtml(code)}" ${checked ? "checked" : ""} />
+            <div class="exclude-opt-body">
+              <span class="ozel-code-pill ozel-cat-${escapeHtml(cat)}">${escapeHtml(code)}</span>
+              <span>${escapeHtml(o.aciklama)}</span>
+            </div>
+            <span class="exclude-opt-count">${fmtNum(usage.kadro)} kadro</span>
+          </label>
+        `;
+      })
+      .join("");
+  }
+
+  function openExcludeOzelPopover() {
+    const pop = document.getElementById("excludeOzelPopover");
+    const trig = document.getElementById("excludeOzelTrigger");
+    if (!pop || !trig) return;
+    renderExcludeOzelPopover();
+    pop.classList.remove("hidden");
+    trig.setAttribute("aria-expanded", "true");
+    const inp = document.getElementById("excludeOzelSearchInput");
+    if (inp) inp.focus();
+  }
+
+  function closeExcludeOzelPopover() {
+    const pop = document.getElementById("excludeOzelPopover");
+    const trig = document.getElementById("excludeOzelTrigger");
+    if (!pop || !trig) return;
+    pop.classList.add("hidden");
+    trig.setAttribute("aria-expanded", "false");
+  }
+
+  function toggleExcludeOzelKod(code, notify = false) {
+    if (!code) return;
+    const willExclude = !state.excludedOzelKodlar.has(code);
+    if (willExclude) {
+      state.excludedOzelKodlar.add(code);
+      if (state.ozelKod === code) {
+        state.ozelKod = "";
+        const sel = document.getElementById("filterOzelKod");
+        if (sel) sel.value = "";
+      }
+      if (notify) showToast(`${code} özel koşulu isteyen kadrolar listeden çıkarıldı`);
+    } else {
+      state.excludedOzelKodlar.delete(code);
+      if (notify) showToast(`${code} hariç tutma filtresi kaldırıldı`);
+    }
+    state.page = 1;
+    updateExcludeOzelTriggerUI();
+    renderExcludeOzelPopover();
+    applyRobotFilters();
+    if (state.activeDetailKod) openDetailModal(state.activeDetailKod);
   }
 
   // =========================================================================
@@ -622,6 +839,12 @@
   function getEligibleCodesForSelectedMezun() {
     if (state.selectedSingleNit) {
       return new Set([state.selectedSingleNit]);
+    }
+    if (state.selectedDirectNit) {
+      return new Set([state.selectedDirectNit]);
+    }
+    if (state.transientUniversalNit) {
+      return new Set([state.transientUniversalNit]);
     }
     if (!state.selectedMezunId) return null;
     const uni = state.levelData.genelKod;
@@ -673,10 +896,20 @@
       if (state.cinsiyet === "erkek" && k.ozel.includes("1103")) continue;
       if (state.cinsiyet === "kadin" && k.ozel.includes("1101")) continue;
 
-      // 4. Özel koşul durumu
+      // 4. Özel koşul durumu & Hariç tutulan özel koşullar
       if (state.ozelDurum === "none" && k.ozel.length > 0) continue;
       if (state.ozelDurum === "has" && k.ozel.length === 0) continue;
       if (state.ozelKod && !k.ozel.includes(state.ozelKod)) continue;
+      if (state.excludedOzelKodlar.size > 0) {
+        let excludedHit = false;
+        for (const oc of k.ozel) {
+          if (state.excludedOzelKodlar.has(oc)) {
+            excludedHit = true;
+            break;
+          }
+        }
+        if (excludedHit) continue;
+      }
 
       // 5. Serbest metin / Tercih Kodu / Nitelik Kodu arama (çok kelimeli VE)
       if (queryTokens.length > 0) {
@@ -768,8 +1001,19 @@
       if (m) {
         chips.push({ key: "mezun", label: `Mezuniyet: ${getMezunCodeLabel(m)} ${getMezunDisplayName(m)}` });
       }
+    } else if (state.selectedDirectNit) {
+      const isUni = state.levelData && state.selectedDirectNit === state.levelData.genelKod;
+      chips.push({
+        key: "directNit",
+        label: isUni ? `Genel Nitelik Kodu: ${state.selectedDirectNit}` : `Öğrenim Nitelik Kodu: ${state.selectedDirectNit}`
+      });
+    } else if (state.transientUniversalNit) {
+      chips.push({
+        key: "transientUni",
+        label: `Genel Nitelik Kodu: ${state.transientUniversalNit}`
+      });
     }
-    if (state.selectedSingleNit) {
+    if (state.selectedSingleNit && state.selectedSingleNit !== state.selectedDirectNit) {
       chips.push({ key: "singleNit", label: `Nitelik Kodu: ${state.selectedSingleNit}` });
     }
     if (state.query.trim()) chips.push({ key: "query", label: `Arama: "${state.query.trim()}"` });
@@ -783,6 +1027,15 @@
     if (state.ozelDurum === "none") chips.push({ key: "ozelDurum", label: "Sadece Özel Koşulsuz" });
     if (state.ozelDurum === "has") chips.push({ key: "ozelDurum", label: "Özel Koşul İçerenler" });
     if (state.ozelKod) chips.push({ key: "ozelKod", label: `Özel Koşul: ${state.ozelKod}` });
+    for (const exCode of state.excludedOzelKodlar) {
+      const o = state.ozelData && state.ozelData[exCode];
+      const shortTxt = o ? (o.aciklama.length > 34 ? o.aciklama.slice(0, 34) + "…" : o.aciklama) : "";
+      chips.push({
+        key: `excl:${exCode}`,
+        label: shortTxt ? `Hariç: ${exCode} (${shortTxt})` : `Hariç: ${exCode}`,
+        excluded: true
+      });
+    }
 
     if (!chips.length) {
       box.classList.add("hidden");
@@ -793,7 +1046,7 @@
     box.classList.remove("hidden");
     box.innerHTML = chips
       .map(
-        (c) => `<span class="filter-chip">${escapeHtml(c.label)}<button type="button" data-remove-chip="${escapeHtml(c.key)}" aria-label="Filtreyi kaldır">&times;</button></span>`
+        (c) => `<span class="filter-chip ${c.excluded ? "excluded" : ""}">${escapeHtml(c.label)}<button type="button" data-remove-chip="${escapeHtml(c.key)}" aria-label="Filtreyi kaldır">&times;</button></span>`
       )
       .join("");
   }
@@ -845,13 +1098,15 @@
         const locParts = [k.il, k.ilce].filter(Boolean).join(" / ");
         const sinifDer = [k.sinif, k.derece ? `${k.derece}. Derece` : ""].filter(Boolean).join(" · ");
 
-        // Match type badge if mezuniyet selected
+        // Match type badge if mezuniyet or direct nitelik selected
         let matchTag = "";
         if (state.selectedMezunId && eligibleSet) {
           const hasSpec = k.ogrenim.some((c) => c !== uni && eligibleSet.has(c));
           matchTag = hasSpec
             ? `<span class="meta-tag match-spec">Bölümünüze Özel</span>`
             : `<span class="meta-tag match-genel">Genel (${escapeHtml(uni)})</span>`;
+        } else if ((state.selectedDirectNit === uni || state.transientUniversalNit === uni) && eligibleSet) {
+          matchTag = `<span class="meta-tag match-genel">Genel (${escapeHtml(uni)})</span>`;
         }
 
         // Öğrenim nitelikleri badges
@@ -870,7 +1125,7 @@
               .join("")
           : `<span class="meta-tag match-genel">Öğrenim koşulu özel şartta belirtilmiştir</span>`;
 
-        // Özel koşullar — doğrudan okunabilir kutu!
+        // Özel koşullar — doğrudan okunabilir kutu + tek tıkla hariç tutma!
         let ozelHtml = "";
         if (k.ozel.length > 0) {
           const rows = k.ozel
@@ -881,6 +1136,7 @@
               return `<div class="ozel-inline-row">
                 <span class="ozel-code-pill ozel-cat-${escapeHtml(cat)}">${escapeHtml(code)}</span>
                 <span>${escapeHtml(desc)}</span>
+                <button type="button" class="btn-quick-exclude" data-exclude-ozel="${escapeHtml(code)}" title="Bu özel koşulu (${escapeHtml(code)}) isteyen kadroları sonuçlardan çıkar">&times; Hariç Tut</button>
               </div>`;
             })
             .join("");
@@ -1080,12 +1336,144 @@
   }
 
   // =========================================================================
-  // Mezuniyet Combobox (Tab 1)
+  // Mezuniyet & Genel Kod (4001 / 3001 / 2001) Combobox (Tab 1)
   // =========================================================================
+
+  function updateMezunUniversalHint(rawText) {
+    const hintEl = document.getElementById("mezunUniversalHint");
+    if (!hintEl || !state.levelData) return;
+    const rawTrim = String(rawText || "").trim();
+    const uniTarget = UNIVERSAL_CODE_TO_LEVEL[rawTrim];
+
+    if (uniTarget && uniTarget !== state.level) {
+      const targetCfg = LEVEL_CONFIG[uniTarget];
+      const curCfg = LEVEL_CONFIG[state.level];
+      hintEl.innerHTML = `
+        <span><strong>${escapeHtml(rawTrim)}</strong> bir mezuniyet (bölüm) kodu değil, <strong>${escapeHtml(targetCfg.name)} (${escapeHtml(targetCfg.tableLabel)})</strong> düzeyinin Genel Nitelik Kodudur <em>(şu an ${escapeHtml(curCfg.name)} sekmesindesiniz)</em>.</span>
+        <button type="button" class="btn-switch-level" data-switch-level-nit="${escapeHtml(uniTarget)}|${escapeHtml(rawTrim)}">${escapeHtml(targetCfg.name)} sekmesine geç ve ${escapeHtml(rawTrim)} kadrolarını listele &rarr;</button>
+      `;
+      hintEl.classList.remove("hidden");
+      return;
+    }
+    hintEl.classList.add("hidden");
+  }
+
+  function handleMezunInputTyping(rawVal) {
+    const mezunClear = document.getElementById("robotMezunInputClear");
+    mezunClear.classList.toggle("hidden", !rawVal);
+
+    // Kullanıcı daha önce bir bölüm veya doğrudan nitelik seçmişken kutuyu elle değiştirirse önceki seçimi temizle
+    if (state.selectedMezunId || state.selectedDirectNit) {
+      state.selectedMezunId = null;
+      state.selectedDirectNit = null;
+      state.selectedSingleNit = null;
+      document.getElementById("selectedMezunSummary").classList.add("hidden");
+      document.getElementById("clearMezuniyetBtn").classList.add("hidden");
+    }
+
+    const rawTrim = rawVal.trim();
+    const uniTarget = UNIVERSAL_CODE_TO_LEVEL[rawTrim];
+    const prevTransient = state.transientUniversalNit;
+
+    if (uniTarget && uniTarget === state.level) {
+      state.transientUniversalNit = rawTrim;
+    } else {
+      state.transientUniversalNit = null;
+    }
+
+    updateMezunUniversalHint(rawTrim);
+    renderMezunDropdown(rawVal);
+
+    if (prevTransient !== state.transientUniversalNit) {
+      state.page = 1;
+      applyRobotFilters();
+    }
+  }
 
   function renderMezunDropdown(searchText) {
     const dd = document.getElementById("robotMezunDropdown");
-    const tokens = normSearch(searchText).split(" ").filter(Boolean);
+    if (!state.levelData) return;
+
+    const rawTrim = String(searchText || "").trim();
+    const normVal = normSearch(searchText);
+    const tokens = normVal.split(" ").filter(Boolean);
+    const uni = state.levelData.genelKod;
+    const uniNit = state.levelData.nitelikler[uni];
+    const cfg = LEVEL_CONFIG[state.level];
+    const uniTarget = UNIVERSAL_CODE_TO_LEVEL[rawTrim];
+
+    // 1. Kullanıcı tam olarak 4001 / 3001 / 2001 yazdıysa özel bilgilendirme ve tek tık aksiyonu göster
+    if (uniTarget) {
+      if (uniTarget === state.level) {
+        const kCount = uniNit ? uniNit.kadroSayisi : 0;
+        const kont = uniNit ? uniNit.kontenjan : 0;
+        dd.innerHTML = `
+          <div class="combo-special-notice">
+            <strong>ℹ️ ${escapeHtml(rawTrim)} Genel Nitelik Kodudur:</strong>
+            ${escapeHtml(rawTrim)} bir bölüm mezuniyet kodu değil, <strong>herhangi bir ${escapeHtml(cfg.name.toLowerCase())} programından mezun olan tüm adayların</strong> başvurabildiği genel öğrenim kodudur. Aşağıdaki sonuçlar otomatik olarak <strong>${escapeHtml(rawTrim)}</strong> kadrolarına filtrelendi:
+          </div>
+          <button type="button" class="combo-special-btn" data-pick-direct-nit="${escapeHtml(rawTrim)}" role="option">
+            <div class="combo-left">
+              <span class="combo-code">${escapeHtml(rawTrim)}</span>
+              <span class="combo-name"><strong>Sadece ${escapeHtml(rawTrim)} Genel ${escapeHtml(cfg.name)} Kadrolarını Göster</strong> — ${escapeHtml(uniNit ? uniNit.aciklama : "")}</span>
+            </div>
+            <span class="combo-right">${fmtNum(kCount)} kadro (${fmtNum(kont)} kont.) · Sabitle &rarr;</span>
+          </button>
+          <div style="padding:6px 10px 4px;font-size:12px;color:#64748b">
+            İpucu: Kendi bölümünüze özel kadroları ve ${escapeHtml(rawTrim)} genel kadrolarını bir arada görmek için bu kutuya <strong>mezun olduğunuz bölüm adını</strong> (örn. İşletme, Psikoloji, Adalet) veya mezuniyet kodunu yazabilirsiniz.
+          </div>
+        `;
+      } else {
+        const targetCfg = LEVEL_CONFIG[uniTarget];
+        dd.innerHTML = `
+          <div class="combo-special-notice cross-level">
+            <strong>🔄 Farklı Öğrenim Düzeyi Genel Kodu:</strong>
+            Yazdığınız <strong>${escapeHtml(rawTrim)}</strong> kodu bir bölüm mezuniyet kodu değil, <strong>${escapeHtml(targetCfg.name)} (${escapeHtml(targetCfg.tableLabel)})</strong> mezunlarının ortak genel nitelik kodudur. Şu an <strong>${escapeHtml(cfg.name)}</strong> sekmesindesiniz.
+          </div>
+          <button type="button" class="combo-special-btn cross-level" data-switch-level-nit="${escapeHtml(uniTarget)}|${escapeHtml(rawTrim)}" role="option">
+            <div class="combo-left">
+              <span class="combo-code">${escapeHtml(rawTrim)}</span>
+              <span class="combo-name"><strong>${escapeHtml(targetCfg.name)} Sekmesine Geç ve ${escapeHtml(rawTrim)} Genel Kadrolarını Listele</strong></span>
+            </div>
+            <span class="combo-right">${escapeHtml(targetCfg.name)} &rarr;</span>
+          </button>
+        `;
+      }
+      dd.classList.remove("hidden");
+      document.getElementById("robotMezunInput").setAttribute("aria-expanded", "true");
+      return;
+    }
+
+    // 2. Üst kısayol kartları (kutu boşken / "genel" yazılınca genel kod kısayolu veya 4 haneli nitelik kodu kısayolu)
+    let specialTopHtml = "";
+    const isGeneralKeyword =
+      !rawTrim ||
+      (rawTrim.length >= 3 && uni.startsWith(rawTrim)) ||
+      ["genel", "herhangi", "duz", "memur"].some((kw) => normVal.includes(kw));
+
+    if (isGeneralKeyword && uniNit) {
+      specialTopHtml += `
+        <button type="button" class="combo-special-btn" data-pick-direct-nit="${escapeHtml(uni)}" role="option">
+          <div class="combo-left">
+            <span class="combo-code">${escapeHtml(uni)}</span>
+            <span class="combo-name"><strong>Sadece ${escapeHtml(uni)} Genel ${escapeHtml(cfg.name)} Kadrolarını Listele</strong> (Herhangi bir ${escapeHtml(cfg.name.toLowerCase())} mezuniyeti)</span>
+          </div>
+          <span class="combo-right">${fmtNum(uniNit.kadroSayisi)} kadro (${fmtNum(uniNit.kontenjan)} kont.)</span>
+        </button>
+      `;
+    } else if (/^\d{4}$/.test(rawTrim) && state.levelData.nitelikler[rawTrim]) {
+      const directNit = state.levelData.nitelikler[rawTrim];
+      const shortNitDesc = directNit.aciklama.length > 70 ? directNit.aciklama.slice(0, 70) + "…" : directNit.aciklama;
+      specialTopHtml += `
+        <button type="button" class="combo-special-btn" data-pick-direct-nit="${escapeHtml(rawTrim)}" role="option">
+          <div class="combo-left">
+            <span class="combo-code">${escapeHtml(rawTrim)}</span>
+            <span class="combo-name"><strong>${escapeHtml(rawTrim)} Öğrenim Nitelik Koduyla Doğrudan Filtrele</strong> — ${escapeHtml(shortNitDesc)}</span>
+          </div>
+          <span class="combo-right">${fmtNum(directNit.kadroSayisi)} kadro (${fmtNum(directNit.kontenjan)} kont.)</span>
+        </button>
+      `;
+    }
 
     let matches = state.mezunSearchIndex;
     if (tokens.length > 0) {
@@ -1093,7 +1481,6 @@
     }
 
     // Kod tam eşleşmelerini ve aktif kadrosu olanları öne çıkar
-    const rawTrim = searchText.trim();
     const sorted = matches.slice().sort((a, b) => {
       if (rawTrim) {
         const aExact = a.codeLabel.startsWith(rawTrim) ? 1 : 0;
@@ -1107,10 +1494,14 @@
     });
 
     const top = sorted.slice(0, 60);
-    if (!top.length) {
-      dd.innerHTML = `<div class="combo-empty">"${escapeHtml(searchText)}" ile eşleşen mezuniyet kodu veya bölüm bulunamadı.</div>`;
+    if (!top.length && !specialTopHtml) {
+      dd.innerHTML = `<div class="combo-empty">"${escapeHtml(searchText)}" ile eşleşen mezuniyet kodu veya bölüm bulunamadı.<div style="margin-top:4px;font-size:12px">Farklı bir öğrenim düzeyine (Lisans / Ön Lisans / Ortaöğretim) ait kod arıyorsanız üstten düzeyi değiştirebilirsiniz.</div></div>`;
     } else {
-      dd.innerHTML = top
+      const dividerHtml =
+        specialTopHtml && top.length
+          ? `<div class="combo-section-divider">Mezuniyet Bölümü / Programı Seçin (${fmtNum(matches.length)})</div>`
+          : "";
+      const itemsHtml = top
         .map((m) => {
           const rightText =
             m.specKadroCount > 0
@@ -1127,6 +1518,7 @@
           `;
         })
         .join("");
+      dd.innerHTML = specialTopHtml + dividerHtml + itemsHtml;
     }
     dd.classList.remove("hidden");
     document.getElementById("robotMezunInput").setAttribute("aria-expanded", "true");
@@ -1142,6 +1534,8 @@
     if (!entry) return;
 
     state.selectedMezunId = mezunId;
+    state.selectedDirectNit = null;
+    state.transientUniversalNit = null;
     state.selectedSingleNit = null;
     state.mezunScope = "all";
     state.page = 1;
@@ -1149,7 +1543,10 @@
     const inp = document.getElementById("robotMezunInput");
     inp.value = `${entry.codeLabel} — ${entry.label}`;
     document.getElementById("robotMezunInputClear").classList.remove("hidden");
-    document.getElementById("clearMezuniyetBtn").classList.remove("hidden");
+    document.getElementById("mezunUniversalHint").classList.add("hidden");
+    const clearBtn = document.getElementById("clearMezuniyetBtn");
+    clearBtn.textContent = "Mezuniyet Seçimini Kaldır ×";
+    clearBtn.classList.remove("hidden");
     closeMezunDropdown();
 
     renderSelectedMezunSummary(entry);
@@ -1157,23 +1554,157 @@
     applyRobotFilters();
   }
 
+  function selectDirectNitInRobot(nitCode) {
+    if (!state.levelData || !state.levelData.nitelikler[nitCode]) return;
+    const nit = state.levelData.nitelikler[nitCode];
+    const cfg = LEVEL_CONFIG[state.level];
+    const isUni = nitCode === state.levelData.genelKod;
+
+    state.selectedMezunId = null;
+    state.selectedDirectNit = nitCode;
+    state.transientUniversalNit = null;
+    state.selectedSingleNit = nitCode;
+    state.mezunScope = isUni ? "universal" : "all";
+    state.page = 1;
+
+    const inp = document.getElementById("robotMezunInput");
+    inp.value = isUni
+      ? `${nitCode} — Genel ${cfg.name} Nitelik Kodu (${nit.aciklama})`
+      : `${nitCode} — Öğrenim Nitelik Kodu`;
+    document.getElementById("robotMezunInputClear").classList.remove("hidden");
+    document.getElementById("mezunUniversalHint").classList.add("hidden");
+    const clearBtn = document.getElementById("clearMezuniyetBtn");
+    clearBtn.textContent = isUni ? "Genel Kod Seçimini Kaldır ×" : "Nitelik Seçimini Kaldır ×";
+    clearBtn.classList.remove("hidden");
+    closeMezunDropdown();
+
+    renderSelectedDirectNitSummary(nitCode);
+    applyRobotFilters();
+  }
+
+  async function switchLevelAndSelectUniversal(targetLevel, nitCode) {
+    if (!LEVEL_CONFIG[targetLevel]) return;
+    state.level = targetLevel;
+    await loadActivePeriodAndLevel(false);
+    selectDirectNitInRobot(nitCode);
+  }
+
   function clearMezuniyetInRobot() {
     state.selectedMezunId = null;
+    state.selectedDirectNit = null;
+    state.transientUniversalNit = null;
     state.selectedSingleNit = null;
     state.mezunScope = "all";
     state.page = 1;
 
     document.getElementById("robotMezunInput").value = "";
     document.getElementById("robotMezunInputClear").classList.add("hidden");
+    document.getElementById("mezunUniversalHint").classList.add("hidden");
     document.getElementById("clearMezuniyetBtn").classList.add("hidden");
     document.getElementById("selectedMezunSummary").classList.add("hidden");
     applyRobotFilters();
+  }
+
+  function renderHistoricalStripForCodes(codes) {
+    const histStrip = document.getElementById("eligibleHistoricalStrip");
+    if (!histStrip) return;
+    const uni = state.levelData.genelKod;
+    const range = getHistYearRange();
+    const rowsHtml = codes
+      .map((code) => {
+        const h = getNitHistorical(code);
+        const isUni = code === uni;
+        if (!h) {
+          return `
+            <div class="hist-row">
+              <div class="hist-row-metrics">
+                <span class="combo-code">${escapeHtml(code)}</span>
+                <span style="color:#64748b">${escapeHtml(range)} merkezi atamalarında bu kod için geçmiş kayıt bulunmuyor.</span>
+              </div>
+              <a href="${escapeHtml(getLevelHistoricalUrl())}" target="_blank" rel="noopener" class="btn-hist-link">
+                Tüm ${escapeHtml(LEVEL_CONFIG[state.level].name)} İstatistikleri &#8599;
+              </a>
+            </div>
+          `;
+        }
+        const latest = getLatestYearEntry(h);
+        return `
+          <div class="hist-row">
+            <div class="hist-row-metrics">
+              <span class="combo-code">${escapeHtml(code)}</span>
+              ${isUni ? `<span class="meta-tag match-genel">Genel</span>` : ""}
+              ${
+                latest
+                  ? `<span class="hist-metric-chip">${escapeHtml(latest.year)} Min: <strong>${escapeHtml(formatHistScore(latest.min))}</strong> (${escapeHtml(formatHistKont(latest.kont))} kont.)</span>`
+                  : ""
+              }
+              <span class="hist-metric-chip">4 Yıl Toplam: <strong>${escapeHtml(formatHistKont(h.toplamKont))}</strong> kont.</span>
+              <span class="hist-metric-chip">Ort. Taban: <strong>${escapeHtml(formatHistScore(h.ortPuan))}</strong></span>
+            </div>
+            <a href="${escapeHtml(h.url)}" target="_blank" rel="noopener" class="btn-hist-link">
+              📊 ${escapeHtml(code)} Geçmiş Yıl Analizi &#8599;
+            </a>
+          </div>
+        `;
+      })
+      .join("");
+
+    histStrip.innerHTML = `
+      <div class="hist-strip-title">
+        <span>📊 Geçmiş Yıllar Durumu (${escapeHtml(range)} OnlinePDR KPSS Araştırması)</span>
+        <a href="${escapeHtml(getLevelHistoricalUrl())}" target="_blank" rel="noopener">
+          Tüm ${escapeHtml(LEVEL_CONFIG[state.level].name)} Karşılaştırma Tablosu &#8599;
+        </a>
+      </div>
+      <div class="hist-row-list">${rowsHtml}</div>
+    `;
+    histStrip.classList.remove("hidden");
+  }
+
+  function renderSelectedDirectNitSummary(nitCode) {
+    const box = document.getElementById("selectedMezunSummary");
+    const nit = state.levelData.nitelikler[nitCode];
+    if (!nit) return;
+    const isUni = nitCode === state.levelData.genelKod;
+    const cfg = LEVEL_CONFIG[state.level];
+
+    document.getElementById("selMezunCodeBadge").textContent = isUni ? `${nitCode} · Genel Kod` : `${nitCode} · Nitelik Kodu`;
+    document.getElementById("selMezunName").textContent = nit.aciklama;
+
+    const scopeGroup = document.getElementById("mezunScopeGroup");
+    if (scopeGroup) scopeGroup.classList.add("hidden");
+
+    const lbl = document.getElementById("eligibleNitsLabel");
+    if (lbl) {
+      lbl.textContent = isUni
+        ? `ℹ️ ${nitCode} bir bölüm mezuniyet kodu değil, tüm ${cfg.name} mezunlarının tercih edebildiği genel nitelik kodudur. Kendi bölümünüze özel kadroları da görmek için yukarıdan mezun olduğunuz bölümü arayabilirsiniz.`
+        : `Şu an doğrudan ${nitCode} öğrenim nitelik koduna sahip kadrolar listelenmektedir:`;
+    }
+
+    document.getElementById("eligibleNitsPills").innerHTML = `
+      <span class="nit-select-pill ${isUni ? "universal" : ""} active" style="cursor:default">
+        <span class="nit-code">${escapeHtml(nitCode)}</span>
+        <span>${isUni ? "Genel Öğrenim Kodu" : "Öğrenim Nitelik Kodu"}</span>
+        <span class="nit-count">${fmtNum(nit.kadroSayisi)} kadro / ${fmtNum(nit.kontenjan)} kont.</span>
+      </span>
+    `;
+
+    renderHistoricalStripForCodes([nitCode]);
+    box.classList.remove("hidden");
   }
 
   function renderSelectedMezunSummary(entry) {
     const box = document.getElementById("selectedMezunSummary");
     document.getElementById("selMezunCodeBadge").textContent = entry.codeLabel;
     document.getElementById("selMezunName").textContent = entry.label;
+
+    const scopeGroup = document.getElementById("mezunScopeGroup");
+    if (scopeGroup) scopeGroup.classList.remove("hidden");
+    const lbl = document.getElementById("eligibleNitsLabel");
+    if (lbl) {
+      lbl.textContent =
+        "Bu mezuniyetle tercih edebileceğiniz nitelik kodları (bir koda tıklayarak sadece o koda göre filtreleyebilirsiniz):";
+    }
 
     const uni = state.levelData.genelKod;
     const pillsHtml = entry.nits
@@ -1195,62 +1726,7 @@
       .join("");
 
     document.getElementById("eligibleNitsPills").innerHTML = pillsHtml;
-
-    // Seçilen mezuniyetin nitelik kodları için 2022-2025 geçmiş yıl özetleri & OnlinePDR detay linkleri
-    const histStrip = document.getElementById("eligibleHistoricalStrip");
-    if (histStrip) {
-      const range = getHistYearRange();
-      const rowsHtml = entry.nits
-        .map((code) => {
-          const h = getNitHistorical(code);
-          const isUni = code === uni;
-          if (!h) {
-            return `
-              <div class="hist-row">
-                <div class="hist-row-metrics">
-                  <span class="combo-code">${escapeHtml(code)}</span>
-                  <span style="color:#64748b">${escapeHtml(range)} merkezi atamalarında bu kod için geçmiş kayıt bulunmuyor.</span>
-                </div>
-                <a href="${escapeHtml(getLevelHistoricalUrl())}" target="_blank" rel="noopener" class="btn-hist-link">
-                  Tüm ${escapeHtml(LEVEL_CONFIG[state.level].name)} İstatistikleri &#8599;
-                </a>
-              </div>
-            `;
-          }
-          const latest = getLatestYearEntry(h);
-          return `
-            <div class="hist-row">
-              <div class="hist-row-metrics">
-                <span class="combo-code">${escapeHtml(code)}</span>
-                ${isUni ? `<span class="meta-tag match-genel">Genel</span>` : ""}
-                ${
-                  latest
-                    ? `<span class="hist-metric-chip">${escapeHtml(latest.year)} Min: <strong>${escapeHtml(formatHistScore(latest.min))}</strong> (${escapeHtml(formatHistKont(latest.kont))} kont.)</span>`
-                    : ""
-                }
-                <span class="hist-metric-chip">4 Yıl Toplam: <strong>${escapeHtml(formatHistKont(h.toplamKont))}</strong> kont.</span>
-                <span class="hist-metric-chip">Ort. Taban: <strong>${escapeHtml(formatHistScore(h.ortPuan))}</strong></span>
-              </div>
-              <a href="${escapeHtml(h.url)}" target="_blank" rel="noopener" class="btn-hist-link">
-                📊 ${escapeHtml(code)} Geçmiş Yıl Analizi &#8599;
-              </a>
-            </div>
-          `;
-        })
-        .join("");
-
-      histStrip.innerHTML = `
-        <div class="hist-strip-title">
-          <span>📊 Geçmiş Yıllar Durumu (${escapeHtml(range)} OnlinePDR KPSS Araştırması)</span>
-          <a href="${escapeHtml(getLevelHistoricalUrl())}" target="_blank" rel="noopener">
-            Tüm ${escapeHtml(LEVEL_CONFIG[state.level].name)} Karşılaştırma Tablosu &#8599;
-          </a>
-        </div>
-        <div class="hist-row-list">${rowsHtml}</div>
-      `;
-      histStrip.classList.remove("hidden");
-    }
-
+    renderHistoricalStripForCodes(entry.nits);
     box.classList.remove("hidden");
   }
 
@@ -1262,6 +1738,8 @@
 
   function resetAllRobotFilters() {
     state.selectedMezunId = null;
+    state.selectedDirectNit = null;
+    state.transientUniversalNit = null;
     state.selectedSingleNit = null;
     state.mezunScope = "all";
     state.query = "";
@@ -1272,10 +1750,13 @@
     state.cinsiyet = "";
     state.ozelDurum = "";
     state.ozelKod = "";
+    state.excludedOzelKodlar.clear();
+    state.excludeOzelQuery = "";
     state.page = 1;
 
     document.getElementById("robotMezunInput").value = "";
     document.getElementById("robotMezunInputClear").classList.add("hidden");
+    document.getElementById("mezunUniversalHint").classList.add("hidden");
     document.getElementById("clearMezuniyetBtn").classList.add("hidden");
     document.getElementById("selectedMezunSummary").classList.add("hidden");
     document.getElementById("searchQueryInput").value = "";
@@ -1287,6 +1768,11 @@
     document.getElementById("filterCinsiyet").value = "";
     document.getElementById("filterOzelDurum").value = "";
     document.getElementById("filterOzelKod").value = "";
+    const exclSearch = document.getElementById("excludeOzelSearchInput");
+    if (exclSearch) exclSearch.value = "";
+    closeExcludeOzelPopover();
+    updateExcludeOzelTriggerUI();
+    renderExcludeOzelPopover();
 
     applyRobotFilters();
   }
@@ -1297,8 +1783,34 @@
 
   function renderMezuniyetLookup() {
     if (!state.levelData) return;
-    const tokens = normSearch(state.lookupQuery).split(" ").filter(Boolean);
+    const rawTrim = state.lookupQuery.trim();
+    const uniTarget = UNIVERSAL_CODE_TO_LEVEL[rawTrim];
     const uni = state.levelData.genelKod;
+    const uniBanner = document.getElementById("lookupUniversalBanner");
+
+    if (uniBanner) {
+      if (uniTarget) {
+        const targetCfg = LEVEL_CONFIG[uniTarget];
+        const sameLvl = uniTarget === state.level;
+        const uniNit = sameLvl ? state.levelData.nitelikler[rawTrim] : null;
+        uniBanner.innerHTML = sameLvl
+          ? `
+            <span><strong>ℹ️ ${escapeHtml(rawTrim)}</strong> tek bir bölüme ait mezuniyet kodu değil; <strong>tüm ${escapeHtml(targetCfg.name)} mezunlarının</strong> tercih edebildiği <strong>Genel Öğrenim Nitelik Kodudur</strong> (${fmtNum(uniNit ? uniNit.kadroSayisi : 0)} kadro / ${fmtNum(uniNit ? uniNit.kontenjan : 0)} kontenjan).</span>
+            <button type="button" class="btn-switch-level" style="background:var(--teal)" data-lookup-jump-uni="${escapeHtml(uniTarget)}|${escapeHtml(rawTrim)}">Robot'ta ${escapeHtml(rawTrim)} Kadrolarını Listele &rarr;</button>
+          `
+          : `
+            <span><strong>🔄 ${escapeHtml(rawTrim)}</strong> bir bölüm mezuniyet kodu değil, <strong>${escapeHtml(targetCfg.name)} (${escapeHtml(targetCfg.tableLabel)})</strong> düzeyinin <strong>Genel Öğrenim Nitelik Kodudur</strong>.</span>
+            <button type="button" class="btn-switch-level" data-lookup-jump-uni="${escapeHtml(uniTarget)}|${escapeHtml(rawTrim)}">${escapeHtml(targetCfg.name)} Sekmesine Geç ve ${escapeHtml(rawTrim)} Kadrolarını Gör &rarr;</button>
+          `;
+        uniBanner.classList.remove("hidden");
+      } else {
+        uniBanner.classList.add("hidden");
+      }
+    }
+
+    const tokens = uniTarget && uniTarget === state.level
+      ? []
+      : normSearch(state.lookupQuery).split(" ").filter(Boolean);
 
     let list = state.mezunSearchIndex;
     if (state.lookupOnlyActive) {
@@ -1307,8 +1819,6 @@
     if (tokens.length > 0) {
       list = list.filter((x) => tokens.every((t) => x.searchBlob.includes(t)));
     }
-
-    const rawTrim = state.lookupQuery.trim();
     list = list.slice().sort((a, b) => {
       if (rawTrim) {
         const aExact = a.codeLabel.startsWith(rawTrim) ? 1 : 0;
@@ -1518,7 +2028,10 @@
               <span>${LEVEL_CONFIG[state.level].name}: <strong>${fmtNum(o.levelKadro)} kadro</strong> (${fmtNum(o.levelKont)} kont.)</span>
               ${
                 o.levelKadro > 0
-                  ? `<button type="button" class="link-btn" data-jump-ozel="${escapeHtml(o.kod)}">Kadroları Gör &rarr;</button>`
+                  ? `<div style="display:flex;align-items:center;gap:8px">
+                      <button type="button" class="btn-quick-exclude ${state.excludedOzelKodlar.has(o.kod) ? "active" : ""}" data-dict-exclude="${escapeHtml(o.kod)}">${state.excludedOzelKodlar.has(o.kod) ? "✓ Hariç Tutuldu" : "× Hariç Tut"}</button>
+                      <button type="button" class="link-btn" data-jump-ozel="${escapeHtml(o.kod)}">Kadroları Gör &rarr;</button>
+                    </div>`
                   : `<span>Bu düzeyde kadro yok</span>`
               }
             </div>
@@ -1653,11 +2166,13 @@
             const o = state.ozelData[code];
             const cat = o ? o.kategori : "diger";
             const catLabel = OZEL_CAT_LABELS[cat] || "Özel Koşul";
+            const isExcl = state.excludedOzelKodlar.has(code);
             return `
               <div class="detail-cond-card ${cat === "cinsiyet" ? "cinsiyet" : "ozel"}">
                 <div class="detail-cond-head">
                   <span class="ozel-code-pill ozel-cat-${escapeHtml(cat)}">${escapeHtml(code)}</span>
                   <span class="meta-tag">${escapeHtml(catLabel)}</span>
+                  <button type="button" class="btn-quick-exclude ${isExcl ? "active" : ""}" data-exclude-ozel="${escapeHtml(code)}">${isExcl ? "✓ Hariç Tutuldu (Geri Al)" : "× Bu Koşulu Hariç Tut"}</button>
                 </div>
                 <p class="detail-cond-text">${escapeHtml(o ? o.aciklama : "Özel koşul")}</p>
                 ${
@@ -1757,6 +2272,10 @@
     const idx = state.shortlist.findIndex((x) => x.kod === kod);
     if (idx >= 0) {
       state.shortlist.splice(idx, 1);
+      state.aisCopiedSet.delete(kod);
+      if (state.aisStepIdx >= state.shortlist.length) {
+        state.aisStepIdx = Math.max(0, state.shortlist.length - 1);
+      }
       saveShortlist();
       showToast(`${kod} tercih listenizden çıkarıldı`);
     } else {
@@ -1773,17 +2292,24 @@
     if (!document.getElementById("shortlistDrawer").classList.contains("hidden")) {
       renderShortlistDrawer();
     }
+    syncAisPipWindow();
   }
 
-  function moveShortlistItem(idx, delta) {
-    const target = idx + delta;
-    if (target < 0 || target >= state.shortlist.length) return;
-    const tmp = state.shortlist[idx];
-    state.shortlist[idx] = state.shortlist[target];
-    state.shortlist[target] = tmp;
+  function reorderShortlistToIndex(fromIdx, toIdx) {
+    const len = state.shortlist.length;
+    if (fromIdx < 0 || fromIdx >= len || toIdx < 0 || toIdx >= len || fromIdx === toIdx) return;
+    const [moved] = state.shortlist.splice(fromIdx, 1);
+    state.shortlist.splice(toIdx, 0, moved);
     saveShortlist();
     renderShortlistDrawer();
     renderRobotResults(state.lastFiltered);
+    if (state.activeDetailKod) updateDetailModalShortlistBtn();
+    syncAisPipWindow();
+    showToast(`Tercih ${fromIdx + 1}. sıradan ${toIdx + 1}. sıraya taşındı`);
+  }
+
+  function moveShortlistItem(idx, delta) {
+    reorderShortlistToIndex(idx, idx + delta);
   }
 
   function openShortlistDrawer() {
@@ -1799,22 +2325,333 @@
     }
   }
 
-  function renderShortlistDrawer() {
-    const box = document.getElementById("shortlistItemsContainer");
+  // =========================================================================
+  // ÖSYM AİS Sequential Transfer Assistant & Always-on-Top Mini Window
+  // =========================================================================
+
+  async function copyCodeInContext(kod, targetWin) {
+    const win = targetWin || window;
+    const doc = win.document || document;
+    try {
+      if (win.navigator && win.navigator.clipboard && win.isSecureContext) {
+        await win.navigator.clipboard.writeText(kod);
+        return true;
+      }
+    } catch {
+      // Fallback below
+    }
+    try {
+      const ta = doc.createElement("textarea");
+      ta.value = kod;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      doc.body.appendChild(ta);
+      ta.select();
+      doc.execCommand("copy");
+      doc.body.removeChild(ta);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async function copyShortlistStepCode(idx, advanceNext = false, targetWin = window) {
+    if (idx < 0 || idx >= state.shortlist.length) return;
+    const item = state.shortlist[idx];
+    const ok = await copyCodeInContext(item.kod, targetWin);
+    state.aisCopiedSet.add(item.kod);
+    if (advanceNext) {
+      if (idx < state.shortlist.length - 1) {
+        state.aisStepIdx = idx + 1;
+      } else {
+        state.aisStepIdx = idx;
+      }
+    } else {
+      state.aisStepIdx = idx < state.shortlist.length - 1 ? idx + 1 : idx;
+    }
+    if (ok) {
+      showToast(`${idx + 1}. tercih kodu kopyalandı: ${item.kod}`);
+    } else {
+      showToast("Kopyalama başarısız oldu");
+    }
+    if (!document.getElementById("shortlistDrawer").classList.contains("hidden")) {
+      renderShortlistDrawer(advanceNext);
+    }
+    syncAisPipWindow();
+  }
+
+  function renderAisTransferPanel() {
+    const panel = document.getElementById("aisTransferPanel");
+    const triggerBtn = document.getElementById("toggleAisModeBtn");
+    if (!panel || !triggerBtn) return;
+
     if (!state.shortlist.length) {
+      state.aisModeOpen = false;
+    }
+    triggerBtn.classList.toggle("active", state.aisModeOpen);
+
+    if (!state.aisModeOpen || !state.shortlist.length) {
+      panel.classList.add("hidden");
+      panel.innerHTML = "";
+      return;
+    }
+
+    if (state.aisStepIdx >= state.shortlist.length) {
+      state.aisStepIdx = state.shortlist.length - 1;
+    }
+    if (state.aisStepIdx < 0) state.aisStepIdx = 0;
+
+    const curIdx = state.aisStepIdx;
+    const curItem = state.shortlist[curIdx];
+    const k = state.kadroMap.get(curItem.kod);
+    const total = state.shortlist.length;
+    const copiedCount = state.shortlist.filter((s) => state.aisCopiedSet.has(s.kod)).length;
+    const loc = k ? [k.il, k.ilce].filter(Boolean).join(" / ") : "";
+    const isLast = curIdx >= total - 1;
+
+    panel.innerHTML = `
+      <div class="ais-panel-top">
+        <span class="ais-panel-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          ÖSYM AİS Adım Adım Aktarım Yardımcısı
+        </span>
+        <div class="ais-panel-links">
+          <button type="button" class="btn-ais-pip" data-ais-open-pip="1" title="AİS sekmesinin üzerinde her zaman üstte kalan mini kopyalama penceresi aç">
+            🪟 Yüzen Mini Pencere
+          </button>
+          <a href="https://ais.osym.gov.tr" target="_blank" rel="noopener" class="btn-ais-pip" style="text-decoration:none">
+            ais.osym.gov.tr &#8599;
+          </a>
+        </div>
+      </div>
+      <p class="ais-info-note">
+        ÖSYM AİS tüm kodların tek seferde toplu yapıştırılmasına izin vermez; her satıra <strong>9 haneli saf kod</strong> tek tek girilir. Aşağıdaki butonla sıradaki kodu tek tıkla kopyalayıp AİS'teki ilgili satıra (<strong>Ctrl+V</strong>) yapıştırın:
+      </p>
+      <div class="ais-step-card">
+        <div class="ais-step-head">
+          <span class="ais-step-badge">Sıradaki: ${curIdx + 1}. Tercih / ${total}</span>
+          <span class="ais-progress-text">${copiedCount} / ${total} tercih kopyalandı</span>
+        </div>
+        <div class="ais-step-code-row">
+          <span class="ais-step-code">${escapeHtml(curItem.kod)}</span>
+          ${state.aisCopiedSet.has(curItem.kod) ? `<span class="meta-tag match-spec">✓ Panoya Kopyalandı</span>` : `<span class="meta-tag">Kopyalanmaya Hazır</span>`}
+        </div>
+        ${
+          k
+            ? `<div class="ais-step-verify">
+                <strong>AİS Ekranda Görünmesi Gereken:</strong> ${escapeHtml(k.kurum)} — <strong>${escapeHtml(k.unvan)}</strong> (${escapeHtml(loc)} · ${fmtNum(k.adet)} kont.)
+              </div>`
+            : ""
+        }
+        <div class="ais-step-actions">
+          <button type="button" class="btn-ais-nav" data-ais-prev="1" ${curIdx <= 0 ? "disabled" : ""} title="Önceki tercih">&larr;</button>
+          <button type="button" class="btn-ais-copy-next" data-ais-copy-advance="1">
+            ${
+              isLast
+                ? `📋 ${curIdx + 1}. Kodu (${escapeHtml(curItem.kod)}) Kopyala`
+                : `📋 ${curIdx + 1}. Kodu Kopyala &amp; ${curIdx + 2}. Tercihe Geç`
+            }
+          </button>
+          <button type="button" class="btn-ais-nav" data-ais-next="1" ${isLast ? "disabled" : ""} title="Sonraki tercih">&rarr;</button>
+          <button type="button" class="btn-ais-nav" data-ais-reset="1" title="Baştan başla">Sıfırla</button>
+        </div>
+      </div>
+    `;
+    panel.classList.remove("hidden");
+  }
+
+  async function openAisFloatingWindow() {
+    if (!state.shortlist.length) {
+      showToast("Önce tercih listenize kadro ekleyin");
+      return;
+    }
+    try {
+      if (state.aisPipWin && !state.aisPipWin.closed) {
+        state.aisPipWin.focus();
+        syncAisPipWindow();
+        return;
+      }
+
+      let pipWin = null;
+      if ("documentPictureInPicture" in window && window.documentPictureInPicture) {
+        try {
+          pipWin = await window.documentPictureInPicture.requestWindow({
+            width: 390,
+            height: 320
+          });
+        } catch {
+          pipWin = null;
+        }
+      }
+      if (!pipWin) {
+        pipWin = window.open(
+          "",
+          "OnlinePDRAisHelper",
+          "width=400,height=420,menubar=no,toolbar=no,location=no,status=no,resizable=yes,scrollbars=yes"
+        );
+      }
+      if (!pipWin) {
+        showToast("Tarayıcı açılır pencereyi engelledi; çekmece içindeki AİS modunu kullanabilirsiniz.");
+        return;
+      }
+
+      state.aisPipWin = pipWin;
+      const doc = pipWin.document;
+      doc.open();
+      doc.write(`<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<title>OnlinePDR → ÖSYM AİS Aktarım Yardımcısı</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 12px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f4f7fb; color: #0f172a; font-size: 13px; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .title { font-weight: 800; font-size: 13.5px; color: #0f2557; }
+  .prog { font-size: 11.5px; font-weight: 700; color: #0f766e; background: #ccfbf1; padding: 2px 8px; border-radius: 999px; }
+  .card { background: #fff; border: 1.5px solid #bfdbfe; border-radius: 10px; padding: 11px 12px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); margin-bottom: 10px; }
+  .step { font-size: 11.5px; font-weight: 800; color: #1d4ed8; text-transform: uppercase; margin-bottom: 4px; }
+  .code { font-family: ui-monospace, Consolas, monospace; font-size: 22px; font-weight: 800; color: #0f2557; letter-spacing: 0.04em; margin-bottom: 4px; }
+  .desc { font-size: 12px; color: #475569; line-height: 1.35; margin-bottom: 10px; }
+  .desc strong { color: #0f172a; }
+  .btns { display: flex; gap: 6px; }
+  button { cursor: pointer; font-family: inherit; border-radius: 7px; font-weight: 700; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; padding: 8px 10px; font-size: 12px; }
+  button.primary { flex: 1; background: #1d4ed8; border-color: #1d4ed8; color: #fff; font-size: 12.5px; }
+  button.primary:hover { background: #1e40af; }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .mini-list { max-height: 135px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+  .mini-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 8px; border-radius: 7px; background: #fff; border: 1px solid #e2e8f0; font-size: 12px; cursor: pointer; text-align: left; width: 100%; font-weight: 600; }
+  .mini-row.act { border-color: #1d4ed8; background: #eff6ff; }
+  .mini-row.done { border-left: 3px solid #10b981; }
+  .mini-code { font-family: ui-monospace, Consolas, monospace; font-weight: 800; color: #0f2557; }
+  .toast-mini { font-size: 11.5px; font-weight: 700; color: #166534; margin-top: 6px; min-height: 16px; }
+</style>
+</head>
+<body>
+  <div id="pipRoot"></div>
+</body>
+</html>`);
+      doc.close();
+
+      pipWin.addEventListener("pagehide", () => {
+        if (state.aisPipWin === pipWin) state.aisPipWin = null;
+      });
+
+      doc.addEventListener("click", (e) => {
+        const copyAdv = e.target.closest("[data-pip-copy]");
+        if (copyAdv) {
+          copyShortlistStepCode(state.aisStepIdx, true, pipWin);
+          const msg = doc.getElementById("pipToastMsg");
+          if (msg) msg.textContent = "✓ Kopyalandı — Şimdi AİS kutusuna Ctrl+V yapın";
+          return;
+        }
+        const prev = e.target.closest("[data-pip-prev]");
+        if (prev && state.aisStepIdx > 0) {
+          state.aisStepIdx--;
+          renderShortlistDrawer();
+          syncAisPipWindow();
+          return;
+        }
+        const next = e.target.closest("[data-pip-next]");
+        if (next && state.aisStepIdx < state.shortlist.length - 1) {
+          state.aisStepIdx++;
+          renderShortlistDrawer();
+          syncAisPipWindow();
+          return;
+        }
+        const jumpRow = e.target.closest("[data-pip-idx]");
+        if (jumpRow) {
+          copyShortlistStepCode(Number(jumpRow.dataset.pipIdx), false, pipWin);
+        }
+      });
+
+      syncAisPipWindow();
+    } catch (err) {
+      console.error(err);
+      showToast("Mini pencere açılamadı; çekmece içindeki AİS modunu kullanabilirsiniz.");
+    }
+  }
+
+  function syncAisPipWindow() {
+    const pipWin = state.aisPipWin;
+    if (!pipWin || pipWin.closed) {
+      state.aisPipWin = null;
+      return;
+    }
+    const root = pipWin.document && pipWin.document.getElementById("pipRoot");
+    if (!root) return;
+
+    if (!state.shortlist.length) {
+      root.innerHTML = `<div class="card">Tercih listeniz boş.</div>`;
+      return;
+    }
+    if (state.aisStepIdx >= state.shortlist.length) state.aisStepIdx = state.shortlist.length - 1;
+    const curIdx = state.aisStepIdx;
+    const curItem = state.shortlist[curIdx];
+    const k = state.kadroMap.get(curItem.kod);
+    const total = state.shortlist.length;
+    const copiedCount = state.shortlist.filter((s) => state.aisCopiedSet.has(s.kod)).length;
+    const isLast = curIdx >= total - 1;
+    const loc = k ? [k.il, k.ilce].filter(Boolean).join(" / ") : "";
+
+    const listHtml = state.shortlist
+      .map((s, i) => {
+        const sk = state.kadroMap.get(s.kod);
+        const isDone = state.aisCopiedSet.has(s.kod);
+        return `<button type="button" class="mini-row ${i === curIdx ? "act" : ""} ${isDone ? "done" : ""}" data-pip-idx="${i}">
+          <span>${i + 1}. <span class="mini-code">${escapeHtml(s.kod)}</span> · ${escapeHtml(sk ? sk.il : "")}</span>
+          <span>${isDone ? "✓" : "Kopyala"}</span>
+        </button>`;
+      })
+      .join("");
+
+    root.innerHTML = `
+      <div class="head">
+        <span class="title">ÖSYM AİS Aktarım (${escapeHtml(LEVEL_CONFIG[state.level].name)})</span>
+        <span class="prog">${copiedCount}/${total} aktarıldı</span>
+      </div>
+      <div class="card">
+        <div class="step">${curIdx + 1}. Tercih / ${total}</div>
+        <div class="code">${escapeHtml(curItem.kod)}</div>
+        <div class="desc">${k ? `<strong>${escapeHtml(k.kurum)}</strong><br/>${escapeHtml(k.unvan)} (${escapeHtml(loc)})` : ""}</div>
+        <div class="btns">
+          <button type="button" data-pip-prev="1" ${curIdx <= 0 ? "disabled" : ""}>&larr;</button>
+          <button type="button" class="primary" data-pip-copy="1">${isLast ? `📋 ${curIdx + 1}. Kodu Kopyala` : `📋 Kopyala & ${curIdx + 2}. Sıraya Geç`}</button>
+          <button type="button" data-pip-next="1" ${isLast ? "disabled" : ""}>&rarr;</button>
+        </div>
+        <div class="toast-mini" id="pipToastMsg">${state.aisCopiedSet.has(curItem.kod) ? "✓ Bu kod panoya kopyalandı" : "Butona tıklayıp AİS satırına Ctrl+V yapın"}</div>
+      </div>
+      <div class="mini-list">${listHtml}</div>
+    `;
+  }
+
+  function renderShortlistDrawer(scrollToActiveAis = false) {
+    const box = document.getElementById("shortlistItemsContainer");
+    const dragHint = document.getElementById("shortlistDragHint");
+
+    renderAisTransferPanel();
+
+    if (!state.shortlist.length) {
+      if (dragHint) dragHint.classList.add("hidden");
       box.innerHTML = `
         <div class="empty-state" style="margin-top:16px">
           <h3>Tercih listeniz henüz boş</h3>
-          <p>Beğendiğiniz kadrolardaki <strong>"+ Tercih Listeme Ekle"</strong> butonuna tıklayarak 30'a kadar kişisel tercih taslağı oluşturabilir, sıralayabilir ve Excel/PDF çıktısı alabilirsiniz.</p>
+          <p>Beğendiğiniz kadrolardaki <strong>"+ Tercih Listeme Ekle"</strong> butonuna tıklayarak 30'a kadar kişisel tercih taslağı oluşturabilir, sürükle-bırak ile sıralayabilir, AİS'e tek tıkla aktarabilir ve Excel/PDF çıktısı alabilirsiniz.</p>
         </div>
       `;
       return;
+    }
+
+    if (dragHint) {
+      dragHint.classList.toggle("hidden", state.shortlist.length < 2);
     }
 
     box.innerHTML = state.shortlist
       .map((item, idx) => {
         const k = state.kadroMap.get(item.kod);
         if (!k) return "";
+        const isCopied = state.aisCopiedSet.has(k.kod);
+        const isAisCurrent = state.aisModeOpen && state.aisStepIdx === idx;
         const ozelWarn = k.ozel.length
           ? `<div style="margin-top:5px;display:flex;flex-wrap:wrap;gap:4px">${k.ozel
               .map((c) => {
@@ -1824,17 +2661,28 @@
               .join("")}</div>`
           : "";
         return `
-          <div class="shortlist-row">
+          <div class="shortlist-row ${isCopied ? "copied-to-ais" : ""} ${isAisCurrent ? "ais-active-step" : ""}" data-shortlist-idx="${idx}" data-shortlist-kod="${escapeHtml(k.kod)}">
             <div class="shortlist-rank">
-              <span class="rank-num">${idx + 1}</span>
-              <button type="button" class="rank-btn" data-move-up="${idx}" ${idx === 0 ? "disabled" : ""} title="Yukarı taşı">&uarr;</button>
-              <button type="button" class="rank-btn" data-move-down="${idx}" ${idx === state.shortlist.length - 1 ? "disabled" : ""} title="Aşağı taşı">&darr;</button>
+              <span class="drag-handle" data-drag-handle="${idx}" title="Sürükleyip bırakarak tercih sırasını değiştirin" aria-label="Sürükle bırak tutamacı">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="5" r="1.8"/><circle cx="15" cy="5" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="19" r="1.8"/><circle cx="15" cy="19" r="1.8"/></svg>
+              </span>
+              <button type="button" class="rank-num" data-jump-rank="${idx}" title="Sıra numarasını yazarak taşımak için tıklayın (${idx + 1}. tercih)">${idx + 1}</button>
+              <button type="button" class="rank-btn" data-move-up="${idx}" ${idx === 0 ? "disabled" : ""} title="Bir sıra yukarı taşı">&uarr;</button>
+              <button type="button" class="rank-btn" data-move-down="${idx}" ${idx === state.shortlist.length - 1 ? "disabled" : ""} title="Bir sıra aşağı taşı">&darr;</button>
             </div>
             <div class="shortlist-content">
               <div class="shortlist-head">
-                <button type="button" class="osym-code-chip" style="font-size:12.5px;padding:2px 7px" data-open-detail="${escapeHtml(k.kod)}">${escapeHtml(k.kod)}</button>
-                <div style="display:flex;align-items:center;gap:6px">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                  <button type="button" class="osym-code-chip" style="font-size:12.5px;padding:2px 7px" data-ais-copy-idx="${idx}" title="Saf 9 haneli ÖSYM kodunu panoya kopyala">
+                    <span>${escapeHtml(k.kod)}</span>
+                  </button>
+                  <button type="button" class="btn-copy-row ${isCopied ? "copied" : ""}" data-ais-copy-idx="${idx}" title="ÖSYM AİS'e yapıştırmak için 9 haneli kodu kopyala">
+                    ${isCopied ? "✓ Kopyalandı" : "📋 Kopyala"}
+                  </button>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px">
                   <span class="meta-tag">${fmtNum(k.adet)} kont.</span>
+                  <button type="button" class="link-btn" data-open-detail="${escapeHtml(k.kod)}">Detay</button>
                   <button type="button" class="link-btn" style="color:#be123c" data-remove-shortlist="${escapeHtml(k.kod)}">Çıkar</button>
                 </div>
               </div>
@@ -1847,6 +2695,179 @@
         `;
       })
       .join("");
+
+    if (scrollToActiveAis && state.aisModeOpen) {
+      const actEl = box.querySelector(".shortlist-row.ais-active-step");
+      if (actEl) actEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  function startInlineRankEdit(btnEl, currentIdx) {
+    const total = state.shortlist.length;
+    if (total < 2) return;
+    const inp = document.createElement("input");
+    inp.type = "number";
+    inp.className = "rank-jump-input";
+    inp.min = "1";
+    inp.max = String(total);
+    inp.value = String(currentIdx + 1);
+    inp.setAttribute("aria-label", "Yeni tercih sırası");
+
+    let committed = false;
+    const finish = (applyChange) => {
+      if (committed) return;
+      committed = true;
+      if (applyChange) {
+        const parsed = parseInt(inp.value, 10);
+        if (!Number.isNaN(parsed)) {
+          const targetIdx = Math.max(0, Math.min(total - 1, parsed - 1));
+          if (targetIdx !== currentIdx) {
+            reorderShortlistToIndex(currentIdx, targetIdx);
+            return;
+          }
+        }
+      }
+      renderShortlistDrawer();
+    };
+
+    inp.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        finish(true);
+      } else if (ev.key === "Escape") {
+        ev.preventDefault();
+        finish(false);
+      }
+    });
+    inp.addEventListener("blur", () => finish(true));
+
+    btnEl.replaceWith(inp);
+    inp.focus();
+    inp.select();
+  }
+
+  function bindShortlistDragAndDrop() {
+    const box = document.getElementById("shortlistItemsContainer");
+    if (!box) return;
+
+    let drag = null;
+
+    const clearIndicators = () => {
+      box.querySelectorAll(".shortlist-row").forEach((r) => {
+        r.classList.remove("drop-before", "drop-after", "is-dragging");
+      });
+    };
+
+    const computeDropSlot = (clientY) => {
+      const rows = Array.from(box.querySelectorAll(".shortlist-row"));
+      rows.forEach((r) => r.classList.remove("drop-before", "drop-after"));
+      if (!rows.length || !drag) return null;
+
+      for (let i = 0; i < rows.length; i++) {
+        const rect = rows[i].getBoundingClientRect();
+        const mid = rect.top + rect.height / 2;
+        if (clientY < mid) {
+          if (i !== drag.fromIdx && i !== drag.fromIdx + 1) {
+            rows[i].classList.add("drop-before");
+          }
+          return i;
+        }
+      }
+      const lastIdx = rows.length - 1;
+      if (rows.length !== drag.fromIdx && rows.length !== drag.fromIdx + 1) {
+        rows[lastIdx].classList.add("drop-after");
+      }
+      return rows.length;
+    };
+
+    const runAutoScroll = () => {
+      if (!drag || !drag.started) return;
+      const rect = box.getBoundingClientRect();
+      const edge = 56;
+      let delta = 0;
+      if (drag.lastY < rect.top + edge) {
+        delta = -Math.ceil(((rect.top + edge - drag.lastY) / edge) * 11);
+      } else if (drag.lastY > rect.bottom - edge) {
+        delta = Math.ceil(((drag.lastY - (rect.bottom - edge)) / edge) * 11);
+      }
+      if (delta !== 0) {
+        box.scrollTop += delta;
+        drag.slot = computeDropSlot(drag.lastY);
+      }
+      drag.raf = requestAnimationFrame(runAutoScroll);
+    };
+
+    const onPointerMove = (e) => {
+      if (!drag || e.pointerId !== drag.pointerId) return;
+      drag.lastY = e.clientY;
+      if (!drag.started) {
+        const threshold = drag.onHandle ? 3 : 6;
+        if (Math.abs(e.clientY - drag.startY) < threshold) return;
+        drag.started = true;
+        drag.rowEl.classList.add("is-dragging");
+        document.body.classList.add("dragging-shortlist");
+        drag.raf = requestAnimationFrame(runAutoScroll);
+      }
+      e.preventDefault();
+      drag.slot = computeDropSlot(e.clientY);
+    };
+
+    const endDrag = (e, commit) => {
+      if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.pointerId)) return;
+      const finished = drag;
+      drag = null;
+      if (finished.raf) cancelAnimationFrame(finished.raf);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerCancel);
+      document.body.classList.remove("dragging-shortlist");
+      clearIndicators();
+
+      if (commit && finished.started && finished.slot !== null) {
+        const fromIdx = finished.fromIdx;
+        const slot = finished.slot;
+        if (slot !== fromIdx && slot !== fromIdx + 1) {
+          const toIdx = fromIdx < slot ? slot - 1 : slot;
+          reorderShortlistToIndex(fromIdx, toIdx);
+        }
+      }
+    };
+
+    const onPointerUp = (e) => endDrag(e, true);
+    const onPointerCancel = (e) => endDrag(e, false);
+
+    box.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 || state.shortlist.length < 2) return;
+      const row = e.target.closest(".shortlist-row");
+      if (!row) return;
+
+      const onHandle = Boolean(e.target.closest("[data-drag-handle]"));
+      if (!onHandle) {
+        if (e.pointerType === "touch") return;
+        if (e.target.closest("button, input, textarea, a, select")) return;
+      } else {
+        e.preventDefault();
+      }
+
+      const fromIdx = Number(row.dataset.shortlistIdx);
+      if (Number.isNaN(fromIdx)) return;
+
+      drag = {
+        pointerId: e.pointerId,
+        fromIdx,
+        rowEl: row,
+        onHandle,
+        startY: e.clientY,
+        lastY: e.clientY,
+        started: false,
+        slot: null,
+        raf: null
+      };
+
+      window.addEventListener("pointermove", onPointerMove, { passive: false });
+      window.addEventListener("pointerup", onPointerUp);
+      window.addEventListener("pointercancel", onPointerCancel);
+    });
   }
 
   function exportShortlistCsv() {
@@ -2007,36 +3028,77 @@
     const mezunClear = document.getElementById("robotMezunInputClear");
     mezunInput.addEventListener("focus", () => renderMezunDropdown(mezunInput.value));
     mezunInput.addEventListener("input", () => {
-      mezunClear.classList.toggle("hidden", !mezunInput.value);
-      renderMezunDropdown(mezunInput.value);
+      handleMezunInputTyping(mezunInput.value);
+    });
+    mezunInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const dd = document.getElementById("robotMezunDropdown");
+        if (!dd.classList.contains("hidden")) {
+          const firstAction = dd.querySelector("[data-pick-direct-nit], [data-switch-level-nit], [data-pick-mezun]");
+          if (firstAction) {
+            e.preventDefault();
+            firstAction.click();
+          }
+        }
+      } else if (e.key === "Escape") {
+        closeMezunDropdown();
+      }
     });
     mezunClear.addEventListener("click", () => {
-      if (state.selectedMezunId) {
+      if (state.selectedMezunId || state.selectedDirectNit || state.transientUniversalNit) {
         clearMezuniyetInRobot();
       } else {
         mezunInput.value = "";
         mezunClear.classList.add("hidden");
-        renderMezunDropdown("");
+        document.getElementById("mezunUniversalHint").classList.add("hidden");
       }
+      renderMezunDropdown("");
       mezunInput.focus();
     });
     document.getElementById("clearMezuniyetBtn").addEventListener("click", clearMezuniyetInRobot);
 
+    const handleMezunDropdownAction = (target, ev) => {
+      const pickMezun = target.closest("[data-pick-mezun]");
+      if (pickMezun) {
+        if (ev) ev.preventDefault();
+        selectMezuniyetInRobot(pickMezun.dataset.pickMezun);
+        return true;
+      }
+      const pickDirectNit = target.closest("[data-pick-direct-nit]");
+      if (pickDirectNit) {
+        if (ev) ev.preventDefault();
+        selectDirectNitInRobot(pickDirectNit.dataset.pickDirectNit);
+        return true;
+      }
+      const swLevel = target.closest("[data-switch-level-nit]");
+      if (swLevel) {
+        if (ev) ev.preventDefault();
+        const [lvl, code] = swLevel.dataset.switchLevelNit.split("|");
+        switchLevelAndSelectUniversal(lvl, code);
+        return true;
+      }
+      return false;
+    };
+
     const mezunDd = document.getElementById("robotMezunDropdown");
     mezunDd.addEventListener("mousedown", (e) => {
-      const btn = e.target.closest("[data-pick-mezun]");
-      if (btn) {
-        e.preventDefault();
-        selectMezuniyetInRobot(btn.dataset.pickMezun);
-      }
+      handleMezunDropdownAction(e.target, e);
     });
     mezunDd.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-pick-mezun]");
-      if (btn) selectMezuniyetInRobot(btn.dataset.pickMezun);
+      handleMezunDropdownAction(e.target, null);
+    });
+
+    document.getElementById("mezunUniversalHint").addEventListener("click", (e) => {
+      const swLevel = e.target.closest("[data-switch-level-nit]");
+      if (swLevel) {
+        const [lvl, code] = swLevel.dataset.switchLevelNit.split("|");
+        switchLevelAndSelectUniversal(lvl, code);
+      }
     });
 
     document.addEventListener("click", (e) => {
       if (!e.target.closest("#robotMezunCombobox")) closeMezunDropdown();
+      if (!e.target.closest("#excludeOzelWrap")) closeExcludeOzelPopover();
     });
 
     // Scope buttons (Bölüme Özel + Genel / Sadece Özel / Sadece Genel)
@@ -2100,8 +3162,80 @@
     bindSelect("filterIstihdam", "istihdam");
     bindSelect("filterCinsiyet", "cinsiyet");
     bindSelect("filterOzelDurum", "ozelDurum");
-    bindSelect("filterOzelKod", "ozelKod");
+    document.getElementById("filterOzelKod").addEventListener("change", (e) => {
+      const val = e.target.value;
+      state.ozelKod = val;
+      if (val && state.excludedOzelKodlar.has(val)) {
+        state.excludedOzelKodlar.delete(val);
+        updateExcludeOzelTriggerUI();
+        renderExcludeOzelPopover();
+      }
+      state.page = 1;
+      applyRobotFilters();
+    });
     bindSelect("sortSelect", "sort");
+
+    // Multi-Select Exclude Special Conditions events
+    document.getElementById("excludeOzelTrigger").addEventListener("click", () => {
+      const pop = document.getElementById("excludeOzelPopover");
+      if (pop.classList.contains("hidden")) {
+        openExcludeOzelPopover();
+      } else {
+        closeExcludeOzelPopover();
+      }
+    });
+    document.getElementById("excludeOzelSearchInput").addEventListener("input", (e) => {
+      state.excludeOzelQuery = e.target.value;
+      renderExcludeOzelPopover();
+    });
+    document.getElementById("clearExcludedOzelBtn").addEventListener("click", () => {
+      state.excludedOzelKodlar.clear();
+      state.page = 1;
+      updateExcludeOzelTriggerUI();
+      renderExcludeOzelPopover();
+      applyRobotFilters();
+      showToast("Hariç tutulan tüm özel koşullar temizlendi");
+    });
+    document.getElementById("excludeOzelPresets").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-exclude-preset]");
+      if (!btn) return;
+      const preset = getExcludeOzelPresets().find((p) => p.id === btn.dataset.excludePreset);
+      if (!preset) return;
+      const allSelected = preset.codes.every((c) => state.excludedOzelKodlar.has(c));
+      for (const c of preset.codes) {
+        if (allSelected) {
+          state.excludedOzelKodlar.delete(c);
+        } else {
+          state.excludedOzelKodlar.add(c);
+          if (state.ozelKod === c) {
+            state.ozelKod = "";
+            document.getElementById("filterOzelKod").value = "";
+          }
+        }
+      }
+      state.page = 1;
+      updateExcludeOzelTriggerUI();
+      renderExcludeOzelPopover();
+      applyRobotFilters();
+    });
+    document.getElementById("excludeOzelList").addEventListener("change", (e) => {
+      const chk = e.target.closest("[data-exclude-check]");
+      if (!chk) return;
+      const code = chk.dataset.excludeCheck;
+      if (chk.checked) {
+        state.excludedOzelKodlar.add(code);
+        if (state.ozelKod === code) {
+          state.ozelKod = "";
+          document.getElementById("filterOzelKod").value = "";
+        }
+      } else {
+        state.excludedOzelKodlar.delete(code);
+      }
+      state.page = 1;
+      updateExcludeOzelTriggerUI();
+      renderExcludeOzelPopover();
+      applyRobotFilters();
+    });
 
     document.getElementById("resetAllFiltersBtn").addEventListener("click", resetAllRobotFilters);
 
@@ -2110,8 +3244,17 @@
       const btn = e.target.closest("[data-remove-chip]");
       if (!btn) return;
       const key = btn.dataset.removeChip;
-      if (key === "mezun") {
+      if (key === "mezun" || key === "directNit" || key === "transientUni") {
         clearMezuniyetInRobot();
+        return;
+      }
+      if (key.startsWith("excl:")) {
+        const exCode = key.slice(5);
+        state.excludedOzelKodlar.delete(exCode);
+        state.page = 1;
+        updateExcludeOzelTriggerUI();
+        renderExcludeOzelPopover();
+        applyRobotFilters();
         return;
       }
       if (key === "singleNit") {
@@ -2150,6 +3293,11 @@
       const copyBtn = e.target.closest("[data-copy-code]");
       if (copyBtn) {
         copyText(copyBtn.dataset.copyCode, `ÖSYM kodu kopyalandı: ${copyBtn.dataset.copyCode}`);
+        return;
+      }
+      const exclBtn = e.target.closest("[data-exclude-ozel]");
+      if (exclBtn) {
+        toggleExcludeOzelKod(exclBtn.dataset.excludeOzel, true);
         return;
       }
       const detailBtn = e.target.closest("[data-open-detail]");
@@ -2191,6 +3339,19 @@
     document.getElementById("lookupOnlyActiveCheck").addEventListener("change", (e) => {
       state.lookupOnlyActive = e.target.checked;
       renderMezuniyetLookup();
+    });
+
+    document.getElementById("lookupUniversalBanner").addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-lookup-jump-uni]");
+      if (!btn) return;
+      const [lvl, code] = btn.dataset.lookupJumpUni.split("|");
+      switchTab("robot");
+      if (lvl !== state.level) {
+        await switchLevelAndSelectUniversal(lvl, code);
+      } else {
+        selectDirectNitInRobot(code);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     document.getElementById("lookupMezunList").addEventListener("click", (e) => {
@@ -2257,6 +3418,12 @@
     });
 
     document.getElementById("dictResultsList").addEventListener("click", (e) => {
+      const dExcl = e.target.closest("[data-dict-exclude]");
+      if (dExcl) {
+        toggleExcludeOzelKod(dExcl.dataset.dictExclude, true);
+        renderDictionary();
+        return;
+      }
       const jOzel = e.target.closest("[data-jump-ozel]");
       if (jOzel) {
         const code = jOzel.dataset.jumpOzel;
@@ -2272,9 +3439,8 @@
       if (jNit) {
         const code = jNit.dataset.jumpNitelik;
         resetAllRobotFilters();
-        state.selectedSingleNit = code;
         switchTab("robot");
-        applyRobotFilters();
+        selectDirectNitInRobot(code);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
     });
@@ -2283,7 +3449,14 @@
     document.getElementById("closeDetailModal").addEventListener("click", closeDetailModal);
     document.getElementById("detailCloseBtn").addEventListener("click", closeDetailModal);
     document.getElementById("detailModal").addEventListener("click", (e) => {
-      if (e.target.id === "detailModal") closeDetailModal();
+      if (e.target.id === "detailModal") {
+        closeDetailModal();
+        return;
+      }
+      const exclBtn = e.target.closest("[data-exclude-ozel]");
+      if (exclBtn) {
+        toggleExcludeOzelKod(exclBtn.dataset.excludeOzel, true);
+      }
     });
     document.getElementById("detailCopyCodeBtn").addEventListener("click", () => {
       if (state.activeDetailKod) copyText(state.activeDetailKod, `ÖSYM kodu kopyalandı: ${state.activeDetailKod}`);
@@ -2298,6 +3471,51 @@
     document.getElementById("shortlistDrawer").addEventListener("click", (e) => {
       if (e.target.id === "shortlistDrawer") closeShortlistDrawer();
     });
+    document.getElementById("toggleAisModeBtn").addEventListener("click", () => {
+      if (!state.shortlist.length) {
+        showToast("AİS aktarımı için önce tercih listenize kadro ekleyin");
+        return;
+      }
+      state.aisModeOpen = !state.aisModeOpen;
+      if (state.aisModeOpen) {
+        const firstUncopied = state.shortlist.findIndex((s) => !state.aisCopiedSet.has(s.kod));
+        state.aisStepIdx = firstUncopied >= 0 ? firstUncopied : 0;
+      }
+      renderShortlistDrawer(true);
+    });
+    document.getElementById("aisTransferPanel").addEventListener("click", (e) => {
+      if (e.target.closest("[data-ais-copy-advance]")) {
+        copyShortlistStepCode(state.aisStepIdx, true, window);
+        return;
+      }
+      if (e.target.closest("[data-ais-prev]")) {
+        if (state.aisStepIdx > 0) {
+          state.aisStepIdx--;
+          renderShortlistDrawer(true);
+          syncAisPipWindow();
+        }
+        return;
+      }
+      if (e.target.closest("[data-ais-next]")) {
+        if (state.aisStepIdx < state.shortlist.length - 1) {
+          state.aisStepIdx++;
+          renderShortlistDrawer(true);
+          syncAisPipWindow();
+        }
+        return;
+      }
+      if (e.target.closest("[data-ais-reset]")) {
+        state.aisStepIdx = 0;
+        state.aisCopiedSet.clear();
+        renderShortlistDrawer(true);
+        syncAisPipWindow();
+        showToast("AİS aktarım ilerlemesi sıfırlandı");
+        return;
+      }
+      if (e.target.closest("[data-ais-open-pip]")) {
+        openAisFloatingWindow();
+      }
+    });
     document.getElementById("exportCsvBtn").addEventListener("click", exportShortlistCsv);
     document.getElementById("printListBtn").addEventListener("click", printShortlist);
     document.getElementById("copyCodesBtn").addEventListener("click", () => {
@@ -2305,21 +3523,32 @@
         showToast("Kopyalanacak tercih bulunmuyor");
         return;
       }
-      const text = state.shortlist.map((s, i) => `${i + 1}. ${s.kod}`).join("\n");
-      copyText(text, `${state.shortlist.length} ÖSYM tercih kodu kopyalandı`);
+      // Saf 9 haneli kodları sıra numarası eklemeden kopyala (Excel / Pano geçmişi uyumlu)
+      const text = state.shortlist.map((s) => s.kod).join("\n");
+      copyText(text, `${state.shortlist.length} saf ÖSYM kodu kopyalandı (AİS için "AİS'e Sırayla Aktar" modunu kullanabilirsiniz)`);
     });
     document.getElementById("clearShortlistBtn").addEventListener("click", () => {
       if (!state.shortlist.length) return;
       if (window.confirm("Tercih listenizdeki tüm seçimleri temizlemek istediğinize emin misiniz?")) {
         state.shortlist = [];
+        state.aisStepIdx = 0;
+        state.aisCopiedSet.clear();
+        state.aisModeOpen = false;
         saveShortlist();
         renderShortlistDrawer();
         renderRobotResults(state.lastFiltered);
+        syncAisPipWindow();
         showToast("Tercih listesi temizlendi");
       }
     });
 
+    bindShortlistDragAndDrop();
+
     document.getElementById("shortlistItemsContainer").addEventListener("click", (e) => {
+      const copyRow = e.target.closest("[data-ais-copy-idx]");
+      if (copyRow) return copyShortlistStepCode(Number(copyRow.dataset.aisCopyIdx), false, window);
+      const jumpRank = e.target.closest("[data-jump-rank]");
+      if (jumpRank) return startInlineRankEdit(jumpRank, Number(jumpRank.dataset.jumpRank));
       const up = e.target.closest("[data-move-up]");
       if (up) return moveShortlistItem(Number(up.dataset.moveUp), -1);
       const down = e.target.closest("[data-move-down]");
@@ -2340,10 +3569,13 @@
       }
     });
 
-    // Escape key closes modal/drawer
+    // Escape key closes popovers/modal/drawer
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (!document.getElementById("detailModal").classList.contains("hidden")) {
+        const exclPop = document.getElementById("excludeOzelPopover");
+        if (exclPop && !exclPop.classList.contains("hidden")) {
+          closeExcludeOzelPopover();
+        } else if (!document.getElementById("detailModal").classList.contains("hidden")) {
           closeDetailModal();
         } else if (!document.getElementById("shortlistDrawer").classList.contains("hidden")) {
           closeShortlistDrawer();

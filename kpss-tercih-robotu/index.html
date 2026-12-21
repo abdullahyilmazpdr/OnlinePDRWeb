@@ -215,6 +215,9 @@
           <div class="combobox-dropdown hidden" id="robotMezunDropdown" role="listbox"></div>
         </div>
 
+        <!-- Genel Kod / Çapraz Düzey Bilgilendirme Şeridi -->
+        <div id="mezunUniversalHint" class="cross-level-hint hidden" style="margin-top:12px;margin-bottom:0"></div>
+
         <!-- Seçilen Mezuniyetin Nitelik Kodları Özeti -->
         <div id="selectedMezunSummary" class="selected-mezun-box hidden">
           <div class="selected-mezun-top">
@@ -222,13 +225,13 @@
               <span class="badge-mezun-code" id="selMezunCodeBadge"></span>
               <strong id="selMezunName"></strong>
             </div>
-            <div class="scope-segmented" role="group" aria-label="Genel Nitelik Kodu Kapsamı">
+            <div class="scope-segmented" id="mezunScopeGroup" role="group" aria-label="Genel Nitelik Kodu Kapsamı">
               <button type="button" class="scope-btn active" data-scope="all">Bölüme Özel + Genel (<span class="uni-code-label">4001</span>)</button>
               <button type="button" class="scope-btn" data-scope="specific">Sadece Bölümüme Özel</button>
               <button type="button" class="scope-btn" data-scope="universal">Sadece Genel (<span class="uni-code-label">4001</span>)</button>
             </div>
           </div>
-          <div class="eligible-nits-label">
+          <div class="eligible-nits-label" id="eligibleNitsLabel">
             Bu mezuniyetle tercih edebileceğiniz nitelik kodları (bir koda tıklayarak sadece o koda göre filtreleyebilirsiniz):
           </div>
           <div class="eligible-nits-list" id="eligibleNitsPills"></div>
@@ -313,8 +316,41 @@
             </select>
           </div>
 
-          <div class="field">
-            <label for="filterOzelKod">Belirli Özel Koşul / Nitelik Kodu</label>
+          <div class="field field-wide">
+            <label for="excludeOzelTrigger">Hariç Tutulacak Özel Koşullar (Sahip Olmadıklarınızı Gizleyin)</label>
+            <div class="multi-exclude-wrap" id="excludeOzelWrap">
+              <button
+                type="button"
+                id="excludeOzelTrigger"
+                class="multi-exclude-trigger"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              >
+                <span id="excludeOzelTriggerText" class="multi-exclude-placeholder">Hariç tutmak için seçin (örn. D Sınıfı Ehliyet, YDS, ÖGG, Vardiya...)</span>
+                <span class="multi-exclude-right">
+                  <span id="excludeOzelCountBadge" class="exclude-count-badge hidden">0</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </button>
+              <div class="multi-exclude-popover hidden" id="excludeOzelPopover">
+                <div class="multi-exclude-search-row">
+                  <input
+                    type="text"
+                    id="excludeOzelSearchInput"
+                    class="text-input select-sm"
+                    placeholder="Kod veya şart ara (örn. 6514, D sınıfı, sürücü, YDS, güvenlik...)"
+                    autocomplete="off"
+                  />
+                  <button type="button" class="btn-ghost-sm hidden" id="clearExcludedOzelBtn">Temizle</button>
+                </div>
+                <div class="multi-exclude-presets" id="excludeOzelPresets"></div>
+                <div class="multi-exclude-list" id="excludeOzelList" role="listbox" aria-multiselectable="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field field-wide">
+            <label for="filterOzelKod">Belirli Özel Koşul Ara (Sadece Seçilen Koşulu İsteyenler)</label>
             <select id="filterOzelKod" class="select-input">
               <option value="">Seçiniz (Bu dönem kullanılanlar)</option>
             </select>
@@ -410,6 +446,7 @@
         </div>
 
         <div class="lookup-stats-line" id="lookupMezunStats"></div>
+        <div id="lookupUniversalBanner" class="cross-level-hint hidden" style="margin-top:12px;margin-bottom:0"></div>
       </div>
 
       <div id="lookupMezunDetail" class="lookup-detail-panel hidden"></div>
@@ -527,6 +564,10 @@
       </div>
 
       <div class="drawer-actions-bar">
+        <button type="button" class="btn-action ais-trigger" id="toggleAisModeBtn" title="ÖSYM AİS tercih ekranına tek tıkla sırayla hatasız kod aktarım yardımcısı">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+          AİS'e Sırayla Aktar
+        </button>
         <button type="button" class="btn-action" id="exportCsvBtn" title="Microsoft Excel ile uyumlu CSV indir">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Excel / CSV
@@ -535,13 +576,22 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
           Yazdır / PDF
         </button>
-        <button type="button" class="btn-action" id="copyCodesBtn" title="ÖSYM kodlarını sırayla panoya kopyala">
+        <button type="button" class="btn-action" id="copyCodesBtn" title="9 haneli saf ÖSYM kodlarını alt alta panoya kopyala">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           Kodları Kopyala
         </button>
         <button type="button" class="btn-action danger" id="clearShortlistBtn">
           Temizle
         </button>
+      </div>
+
+      <!-- ÖSYM AİS Adım Adım Aktarım Yardımcısı -->
+      <div id="aisTransferPanel" class="ais-transfer-panel hidden"></div>
+
+      <!-- Sürükle-Bırak Sıralama İpucu -->
+      <div id="shortlistDragHint" class="shortlist-drag-hint hidden">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg>
+        <span>Sol taraftaki <strong>tutamacı sürükleyip bırakarak</strong> veya sıra numarasına tıklayarak tercih sıranızı ÖSYM'deki gibi kolayca değiştirebilirsiniz.</span>
       </div>
 
       <div class="drawer-body" id="shortlistItemsContainer"></div>
