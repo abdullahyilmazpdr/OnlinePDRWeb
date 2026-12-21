@@ -130,6 +130,7 @@
     return {
       domain: 'dikkat',
       level,
+      allowDuplicateDistractorSvgs: true,
       prompt,
       speech: 'Aşağıdaki dört robottan üçü birebir aynı, sadece biri farklı! Farklı olan robotu dikkatle bul!',
       stimulusSvg,
@@ -557,24 +558,33 @@
         });
       }
 
-      const rowH = 44;
-      const stimH = clues.length * rowH + 22;
-      let stim = `<rect x="6" y="6" width="328" height="${stimH - 12}" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>`;
+      const rowH = 42;
+      const poolBandH = 44;
+      const stimH = poolBandH + clues.length * rowH + 22;
+      const shownPool = R.shuffle([...ans]);
+      let stim = `<rect x="6" y="6" width="336" height="${stimH - 12}" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>`;
+      stim += `<rect x="16" y="14" width="316" height="34" rx="9" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.5"/>`;
+      stim += `<text x="26" y="35" font-size="11.5" font-weight="900" fill="#3730A3">NESNELER:</text>`;
+      shownPool.forEach((ic, idx) => {
+        const px = 112 + idx * 48;
+        stim += `<rect x="${px}" y="17" width="28" height="28" rx="6" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.2"/>`;
+        stim += S.renderIcon(ic, px + 14, 31, 0.24);
+      });
       clues.forEach((cl, idx) => {
-        const y = 14 + idx * rowH;
-        stim += `<rect x="16" y="${y}" width="308" height="36" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>`;
+        const y = 14 + poolBandH + idx * rowH;
+        stim += `<rect x="16" y="${y}" width="316" height="36" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>`;
         if (cl.iconB) {
-          stim += S.renderIcon(cl.iconA, 38, y + 18, 0.3);
-          stim += `<text x="64" y="${y + 23}" text-anchor="middle" font-size="16" font-weight="900" fill="#F97316">◀</text>`;
-          stim += S.renderIcon(cl.iconB, 90, y + 18, 0.3);
-          stim += `<text x="114" y="${y + 22}" font-size="12.5" font-weight="800" fill="#1E293B">${S.ICON_LABELS[cl.iconA]}, ${S.ICON_LABELS[cl.iconB]} solunda</text>`;
+          stim += S.renderIcon(cl.iconA, 36, y + 18, 0.28);
+          stim += `<text x="60" y="${y + 23}" text-anchor="middle" font-size="15" font-weight="900" fill="#F97316">◀</text>`;
+          stim += S.renderIcon(cl.iconB, 84, y + 18, 0.28);
+          stim += `<text x="106" y="${y + 22}" font-size="12" font-weight="800" fill="#1E293B">${S.ICON_LABELS[cl.iconA]}, ${S.ICON_LABELS[cl.iconB]} hemen solunda</text>`;
         } else {
-          stim += S.renderIcon(cl.iconA, 38, y + 18, 0.3);
-          stim += `<text x="64" y="${y + 22}" font-size="13" font-weight="800" fill="#1E293B">${cl.text}</text>`;
+          stim += S.renderIcon(cl.iconA, 36, y + 18, 0.28);
+          stim += `<text x="62" y="${y + 22}" font-size="12.5" font-weight="800" fill="#1E293B">${cl.text}</text>`;
         }
       });
 
-      const stimulusSvg = S.svgWrap(stim, 340, stimH);
+      const stimulusSvg = S.svgWrap(stim, 348, stimH);
 
       // Distractors that violate 1 clue each
       const d1 = [...ans]; [d1[0], d1[1]] = [d1[1], d1[0]];
@@ -773,20 +783,24 @@
 
     const sigG = (g) => g.map((r) => r.map((x) => x || '_').join(',')).join('|');
     const flipH = (g) => g.map((r) => [...r].reverse());
-    const shiftOne = (g) => {
-      const cp = g.map((r) => [...r]);
-      const emptyOnes = cells.filter(([r, c]) => !cp[r][c]);
-      const fullOnes = cells.filter(([r, c]) => cp[r][c]);
-      const [fr, fc] = R.pick(fullOnes);
-      const [er, ec] = R.pick(emptyOnes);
-      cp[er][ec] = cp[fr][fc];
-      cp[fr][fc] = null;
-      return cp;
-    };
+    const flipV = (g) => [...g].reverse().map((r) => [...r]);
+    const emptyOnes = cells.filter(([r, c]) => !grid[r][c]);
+    const fullOnes = cells.filter(([r, c]) => grid[r][c]);
+    const candidateGrids = [flipH(grid), flipV(grid)];
+    for (let fi = 0; fi < fullOnes.length && candidateGrids.length < 10; fi++) {
+      for (let ei = 0; ei < emptyOnes.length && candidateGrids.length < 10; ei++) {
+        const cp = grid.map((r) => [...r]);
+        const [fr, fc] = fullOnes[fi];
+        const [er, ec] = emptyOnes[ei];
+        cp[er][ec] = cp[fr][fc];
+        cp[fr][fc] = null;
+        candidateGrids.push(cp);
+      }
+    }
 
     const built = S.buildOptions(
       { sig: sigG(grid), svg: S.renderColorGrid(grid, { cellSize: 25, pad: 7 }) },
-      [shiftOne(grid), shiftOne(grid), flipH(grid), shiftOne(flipH(grid))].map((g) => ({
+      R.shuffle(candidateGrids).map((g) => ({
         sig: sigG(g),
         svg: S.renderColorGrid(g, { cellSize: 25, pad: 7 }),
       }))

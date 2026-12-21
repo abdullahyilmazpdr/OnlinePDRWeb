@@ -7,6 +7,14 @@
   const App = (global.BilsemApp = global.BilsemApp || {});
   const R = App.SVG.Rand;
 
+  function normalizeSvgForCompare(svgStr) {
+    return String(svgStr || '')
+      .replace(/id="[^"]+"/g, 'id="X"')
+      .replace(/url\(#[^)]+\)/g, 'url(#X)')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
   function validateQuestion(q) {
     if (!q || !Array.isArray(q.options) || q.options.length !== 4) return false;
     if (typeof q.correctIndex !== 'number' || q.correctIndex < 0 || q.correctIndex > 3) return false;
@@ -14,6 +22,15 @@
     if (sigs.size !== 4) return false;
     if (q.options.some((o) => !o.svg || o.svg.length < 20)) return false;
     if (!q.stimulusSvg || q.stimulusSvg.length < 20) return false;
+
+    // Görsel tekillik garantisi: iki farklı şık aynı SVG görüntüsünü üretemez (3'ü aynı 1'i farklı dikkat soruları hariç)
+    const normSvgs = q.options.map((o) => normalizeSvgForCompare(o.svg));
+    const correctNorm = normSvgs[q.correctIndex];
+    const sameAsCorrectCount = normSvgs.filter((s) => s === correctNorm).length;
+    if (sameAsCorrectCount !== 1) return false;
+    if (!q.allowDuplicateDistractorSvgs) {
+      if (new Set(normSvgs).size !== 4) return false;
+    }
     return true;
   }
 

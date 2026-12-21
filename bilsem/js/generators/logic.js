@@ -83,7 +83,7 @@
         hint = 'Sol sütundaki şekillerin içi dolu, sağ sütundakilerin içi nasıl?';
         explanation = 'Sağ sütunda her şeklin içi boş (çerçeve) haline dönüşüyor.';
       } else if (ruleType === 'rotRow') {
-        const rotShape = R.pick(['arrow', 'triangle', 'crescent']);
+        const rotShape = R.pick(['arrow', 'crescent', 'semi']);
         grid = [
           [{ shape: rotShape, color: colors[0], rot: 0 }, { shape: rotShape, color: colors[0], rot: 90 }],
           [{ shape: rotShape, color: colors[1], rot: 180 }, { shape: rotShape, color: colors[1], rot: 270 }],
@@ -141,7 +141,7 @@
         explanation = 'Her satır ve sütunda şekil, renk ve dolgu stili (dolu/noktalı/boş) birer kez yer alır.';
       } else {
         const c = colors.slice(0, 3);
-        const rotShapes = ['arrow', 'triangle', 'crescent'];
+        const rotShapes = ['arrow', 'crescent', 'semi'];
         grid = [0, 1, 2].map((r) =>
           [0, 1, 2].map((col) => ({
             shape: rotShapes[r],
@@ -181,15 +181,23 @@
 
     const stimulusSvg = S.svgWrap(mSvg, totalW, totalW);
 
-    // Smart Distractors
+    // Smart Distractors (rotation distractors only for non-90°-symmetric directional shapes!)
+    const isDirectional = ['arrow', 'crescent', 'semi'].includes(answer.shape);
+    const altColors = colors.filter((c) => c !== answer.color);
+    const altShapes = shapes.filter((s) => s !== answer.shape);
     const candList = [
-      { ...answer, color: colors.find((c) => c !== answer.color) || 'red' },
-      { ...answer, shape: shapes.find((s) => s !== answer.shape) || 'star' },
-      { ...answer, color: colors[2] !== answer.color ? colors[2] : colors[0], shape: shapes[2] !== answer.shape ? shapes[2] : shapes[0] },
+      ...(isDirectional
+        ? [
+            { ...answer, rot: ((answer.rot || 0) + 90) % 360 },
+            { ...answer, rot: ((answer.rot || 0) + 180) % 360 },
+          ]
+        : []),
+      { ...answer, color: altColors[0] || 'red' },
+      { ...answer, shape: altShapes[0] || 'star' },
+      { ...answer, color: altColors[1] || altColors[0] || 'blue', shape: altShapes[1] || altShapes[0] || 'diamond' },
       { ...answer, hollow: !answer.hollow },
       { ...answer, innerDot: !answer.innerDot },
       { ...answer, count: answer.count ? ((answer.count % 3) + 1) : 2 },
-      { ...answer, rot: ((answer.rot || 0) + 90) % 360 },
     ];
 
     const built = S.buildOptions(

@@ -452,10 +452,12 @@
     );
 
     const flipH = (g) => g.map((r) => [...r].reverse());
-    const mutate = (g, modeToggle = 0) => {
+    const flipV = (g) => [...g].reverse().map((r) => [...r]);
+    const shuffledCells = R.shuffle(allCells);
+    const mutateAt = (g, idx, colIdx = 0) => {
       const cp = g.map((r) => [...r]);
-      const [r, c] = R.pick(allCells);
-      cp[r][c] = cp[r][c] ? null : cols[modeToggle % cols.length];
+      const [r, c] = shuffledCells[idx % shuffledCells.length];
+      cp[r][c] = cp[r][c] ? null : cols[colIdx % cols.length];
       return cp;
     };
     const unionAll = () => {
@@ -467,7 +469,17 @@
     const renderOpt = (g) => S.renderColorGrid(g, { cellSize: 24, pad: 7 });
     const built = S.buildOptions(
       { sig: sigG(res), svg: renderOpt(res) },
-      [unionAll(), A, flipH(res), mutate(res, 0), mutate(res, 1), mutate(flipH(res), 0)].map((g) => ({
+      [
+        unionAll(),
+        A,
+        B,
+        flipH(res),
+        flipV(res),
+        mutateAt(res, 0, 0),
+        mutateAt(res, 1, 1),
+        mutateAt(res, 2, 0),
+        mutateAt(res, 3, 1),
+      ].map((g) => ({
         sig: sigG(g),
         svg: renderOpt(g),
       }))
@@ -490,6 +502,11 @@
   // 14. İLİŞKİLENDİRME (Conceptual & Functional Association)
   // =========================================================================
   const ASSOC_PAIRS = [
+    { a: 'soup', b: 'spoon', why: 'Sıcak çorbayı kaşık ile içeriz!' },
+    { a: 'palette', b: 'easel', why: 'Ressam boya paletini resim şövalesiyle birlikte kullanır!' },
+    { a: 'wheat', b: 'bread', why: 'Ekmek, buğdaydan elde edilen unla yapılır!' },
+    { a: 'mouse', b: 'cheese', why: 'Fare peynir yemeyi çok sever!' },
+    { a: 'cat', b: 'milkbowl', why: 'Kedi kaseden süt içer!' },
     { a: 'rocket', b: 'astronaut', why: 'Astronot uzaya roketle gider!' },
     { a: 'sun', b: 'sunglasses', why: 'Güneşli havada güneş gözlüğü takarız!' },
     { a: 'raincloud', b: 'umbrella', why: 'Yağmur yağdığında şemsiye kullanırız!' },
@@ -512,9 +529,10 @@
   const ASSOC_GROUPS = [
     { name: 'gökyüzünde uçanlar', items: ['bird', 'plane', 'balloon', 'butterfly'], outside: ['fish', 'car', 'anchor', 'carrot', 'lock', 'hammer'] },
     { name: 'uzay ve gökyüzü cisimleri', items: ['sun', 'moon', 'planet', 'star_obj'], outside: ['apple', 'scissors', 'hammer', 'carrot', 'cup', 'wheel'] },
-    { name: 'canlı hayvanlar', items: ['fish', 'bird', 'rabbit', 'bee'], outside: ['rocket', 'clock', 'pencil', 'key', 'umbrella', 'book'] },
-    { name: 'okul ve kırtasiye eşyaları', items: ['pencil', 'notebook', 'scissors', 'book'], outside: ['fish', 'sun', 'rabbit', 'ship', 'apple', 'tree'] },
-    { name: 'ulaşım araçları', items: ['car', 'ship', 'plane', 'rocket'], outside: ['flower', 'carrot', 'key', 'clock', 'apple', 'bee'] },
+    { name: 'canlı hayvanlar', items: ['fish', 'bird', 'rabbit', 'cat'], outside: ['rocket', 'clock', 'pencil', 'key', 'umbrella', 'book'] },
+    { name: 'okul ve kırtasiye eşyaları', items: ['pencil', 'notebook', 'scissors', 'backpack'], outside: ['fish', 'sun', 'rabbit', 'ship', 'apple', 'tree'] },
+    { name: 'ulaşım araçları', items: ['car', 'ship', 'plane', 'bicycle'], outside: ['flower', 'carrot', 'key', 'clock', 'apple', 'bee'] },
+    { name: 'meyveler', items: ['apple', 'cherry', 'banana', 'strawberry'], outside: ['hammer', 'lock', 'car', 'clock', 'umbrella', 'key'] },
   ];
 
   function genIliskilendirme(level) {
@@ -610,9 +628,12 @@
 
     // Levels 8-10: Conceptual Analogy! (A : B :: C : ?)
     const analogies = [
+      { a: 'mouse', b: 'cheese', c: 'cat', d: 'milkbowl', why: 'Fare peynirle, kedi ise sütle beslenir!' },
+      { a: 'tree', b: 'book', c: 'wheat', d: 'bread', why: 'Ağaçtan kağıt/kitap üretilir; buğdaydan ise ekmek üretilir!' },
+      { a: 'palette', b: 'easel', c: 'pencil', d: 'notebook', why: 'Boya paleti şövaleyle, kalem ise defterle birlikte kullanılır!' },
+      { a: 'soup', b: 'spoon', c: 'paper', d: 'scissors', why: 'Çorba için kaşık, kağıt kesmek için makas kullanılır!' },
       { a: 'bird', b: 'nest', c: 'fish', d: 'aquarium', why: 'Kuş yuvada, balık akvaryumda yaşar!' },
       { a: 'raincloud', b: 'umbrella', c: 'sun', d: 'sunglasses', why: 'Yağmurda şemsiye, güneşte gözlük kullanılır!' },
-      { a: 'pencil', b: 'notebook', c: 'scissors', d: 'paper', why: 'Kalem defterle, makas kağıtla kullanılır!' },
       { a: 'car', b: 'wheel', c: 'ship', d: 'anchor', why: 'Tekerlek arabanın, çapa geminin parçasıdır!' },
       { a: 'hammer', b: 'nail', c: 'key', d: 'lock', why: 'Çekiç çiviyi çakar, anahtar kilidi açar!' },
       { a: 'rabbit', b: 'carrot', c: 'bee', d: 'flower', why: 'Tavşan havuçtan, arı çiçekten beslenir!' },

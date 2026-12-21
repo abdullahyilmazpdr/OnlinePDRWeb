@@ -396,23 +396,23 @@
       punches = chosen.map(([r, c]) => ({ r, c, shape: R.pick(shapes) }));
     }
 
-    // Mathematically unfold!
+    // Mathematically unfold (including vertical mirror flip on directional shapes across horizontal creases)!
     function computeUnfolded(punchList, dir) {
       const out = [];
-      const add = (r, c, shape) => {
-        if (!out.some((p) => p.r === r && p.c === c)) out.push({ r, c, shape });
+      const add = (r, c, shape, flipY = false) => {
+        if (!out.some((p) => p.r === r && p.c === c)) out.push({ r, c, shape, flipY: Boolean(flipY) });
       };
       punchList.forEach(({ r, c, shape }) => {
-        add(r, c, shape);
+        add(r, c, shape, false);
         if (dir === 'right') {
-          add(r, 3 - c, shape);
+          add(r, 3 - c, shape, false);
         } else if (dir === 'bottom') {
-          add(3 - r, c, shape);
+          add(3 - r, c, shape, shape === 'triangle');
         } else {
-          // Unfold top-bottom first, then left-right
-          add(3 - r, c, shape);
-          add(r, 3 - c, shape);
-          add(3 - r, 3 - c, shape);
+          // Unfold top-bottom (flips vertically) and left-right
+          add(3 - r, c, shape, shape === 'triangle');
+          add(r, 3 - c, shape, false);
+          add(3 - r, 3 - c, shape, shape === 'triangle');
         }
       });
       return out;
@@ -420,15 +420,18 @@
 
     const sigHoles = (list) =>
       [...list]
-        .map((p) => `${p.r},${p.c},${p.shape}`)
+        .map((p) => `${p.r},${p.c},${p.shape}${p.shape === 'triangle' && p.flipY ? '_fy' : ''}`)
         .sort()
         .join('|');
 
-    const drawHole = (x, y, r, shape) => {
+    const drawHole = (x, y, r, shape, flipY = false) => {
       if (shape === 'square') {
         return `<rect x="${x - r}" y="${y - r}" width="${r * 2}" height="${r * 2}" rx="2" fill="${holeColor}"/>`;
       }
       if (shape === 'triangle') {
+        if (flipY) {
+          return `<polygon points="${x},${y + r * 1.15} ${x + r * 1.1},${y - r * 0.95} ${x - r * 1.1},${y - r * 0.95}" fill="${holeColor}"/>`;
+        }
         return `<polygon points="${x},${y - r * 1.15} ${x + r * 1.1},${y + r * 0.95} ${x - r * 1.1},${y + r * 0.95}" fill="${holeColor}"/>`;
       }
       return `<circle cx="${x}" cy="${y}" r="${r}" fill="${holeColor}"/>`;
@@ -446,10 +449,10 @@
       if (foldDir === 'bottom' || foldDir === 'both') {
         svg += `<line x1="${pad}" y1="${size / 2}" x2="${size - pad}" y2="${size / 2}" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>`;
       }
-      holeList.forEach(({ r, c, shape }) => {
+      holeList.forEach(({ r, c, shape, flipY }) => {
         const cx = pad + (c + 0.5) * step;
         const cy = pad + (r + 0.5) * step;
-        svg += drawHole(cx, cy, step * 0.3, shape);
+        svg += drawHole(cx, cy, step * 0.3, shape, flipY);
       });
       return S.svgWrap(svg, size, size);
     };
@@ -517,6 +520,10 @@
     const correctItem = { sig: sigHoles(correctHoles), svg: renderUnfoldedPaper(correctHoles) };
 
     const distractorSets = [];
+    // If a triangle crosses a horizontal fold, forgetting vertical orientation flip is a classic spatial trap!
+    if (foldDir !== 'right' && punches.some((p) => p.shape === 'triangle')) {
+      distractorSets.push(correctHoles.map((p) => ({ ...p, flipY: false })));
+    }
     // Trap 1: Unfolded along WRONG axis (translation instead of reflection)
     distractorSets.push(
       punches.flatMap(({ r, c, shape }) => {
@@ -587,27 +594,45 @@
       const H = 2;
       const fullTotal = W * D * H; // 8 or 12
 
-      // Generate valid heightmap <= H with at least 2 and at most fullTotal-2 cubes
-      const heights = Array.from({ length: W }, () => Array(D).fill(0));
-      let count = 0;
+      // Generate monotonic heightmap (back >= front) so zero cubes can ever hide behind front columns!
+      let heights = Array.from({ length: W }, () => Array(D).fill(0));
       const targetMissing = R.int(2, Math.min(5, fullTotal - 3));
       const targetCount = fullTotal - targetMissing;
+      let foundMono = false;
 
-      // Fill bottom layer first then top layer cleanly
-      const cells = [];
-      for (let x = 0; x < W; x++) for (let y = 0; y < D; y++) cells.push([x, y]);
-      const order = R.shuffle(cells);
-      // Put at least 1 in most cells
-      for (const [x, y] of order) {
-        if (count < targetCount) {
-          heights[x][y] = 1;
-          count++;
+      for (let tries = 0; tries < 40; tries++) {
+        const h = Array.from({ length: W }, () => Array(D).fill(0));
+        let sum = 0;
+        h[0][0] = H;
+        sum += h[0][0];
+        for (let x = 0; x < W; x++) {
+          for (let y = 0; y < D; y++) {
+            if (x === 0 && y === 0) continue;
+            const upper = Math.min(
+              x > 0 ? h[x - 1][y] : H,
+              y > 0 ? h[x][y - 1] : H
+            );
+            h[x][y] = R.int(0, upper);
+            sum += h[x][y];
+          }
+        }
+        if (sum === targetCount) {
+          heights = h;
+          foundMono = true;
+          break;
         }
       }
-      for (const [x, y] of R.shuffle(cells)) {
-        if (count < targetCount && heights[x][y] === 1) {
-          heights[x][y] = 2;
-          count++;
+      if (!foundMono) {
+        // Deterministic monotonic fill from (0,0) outward
+        heights = Array.from({ length: W }, () => Array(D).fill(0));
+        let rem = targetCount;
+        for (let pass = 0; pass < H && rem > 0; pass++) {
+          for (let x = 0; x < W && rem > 0; x++) {
+            for (let y = 0; y < D && rem > 0; y++) {
+              heights[x][y]++;
+              rem--;
+            }
+          }
         }
       }
 
@@ -722,7 +747,13 @@
       level,
       prompt,
       speech: 'Bu yapıda toplam kaç tane küp vardır? Üstteki küplerin altındaki destek küplerini de saymayı unutma!',
-      stimulusSvg: S.renderIsoCubes(voxels, { width: 250, height: 196, cubeSize: maxW === 2 ? 32 : 26 }),
+      stimulusSvg: S.renderIsoCubes(voxels, {
+        width: 312,
+        height: 196,
+        cubeSize: maxW === 2 ? 30 : 25,
+        showUnitLegend: true,
+        unitColor: cubeColor,
+      }),
       options: built.options,
       correctIndex: built.correctIndex,
       hint: 'Her sütunu ayrı ayrı say: 2 katlı sütunda 2 küp, 3 katlı sütunda altta görünmeyenlerle birlikte 3 küp vardır!',
@@ -811,13 +842,19 @@
       return g;
     }
 
-    // Generate clean, non-symmetric colored voxel structure so distractors (flipped/swapped) are strictly different!
-    for (let tries = 0; tries < 30; tries++) {
+    // Generate clean, non-symmetric, zero-occlusion colored voxel structure!
+    // Monotonic non-increasing heights from back (0,0) to front guarantee every visible top/front/right face is 100% unobstructed!
+    for (let tries = 0; tries < 40; tries++) {
       const h = Array.from({ length: W }, () => Array(D).fill(0));
-      // Keep back >= front slightly so every top color is clearly visible
+      h[0][0] = R.int(Math.min(2, maxH), maxH);
       for (let x = 0; x < W; x++) {
         for (let y = 0; y < D; y++) {
-          h[x][y] = R.int(0, maxH);
+          if (x === 0 && y === 0) continue;
+          const upper = Math.min(
+            x > 0 ? h[x - 1][y] : maxH,
+            y > 0 ? h[x][y - 1] : maxH
+          );
+          h[x][y] = R.int(0, upper);
         }
       }
       // Ensure at least 3 non-empty columns and varied heights
@@ -886,13 +923,18 @@
       }
       return cp;
     };
-    const changeColor = (g) => {
+    const changeNthColor = (g, skip = 0) => {
       const cp = g.map((r) => [...r]);
+      let seen = 0;
       for (let r = 0; r < cp.length; r++) {
         for (let c = 0; c < cp[0].length; c++) {
           if (cp[r][c]) {
-            cp[r][c] = palette.find((p) => p !== cp[r][c]) || 'orange';
-            return cp;
+            if (seen === skip) {
+              const alt = palette.filter((p) => p !== cp[r][c]);
+              cp[r][c] = alt[skip % alt.length] || 'orange';
+              return cp;
+            }
+            seen++;
           }
         }
       }
@@ -902,9 +944,12 @@
     const candDistractors = [
       flipH(projection),
       swapTwo(projection),
-      viewType === 'top' ? flipV(projection) : changeColor(projection),
+      viewType === 'top' ? flipV(projection) : changeNthColor(projection, 0),
       swapTwo(flipH(projection)),
-      changeColor(projection),
+      changeNthColor(projection, 0),
+      changeNthColor(projection, 1),
+      changeNthColor(projection, 2),
+      flipV(projection),
     ].map((g) => ({ sig: sig2D(g), svg: renderView(g) }));
 
     const built = S.buildOptions(correctItem, candDistractors);

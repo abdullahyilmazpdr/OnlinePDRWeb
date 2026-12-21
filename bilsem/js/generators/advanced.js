@@ -442,12 +442,19 @@
       };
     }
 
-    // Levels 7-10 (Grade 3): Visual Number Triads! (3 triangles where Top = Left + Right, or Bottom = Left + Right + Top, or Bottom = Left*2 + Right!)
+    // Levels 7-10 (Grade 3): Visual Number Triads! (3 triangles where Top = Left + Right, or Center = Left + Right + Top, or Top = Left*2 + Right!)
     const ruleKind = level >= 9 ? R.pick(['sum3', 'doublePlus']) : R.pick(['sum2', 'sum3']);
     const triads = [];
+    const usedPairs = new Set();
     for (let i = 0; i < 3; i++) {
-      const a = R.int(2, 8);
-      const b = R.int(2, 9);
+      let a = R.int(2, 8);
+      let b = R.int(2, 9);
+      for (let t = 0; t < 20; t++) {
+        if (a !== b && !usedPairs.has(`${a}_${b}`)) break;
+        a = R.int(2, 8);
+        b = R.int(2, 9);
+      }
+      usedPairs.add(`${a}_${b}`);
       const c = R.int(1, 5);
       if (ruleKind === 'sum2') {
         triads.push({ top: a + b, left: a, right: b, center: null });
@@ -524,7 +531,7 @@
     if (level <= 3) {
       const kind = R.pick(['hollowVsSolid', 'curvedVsAngular', 'conceptGroup']);
       if (kind === 'hollowVsSolid') {
-        const sh = R.sample(['circle', 'square', 'triangle', 'star', 'hexagon', 'diamond'], 4);
+        const sh = R.sample(['square', 'triangle', 'pentagon', 'hexagon', 'diamond'], 4);
         const co = R.sample(S.MAIN_COLORS, 4);
         const majorityHollow = Math.random() < 0.5;
         cards = [0, 1, 2, 3].map((i) => ({
@@ -585,7 +592,7 @@
         hint = 'Her karttaki dıştaki şekil ile içindeki beyaz şekli karşılaştır!';
         explanation = 'Üç kartta içteki ve dıştaki şekil aynı türdedir; yalnızca bir kartta içteki şekil farklıdır!';
       } else {
-        const sh = R.sample(['circle', 'square', 'triangle', 'star', 'diamond', 'heart'], 4);
+        const sh = R.sample(['square', 'triangle', 'pentagon', 'hexagon', 'diamond'], 4);
         const co = R.sample(S.MAIN_COLORS, 4);
         const baseCnt = R.pick([2, 3]);
         const oddCnt = baseCnt === 2 ? 3 : 4;

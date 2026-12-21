@@ -296,6 +296,22 @@
     clock: 'Saat',
     cup: 'Fincan',
     robot: 'Robot',
+    soup: 'Çorba',
+    spoon: 'Kaşık',
+    palette: 'Boya Paleti',
+    easel: 'Şövale',
+    wheat: 'Buğday',
+    bread: 'Ekmek',
+    mouse: 'Fare',
+    cheese: 'Peynir',
+    cat: 'Kedi',
+    milkbowl: 'Süt Kasesi',
+    backpack: 'Okul Çantası',
+    ball: 'Top',
+    bicycle: 'Bisiklet',
+    cherry: 'Kiraz',
+    banana: 'Muz',
+    strawberry: 'Çilek',
   };
 
   function renderIcon(name, cx = 50, cy = 50, scale = 1) {
@@ -665,6 +681,144 @@
           <rect x="34" y="72" width="32" height="14" rx="4" fill="#2563EB" stroke="${st}" stroke-width="3"/>
         `;
         break;
+      case 'soup':
+        inner = `
+          <path d="M36 28 Q33 20 38 14 M50 26 Q47 18 52 12 M64 28 Q61 20 66 14" stroke="#94A3B8" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <ellipse cx="50" cy="46" rx="36" ry="12" fill="#38BDF8" stroke="${st}" stroke-width="3"/>
+          <ellipse cx="50" cy="47" rx="30" ry="8.5" fill="#EA580C"/>
+          <path d="M14 46 A36 30 0 0 0 86 46 Z" fill="#0284C7" stroke="${st}" stroke-width="3"/>
+          <rect x="36" y="75" width="28" height="6" rx="3" fill="#0369A1" stroke="${st}" stroke-width="2.5"/>
+        `;
+        break;
+      case 'spoon':
+        inner = `
+          <g transform="rotate(-35 50 50)">
+            <ellipse cx="50" cy="26" rx="14" ry="19" fill="#E2E8F0" stroke="${st}" stroke-width="3"/>
+            <ellipse cx="47" cy="24" rx="6" ry="11" fill="#F8FAFC"/>
+            <rect x="46" y="44" width="8" height="44" rx="4" fill="#CBD5E1" stroke="${st}" stroke-width="3"/>
+          </g>
+        `;
+        break;
+      case 'palette':
+        inner = `
+          <path d="M50 16 C26 16 12 34 16 56 C19 74 36 84 54 82 C64 81 68 73 63 66 C59 61 63 54 71 54 C82 54 88 44 84 32 C79 20 65 16 50 16 Z" fill="#FDE68A" stroke="${st}" stroke-width="3"/>
+          <circle cx="48" cy="67" r="6" fill="#FFFFFF" stroke="${st}" stroke-width="2.5"/>
+          <circle cx="30" cy="42" r="5.5" fill="#EF4444"/><circle cx="42" cy="29" r="5.5" fill="#2563EB"/>
+          <circle cx="59" cy="29" r="5.5" fill="#10B981"/><circle cx="71" cy="39" r="5.5" fill="#8B5CF6"/>
+          <line x1="22" y1="78" x2="78" y2="22" stroke="#92400E" stroke-width="4.5" stroke-linecap="round"/>
+          <polygon points="78,22 86,16 81,26" fill="#EF4444" stroke="${st}" stroke-width="1.8"/>
+        `;
+        break;
+      case 'easel':
+        inner = `
+          <line x1="34" y1="56" x2="24" y2="88" stroke="#92400E" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="66" y1="56" x2="76" y2="88" stroke="#92400E" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="50" y1="12" x2="50" y2="86" stroke="#92400E" stroke-width="4.5" stroke-linecap="round"/>
+          <rect x="24" y="18" width="52" height="38" rx="3" fill="#FFFFFF" stroke="${st}" stroke-width="3"/>
+          <rect x="18" y="54" width="64" height="6" rx="2" fill="#B45309" stroke="${st}" stroke-width="2.5"/>
+        `;
+        break;
+      case 'wheat':
+        inner = `
+          <line x1="26" y1="84" x2="72" y2="20" stroke="#CA8A04" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="42" cy="62" rx="6" ry="11" transform="rotate(-15 42 62)" fill="#FACC15" stroke="${st}" stroke-width="2"/>
+          <ellipse cx="52" cy="66" rx="6" ry="11" transform="rotate(65 52 66)" fill="#FACC15" stroke="${st}" stroke-width="2"/>
+          <ellipse cx="51" cy="48" rx="6" ry="11" transform="rotate(-15 51 48)" fill="#FACC15" stroke="${st}" stroke-width="2"/>
+          <ellipse cx="61" cy="52" rx="6" ry="11" transform="rotate(65 61 52)" fill="#FACC15" stroke="${st}" stroke-width="2"/>
+          <ellipse cx="60" cy="34" rx="6" ry="11" transform="rotate(-15 60 34)" fill="#FACC15" stroke="${st}" stroke-width="2"/>
+          <ellipse cx="70" cy="38" rx="6" ry="11" transform="rotate(65 70 38)" fill="#FACC15" stroke="${st}" stroke-width="2"/>
+        `;
+        break;
+      case 'bread':
+        inner = `
+          <ellipse cx="50" cy="54" rx="36" ry="20" fill="#D97706" stroke="${st}" stroke-width="3"/>
+          <path d="M32 42 Q38 52 34 62 M48 40 Q54 50 50 62 M64 42 Q70 52 66 62" stroke="#FEF3C7" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        `;
+        break;
+      case 'mouse':
+        inner = `
+          <path d="M22 64 Q10 58 16 46" stroke="#F472B6" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="48" cy="58" rx="24" ry="16" fill="#94A3B8" stroke="${st}" stroke-width="3"/>
+          <circle cx="62" cy="44" r="9" fill="#CBD5E1" stroke="${st}" stroke-width="2.5"/>
+          <circle cx="68" cy="54" r="3" fill="${st}"/>
+          <circle cx="80" cy="58" r="3.5" fill="#F472B6"/>
+        `;
+        break;
+      case 'cheese':
+        inner = `
+          <polygon points="16,66 84,66 84,36 34,24" fill="#FACC15" stroke="${st}" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="16,66 34,24 84,36 16,46" fill="#FEF08A" stroke="${st}" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="42" cy="55" r="5.5" fill="#CA8A04"/><circle cx="66" cy="52" r="7" fill="#CA8A04"/><circle cx="56" cy="60" r="3.5" fill="#CA8A04"/>
+        `;
+        break;
+      case 'cat':
+        inner = `
+          <polygon points="26,38 22,16 40,28" fill="#F97316" stroke="${st}" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="74,38 78,16 60,28" fill="#F97316" stroke="${st}" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="50" cy="54" r="26" fill="#FB923C" stroke="${st}" stroke-width="3"/>
+          <circle cx="40" cy="49" r="3.5" fill="${st}"/><circle cx="60" cy="49" r="3.5" fill="${st}"/>
+          <polygon points="46,57 54,57 50,62" fill="#EC4899"/>
+          <line x1="16" y1="54" x2="32" y2="57" stroke="${st}" stroke-width="2.2"/><line x1="16" y1="62" x2="32" y2="61" stroke="${st}" stroke-width="2.2"/>
+          <line x1="84" y1="54" x2="68" y2="57" stroke="${st}" stroke-width="2.2"/><line x1="84" y1="62" x2="68" y2="61" stroke="${st}" stroke-width="2.2"/>
+        `;
+        break;
+      case 'milkbowl':
+        inner = `
+          <ellipse cx="50" cy="48" rx="34" ry="11" fill="#E0F2FE" stroke="${st}" stroke-width="3"/>
+          <ellipse cx="50" cy="49" rx="28" ry="7.5" fill="#FFFFFF"/>
+          <path d="M16 48 L24 72 H76 L84 48 Z" fill="#38BDF8" stroke="${st}" stroke-width="3" stroke-linejoin="round"/>
+        `;
+        break;
+      case 'backpack':
+        inner = `
+          <path d="M38 22 A12 10 0 0 1 62 22" fill="none" stroke="${st}" stroke-width="4.5"/>
+          <rect x="24" y="24" width="52" height="60" rx="16" fill="#2563EB" stroke="${st}" stroke-width="3"/>
+          <rect x="32" y="50" width="36" height="26" rx="8" fill="#EF4444" stroke="${st}" stroke-width="2.5"/>
+          <line x1="36" y1="58" x2="64" y2="58" stroke="#FACC15" stroke-width="3"/>
+        `;
+        break;
+      case 'ball':
+        inner = `
+          <circle cx="50" cy="50" r="32" fill="#FFFFFF" stroke="${st}" stroke-width="3"/>
+          <polygon points="50,36 62,45 57,59 43,59 38,45" fill="${st}"/>
+          <line x1="50" y1="36" x2="50" y2="18" stroke="${st}" stroke-width="3"/>
+          <line x1="62" y1="45" x2="80" y2="39" stroke="${st}" stroke-width="3"/>
+          <line x1="38" y1="45" x2="20" y2="39" stroke="${st}" stroke-width="3"/>
+          <line x1="57" y1="59" x2="69" y2="75" stroke="${st}" stroke-width="3"/>
+          <line x1="43" y1="59" x2="31" y2="75" stroke="${st}" stroke-width="3"/>
+        `;
+        break;
+      case 'bicycle':
+        inner = `
+          <circle cx="26" cy="64" r="15" fill="none" stroke="${st}" stroke-width="4"/>
+          <circle cx="74" cy="64" r="15" fill="none" stroke="${st}" stroke-width="4"/>
+          <polyline points="26,64 44,40 68,40 50,64 26,64" fill="none" stroke="#EF4444" stroke-width="3.5" stroke-linejoin="round"/>
+          <line x1="68" y1="40" x2="74" y2="64" stroke="#EF4444" stroke-width="3.5"/>
+          <line x1="64" y1="30" x2="74" y2="30" stroke="${st}" stroke-width="4" stroke-linecap="round"/>
+          <line x1="38" y1="34" x2="48" y2="34" stroke="${st}" stroke-width="4" stroke-linecap="round"/>
+        `;
+        break;
+      case 'cherry':
+        inner = `
+          <path d="M36 56 Q44 28 54 18 M64 58 Q58 32 54 18" fill="none" stroke="#15803D" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="62" cy="22" rx="10" ry="5" transform="rotate(20 62 22)" fill="#22C55E" stroke="${st}" stroke-width="2"/>
+          <circle cx="34" cy="66" r="14" fill="#DC2626" stroke="${st}" stroke-width="2.8"/>
+          <circle cx="64" cy="68" r="14" fill="#EF4444" stroke="${st}" stroke-width="2.8"/>
+        `;
+        break;
+      case 'banana':
+        inner = `
+          <path d="M22 64 Q46 86 78 30 Q62 66 28 52 Z" fill="#FACC15" stroke="${st}" stroke-width="3" stroke-linejoin="round"/>
+        `;
+        break;
+      case 'strawberry':
+        inner = `
+          <path d="M50 82 C28 68 22 40 34 30 H66 C78 40 72 68 50 82 Z" fill="#EF4444" stroke="${st}" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="34,30 44,20 50,28 56,20 66,30" fill="#16A34A" stroke="${st}" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="42" cy="46" r="2" fill="#FEF08A"/><circle cx="58" cy="46" r="2" fill="#FEF08A"/>
+          <circle cx="50" cy="58" r="2" fill="#FEF08A"/><circle cx="44" cy="68" r="2" fill="#FEF08A"/><circle cx="56" cy="66" r="2" fill="#FEF08A"/>
+        `;
+        break;
       default:
         inner = renderShape({ shape: 'star', color: 'blue', cx: 50, cy: 50, r: 30 });
     }
@@ -684,6 +838,8 @@
       cubeSize = 26,
       showViewArrow = null, // 'top' | 'front' | 'right' | null
       showBaseGrid = false,
+      showUnitLegend = false,
+      unitColor = null,
       gridW = 3,
       gridD = 3,
     } = opts;
@@ -734,8 +890,9 @@
 
     const padTop = showViewArrow === 'top' ? 34 : 14;
     const padBottom = showViewArrow === 'front' || showViewArrow === 'right' ? 28 : 14;
+    const legendReserve = showUnitLegend ? 96 : 0;
     const availH = height - padTop - padBottom;
-    const cx = width / 2 - (minX + maxX) / 2;
+    const cx = (width - legendReserve) / 2 - (minX + maxX) / 2;
     const cy = padTop + availH / 2 - (minY + maxY) / 2;
 
     const proj = (x, y, z) => {
@@ -816,6 +973,30 @@
           <polygon points="${width - 64},${height - 43} ${width - 49},${height - 43} ${width - 56},${height - 29}" fill="#2563EB"/>
           <rect x="${width - 96}" y="${height - 24}" width="92" height="22" rx="11" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
           <text x="${width - 50}" y="${height - 9}" text-anchor="middle" font-size="11" font-weight="800" fill="#1D4ED8">YANDAN 👁️</text>
+        </g>
+      `;
+    }
+
+    if (showUnitLegend) {
+      const lCol = getColor(unitColor || (sorted[0] && sorted[0].color) || 'cyan');
+      const lx = width - 92;
+      const ly = 14;
+      const s = 11;
+      const udx = s * 0.866;
+      const udy = s * 0.5;
+      const ux = lx + 20;
+      const uy = ly + 23;
+      const pTop = `${ux},${(uy - s).toFixed(1)} ${(ux + udx).toFixed(1)},${(uy - udy).toFixed(1)} ${ux},${uy} ${(ux - udx).toFixed(1)},${(uy - udy).toFixed(1)}`;
+      const pLeft = `${(ux - udx).toFixed(1)},${(uy - udy).toFixed(1)} ${ux},${uy} ${ux},${(uy + s).toFixed(1)} ${(ux - udx).toFixed(1)},${(uy + udy).toFixed(1)}`;
+      const pRight = `${ux},${uy} ${(ux + udx).toFixed(1)},${(uy - udy).toFixed(1)} ${(ux + udx).toFixed(1)},${(uy + udy).toFixed(1)} ${ux},${(uy + s).toFixed(1)}`;
+      svg += `
+        <g>
+          <rect x="${lx}" y="${ly}" width="86" height="46" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+          <polygon points="${pTop}" fill="${lCol.light}" stroke="#1E293B" stroke-width="1.5" stroke-linejoin="round"/>
+          <polygon points="${pLeft}" fill="${lCol.fill}" stroke="#1E293B" stroke-width="1.5" stroke-linejoin="round"/>
+          <polygon points="${pRight}" fill="${lCol.dark}" stroke="#1E293B" stroke-width="1.5" stroke-linejoin="round"/>
+          <text x="${lx + 38}" y="${ly + 21}" font-size="10.5" font-weight="900" fill="#334155">→ 1 birim</text>
+          <text x="${lx + 47}" y="${ly + 34}" font-size="10.5" font-weight="900" fill="#334155">küp</text>
         </g>
       `;
     }

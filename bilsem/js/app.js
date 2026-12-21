@@ -12,8 +12,11 @@
   let currentView = 'home';
   let selectedGalaxy = 'all';
   let activeSession = null;
+  let rehearsalState = null;
   let memoryTimerId = null;
   let examTimerId = null;
+  let perQuestionTimerId = null;
+  let demoTimeoutIds = [];
   let parentUnlocked = false;
   let deferredInstallPrompt = null;
   let modalLocked = false;
@@ -280,14 +283,20 @@
 
   function bindKeyboardShortcuts() {
     document.addEventListener('keydown', (e) => {
-      if (currentView !== 'play' || !activeSession) return;
-      if (!$('modal-backdrop').classList.contains('hidden')) return;
+      if ((currentView !== 'play' && currentView !== 'rehearsal') || (!$('modal-backdrop').classList.contains('hidden'))) return;
       const key = e.key.toLowerCase();
       const map = { '1': 0, a: 0, '2': 1, b: 1, '3': 2, c: 2, '4': 3, d: 3 };
       if (key in map) {
-        const btn = document.querySelector(`.option-btn[data-idx="${map[key]}"]`);
+        const btn =
+          document.querySelector(`.option-btn[data-idx="${map[key]}"]`) ||
+          document.querySelector(`.tablet-opt-card[data-idx="${map[key]}"]`);
         if (btn && !btn.disabled) btn.click();
       } else if (key === 'enter') {
+        const confirmBtn = $('btn-tablet-confirm');
+        if (confirmBtn && !confirmBtn.disabled) {
+          confirmBtn.click();
+          return;
+        }
         const nextBtn = $('btn-next-q');
         if (nextBtn) nextBtn.click();
       }
@@ -318,6 +327,12 @@
     $('icon-sfx').textContent = s.settings.sfxEnabled ? '🔊' : '🔇';
   }
 
+  function scheduleDemoStep(fn, delayMs) {
+    const id = setTimeout(fn, delayMs);
+    demoTimeoutIds.push(id);
+    return id;
+  }
+
   function clearTimers() {
     if (memoryTimerId) {
       clearInterval(memoryTimerId);
@@ -326,6 +341,14 @@
     if (examTimerId) {
       clearInterval(examTimerId);
       examTimerId = null;
+    }
+    if (perQuestionTimerId) {
+      clearInterval(perQuestionTimerId);
+      perQuestionTimerId = null;
+    }
+    if (demoTimeoutIds.length) {
+      demoTimeoutIds.forEach((id) => clearTimeout(id));
+      demoTimeoutIds = [];
     }
     App.Audio.stopSpeaking();
   }
@@ -346,12 +369,14 @@
         clearTimers();
         App.Storage.save(true);
         activeSession = null;
+        rehearsalState = null;
         callback();
       };
       return;
     }
     clearTimers();
     activeSession = null;
+    rehearsalState = null;
     callback();
   }
 
@@ -522,14 +547,25 @@
   function openExamPickerModal() {
     const gConf = App.GRADES[App.Storage.getState().profile.grade] || App.GRADES[1];
     openModal(`
-      <h3 style="margin:0 0 8px">🎓 ${gConf.label} BİLSEM Deneme Sınavı</h3>
-      <p style="margin:0 0 16px;color:var(--text-muted);font-size:14px">Gerçek tablet sınavı ekranında, ${gConf.label} müfredatına özel kalibre edilmiş zorlukla tüm ${App.DOMAINS.length} BİLSEM alanında kendini dene!</p>
+      <h3 style="margin:0 0 8px">🎓 ${gConf.label} BİLSEM Sınav & Tablet Provası</h3>
+      <p style="margin:0 0 14px;color:var(--text-muted);font-size:13.8px;line-height:1.45">
+        <strong>3 Aşamalı Gerçek Tablet Sınav Provası</strong> ile önce örnek çözümleri ekrana dokunmadan izle, sonra tablet alıştırması yap ve gerçek sınav kurallarıyla (soru süreli, geri dönüşsüz) taramaya katıl!
+      </p>
       <div style="display:flex;flex-direction:column;gap:10px">
-        <button class="btn btn-cyan" id="m-ex24">📋 24 Alan Tam Tarama Sınavı (24 Soru · ${gConf.grade === 1 ? '18' : '20'} dk)</button>
-        <button class="btn btn-primary" id="m-ex30">🏆 Genişletilmiş BİLSEM Denemesi (30 Soru · ${gConf.grade === 3 ? '25' : '22'} dk)</button>
+        <button class="btn btn-amber" id="m-reh24" style="justify-content:flex-start;text-align:left">
+          🖥️ 3 Aşamalı Gerçek Tablet Provası (Örnek İzle → Alıştırma → 24 Soru)
+        </button>
+        <button class="btn btn-emerald" id="m-reh30" style="justify-content:flex-start;text-align:left">
+          🖥️ 3 Aşamalı Genişletilmiş Tablet Provası (Örnek → Alıştırma → 30 Soru)
+        </button>
+        <div style="height:1px;background:var(--border-subtle);margin:2px 0"></div>
+        <button class="btn btn-cyan btn-sm" id="m-ex24">📋 Klasik 24 Alan Tarama Sınavı (Serbest Gezinmeli · ${gConf.grade === 1 ? '18' : '20'} dk)</button>
+        <button class="btn btn-primary btn-sm" id="m-ex30">🏆 Klasik 30 Soru BİLSEM Denemesi (Serbest Gezinmeli · ${gConf.grade === 3 ? '25' : '22'} dk)</button>
         <button class="btn btn-ghost btn-sm" id="m-exclose">Vazgeç</button>
       </div>
     `);
+    $('m-reh24').onclick = () => { closeModal(); leaveActiveSession(() => startTabletRehearsal('scan24')); };
+    $('m-reh30').onclick = () => { closeModal(); leaveActiveSession(() => startTabletRehearsal('full30')); };
     $('m-ex24').onclick = () => { closeModal(); leaveActiveSession(() => startSession(App.Engine.generateExamSession('scan24'))); };
     $('m-ex30').onclick = () => { closeModal(); leaveActiveSession(() => startSession(App.Engine.generateExamSession('full30'))); };
     $('m-exclose').onclick = closeModal;
@@ -849,8 +885,11 @@
             <button class="btn btn-amber btn-lg" id="btn-start-daily">
               ${theme.icon} ${dailyDone ? 'Ekstra Günlük Antrenman' : 'Günlük Göreve Başla'}
             </button>
+            <button class="btn btn-emerald btn-lg" id="btn-start-tablet-rehearsal">
+              🖥️ Gerçek Tablet Sınav Provası
+            </button>
             <button class="btn btn-cyan btn-lg" id="btn-open-exam-modal">
-              🎓 BİLSEM Deneme Sınavı
+              🎓 Sınav Seçenekleri
             </button>
           </div>
         </div>
@@ -872,6 +911,15 @@
       </section>
 
       <section class="mode-grid">
+        <div class="mode-card rehearsal-highlight" id="card-tablet-rehearsal">
+          <div class="mode-card-icon">🖥️</div>
+          <div>
+            <h3>Gerçek Tablet Sınav Provası</h3>
+            <p>1. Örnekleri İzle → 2. Tablet Alıştırmaları → 3. Soru Süreli Tarama! Gerçek sınav kullanım alışkanlığı kazandırır.</p>
+          </div>
+          <span class="btn btn-emerald btn-sm" style="align-self:flex-start">3 Aşamalı Başla →</span>
+        </div>
+
         <div class="mode-card" id="card-daily">
           <div class="mode-card-icon">🌟</div>
           <div>
@@ -885,7 +933,7 @@
           <div class="mode-card-icon">📋</div>
           <div>
             <h3>24 Alan Tarama Sınavı</h3>
-            <p>Gerçek BİLSEM tablet ekranı! ${gConf.label} düzeyinde tüm 24 alandan 1’er soru ile eksiksiz seviye kontrolü.</p>
+            <p>${gConf.label} düzeyinde tüm 24 alandan 1’er soru ile eksiksiz seviye kontrolü.</p>
           </div>
           <span class="btn btn-cyan btn-sm" style="align-self:flex-start">24 Soru Başla →</span>
         </div>
@@ -964,6 +1012,8 @@
     });
 
     $('btn-start-daily').onclick = () => { App.Audio.playClick(); startSession(App.Engine.generateDailyMission()); };
+    $('btn-start-tablet-rehearsal').onclick = () => { App.Audio.playClick(); startTabletRehearsal('scan24'); };
+    $('card-tablet-rehearsal').onclick = () => { App.Audio.playClick(); startTabletRehearsal('scan24'); };
     $('card-daily').onclick = () => { App.Audio.playClick(); startSession(App.Engine.generateDailyMission()); };
     $('card-exam-24').onclick = () => { App.Audio.playClick(); startSession(App.Engine.generateExamSession('scan24')); };
     $('card-exam-30').onclick = () => { App.Audio.playClick(); startSession(App.Engine.generateExamSession('full30')); };
@@ -1067,8 +1117,476 @@
   }
 
   // =========================================================================
-  // VIEW 3: GAMEPLAY STAGE (Practice, Daily Mission, Exam + Memory Phase)
+  // 3 AŞAMALI GERÇEK TABLET SINAV PROVASI
+  //   Aşama 1: Örnekleri İzleyelim (Dokunmadan animasyonlu el çözümü)
+  //   Aşama 2: Tablet Alıştırmaları (Seç + Sıradaki Soru onay pratiği)
+  //   Aşama 3: Tarama Uygulaması (Soru süreli, ✓/✗ işaretsiz, ileri yönlü)
   // =========================================================================
+  function startTabletRehearsal(examType = 'scan24') {
+    clearTimers();
+    currentView = 'rehearsal';
+    setMobileNavState('exam', true);
+    const grade = App.Storage.getState().profile.grade || 1;
+    rehearsalState = {
+      examType,
+      grade,
+      stage: 'intro_demos',
+      demos: App.MebPatterns ? App.MebPatterns.buildShowcaseDemos(grade) : [],
+      demoIdx: 0,
+      demoMemoryDone: false,
+      warmups: App.MebPatterns ? App.MebPatterns.buildWarmupExercises(grade) : [],
+      warmupIdx: 0,
+      warmupMemoryDone: [false, false, false],
+      pendingChoice: null,
+    };
+    renderRehearsalStage();
+  }
+
+  function startTabletScreening(examType = 'scan24') {
+    const grade = App.Storage.getState().profile.grade || 1;
+    const base = App.Engine.generateExamSession(examType);
+    base.tabletExamFlow = true;
+    base.perQuestionSec = grade === 1 ? 45 : 40;
+    base.title = `${grade}. Sınıf Tablet Tarama Uygulaması (${base.questions.length} Soru)`;
+    rehearsalState = null;
+    startSession(base);
+  }
+
+  function renderRehearsalRibbon(stepNum) {
+    const cls = (n) => (n < stepNum ? 'reh-step-chip done' : n === stepNum ? 'reh-step-chip active' : 'reh-step-chip');
+    return `
+      <div class="rehearsal-steps-ribbon">
+        <div class="${cls(1)}">${stepNum > 1 ? '✓' : '①'} Örnekleri İzleyelim</div>
+        <div class="${cls(2)}">${stepNum > 2 ? '✓' : '②'} Tablet Alıştırmaları</div>
+        <div class="${cls(3)}">③ Tarama Uygulaması</div>
+      </div>
+    `;
+  }
+
+  function renderRehearsalStage() {
+    clearTimers();
+    if (!rehearsalState) return renderHome();
+    const st = rehearsalState;
+    const s = App.Storage.getState();
+
+    if (st.stage === 'intro_demos') {
+      const speech =
+        'Merhaba, tarama uygulamasına hazır mısın? Uygulamaya başlamadan önce örnek soruların nasıl çözüldüğünü ekrana dokunmadan dikkatli bir şekilde izleyelim. Hazır olduğunda Örnekleri İzleyelim butonuna dokunabilirsin.';
+      $('main-container').innerHTML = `
+        <div class="play-shell">
+          <div class="play-hud">
+            <button class="btn btn-ghost btn-sm" id="btn-reh-exit">← Ana Sayfa</button>
+            <span class="play-meta-pill">🖥️ Gerçek Tablet Sınav Provası</span>
+          </div>
+          <div class="rehearsal-transition-card">
+            ${renderRehearsalRibbon(1)}
+            <div class="rehearsal-transition-body">
+              <div class="rehearsal-guide-avatar">${s.profile.avatar || '👩‍🏫'}</div>
+              <h2 style="margin:0 0 12px;font-size:23px;font-weight:900">1. Aşama: Örnekleri İzleyelim</h2>
+              <div class="rehearsal-speech-box">${speech}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+                <button class="btn-tablet-next" id="btn-reh-go-demos">▶️ Örnekleri İzleyelim</button>
+              </div>
+              <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+                <button class="btn btn-ghost btn-sm" id="btn-reh-jump-warmup" style="color:#475569;border-color:#cbd5e1">Alıştırmalara Geç →</button>
+                <button class="btn btn-ghost btn-sm" id="btn-reh-jump-exam" style="color:#475569;border-color:#cbd5e1">Doğrudan Taramaya Geç →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      App.Audio.speak(speech);
+      $('btn-reh-exit').onclick = () => { App.Audio.playClick(); rehearsalState = null; renderHome(); };
+      $('btn-reh-go-demos').onclick = () => {
+        App.Audio.playClick();
+        st.stage = 'watch_demos';
+        st.demoIdx = 0;
+        st.demoMemoryDone = false;
+        renderRehearsalStage();
+      };
+      $('btn-reh-jump-warmup').onclick = () => {
+        App.Audio.playClick();
+        st.stage = 'intro_warmup';
+        renderRehearsalStage();
+      };
+      $('btn-reh-jump-exam').onclick = () => {
+        App.Audio.playClick();
+        st.stage = 'intro_screening';
+        renderRehearsalStage();
+      };
+      return;
+    }
+
+    if (st.stage === 'watch_demos') {
+      const q = st.demos[st.demoIdx];
+      if (!q) {
+        st.stage = 'intro_warmup';
+        return renderRehearsalStage();
+      }
+      const inMem = Boolean(q.isMemory && !st.demoMemoryDone);
+      const showSampleTimer = st.demoIdx === 2;
+
+      $('main-container').innerHTML = `
+        <div class="play-shell">
+          <div class="play-hud">
+            <div class="play-hud-left">
+              <button class="btn btn-ghost btn-sm" id="btn-reh-exit">✕ Çık</button>
+              <span class="play-meta-pill">Aşama 1/3 · Örnek İzleme (${st.demoIdx + 1}/${st.demos.length})</span>
+            </div>
+            <button class="btn btn-amber btn-sm" id="btn-reh-skip-watch">Alıştırmalara Geç →</button>
+          </div>
+
+          <div class="tablet-exam-frame" id="demo-tablet-frame">
+            <div class="tablet-top-strip">
+              <span class="tablet-stage-pill watch-pill">👀 Ekrana Dokunmadan İzleyelim · Örnek ${st.demoIdx + 1}</span>
+              ${showSampleTimer ? `<div class="tablet-q-timer-badge" title="Soru Süre Sayacı Örneği">15</div>` : ''}
+            </div>
+
+            <div class="tablet-upper-zone">
+              <div class="tablet-instruction-bubble">${inMem ? q.memoryPrompt : q.prompt}</div>
+              <div class="tablet-stimulus-card">
+                ${inMem ? q.memoryStimulusSvg : q.stimulusSvg}
+                ${
+                  inMem
+                    ? `<div class="memory-countdown-bar" style="margin-top:10px;min-width:220px">
+                         <div class="memory-track"><div class="memory-fill" id="mem-fill" style="width:100%"></div></div>
+                       </div>`
+                    : ''
+                }
+              </div>
+            </div>
+
+            ${
+              inMem
+                ? ''
+                : `<div class="tablet-lower-dock" style="pointer-events:none">
+                     <div class="tablet-options-row">
+                       ${q.options
+                         .map(
+                           (opt, oIdx) => `
+                           <button class="tablet-opt-card" data-idx="${oIdx}" disabled>
+                             ${opt.svg}
+                           </button>`
+                         )
+                         .join('')}
+                     </div>
+                     <div class="tablet-confirm-bar">
+                       <button class="btn-tablet-next" id="btn-demo-next" disabled>Sıradaki Soru ➔</button>
+                     </div>
+                   </div>
+                   <div class="demo-hand-pointer" id="demo-hand" style="left:50%;top:42%;opacity:0">👆</div>`
+            }
+          </div>
+        </div>
+      `;
+
+      $('btn-reh-exit').onclick = () => { App.Audio.playClick(); clearTimers(); rehearsalState = null; renderHome(); };
+      $('btn-reh-skip-watch').onclick = () => {
+        App.Audio.playClick();
+        clearTimers();
+        st.stage = 'intro_warmup';
+        renderRehearsalStage();
+      };
+
+      App.Audio.speak(inMem ? q.speech : q.recallSpeech || q.speech);
+
+      if (inMem) {
+        runMemoryCountdown(q.memoryDurationMs || 3400, () => {
+          if (!rehearsalState || rehearsalState.stage !== 'watch_demos') return;
+          App.Audio.playMemoryHide();
+          st.demoMemoryDone = true;
+          renderRehearsalStage();
+        });
+        return;
+      }
+
+      // Animasyonlu el ile doğru şıkkı seç ve "Sıradaki Soru ➔" butonuna dokun!
+      const moveHandTo = (targetEl) => {
+        const frame = $('demo-tablet-frame');
+        const hand = $('demo-hand');
+        if (!frame || !hand || !targetEl) return;
+        const fr = frame.getBoundingClientRect();
+        const tr = targetEl.getBoundingClientRect();
+        hand.style.opacity = '1';
+        hand.style.left = `${(tr.left - fr.left + tr.width * 0.55).toFixed(1)}px`;
+        hand.style.top = `${(tr.top - fr.top + tr.height * 0.55).toFixed(1)}px`;
+      };
+
+      scheduleDemoStep(() => {
+        const optEl = document.querySelector(`#demo-tablet-frame .tablet-opt-card[data-idx="${q.correctIndex}"]`);
+        moveHandTo(optEl);
+      }, 850);
+
+      scheduleDemoStep(() => {
+        const hand = $('demo-hand');
+        const optEl = document.querySelector(`#demo-tablet-frame .tablet-opt-card[data-idx="${q.correctIndex}"]`);
+        const nextEl = $('btn-demo-next');
+        if (hand) hand.classList.add('tapping');
+        if (optEl) optEl.classList.add('selected');
+        if (nextEl) nextEl.disabled = false;
+        App.Audio.playClick();
+        scheduleDemoStep(() => { if (hand) hand.classList.remove('tapping'); }, 220);
+      }, 1750);
+
+      scheduleDemoStep(() => {
+        moveHandTo($('btn-demo-next'));
+      }, 2550);
+
+      scheduleDemoStep(() => {
+        const hand = $('demo-hand');
+        const nextEl = $('btn-demo-next');
+        if (hand) hand.classList.add('tapping');
+        if (nextEl) nextEl.classList.add('pulse-demo');
+        App.Audio.playCorrect();
+      }, 3350);
+
+      scheduleDemoStep(() => {
+        if (!rehearsalState || rehearsalState.stage !== 'watch_demos') return;
+        if (st.demoIdx < st.demos.length - 1) {
+          st.demoIdx += 1;
+          st.demoMemoryDone = false;
+        } else {
+          st.stage = 'intro_warmup';
+        }
+        renderRehearsalStage();
+      }, 4100);
+      return;
+    }
+
+    if (st.stage === 'intro_warmup') {
+      const speech =
+        'Henüz asıl tarama uygulamasında değiliz. Tablet ekranını nasıl kullanacağını anladığından emin olmak için bazı alıştırma sorularına cevap vermeni istiyoruz. Önce cevabını seç, ardından Sıradaki Soru butonuna dokun. Hazır olduğunda Alıştırmalar butonuna dokunabilirsin.';
+      $('main-container').innerHTML = `
+        <div class="play-shell">
+          <div class="play-hud">
+            <button class="btn btn-ghost btn-sm" id="btn-reh-exit">← Ana Sayfa</button>
+            <span class="play-meta-pill">🖥️ Gerçek Tablet Sınav Provası</span>
+          </div>
+          <div class="rehearsal-transition-card">
+            ${renderRehearsalRibbon(2)}
+            <div class="rehearsal-transition-body">
+              <div class="rehearsal-guide-avatar">🖐️</div>
+              <h2 style="margin:0 0 12px;font-size:23px;font-weight:900">2. Aşama: Tablet Alıştırmaları</h2>
+              <div class="rehearsal-speech-box">${speech}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+                <button class="btn-tablet-next" id="btn-reh-go-warmup">🖐️ Alıştırmalar</button>
+              </div>
+              <div style="margin-top:16px">
+                <button class="btn btn-ghost btn-sm" id="btn-reh-jump-exam" style="color:#475569;border-color:#cbd5e1">Doğrudan Taramaya Geç →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      App.Audio.speak(speech);
+      $('btn-reh-exit').onclick = () => { App.Audio.playClick(); rehearsalState = null; renderHome(); };
+      $('btn-reh-go-warmup').onclick = () => {
+        App.Audio.playClick();
+        st.stage = 'warmup';
+        st.warmupIdx = 0;
+        st.pendingChoice = null;
+        renderRehearsalStage();
+      };
+      $('btn-reh-jump-exam').onclick = () => {
+        App.Audio.playClick();
+        st.stage = 'intro_screening';
+        renderRehearsalStage();
+      };
+      return;
+    }
+
+    if (st.stage === 'warmup') {
+      const q = st.warmups[st.warmupIdx];
+      if (!q) {
+        st.stage = 'intro_screening';
+        return renderRehearsalStage();
+      }
+      const inMem = Boolean(q.isMemory && !st.warmupMemoryDone[st.warmupIdx]);
+
+      $('main-container').innerHTML = `
+        <div class="play-shell">
+          <div class="play-hud">
+            <div class="play-hud-left">
+              <button class="btn btn-ghost btn-sm" id="btn-reh-exit">✕ Çık</button>
+              <span class="play-meta-pill">Aşama 2/3 · Alıştırma ${st.warmupIdx + 1}/${st.warmups.length}</span>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="btn-reh-skip-warmup">Taramaya Geç →</button>
+          </div>
+
+          <div class="tablet-exam-frame">
+            <div class="tablet-top-strip">
+              <span class="tablet-stage-pill warmup-pill">🖐️ Tablet Kullanım Alıştırması ${st.warmupIdx + 1} / ${st.warmups.length}</span>
+              <button class="q-tool-btn" id="btn-reh-speak">🔊 Dinle</button>
+            </div>
+
+            <div class="tablet-upper-zone">
+              <div class="tablet-instruction-bubble">${inMem ? q.memoryPrompt : q.prompt}</div>
+              <div class="tablet-stimulus-card">
+                ${inMem ? q.memoryStimulusSvg : q.stimulusSvg}
+                ${
+                  inMem
+                    ? `<div class="memory-countdown-bar" style="margin-top:10px;min-width:240px">
+                         <div class="memory-timer-text" id="mem-timer-text">Dikkatle incele!</div>
+                         <div class="memory-track"><div class="memory-fill" id="mem-fill" style="width:100%"></div></div>
+                       </div>`
+                    : ''
+                }
+              </div>
+            </div>
+
+            ${
+              inMem
+                ? ''
+                : `<div class="tablet-lower-dock">
+                     <div class="tablet-options-row">
+                       ${q.options
+                         .map(
+                           (opt, oIdx) => `
+                           <button class="tablet-opt-card ${st.pendingChoice === oIdx ? 'selected' : ''}" data-idx="${oIdx}">
+                             ${opt.svg}
+                           </button>`
+                         )
+                         .join('')}
+                     </div>
+                     <div class="tablet-confirm-bar">
+                       <button class="btn-tablet-next" id="btn-tablet-confirm" ${st.pendingChoice === null ? 'disabled' : ''}>
+                         Sıradaki Soru ➔
+                       </button>
+                     </div>
+                   </div>`
+            }
+          </div>
+        </div>
+      `;
+
+      const spk = inMem ? q.speech : q.recallSpeech || q.speech || q.prompt;
+      $('btn-reh-exit').onclick = () => { App.Audio.playClick(); clearTimers(); rehearsalState = null; renderHome(); };
+      $('btn-reh-skip-warmup').onclick = () => { App.Audio.playClick(); clearTimers(); st.stage = 'intro_screening'; renderRehearsalStage(); };
+      $('btn-reh-speak').onclick = () => { App.Audio.playClick(); App.Audio.speak(spk, true); };
+      if (st.pendingChoice === null) App.Audio.speak(spk);
+
+      if (inMem) {
+        runMemoryCountdown(q.memoryDurationMs || 4600, () => {
+          if (!rehearsalState || rehearsalState.stage !== 'warmup') return;
+          App.Audio.playMemoryHide();
+          st.warmupMemoryDone[st.warmupIdx] = true;
+          renderRehearsalStage();
+        });
+        return;
+      }
+
+      document.querySelectorAll('.tablet-opt-card').forEach((card) => {
+        card.onclick = () => {
+          App.Audio.playClick();
+          st.pendingChoice = Number(card.dataset.idx);
+          document.querySelectorAll('.tablet-opt-card').forEach((el) => {
+            el.classList.toggle('selected', Number(el.dataset.idx) === st.pendingChoice);
+          });
+          const cBtn = $('btn-tablet-confirm');
+          if (cBtn) cBtn.disabled = false;
+        };
+      });
+
+      const confirmBtn = $('btn-tablet-confirm');
+      if (confirmBtn) {
+        confirmBtn.onclick = () => {
+          if (st.pendingChoice === null) return;
+          const isOk = st.pendingChoice === q.correctIndex;
+          if (isOk) {
+            App.Audio.playCorrect();
+            showToast('✅ Harika! Seçimini yaptın ve Sıradaki Soru ile ilerledin.');
+          } else {
+            App.Audio.playClick();
+            showToast('👍 Tablet seçim adımı tamam! (Alıştırma puanı etkilemez)');
+          }
+          st.pendingChoice = null;
+          if (st.warmupIdx < st.warmups.length - 1) {
+            st.warmupIdx += 1;
+          } else {
+            st.stage = 'intro_screening';
+          }
+          renderRehearsalStage();
+        };
+      }
+      return;
+    }
+
+    // st.stage === 'intro_screening'
+    const qTotal = st.examType === 'full30' ? 30 : App.DOMAINS.length;
+    const speech =
+      'Artık tarama uygulamasına başlıyoruz! Bundan sonra verdiğin doğru yanıtlar için doğru işareti, yanlış yanıtlar için yanlış işareti gelmeyecektir. Cevaplama süresi biten veya geçilen soruya geri dönemeyeceksin. Hazır olduğunda Başlat butonuna dokunabilirsin.';
+    $('main-container').innerHTML = `
+      <div class="play-shell">
+        <div class="play-hud">
+          <button class="btn btn-ghost btn-sm" id="btn-reh-exit">← Ana Sayfa</button>
+          <span class="play-meta-pill">🖥️ Gerçek Tablet Sınav Provası</span>
+        </div>
+        <div class="rehearsal-transition-card">
+          ${renderRehearsalRibbon(3)}
+          <div class="rehearsal-transition-body">
+            <div class="rehearsal-guide-avatar">🚀</div>
+            <h2 style="margin:0 0 12px;font-size:23px;font-weight:900">3. Aşama: Tarama Uygulaması (${qTotal} Soru)</h2>
+            <div class="rehearsal-speech-box">
+              Artık tarama uygulamasına başlıyoruz! Lütfen şu kurallara dikkat et:
+              <ul class="rehearsal-rules-list">
+                <li>Sınav sırasında verdiğin yanıtlar için <strong>✓ (doğru)</strong> veya <strong>✗ (yanlış)</strong> işareti <strong>GELMEYECEKTİR</strong> (tüm sonuçlar sınav sonunda gösterilir).</li>
+                <li>Sağ üstteki <strong>süre sayacı</strong> biten veya <strong>"Sıradaki Soru"</strong> butonuna basılarak geçilen soruya <strong>geri dönülemez</strong>.</li>
+              </ul>
+            </div>
+            <button class="btn-tablet-next" id="btn-reh-start-real">🚀 Başlat</button>
+          </div>
+        </div>
+      </div>
+    `;
+    App.Audio.speak(speech);
+    $('btn-reh-exit').onclick = () => { App.Audio.playClick(); rehearsalState = null; renderHome(); };
+    $('btn-reh-start-real').onclick = () => {
+      App.Audio.playClick();
+      startTabletScreening(st.examType);
+    };
+  }
+
+  // =========================================================================
+  // VIEW 3: GAMEPLAY STAGE (Practice, Daily Mission, Exam + Tablet Familiarity UI)
+  // =========================================================================
+  function startPerQuestionTimer() {
+    if (perQuestionTimerId) {
+      clearInterval(perQuestionTimerId);
+      perQuestionTimerId = null;
+    }
+    const ses = activeSession;
+    if (!ses || !ses.tabletExamFlow || ses.finished) return;
+    ses.questionRemainingSec = ses.perQuestionSec || 40;
+
+    perQuestionTimerId = setInterval(() => {
+      if (!activeSession || activeSession.finished || !activeSession.tabletExamFlow) return;
+      activeSession.questionRemainingSec -= 1;
+      const badge = $('tablet-q-timer');
+      if (badge) {
+        badge.textContent = Math.max(0, activeSession.questionRemainingSec);
+        badge.classList.toggle('urgent', activeSession.questionRemainingSec <= 6);
+      }
+      if (activeSession.questionRemainingSec <= 0) {
+        clearInterval(perQuestionTimerId);
+        perQuestionTimerId = null;
+        // Öğrenci bir kartı sarı çerçeveyle seçmiş ama "Sıradaki Soru"ya basmaya fırsat bulamamışsa seçimini koru!
+        const idx = activeSession.index;
+        const q = activeSession.questions[idx];
+        if (activeSession.pendingChoice !== null && activeSession.pendingChoice !== undefined) {
+          activeSession.answers[idx] = activeSession.pendingChoice;
+          activeSession.results[idx] = activeSession.pendingChoice === q.correctIndex;
+          activeSession.pendingChoice = null;
+        }
+        if (activeSession.index < activeSession.questions.length - 1) {
+          activeSession.index += 1;
+          renderQuestionView();
+        } else {
+          finishSession();
+        }
+      }
+    }, 1000);
+  }
+
   function startSession(sessionData) {
     clearTimers();
     currentView = 'play';
@@ -1076,6 +1594,8 @@
     activeSession = {
       ...sessionData,
       index: 0,
+      pendingChoice: null,
+      questionRemainingSec: sessionData.perQuestionSec || 40,
       answers: new Array(sessionData.questions.length).fill(null),
       results: new Array(sessionData.questions.length).fill(null),
       hintUsed: new Array(sessionData.questions.length).fill(false),
@@ -1086,7 +1606,7 @@
       finished: false,
     };
 
-    if (activeSession.mode === 'exam') {
+    if (activeSession.mode === 'exam' && !activeSession.tabletExamFlow) {
       examTimerId = setInterval(() => {
         if (!activeSession || activeSession.finished) return;
         activeSession.remainingSec -= 1;
@@ -1098,7 +1618,7 @@
 
     if (App.Legal && App.Legal.trackEvent) {
       App.Legal.trackEvent('bilsem_session_start', {
-        mode: sessionData.mode,
+        mode: sessionData.tabletExamFlow ? 'tablet_rehearsal_exam' : sessionData.mode,
         grade: App.Storage.getState().profile.grade,
         domain: sessionData.domainId || 'mixed',
       });
@@ -1119,12 +1639,19 @@
       clearInterval(memoryTimerId);
       memoryTimerId = null;
     }
+    if (perQuestionTimerId) {
+      clearInterval(perQuestionTimerId);
+      perQuestionTimerId = null;
+    }
 
     const ses = activeSession;
     const idx = ses.index;
     const q = ses.questions[idx];
     const dom = App.DOMAIN_MAP[q.domain];
     const isExam = ses.mode === 'exam';
+    const isTabletFlow = Boolean(ses.tabletExamFlow);
+    const s = App.Storage.getState();
+    const useTabletLayout = isTabletFlow || (!isExam && Boolean(s.settings.tabletUiPractice));
     const answered = ses.answers[idx] !== null;
 
     ses.questionStartAt = Date.now();
@@ -1140,6 +1667,233 @@
         return `<span class="${cls}"></span>`;
       })
       .join('');
+
+    // =======================================================================
+    // A) İKİ BÖLGELİ TABLET SINAV GÖRÜNÜMÜ (Gerçek Sınav Provası veya Tablet Pratik Modu)
+    // =======================================================================
+    if (useTabletLayout) {
+      const hintBanner =
+        !isExam && ses.hintUsed[idx]
+          ? `<div class="q-hint-banner" style="margin:0 0 8px;max-width:680px"><span>💡</span><span>${q.hint}</span></div>`
+          : '';
+
+      let feedbackBanner = '';
+      if (!isExam && answered) {
+        const ok = ses.results[idx];
+        feedbackBanner = `
+          <div class="feedback-panel ${ok ? 'ok' : 'no'}" style="margin:6px 0 0;max-width:740px;width:100%">
+            <div class="feedback-text-wrap">
+              <h4>${ok ? '🎉 Süpersin! Doğru Cevap!' : '💡 Doğru Şık Yeşil Çerçeveyle Gösterildi'}</h4>
+              <p>${q.explanation}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      const tabletOptionsHtml = q.options
+        .map((opt, oIdx) => {
+          let cls = 'tablet-opt-card';
+          let dis = '';
+          if (isTabletFlow) {
+            if (ses.pendingChoice === oIdx) cls += ' selected';
+          } else if (!answered) {
+            if (ses.pendingChoice === oIdx) cls += ' selected';
+          } else {
+            dis = 'disabled';
+            if (oIdx === q.correctIndex) cls += ' correct-reveal';
+            else if (oIdx === ses.answers[idx]) cls += ' wrong-reveal';
+          }
+          return `<button class="${cls}" data-idx="${oIdx}" ${dis}>${opt.svg}</button>`;
+        })
+        .join('');
+
+      const isLast = idx === ses.questions.length - 1;
+      const confirmLabel = !isTabletFlow && answered
+        ? (isLast ? 'Sonucu Gör 🏆' : 'Sıradaki Soru ➔')
+        : (isLast && isTabletFlow ? 'Sınavı Tamamla ➔' : 'Sıradaki Soru ➔');
+      const confirmDisabled = (!answered && ses.pendingChoice === null) ? 'disabled' : '';
+
+      $('main-container').innerHTML = `
+        <div class="play-shell">
+          <div class="play-hud">
+            <div class="play-hud-left">
+              <button class="btn btn-ghost btn-sm" id="btn-exit-play">✕ Çık</button>
+              <span class="play-meta-pill">${ses.title}</span>
+            </div>
+            <div class="play-progress-track">${dotsHtml}</div>
+            <div class="play-hud-left">
+              <span class="play-meta-pill">Soru ${idx + 1} / ${ses.questions.length}</span>
+            </div>
+          </div>
+
+          <div class="tablet-exam-frame">
+            <div class="tablet-top-strip">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <span class="tablet-stage-pill">${isTabletFlow ? `🖥️ Tarama Uygulaması` : `${dom.icon} ${dom.name} · Seviye ${q.displayLevel || q.level}`}</span>
+                <button class="q-tool-btn" id="btn-speak-q" title="Soruyu Sesli Dinle">🔊 Dinle</button>
+                ${!isExam && !inMemoryPhase && !answered ? `<button class="q-tool-btn hint-btn" id="btn-hint-q">💡 İpucu</button>` : ''}
+                ${!isExam ? `<button class="q-tool-btn" id="btn-toggle-tablet-ui" title="Klasik Görünüme Geç">🎨 Klasik Görünüm</button>` : ''}
+              </div>
+              ${
+                isTabletFlow && !inMemoryPhase
+                  ? `<div class="tablet-q-timer-badge" id="tablet-q-timer" title="Bu soru için kalan süre">${ses.perQuestionSec || 40}</div>`
+                  : ''
+              }
+            </div>
+
+            <div class="tablet-upper-zone">
+              ${hintBanner}
+              <div class="tablet-instruction-bubble">${inMemoryPhase ? q.memoryPrompt : q.prompt}</div>
+              <div class="tablet-stimulus-card">
+                ${inMemoryPhase ? q.memoryStimulusSvg : q.stimulusSvg}
+                ${
+                  inMemoryPhase
+                    ? `<div class="memory-countdown-bar" style="margin-top:10px;min-width:240px">
+                         <div class="memory-timer-text" id="mem-timer-text">Dikkatle incele!</div>
+                         <div class="memory-track"><div class="memory-fill" id="mem-fill" style="width:100%"></div></div>
+                         ${
+                           !isTabletFlow
+                             ? `<button class="btn btn-primary btn-sm" id="btn-mem-ready" style="margin-top:6px">Aklımda Tuttum, Hazırım! 🚀</button>`
+                             : ''
+                         }
+                       </div>`
+                    : ''
+                }
+              </div>
+              ${feedbackBanner}
+            </div>
+
+            ${
+              inMemoryPhase
+                ? ''
+                : `<div class="tablet-lower-dock">
+                     <div class="tablet-options-row">${tabletOptionsHtml}</div>
+                     <div class="tablet-confirm-bar">
+                       <button class="btn-tablet-next" id="btn-tablet-confirm" ${confirmDisabled}>${confirmLabel}</button>
+                     </div>
+                   </div>`
+            }
+          </div>
+        </div>
+      `;
+
+      $('btn-exit-play').onclick = () => {
+        App.Audio.playClick();
+        leaveActiveSession(() => {
+          if (ses.mode === 'practice' && ses.domainId) renderLevelSelect(ses.domainId);
+          else renderHome();
+        });
+      };
+
+      const toggleUiBtn = $('btn-toggle-tablet-ui');
+      if (toggleUiBtn) {
+        toggleUiBtn.onclick = () => {
+          App.Audio.playClick();
+          s.settings.tabletUiPractice = false;
+          ses.pendingChoice = null;
+          App.Storage.save(false);
+          renderQuestionView();
+        };
+      }
+
+      const speakText = inMemoryPhase ? q.speech : q.recallSpeech || q.speech || q.prompt;
+      $('btn-speak-q').onclick = () => {
+        App.Audio.playClick();
+        App.Audio.speak(speakText, true);
+      };
+      if (!answered && ses.pendingChoice === null) App.Audio.speak(speakText);
+
+      if (inMemoryPhase) {
+        runMemoryCountdown(q.memoryDurationMs || 5000, () => {
+          if (!activeSession || activeSession.index !== idx) return;
+          App.Audio.playMemoryHide();
+          activeSession.memoryCompleted[idx] = true;
+          renderQuestionView();
+        });
+        const readyBtn = $('btn-mem-ready');
+        if (readyBtn) {
+          readyBtn.onclick = () => {
+            App.Audio.playMemoryHide();
+            if (memoryTimerId) clearInterval(memoryTimerId);
+            activeSession.memoryCompleted[idx] = true;
+            renderQuestionView();
+          };
+        }
+        return;
+      }
+
+      if (isTabletFlow) {
+        startPerQuestionTimer();
+      }
+
+      const hintBtn = $('btn-hint-q');
+      if (hintBtn) {
+        hintBtn.onclick = () => {
+          App.Audio.playHint();
+          ses.hintUsed[idx] = true;
+          if (q.isMemory) {
+            ses.memoryCompleted[idx] = false;
+            q.memoryDurationMs = 2400;
+            showToast('👀 Kısa bir tekrar bakışı açıldı!');
+            renderQuestionView();
+            return;
+          }
+          App.Audio.speak(q.hint);
+          renderQuestionView();
+        };
+      }
+
+      document.querySelectorAll('.tablet-opt-card').forEach((card) => {
+        card.onclick = () => {
+          if (!isTabletFlow && answered) return;
+          App.Audio.playClick();
+          ses.pendingChoice = Number(card.dataset.idx);
+          document.querySelectorAll('.tablet-opt-card').forEach((el) => {
+            el.classList.toggle('selected', Number(el.dataset.idx) === ses.pendingChoice);
+          });
+          const cBtn = $('btn-tablet-confirm');
+          if (cBtn) cBtn.disabled = false;
+        };
+      });
+
+      const confirmBtn = $('btn-tablet-confirm');
+      if (confirmBtn) {
+        confirmBtn.onclick = () => {
+          if (isTabletFlow) {
+            if (ses.pendingChoice === null) return;
+            App.Audio.playClick();
+            ses.answers[idx] = ses.pendingChoice;
+            ses.results[idx] = ses.pendingChoice === q.correctIndex;
+            ses.pendingChoice = null;
+            if (ses.index < ses.questions.length - 1) {
+              ses.index += 1;
+              renderQuestionView();
+            } else {
+              finishSession();
+            }
+            return;
+          }
+
+          // Tablet görünümünde normal çalışma / günlük görev modu:
+          // İlk basışta cevabı onaylayıp öğretici açıklamayı gösterir, ikinci basışta sıradaki soruya geçer!
+          if (!answered) {
+            if (ses.pendingChoice === null) return;
+            const chosen = ses.pendingChoice;
+            ses.pendingChoice = null;
+            handleOptionSelect(chosen);
+          } else {
+            App.Audio.playClick();
+            if (ses.index < ses.questions.length - 1) {
+              ses.index += 1;
+              renderQuestionView();
+            } else {
+              finishSession();
+            }
+          }
+        };
+      }
+      return;
+    }
 
     let bodyHtml = '';
     if (inMemoryPhase) {
@@ -1236,6 +1990,7 @@
           <div class="q-tools">
             <button class="q-tool-btn" id="btn-speak-q" title="Soruyu Sesli Dinle">🔊 Dinle</button>
             ${!isExam && !answered ? `<button class="q-tool-btn hint-btn" id="btn-hint-q" title="İpucu">💡 İpucu</button>` : ''}
+            ${!isExam ? `<button class="q-tool-btn" id="btn-toggle-tablet-ui" title="Gerçek Tablet Sınav Görünümüne Geç">🖥️ Sınav Görünümü</button>` : ''}
           </div>
         </div>
         ${hintBanner}
@@ -1296,6 +2051,17 @@
         renderQuestionView();
       };
       return;
+    }
+
+    const toggleClassicToTablet = $('btn-toggle-tablet-ui');
+    if (toggleClassicToTablet) {
+      toggleClassicToTablet.onclick = () => {
+        App.Audio.playClick();
+        s.settings.tabletUiPractice = true;
+        App.Storage.save(false);
+        showToast('🖥️ Tablet Sınav Görünümü aktif! Şıkkı seçip "Sıradaki Soru" ile onayla.');
+        renderQuestionView();
+      };
     }
 
     const hintBtn = $('btn-hint-q');
@@ -1559,6 +2325,7 @@
       App.Audio.playClick();
       if (ses.mode === 'practice') startSession(App.Engine.generateLevelSession(ses.domainId, ses.level));
       else if (ses.mode === 'daily') startSession(App.Engine.generateDailyMission());
+      else if (ses.tabletExamFlow) startTabletRehearsal(ses.examType);
       else startSession(App.Engine.generateExamSession(ses.examType));
     };
     $('btn-res-home').onclick = () => { App.Audio.playClick(); renderHome(); };

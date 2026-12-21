@@ -601,9 +601,14 @@ button.stat-pill:hover {
 /* --- Mode Cards --- */
 .mode-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
   gap: 14px;
   margin-bottom: 26px;
+}
+
+.mode-card.rehearsal-highlight {
+  border: 2px solid #f59e0b;
+  background: linear-gradient(155deg, var(--bg-card) 0%, rgba(245, 158, 11, 0.14) 100%);
 }
 
 .mode-card {
@@ -1031,6 +1036,333 @@ button.stat-pill:hover {
 }
 .exam-q-pill.answered { background: #e0e7ff; border-color: #6366f1; color: #3730a3; }
 .exam-q-pill.active { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+
+/* ============================================================
+   TABLET SINAV AŞİNALIĞI GÖRÜNÜMÜ & 3 AŞAMALI SINAV PROVASI
+   (Özgün OnlinePDR iki bölgeli tablet mimarisi + animasyonlu el)
+   ============================================================ */
+.rehearsal-transition-card {
+  max-width: 720px;
+  margin: 8px auto;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #ffffff;
+  color: #0f172a;
+  border: 3px solid #cbd5e1;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.25);
+}
+
+.rehearsal-steps-ribbon {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 14px 18px;
+  background: linear-gradient(90deg, #1e3a5f 0%, #1e293b 100%);
+  color: #cbd5e1;
+}
+
+.reh-step-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+}
+.reh-step-chip.active {
+  background: #f59e0b;
+  color: #0f172a;
+  border-color: #fde68a;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.28);
+}
+.reh-step-chip.done {
+  background: rgba(16, 185, 129, 0.25);
+  color: #a7f3d0;
+  border-color: #34d399;
+}
+
+.rehearsal-transition-body {
+  padding: 28px 26px 26px;
+  text-align: center;
+}
+
+.rehearsal-guide-avatar {
+  width: 74px;
+  height: 74px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dbeafe, #ede9fe);
+  border: 3px solid #6366f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+}
+
+.rehearsal-speech-box {
+  max-width: 560px;
+  margin: 0 auto 20px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.rehearsal-rules-list {
+  text-align: left;
+  max-width: 520px;
+  margin: 12px auto 0;
+  padding-left: 20px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.tablet-exam-frame {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #f0f6ff;
+  border: 3px solid #94a3b8;
+  box-shadow: 0 20px 46px rgba(15, 23, 42, 0.26);
+  color: #0f172a;
+  user-select: none;
+}
+
+.tablet-top-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 16px;
+  background: #e2ecf9;
+  border-bottom: 2px solid #cbd5e1;
+  flex-wrap: wrap;
+}
+
+.tablet-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 900;
+  background: #1e3a5f;
+  color: #ffffff;
+}
+
+.tablet-stage-pill.watch-pill {
+  background: #7c3aed;
+}
+.tablet-stage-pill.warmup-pill {
+  background: #0284c7;
+}
+
+.tablet-q-timer-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fb923c, #ea580c);
+  border: 3.5px solid #ffedd5;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.36);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.tablet-q-timer-badge.urgent {
+  background: linear-gradient(145deg, #ef4444, #b91c1c);
+  animation: pulseTimer 0.7s infinite alternate;
+}
+
+@keyframes pulseTimer {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+.tablet-upper-zone {
+  position: relative;
+  padding: 16px 20px 20px;
+  background: radial-gradient(circle at 50% 20%, #ffffff 0%, #eaf2ff 100%);
+  min-height: 235px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.tablet-instruction-bubble {
+  max-width: 680px;
+  padding: 9px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #0f172a;
+  text-align: center;
+  line-height: 1.38;
+}
+
+.tablet-stimulus-card {
+  background: #ffffff;
+  border: 2.5px solid #cbd5e1;
+  border-radius: 18px;
+  padding: 14px 18px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  max-width: 100%;
+}
+.tablet-stimulus-card svg {
+  max-width: 100%;
+  max-height: 215px;
+  height: auto;
+  display: block;
+}
+
+.tablet-lower-dock {
+  background: linear-gradient(180deg, #234876 0%, #172e4d 100%);
+  border-top: 3px solid #60a5fa;
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.tablet-options-row {
+  width: 100%;
+  max-width: 780px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.tablet-opt-card {
+  position: relative;
+  min-height: 126px;
+  padding: 12px 10px;
+  border-radius: 16px;
+  border: 4px solid #cbd5e1;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.22);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.tablet-opt-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+}
+.tablet-opt-card:disabled {
+  cursor: default;
+}
+.tablet-opt-card svg {
+  max-width: 100%;
+  max-height: 104px;
+  height: auto;
+  display: block;
+}
+
+.tablet-opt-card.selected {
+  border-color: #f59e0b;
+  background: #fffdf5;
+  box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.42), 0 10px 20px rgba(0, 0, 0, 0.26);
+  transform: translateY(-3px);
+}
+
+.tablet-opt-card.correct-reveal {
+  border-color: #10b981 !important;
+  background: #ecfdf5 !important;
+  box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.36);
+}
+.tablet-opt-card.wrong-reveal {
+  border-color: #f43f5e !important;
+  background: #fff1f2 !important;
+}
+
+.tablet-confirm-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.btn-tablet-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 220px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 2.5px solid #fef3c7;
+  background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16.5px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(234, 88, 12, 0.42);
+  transition: transform 0.14s ease, opacity 0.14s ease, filter 0.14s ease;
+}
+.btn-tablet-next:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+.btn-tablet-next:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.btn-tablet-next.pulse-demo {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 6px rgba(251, 146, 60, 0.45);
+}
+
+/* Animasyonlu Sanal Parmak İmleci (Aşama 1: Örnekleri İzleyelim) */
+.demo-hand-pointer {
+  position: absolute;
+  z-index: 35;
+  font-size: 38px;
+  line-height: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.4));
+  transition: left 0.72s cubic-bezier(0.22, 1, 0.36, 1), top 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.18s ease, opacity 0.25s ease;
+  transform: translate(-32%, -10%);
+}
+.demo-hand-pointer.tapping {
+  transform: translate(-32%, -10%) scale(0.82);
+}
+
+@media (max-width: 600px) {
+  .rehearsal-steps-ribbon { grid-template-columns: 1fr; gap: 5px; }
+  .tablet-options-row { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .tablet-opt-card { min-height: 108px; }
+  .tablet-upper-zone { min-height: 195px; padding: 14px 12px; }
+}
 
 /* --- Results / Celebration Screen --- */
 .result-card {
