@@ -543,13 +543,13 @@ def discover_instagram_account(page_id: str, token: str) -> Tuple[str, str]:
     resp = requests.get(
         url,
         params={
-            "fields": "instagram_business_account{id,username}",
+            "fields": "instagram_business_account{id,username},connected_instagram_account{id,username}",
             "access_token": token,
         },
         timeout=30,
     )
     data = resp.json() if resp.content else {}
-    ig_obj = data.get("instagram_business_account") or {}
+    ig_obj = data.get("instagram_business_account") or data.get("connected_instagram_account") or {}
     return str(ig_obj.get("id") or ""), str(ig_obj.get("username") or "")
 
 
@@ -790,12 +790,30 @@ def attach_video_url_to_feed(feed: Dict[str, Any], date_iso: str, item_order: in
                     it["videoUrl"] = rel_url
 
 
+PROMO_REEL_REL_PATH = "kamu-atama/videos/kamu-atama-tanitim-reels.mp4"
+PROMO_REEL_TITLE = "OnlinePDR Kamu Atama & İŞKUR Günlük Takip Merkezi Yayında!"
+PROMO_REEL_CAPTION = (
+    "🚀 YÜZLERCE KAMU VE İŞKUR İLANI ARASINDA KAYBOLMAYA SON!\n\n"
+    "Yeni yayına giren OnlinePDR Kamu Atama & İŞKUR Günlük Alım Merkezi ile her sabah:\n"
+    "🔴 En çok kişiyi ilgilendiren alımlar 10 üzerinden ÖNEM SIRASIYLA en üstte!\n"
+    "🔓 KPSS Şartsız İŞKUR işçi ve kura ilanlarını tek tıkla filtreleme\n"
+    "🎓 Lise, Önlisans ve Lisans mezuniyetine göre anında süzme\n"
+    "🎬 Kritik alımlar için 30 saniyelik Türkçe sesli özet videolar\n"
+    "🏛️ İŞKUR, ÖSYM, Kariyer Kapısı, SBB Kamu İlan ve Resmî Gazete doğrudan başvuru bağlantıları!\n\n"
+    "👉 Hemen incelemek için:\n"
+    "https://onlinepdr.com/kamu-atama/\n\n"
+    "📌 Tek bir alımı bile kaçırmamak için sayfamızı takip etmeyi, gönderiyi kaydetmeyi ve iş arayan arkadaşlarınızla paylaşmayı unutmayın!\n\n"
+    "#KamuAtama #İŞKUR #KamuPersoneliAlımı #KPSS #MemurAlımı #İşçiAlımı #KPSSŞartsız #KariyerKapısı #İşİlanları"
+)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Kamu Atama MP4 Video + Facebook & Instagram Otomasyonu")
     parser.add_argument("--stage", choices=["render", "publish", "all"], default="all")
     parser.add_argument("--commit-sha", default="", help="Instagram raw GitHub URL için commit SHA")
     parser.add_argument("--force-video", action="store_true", help="Mevcut MP4/JPG olsa bile yeniden üret")
     parser.add_argument("--skip-facebook", action="store_true", help="Sosyal medya paylaşımını atla")
+    parser.add_argument("--publish-promo", action="store_true", help="Tanıtım Reels videosunu FB ve IG'de paylaş")
     args = parser.parse_args()
 
     if not DATA_JSON_PATH.exists():
@@ -911,7 +929,8 @@ def main() -> None:
 
         if date_iso not in state["fbPostedDailyDigest"] and daily_msg:
             print(f"[Facebook] Günlük Kamu Atama haber raporu paylaşılıyor ({date_iso})...")
-            fb_post_id = post_daily_summary_to_facebook_page(fb_page_id, fb_page_token, daily_msg)
+            fresh_link = f"https://onlinepdr.com/kamu-atama/?r={date_iso}"
+            fb_post_id = post_daily_summary_to_facebook_page(fb_page_id, fb_page_token, daily_msg, link=fresh_link)
             state["fbPostedDailyDigest"][date_iso] = {
                 "fbPostId": fb_post_id,
                 "postedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -964,6 +983,40 @@ def main() -> None:
                 print(f"[Instagram] {date_iso} günlük özet gönderisi zaten paylaşılmış.")
     except Exception as ig_err:
         print(f"[Instagram Uyarı] {ig_err}")
+
+    # --- C) İSTEĞE BAĞLI: TANITIM REELS VİDEOSUNU FB + IG'DE PAYLAŞ ---
+    if args.publish_promo:
+        promo_mp4_path = REPO_ROOT / PROMO_REEL_REL_PATH
+        if promo_mp4_path.exists():
+            try:
+                if "promo_v1" not in state.setdefault("fbPostedVideos", {}):
+                    print("[Tanıtım Reels] Facebook Kamu Atama sayfasına yükleniyor...")
+                    fb_pid = upload_video_to_facebook_page(
+                        fb_page_id, fb_page_token, promo_mp4_path, PROMO_REEL_TITLE, PROMO_REEL_CAPTION
+                    )
+                    state["fbPostedVideos"]["promo_v1"] = {
+                        "fbVideoId": fb_pid,
+                        "postedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+                    }
+                    save_state(state)
+                    print(f"[Tanıtım Reels] Facebook'ta yayınlandı! ID: {fb_pid}")
+            except Exception as p_fb_err:
+                print(f"[Tanıtım Reels FB Uyarı] {p_fb_err}")
+
+            try:
+                ig_uid, ig_uname = discover_instagram_account(fb_page_id, ig_token)
+                if ig_uid and "promo_v1" not in state.setdefault("igPostedReels", {}):
+                    promo_pub_url = build_public_raw_url(PROMO_REEL_REL_PATH, args.commit_sha)
+                    print(f"[Tanıtım Reels] Instagram @{ig_uname or ig_uid} hesabına yükleniyor...")
+                    ig_pid = publish_reel_to_instagram(ig_uid, ig_token, promo_pub_url, PROMO_REEL_CAPTION)
+                    state["igPostedReels"]["promo_v1"] = {
+                        "igMediaId": ig_pid,
+                        "postedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+                    }
+                    save_state(state)
+                    print(f"[Tanıtım Reels] Instagram'da yayınlandı! ID: {ig_pid}")
+            except Exception as p_ig_err:
+                print(f"[Tanıtım Reels IG Uyarı] {p_ig_err}")
 
     save_state(state)
     print("[Tamamlandı] Eş zamanlı sosyal medya paylaşım adımı tamamlandı.")
