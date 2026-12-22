@@ -8,9 +8,9 @@
 (function (global) {
   'use strict';
 
-  var KAMU_ATAMA_API_URL = '';
+  var KAMU_ATAMA_API_URL = 'https://script.google.com/macros/s/AKfycbw6sNQacG-Pp-mc6k82mx1NRv78opOhkfkTO4pCSmDNTkpjCPvtlCCO3HLhN5tEfkWe/exec';
   var FALLBACK_JSON_URL = '../data/kamu-atama.json';
-  var KAMU_ATAMA_FB_URL = 'https://www.facebook.com/search/pages/?q=Kamu%20Atama';
+  var KAMU_ATAMA_FB_URL = 'https://www.facebook.com/kamuatama';
   var CACHE_KEY = 'onlinepdr_kamu_atama_cache_v1';
   var SEEN_KEY = 'onlinepdr_kamu_atama_seen_v1';
   var STORY_DURATION_MS = 9500;
@@ -153,33 +153,78 @@
   }
 
   // --------------------------------------------------------------------------
-  // VERİ ÇEKME (Canlı Apps Script + Statik GitHub JSON Fallback)
+  // VERİ ÇEKME (Statik GitHub JSON + Canlı Apps Script Birleşik Besleme)
   // --------------------------------------------------------------------------
+  function mergeVideoUrlsFromStatic(targetFeed, staticFeed) {
+    if (!targetFeed || !staticFeed) return targetFeed;
+    var vMap = {};
+    var collect = function (ed) {
+      if (!ed || !Array.isArray(ed.items)) return;
+      ed.items.forEach(function (it) {
+        if (it.videoUrl) {
+          vMap[ed.dateIso + '|ord:' + it.order] = it.videoUrl;
+          vMap[ed.dateIso + '|ttl:' + it.title] = it.videoUrl;
+        }
+      });
+    };
+    collect(staticFeed.latest);
+    (staticFeed.archive || []).forEach(collect);
+
+    var apply = function (ed) {
+      if (!ed || !Array.isArray(ed.items)) return;
+      ed.items.forEach(function (it) {
+        if (!it.videoUrl) {
+          it.videoUrl = vMap[ed.dateIso + '|ttl:' + it.title] || vMap[ed.dateIso + '|ord:' + it.order] || '';
+        }
+      });
+    };
+    apply(targetFeed.latest);
+    (targetFeed.archive || []).forEach(apply);
+    return targetFeed;
+  }
+
+  function hasValidItems(feed) {
+    return Boolean(feed && feed.latest && Array.isArray(feed.latest.items) && feed.latest.items.length > 0);
+  }
+
   function fetchFeed(forceBust) {
     var bust = 't=' + Date.now();
-    var primaryUrl = KAMU_ATAMA_API_URL
-      ? (KAMU_ATAMA_API_URL + (KAMU_ATAMA_API_URL.indexOf('?') === -1 ? '?' : '&') + 'action=feed&' + bust)
-      : (FALLBACK_JSON_URL + '?' + bust);
+    var staticPromise = fetch(FALLBACK_JSON_URL + '?' + bust, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
 
-    return fetch(primaryUrl, { cache: 'no-store' })
-      .then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      })
-      .catch(function () {
-        if (!KAMU_ATAMA_API_URL) throw new Error('Veri yüklenemedi');
-        return fetch(FALLBACK_JSON_URL + '?' + bust, { cache: 'no-store' }).then(function (r2) {
-          return r2.json();
-        });
-      })
-      .then(function (data) {
-        if (data && data.latest) {
-          try {
-            localStorage.setItem(CACHE_KEY, JSON.stringify(data));
-          } catch (e) {}
+    var apiPromise = KAMU_ATAMA_API_URL
+      ? fetch(KAMU_ATAMA_API_URL + (KAMU_ATAMA_API_URL.indexOf('?') === -1 ? '?' : '&') + 'action=feed&' + bust, { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; })
+      : Promise.resolve(null);
+
+    return Promise.all([apiPromise, staticPromise]).then(function (results) {
+      var apiData = results[0];
+      var staticData = results[1];
+      var chosen = null;
+
+      if (hasValidItems(apiData) && hasValidItems(staticData)) {
+        // Daha güncel tarihi seç ve GitHub Actions'ın ürettiği MP4 videoUrl bağlantılarını birleştir
+        if (String(staticData.latest.dateIso) > String(apiData.latest.dateIso)) {
+          chosen = mergeVideoUrlsFromStatic(staticData, apiData);
+        } else {
+          chosen = mergeVideoUrlsFromStatic(apiData, staticData);
         }
-        return data;
-      });
+      } else if (hasValidItems(apiData)) {
+        chosen = apiData;
+      } else if (hasValidItems(staticData)) {
+        chosen = staticData;
+      }
+
+      if (!chosen) {
+        throw new Error('Veri yüklenemedi');
+      }
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify(chosen));
+      } catch (e) {}
+      return chosen;
+    });
   }
 
   function applyFeed(data) {
