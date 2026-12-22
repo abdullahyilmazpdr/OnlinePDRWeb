@@ -1,0 +1,555 @@
+/* ============================================================================
+   OnlinePDR Kamu Atama & İŞKUR Günlük Takip Merkezi Stilleri
+   ============================================================================ */
+
+.ka-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 991px) {
+  .ka-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ka-kpi-card {
+  background: #ffffff;
+  border: 1px solid #e2ecf5;
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 6px 18px rgba(27, 47, 69, 0.04);
+}
+
+.ka-kpi-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.ka-kpi-val {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #1b2f45;
+  line-height: 1.15;
+}
+
+.ka-kpi-lbl {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* Önem Derecesi Halka Renkleri (Durum / Stories Şeridi) */
+.opdr-ring-wrap.ka-ring-kritik:not(.seen) {
+  background: linear-gradient(135deg, #dc2626, #ea580c, #f59e0b);
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.32);
+}
+
+.opdr-ring-wrap.ka-ring-yuksek:not(.seen) {
+  background: linear-gradient(135deg, #ea580c, #f59e0b, #fbbf24);
+}
+
+.opdr-ring-wrap.ka-ring-orta:not(.seen) {
+  background: linear-gradient(135deg, #1d4ed8, #0284c7, #06b6d4);
+}
+
+.opdr-ring-wrap.ka-ring-yerel:not(.seen) {
+  background: linear-gradient(135deg, #475569, #64748b);
+}
+
+/* 9:16 Video / Reels Vitrin Alanı */
+.ka-video-showcase {
+  background: linear-gradient(155deg, #0f172a 0%, #1b2f45 60%, #1e3a5f 100%);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 20px;
+  color: #ffffff;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
+}
+
+.ka-video-showcase-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ka-video-showcase-head h2 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ka-video-badge {
+  background: linear-gradient(135deg, #dc2626, #ea580c);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.3px;
+}
+
+.ka-video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.ka-video-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ka-video-frame-wrap {
+  width: 100%;
+  max-width: 250px;
+  margin: 0 auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #090d16;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  position: relative;
+}
+
+.ka-video-frame-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ka-video-preview-poster {
+  width: 100%;
+  height: 100%;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: radial-gradient(circle at top right, #b91c1c 0%, #1b2f45 55%, #090d16 100%);
+  text-align: left;
+}
+
+.ka-video-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.ka-vbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ka-vbtn-dl {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.ka-vbtn-dl:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.ka-vbtn-fb {
+  background: #1877f2;
+  color: #ffffff;
+}
+
+.ka-vbtn-fb:hover {
+  background: #166fe5;
+  color: #ffffff;
+}
+
+/* Filtre & Sıralama Kutusu */
+.ka-filter-shell {
+  background: #ffffff;
+  border: 1px solid #e2ecf5;
+  border-radius: 16px;
+  padding: 15px 16px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ka-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ka-imp-pills,
+.ka-tag-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ka-pill-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #dbe5f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ka-pill-btn:hover,
+.ka-pill-btn.active {
+  background: #1b2f45;
+  color: #ffffff;
+  border-color: #1b2f45;
+}
+
+.ka-pill-btn.ka-p-kritik.active {
+  background: #dc2626;
+  border-color: #dc2626;
+}
+
+.ka-pill-btn.ka-p-yuksek.active {
+  background: #ea580c;
+  border-color: #ea580c;
+}
+
+.ka-pill-btn.ka-p-orta.active {
+  background: #0284c7;
+  border-color: #0284c7;
+}
+
+.ka-sort-select {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1b2f45;
+  background: #ffffff;
+  outline: none;
+}
+
+/* İlan Kartları */
+.ka-job-card {
+  background: #ffffff;
+  border: 1px solid #e2ecf5;
+  border-radius: 16px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(27, 47, 69, 0.04);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ka-job-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(27, 47, 69, 0.1);
+}
+
+.ka-job-card.ka-level-kritik {
+  border-left: 5px solid #dc2626;
+}
+
+.ka-job-card.ka-level-yuksek {
+  border-left: 5px solid #ea580c;
+}
+
+.ka-job-card.ka-level-orta {
+  border-left: 5px solid #0284c7;
+}
+
+.ka-job-card.ka-level-yerel {
+  border-left: 5px solid #64748b;
+}
+
+.ka-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ka-imp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.ka-imp-kritik {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.ka-imp-yuksek {
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+}
+
+.ka-imp-orta {
+  background: #f0f9ff;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+
+.ka-imp-yerel {
+  background: #f8fafc;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.ka-meter-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ka-meter-track {
+  width: 64px;
+  height: 7px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.ka-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.ka-meta-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.ka-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #f8fafc;
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+}
+
+.ka-chip-quota {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.ka-chip-kpss-free {
+  background: #fefce8;
+  color: #854d0e;
+  border-color: #fef08a;
+}
+
+.ka-chip-deadline {
+  background: #fff1f2;
+  color: #9f1239;
+  border-color: #fecdd3;
+}
+
+.ka-job-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #1b2f45;
+  line-height: 1.38;
+  margin: 0 0 9px 0;
+}
+
+.ka-job-summary {
+  font-size: 0.93rem;
+  color: #475569;
+  line-height: 1.62;
+  margin: 0 0 14px 0;
+}
+
+.ka-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.ka-btn-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #1b2f45;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.16s ease;
+}
+
+.ka-btn-source:hover {
+  background: #2980b9;
+  color: #ffffff;
+}
+
+.ka-share-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ka-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ka-icon-btn:hover {
+  background: #1b2f45;
+  color: #ffffff;
+  border-color: #1b2f45;
+}
+
+.ka-icon-btn.ka-fb-share:hover {
+  background: #1877f2;
+  border-color: #1877f2;
+  color: #ffffff;
+}
+
+.ka-icon-btn.ka-wa-share:hover {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+}
+
+/* Facebook Kamu Atama Sayfa Kartı */
+.ka-fb-follow-card {
+  background: linear-gradient(150deg, #1877f2 0%, #0d47a1 100%);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 14px 32px rgba(24, 119, 242, 0.25);
+  margin-bottom: 18px;
+}
+
+.ka-fb-follow-card h2 {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.ka-fb-follow-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #0d47a1;
+  font-weight: 800;
+  font-size: 14.5px;
+  text-decoration: none;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+  transition: transform 0.15s ease;
+}
+
+.ka-fb-follow-btn:hover {
+  transform: translateY(-1px);
+  color: #1877f2;
+}
+
+/* Önem Derecesi Metodoloji Kartı */
+.ka-method-card {
+  background: #ffffff;
+  border: 1px solid #e2ecf5;
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+
+.ka-method-card h3 {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #1b2f45;
+  margin-bottom: 10px;
+}
+
+.ka-method-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px dashed #e2e8f0;
+  font-size: 13px;
+}
+
+.ka-method-row:last-child {
+  border-bottom: none;
+}

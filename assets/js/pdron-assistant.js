@@ -191,6 +191,27 @@
     },
     {
       keywords: [
+        'kamu atama',
+        'iskur',
+        'kamu ilan',
+        'personel alimi',
+        'isci alimi',
+        'memur alimi',
+        'kpss sartsiz',
+        'sozlesmeli personel',
+        'kariyer kapisi',
+      ],
+      answer:
+        '**OnlinePDR Kamu Atama & İŞKUR Günlük Alım Raporu:**\n' +
+        '• **Sayfa:** [onlinepdr.com/kamu-atama](https://onlinepdr.com/kamu-atama/) — İŞKUR, ÖSYM, Kariyer Kapısı, SBB Kamu İlan ve bakanlıkların günlük memur, sözleşmeli personel ve KPSS şartsız işçi alım duyurularını tek ekranda sunar.\n' +
+        '• **Önem Derecesi (1–10 Puan):** İlanlar hitap ettiği aday sayısına göre (kontenjan, 81 il kapsamı, öğrenim genişliği ve KPSS esnekliği) puanlanarak en çok kişiyi ilgilendiren alımlar en üstte listelenir ve kritik alımlar için kısa sesli özet videolar yayınlanır.',
+      suggestions: [
+        'KPSS Tercih Robotu nasıl kullanılır?',
+        'Günlük Eğitim Gündemi nedir?',
+      ],
+    },
+    {
+      keywords: [
         'kpss',
         'kpss tercih',
         'kpss tercih robotu',
@@ -297,6 +318,7 @@
         '• **Okul Risk Haritası & ŞÖK:** [risk.onlinepdr.com](https://risk.onlinepdr.com)\n' +
         '• **BİLSEM Hazırlık Oyunları:** [onlinepdr.com/bilsem](https://onlinepdr.com/bilsem/)\n' +
         '• **Günlük Eğitim Gündemi:** [onlinepdr.com/gundem.html](https://onlinepdr.com/gundem.html)\n' +
+        '• **Kamu Atama & İŞKUR İlanları:** [onlinepdr.com/kamu-atama](https://onlinepdr.com/kamu-atama/)\n' +
         '• **Rehberlik Araçları:** [onlinepdr.com/rehberlik.html](https://onlinepdr.com/rehberlik.html)\n' +
         '• **Test & Ölçekler:** [onlinepdr.com/test-anket-olcek.html](https://onlinepdr.com/test-anket-olcek.html)\n' +
         '• **Akıllı BEP:** [onlinepdr.com/akillibep.html](https://onlinepdr.com/akillibep.html)\n' +
