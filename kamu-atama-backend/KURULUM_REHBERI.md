@@ -58,8 +58,25 @@ GitHub Actions'ın ürettiği haberleri ve MP4 videoları **Kamu Atama** Faceboo
    - Name: `FB_PAGE_ACCESS_TOKEN` → Value: *(Aldığınız süresiz sayfa `access_token` değeri)*
 3. Ayrıca GitHub deponuzda **Settings → Actions → General → Workflow permissions** altından **"Read and write permissions"** seçeneğinin işaretli olduğundan emin olun (üretilen `.mp4` videoları siteye geri kaydedebilmesi için).
 
-### C) Sitedeki Facebook Takip Butonu Linkini Güncelleme
-- `OnlinePDRWeb/assets/js/kamu-atama.js` dosyasının **12. satırındaki** `KAMU_ATAMA_FB_URL` değişkenine Facebook sayfanızın doğrudan adresini (örn. `'https://www.facebook.com/kamuatama...'`) yazabilirsiniz.
+### C) Sitedeki Facebook & Instagram Takip Butonu Linklerini Güncelleme
+- `OnlinePDRWeb/assets/js/kamu-atama.js` dosyasındaki `KAMU_ATAMA_FB_URL` ve `KAMU_ATAMA_IG_URL` satırlarından Facebook ve Instagram adreslerinizi yönetebilirsiniz.
+
+### D) Instagram Hesabını Eş Zamanlı Otomatik Paylaşıma Bağlama (3 Dakika)
+Sistem **ekstra hiçbir harici servis gerektirmeden**, Facebook "Kamu Atama" sayfanızla eş zamanlı olarak:
+- Önemli alımların **9:16 MP4 videolarını doğrudan Instagram Reels** olarak (hem Reels sekmesine hem profil ızgarasına),
+- Günlük toplu bülteni ise otomatik tasarlanan **1080×1350 (4:5) İnfografik Özet Kartı (`.jpg`)** olarak Instagram akışında paylaşır!
+
+Bunu aktif etmek için yalnızca şu 3 adımı yapmanız yeterlidir:
+1. **Profesyonel Hesaba Geçin:** Yeni açtığınız Instagram hesabında (`@kamu_atama` vb.) **Ayarlar → Hesap türü ve araçları → Profesyonel hesaba geç** diyerek ücretsiz **İçerik Üretici (Creator)** veya **İşletme (Business)** hesabına dönüştürün.
+2. **Facebook "Kamu Atama" Sayfanıza Bağlayın:** Facebook'ta **Kamu Atama** sayfanızı açıp **Ayarlar → Bağlı Hesaplar (Linked Accounts) → Instagram → Hesabı Bağla** adımıyla Instagram hesabınızı sayfaya bağlayın.
+3. **Token'a 2 Instagram İzni Ekleyin:**
+   - [developers.facebook.com/apps](https://developers.facebook.com/apps/) panelinde uygulamanıza sol menüden **Instagram Graph API** ürününü ekleyin (henüz ekli değilse **Add Product → Instagram**).
+   - **Graph API Explorer** ekranında mevcut 3 iznin (`pages_show_list`, `pages_read_engagement`, `pages_manage_posts`) yanına şu izinleri de ekleyin:
+     - `instagram_basic`
+     - `instagram_content_publish`
+     - *(Sayfanız bir Meta Business portföyündeyse)* `business_management`
+   - **Generate Access Token** ekranında hem **Kamu Atama Facebook sayfanızı** hem **yeni Instagram hesabınızı** seçip onaylayın; yukarıdaki **3-A** adımındaki gibi uzun ömürlü hale getirip `me/accounts?fields=id,name,access_token,instagram_business_account` çıktısındaki yeni süresiz sayfa `access_token` değerini GitHub **Secrets → `FB_PAGE_ACCESS_TOKEN`** içine güncelleyin!
+   - *(Ek bir `IG_USER_ID` girmenize bile gerek yoktur; bot Facebook sayfanıza bağlı Instagram hesabını otomatik algılar!)*
 
 ---
 

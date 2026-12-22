@@ -1,4 +1,4 @@
-name: Kamu Atama Otomatik MP4 Video ve Facebook Paylasimi
+name: Kamu Atama Otomatik MP4 Video ve Facebook-Instagram Paylasimi
 
 on:
   push:
@@ -9,12 +9,12 @@ on:
   workflow_dispatch:
     inputs:
       force_video:
-        description: 'Mevcut MP4 videolari yeniden uret'
+        description: 'Mevcut MP4 videolari ve IG kartini yeniden uret'
         required: false
         default: false
         type: boolean
       skip_facebook:
-        description: 'Sadece MP4 uret (Facebook paylasimini atla)'
+        description: 'Sadece medya uret (Facebook ve Instagram paylasimini atla)'
         required: false
         default: false
         type: boolean
@@ -53,29 +53,42 @@ jobs:
         run: |
           pip install -r kamu-atama-backend/automation/requirements.txt
 
-      - name: Onemli alimlar icin MP4 Reels uret ve Facebook Kamu Atama sayfasinda paylas
+      - name: 1. Asama - 9x16 MP4 Reels ve 4x5 Instagram Ozet Kartini uret
         env:
-          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
-          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
           KAMU_TTS_VOICE: 'tr-TR-AhmetNeural'
         run: |
-          EXTRA_ARGS=""
+          EXTRA_ARGS="--stage render"
           if [ "${{ github.event.inputs.force_video }}" = "true" ]; then
             EXTRA_ARGS="$EXTRA_ARGS --force-video"
           fi
-          if [ "${{ github.event.inputs.skip_facebook }}" = "true" ]; then
-            EXTRA_ARGS="$EXTRA_ARGS --skip-facebook"
-          fi
           python kamu-atama-backend/automation/generate_and_publish.py $EXTRA_ARGS
 
-      - name: Uretilen MP4 videolari ve guncel JSON verisini GitHub Pages'e kaydet
+      - name: Uretilen MP4 ve JPG medyalarini GitHub'a pushla (Instagram erisimi icin)
+        id: push_media
         run: |
           git config user.name "OnlinePDR Kamu Atama Bot"
           git config user.email "bot@onlinepdr.com"
           git add data/kamu-atama.json data/kamu-atama-automation-state.json kamu-atama/videos/
-          if git diff --cached --quiet; then
-            echo "Degisiklik yok, commit atlaniyor."
-          else
-            git commit -m "chore(kamu-atama): otomatik mp4 video ve facebook paylasimi [skip ci]"
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(kamu-atama): otomatik mp4 reels ve ig ozet karti [skip ci]"
+            git push origin HEAD:main
+          fi
+          echo "media_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: 2. Asama - Facebook Kamu Atama ve Instagram hesabinda es zamanli paylas
+        if: "${{ github.event.inputs.skip_facebook != 'true' }}"
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          python kamu-atama-backend/automation/generate_and_publish.py --stage publish --commit-sha "${{ steps.push_media.outputs.media_sha }}"
+
+      - name: Sosyal medya paylasim durum kaydini guncelle
+        run: |
+          git add data/kamu-atama-automation-state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(kamu-atama): sosyal medya paylasim durumu guncellendi [skip ci]"
             git push origin HEAD:main
           fi

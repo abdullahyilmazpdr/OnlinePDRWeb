@@ -11,6 +11,7 @@
   var KAMU_ATAMA_API_URL = 'https://script.google.com/macros/s/AKfycbw6sNQacG-Pp-mc6k82mx1NRv78opOhkfkTO4pCSmDNTkpjCPvtlCCO3HLhN5tEfkWe/exec';
   var FALLBACK_JSON_URL = '../data/kamu-atama.json';
   var KAMU_ATAMA_FB_URL = 'https://www.facebook.com/kamuatama';
+  var KAMU_ATAMA_IG_URL = 'https://www.instagram.com/kamu_atama/';
   var CACHE_KEY = 'onlinepdr_kamu_atama_cache_v1';
   var SEEN_KEY = 'onlinepdr_kamu_atama_seen_v1';
   var STORY_DURATION_MS = 9500;
@@ -257,6 +258,10 @@
     var links = document.querySelectorAll('.js-kamu-fb-page-link');
     for (var i = 0; i < links.length; i++) {
       links[i].setAttribute('href', KAMU_ATAMA_FB_URL);
+    }
+    var igLinks = document.querySelectorAll('.js-kamu-ig-page-link');
+    for (var j = 0; j < igLinks.length; j++) {
+      igLinks[j].setAttribute('href', KAMU_ATAMA_IG_URL);
     }
   }
 

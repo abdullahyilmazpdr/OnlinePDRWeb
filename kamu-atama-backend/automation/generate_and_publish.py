@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-OnlinePDR Kamu Atama & İŞKUR Otomatik 9:16 MP4 Video Üretici ve Facebook Paylaşıcı
-==================================================================================
-1. data/kamu-atama.json içindeki son yayını (latest) okur.
-2. Önem derecesi yüksek (varsayılan: >= 7/10, günde en fazla 2 adet) alımlar için:
-   - Microsoft Edge Neural TTS (tr-TR-AhmetNeural) ile doğal Türkçe spiker sesi üretir.
-   - Pillow + FFmpeg ile 1080x1920 (9:16 Reels / Shorts / Facebook Video) MP4 üretir.
-   - Üretilen MP4 dosyasını kamu-atama/videos/ klasörüne kaydedip JSON'daki videoUrl
-     alanına bağlar (14 günden eski videoları otomatik temizler).
-3. FB_PAGE_ID ve FB_PAGE_ACCESS_TOKEN ortam değişkenleri tanımlıysa:
-   - Üretilen MP4 videoları doğrudan Facebook "Kamu Atama" sayfasına yükler.
-   - Günün toplu Kamu Atama & İŞKUR bülten özetini linkli post olarak paylaşır.
-   - data/kamu-atama-automation-state.json ile mükerrer paylaşımı %100 önler.
+OnlinePDR Kamu Atama & İŞKUR Otomatik 9:16 MP4 Video + 4:5 Kart Üretici
+ve Eş Zamanlı Facebook ("Kamu Atama") + Instagram Paylaşıcı
+=======================================================================
+Aşamalar (--stage render | publish | all):
+  1. render:
+     - Önem puanı >= 7/10 olan alımlar için Edge-TTS Türkçe spiker sesli
+       1080x1920 (9:16 Reels / Shorts) .mp4 videolar üretir.
+     - Instagram akış gönderisi için günün en önemli 5 ilanını özetleyen
+       1080x1350 (4:5 portre) .jpg infografik kart üretir.
+     - data/kamu-atama.json içindeki videoUrl bağlantılarını günceller ve
+       14 günden eski medya dosyalarını otomatik temizler.
+  2. publish:
+     - Facebook Graph API üzerinden MP4 videoları ve günlük haber özetini
+       "Kamu Atama" Facebook sayfasında paylaşır.
+     - Sayfaya bağlı Instagram Profesyonel Hesabını otomatik algılayarak
+       (veya IG_USER_ID ile) aynı MP4 videoları Instagram Reels olarak,
+       4:5 özet kartını ise Instagram Gönderisi olarak eş zamanlı paylaşır!
 """
 
 from __future__ import annotations
@@ -26,7 +31,7 @@ import re
 import shutil
 import subprocess
 import tempfile
-import textwrap
+import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -34,7 +39,6 @@ import edge_tts
 import requests
 from PIL import Image, ImageDraw, ImageFont
 
-# Dizin Yapılandırması (OnlinePDRWeb kök dizinine göre)
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA_JSON_PATH = REPO_ROOT / "data" / "kamu-atama.json"
 STATE_JSON_PATH = REPO_ROOT / "data" / "kamu-atama-automation-state.json"
@@ -42,7 +46,10 @@ VIDEOS_DIR = REPO_ROOT / "kamu-atama" / "videos"
 
 WIDTH = 1080
 HEIGHT = 1920
+IG_CARD_WIDTH = 1080
+IG_CARD_HEIGHT = 1350
 
+GITHUB_REPO_SLUG = os.environ.get("GITHUB_REPOSITORY", "abdullahyilmazpdr/OnlinePDRWeb")
 DEFAULT_TTS_VOICE = os.environ.get("KAMU_TTS_VOICE", "tr-TR-AhmetNeural")
 MIN_VIDEO_IMPORTANCE = int(os.environ.get("KAMU_MIN_VIDEO_IMPORTANCE", "7"))
 MAX_VIDEOS_PER_DAY = int(os.environ.get("KAMU_MAX_VIDEOS_PER_DAY", "2"))
@@ -51,7 +58,7 @@ FB_GRAPH_VERSION = "v21.0"
 
 
 # ---------------------------------------------------------------------------
-# FFmpeg & Türkçe Font Çözücü (Hem Ubuntu GitHub Actions hem Windows uyumlu)
+# FFmpeg & Türkçe Font Çözücü
 # ---------------------------------------------------------------------------
 
 def find_ffmpeg_binary() -> str:
@@ -145,7 +152,7 @@ def get_audio_duration_seconds(ffmpeg_bin: str, audio_path: Path) -> float:
 
 
 # ---------------------------------------------------------------------------
-# 1080x1920 9:16 Haber Slaytları Tasarımı (Pillow)
+# Görsel Çizim Yardımcıları (Pillow)
 # ---------------------------------------------------------------------------
 
 def draw_vertical_gradient(
@@ -192,7 +199,6 @@ def draw_header_and_footer(
     f_sub = load_font(26, bold=False)
     f_badge = load_font(30, bold=True)
 
-    # Üst İlerleme Çubukları (Reels / Hikaye stili)
     bar_gap = 14
     bar_w = (WIDTH - 120 - bar_gap * (total_steps - 1)) // total_steps
     for i in range(total_steps):
@@ -200,17 +206,14 @@ def draw_header_and_footer(
         fill = (249, 115, 22) if i <= step_idx else (65, 85, 110)
         draw.rounded_rectangle([x0, 56, x0 + bar_w, 68], radius=6, fill=fill)
 
-    # Üst Marka & Tarih Şeridi
     draw.rounded_rectangle([60, 96, WIDTH - 60, 192], radius=24, fill=(15, 27, 45))
     draw.text((92, 114), "ONLINEPDR • KAMU ATAMA", font=f_brand, fill=(255, 255, 255))
     draw.text((92, 152), f"Günlük İŞKUR & Kamu Alım Raporu  |  {date_label}", font=f_sub, fill=(148, 163, 184))
 
-    # Önem Derecesi Rozeti
     badge_bg = (220, 38, 38) if score >= 9 else ((234, 88, 12) if score >= 7 else (2, 132, 199))
     draw.rounded_rectangle([60, 224, 540, 294], radius=35, fill=badge_bg)
     draw.text((90, 240), f"ÖNEM DERECESİ: {score}/10 • {level}", font=f_badge, fill=(255, 255, 255))
 
-    # Alt Sabit Bant
     draw.rounded_rectangle([60, HEIGHT - 180, WIDTH - 60, HEIGHT - 76], radius=26, fill=(15, 27, 45))
     draw.text(
         (96, HEIGHT - 156),
@@ -220,7 +223,7 @@ def draw_header_and_footer(
     )
     draw.text(
         (96, HEIGHT - 114),
-        "Facebook Sayfamız: Kamu Atama",
+        "Facebook & Instagram: Kamu Atama",
         font=load_font(26, bold=False),
         fill=(226, 232, 240),
     )
@@ -249,7 +252,7 @@ def render_four_slides(
 
     slides: List[Path] = []
 
-    # --- SAHNE 1: KAPAK & DEV KONTENJAN VURGUSU ---
+    # SAHNE 1
     im1 = Image.new("RGB", (WIDTH, HEIGHT), bot_color)
     draw_vertical_gradient(im1, top_color, bot_color)
     d1 = draw_header_and_footer(im1, date_label, score, level, step_idx=0)
@@ -266,7 +269,6 @@ def render_four_slides(
         d1.text((70, y), line, font=f_sub, fill=(253, 224, 71))
         y += 48
 
-    # Büyük Kontenjan & KPSS Kartı
     box_top = max(y + 45, 930)
     d1.rounded_rectangle([60, box_top, WIDTH - 60, box_top + 430], radius=34, fill=(24, 41, 66), outline=(249, 115, 22), width=4)
     d1.text((100, box_top + 42), "TOPLAM KONTENJAN / KADRO", font=load_font(28, bold=True), fill=(148, 163, 184))
@@ -280,11 +282,10 @@ def render_four_slides(
     im1.save(p1)
     slides.append(p1)
 
-    # --- SAHNE 2: 3 ÖNEMLİ BİLGİ KARTI ---
+    # SAHNE 2
     im2 = Image.new("RGB", (WIDTH, HEIGHT), bot_color)
     draw_vertical_gradient(im2, (20, 38, 68), bot_color)
     d2 = draw_header_and_footer(im2, date_label, score, level, step_idx=1)
-
     d2.text((70, 340), "BAŞVURU ÖZETİ VE ŞARTLAR", font=load_font(48, bold=True), fill=(255, 255, 255))
 
     cards = [
@@ -309,22 +310,19 @@ def render_four_slides(
     im2.save(p2)
     slides.append(p2)
 
-    # --- SAHNE 3: İLAN DETAY ÖZETİ VE SON TARİH ---
+    # SAHNE 3
     im3 = Image.new("RGB", (WIDTH, HEIGHT), bot_color)
     draw_vertical_gradient(im3, top_color, bot_color)
     d3 = draw_header_and_footer(im3, date_label, score, level, step_idx=2)
-
     d3.text((70, 340), "İLAN DETAYLARI", font=load_font(48, bold=True), fill=(253, 224, 71))
     d3.rounded_rectangle([60, 430, WIDTH - 60, 1210], radius=32, fill=(22, 37, 60))
 
     f_sum = load_font(38, bold=False)
     sy = 485
-    summary_text = str(item.get("summary") or "")
-    for ln in wrap_lines(d3, summary_text, f_sum, WIDTH - 200)[:12]:
+    for ln in wrap_lines(d3, str(item.get("summary") or ""), f_sum, WIDTH - 200)[:12]:
         d3.text((100, sy), ln, font=f_sum, fill=(241, 245, 249))
         sy += 56
 
-    # Kırmızı/Turuncu Son Başvuru Kutusu
     d3.rounded_rectangle([60, 1260, WIDTH - 60, 1520], radius=30, fill=(153, 27, 27))
     d3.text((100, 1300), "SON BAŞVURU TARİHİ / KAYNAK", font=load_font(30, bold=True), fill=(254, 202, 202))
     d3.text((100, 1355), str(deadline), font=load_font(54, bold=True), fill=(255, 255, 255))
@@ -334,7 +332,7 @@ def render_four_slides(
     im3.save(p3)
     slides.append(p3)
 
-    # --- SAHNE 4: ÇAĞRI / CTA EKRANI ---
+    # SAHNE 4
     im4 = Image.new("RGB", (WIDTH, HEIGHT), bot_color)
     draw_vertical_gradient(im4, (15, 42, 74), (9, 16, 30))
     d4 = draw_header_and_footer(im4, date_label, score, level, step_idx=3)
@@ -347,8 +345,8 @@ def render_four_slides(
     d4.text((135, 730), "onlinepdr.com/kamu-atama", font=load_font(50, bold=True), fill=(255, 255, 255))
 
     d4.rounded_rectangle([100, 900, WIDTH - 100, 1055], radius=28, fill=(24, 119, 242))
-    d4.text((135, 932), "Facebook'ta Takip Edin:", font=load_font(30, bold=False), fill=(219, 234, 254))
-    d4.text((135, 976), "Kamu Atama", font=load_font(48, bold=True), fill=(255, 255, 255))
+    d4.text((135, 932), "Facebook & Instagram:", font=load_font(30, bold=False), fill=(219, 234, 254))
+    d4.text((135, 976), "Kamu Atama (@kamu_atama)", font=load_font(44, bold=True), fill=(255, 255, 255))
 
     f_note = load_font(33, bold=False)
     ny = 1140
@@ -362,6 +360,73 @@ def render_four_slides(
     slides.append(p4)
 
     return slides
+
+
+def render_daily_instagram_summary_jpg(latest: Dict[str, Any], out_jpg: Path) -> None:
+    """Instagram akış gönderisi için 1080x1350 (4:5) JPEG özet infografik kartı üretir."""
+    im = Image.new("RGB", (IG_CARD_WIDTH, IG_CARD_HEIGHT), (13, 23, 42))
+    draw_vertical_gradient(im, (24, 42, 74), (11, 19, 35))
+    draw = ImageDraw.Draw(im)
+
+    date_label = str(latest.get("dateLabel") or latest.get("dateIso") or "")
+    draw.rounded_rectangle([48, 42, IG_CARD_WIDTH - 48, 180], radius=26, fill=(15, 27, 45), outline=(249, 115, 22), width=3)
+    draw.text((80, 62), "GÜNÜN KAMU ATAMA & İŞKUR RAPORU", font=load_font(36, bold=True), fill=(255, 255, 255))
+    draw.text((80, 116), f"{date_label}  •  Önem Derecesine Göre İlk 5 Alım", font=load_font(26, bold=False), fill=(253, 224, 71))
+
+    items = sorted(
+        list(latest.get("items") or []),
+        key=lambda x: (int(x.get("importanceScore") or 0), int(x.get("quotaCount") or 0)),
+        reverse=True,
+    )[:5]
+
+    y = 206
+    card_h = 188
+    f_badge = load_font(22, bold=True)
+    f_title = load_font(27, bold=True)
+    f_meta = load_font(22, bold=False)
+
+    for it in items:
+        sc = max(1, min(10, int(it.get("importanceScore") or 5)))
+        lvl = str(it.get("importanceLevel") or ("KRİTİK" if sc >= 9 else ("YÜKSEK" if sc >= 7 else "ORTA")))
+        accent = (220, 38, 38) if sc >= 9 else ((234, 88, 12) if sc >= 7 else (2, 132, 199))
+
+        draw.rounded_rectangle([48, y, IG_CARD_WIDTH - 48, y + card_h], radius=22, fill=(22, 38, 63))
+        draw.rounded_rectangle([48, y, 64, y + card_h], radius=8, fill=accent)
+
+        badge_text = f"ÖNEM: {sc}/10 • {lvl}"
+        bb = draw.textbbox((0, 0), badge_text, font=f_badge)
+        pill_right = 84 + (bb[2] - bb[0]) + 34
+        draw.rounded_rectangle([84, y + 16, pill_right, y + 52], radius=18, fill=accent)
+        draw.text((101, y + 22), badge_text, font=f_badge, fill=(255, 255, 255))
+
+        cat_txt = str(it.get("category") or "Kamu İlanı")
+        draw.text((pill_right + 18, y + 22), cat_txt[:44], font=f_meta, fill=(148, 163, 184))
+
+        t_lines = wrap_lines(draw, str(it.get("title") or ""), f_title, IG_CARD_WIDTH - 170)[:2]
+        ty = y + 64
+        for tl in t_lines:
+            draw.text((84, ty), tl, font=f_title, fill=(248, 250, 252))
+            ty += 34
+
+        quota = it.get("quota") or "Çoklu Kadro"
+        kpss = it.get("kpss") or "Kurum Şartları"
+        deadline = it.get("deadline") or "Güncel"
+        meta_line = f"Kontenjan: {quota}   |   {kpss}   |   Son: {deadline}"
+        while len(meta_line) > 30 and (draw.textbbox((0, 0), meta_line, font=f_meta)[2] > IG_CARD_WIDTH - 140):
+            meta_line = meta_line[:-2].rstrip() + "…"
+        draw.text((84, y + 144), meta_line, font=f_meta, fill=(74, 222, 128))
+        y += card_h + 16
+
+    draw.rounded_rectangle([48, IG_CARD_HEIGHT - 118, IG_CARD_WIDTH - 48, IG_CARD_HEIGHT - 36], radius=22, fill=(249, 115, 22))
+    draw.text(
+        (82, IG_CARD_HEIGHT - 96),
+        "Başvuru Linkleri: onlinepdr.com/kamu-atama",
+        font=load_font(33, bold=True),
+        fill=(255, 255, 255),
+    )
+
+    out_jpg.parent.mkdir(parents=True, exist_ok=True)
+    im.save(out_jpg, format="JPEG", quality=93, optimize=True)
 
 
 def compose_mp4_video(
@@ -420,7 +485,7 @@ def compose_mp4_video(
 
 
 # ---------------------------------------------------------------------------
-# Facebook Graph API "Kamu Atama" Sayfası Otomatik Paylaşım
+# Facebook Graph API ("Kamu Atama" Sayfası)
 # ---------------------------------------------------------------------------
 
 def upload_video_to_facebook_page(
@@ -464,7 +529,135 @@ def post_daily_summary_to_facebook_page(
 
 
 # ---------------------------------------------------------------------------
-# Eski Videoları Temizleme (Depo Boyutunu Koruma)
+# Instagram Graph API (Eş Zamanlı Reels + 4:5 Özet Gönderisi)
+# ---------------------------------------------------------------------------
+
+def discover_instagram_account(page_id: str, token: str) -> Tuple[str, str]:
+    """Facebook sayfasına bağlı Instagram Profesyonel Hesap ID'sini otomatik bulur."""
+    explicit_ig = os.environ.get("IG_USER_ID", "").strip()
+    if explicit_ig:
+        return explicit_ig, "env:IG_USER_ID"
+    if not page_id or not token:
+        return "", ""
+    url = f"https://graph.facebook.com/{FB_GRAPH_VERSION}/{page_id}"
+    resp = requests.get(
+        url,
+        params={
+            "fields": "instagram_business_account{id,username}",
+            "access_token": token,
+        },
+        timeout=30,
+    )
+    data = resp.json() if resp.content else {}
+    ig_obj = data.get("instagram_business_account") or {}
+    return str(ig_obj.get("id") or ""), str(ig_obj.get("username") or "")
+
+
+def build_public_raw_url(rel_repo_path: str, commit_sha: str) -> str:
+    ref = commit_sha.strip() if commit_sha and commit_sha.strip() else "main"
+    clean_rel = rel_repo_path.lstrip("/")
+    return f"https://raw.githubusercontent.com/{GITHUB_REPO_SLUG}/{ref}/{clean_rel}"
+
+
+def wait_for_public_url(url: str, max_attempts: int = 8) -> bool:
+    for attempt in range(1, max_attempts + 1):
+        try:
+            r = requests.head(url, allow_redirects=True, timeout=15)
+            if r.status_code == 200:
+                return True
+        except Exception:
+            pass
+        time.sleep(3 * attempt)
+    return False
+
+
+def wait_and_publish_ig_container(ig_user_id: str, token: str, creation_id: str) -> str:
+    status_url = f"https://graph.facebook.com/{FB_GRAPH_VERSION}/{creation_id}"
+    for _ in range(36):
+        r = requests.get(
+            status_url,
+            params={"fields": "status_code,status", "access_token": token},
+            timeout=30,
+        )
+        sdata = r.json() if r.content else {}
+        code = str(sdata.get("status_code") or "").upper()
+        if code == "FINISHED":
+            break
+        if code in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram medya işleme hatası: {sdata}")
+        time.sleep(5)
+    else:
+        raise RuntimeError(f"Instagram medya işleme zaman aşımı (container={creation_id})")
+
+    pub_url = f"https://graph.facebook.com/{FB_GRAPH_VERSION}/{ig_user_id}/media_publish"
+    pr = requests.post(
+        pub_url,
+        data={"creation_id": creation_id, "access_token": token},
+        timeout=60,
+    )
+    pdata = pr.json() if pr.content else {}
+    if pr.status_code >= 300 or "error" in pdata:
+        raise RuntimeError(f"Instagram media_publish hatası (HTTP {pr.status_code}): {pdata}")
+    return str(pdata.get("id") or "ok")
+
+
+def publish_reel_to_instagram(
+    ig_user_id: str, token: str, public_mp4_url: str, caption: str
+) -> str:
+    if not wait_for_public_url(public_mp4_url):
+        raise RuntimeError(f"Instagram için genel MP4 URL erişilebilir değil: {public_mp4_url}")
+
+    ig_caption = adapt_caption_for_instagram(caption)
+    create_url = f"https://graph.facebook.com/{FB_GRAPH_VERSION}/{ig_user_id}/media"
+    r = requests.post(
+        create_url,
+        data={
+            "media_type": "REELS",
+            "video_url": public_mp4_url,
+            "caption": ig_caption[:2150],
+            "share_to_feed": "true",
+            "access_token": token,
+        },
+        timeout=60,
+    )
+    cdata = r.json() if r.content else {}
+    if r.status_code >= 300 or "error" in cdata or not cdata.get("id"):
+        raise RuntimeError(f"Instagram Reels container hatası (HTTP {r.status_code}): {cdata}")
+    return wait_and_publish_ig_container(ig_user_id, token, str(cdata["id"]))
+
+
+def publish_photo_to_instagram(
+    ig_user_id: str, token: str, public_jpg_url: str, caption: str
+) -> str:
+    if not wait_for_public_url(public_jpg_url):
+        raise RuntimeError(f"Instagram için genel JPG URL erişilebilir değil: {public_jpg_url}")
+
+    ig_caption = adapt_caption_for_instagram(caption)
+    create_url = f"https://graph.facebook.com/{FB_GRAPH_VERSION}/{ig_user_id}/media"
+    r = requests.post(
+        create_url,
+        data={
+            "image_url": public_jpg_url,
+            "caption": ig_caption[:2150],
+            "access_token": token,
+        },
+        timeout=60,
+    )
+    cdata = r.json() if r.content else {}
+    if r.status_code >= 300 or "error" in cdata or not cdata.get("id"):
+        raise RuntimeError(f"Instagram Fotoğraf container hatası (HTTP {r.status_code}): {cdata}")
+    return wait_and_publish_ig_container(ig_user_id, token, str(cdata["id"]))
+
+
+def adapt_caption_for_instagram(fb_text: str) -> str:
+    txt = str(fb_text or "").strip()
+    if "profildeki" not in txt.lower():
+        txt += "\n\n🔗 Doğrudan başvuru ekranları profildeki bağlantıda: onlinepdr.com/kamu-atama"
+    return txt
+
+
+# ---------------------------------------------------------------------------
+# Depo Temizliği & Yardımcılar
 # ---------------------------------------------------------------------------
 
 def prune_old_videos(feed: Dict[str, Any], retention_days: int = VIDEO_RETENTION_DAYS) -> None:
@@ -473,8 +666,8 @@ def prune_old_videos(feed: Dict[str, Any], retention_days: int = VIDEO_RETENTION
     cutoff = dt.date.today() - dt.timedelta(days=retention_days)
     removed_names = set()
 
-    for mp4 in VIDEOS_DIR.glob("*.mp4"):
-        m = re.match(r"^(\d{4}-\d{2}-\d{2})-", mp4.name)
+    for media_file in list(VIDEOS_DIR.glob("*.mp4")) + list(VIDEOS_DIR.glob("*.jpg")):
+        m = re.match(r"^(\d{4}-\d{2}-\d{2})-", media_file.name)
         if not m:
             continue
         try:
@@ -482,8 +675,8 @@ def prune_old_videos(feed: Dict[str, Any], retention_days: int = VIDEO_RETENTION
         except ValueError:
             continue
         if file_date < cutoff:
-            mp4.unlink(missing_ok=True)
-            removed_names.add(f"kamu-atama/videos/{mp4.name}")
+            media_file.unlink(missing_ok=True)
+            removed_names.add(f"kamu-atama/videos/{media_file.name}")
 
     if removed_names:
         for ed in feed.get("archive") or []:
@@ -492,17 +685,25 @@ def prune_old_videos(feed: Dict[str, Any], retention_days: int = VIDEO_RETENTION
                     it["videoUrl"] = ""
 
 
-# ---------------------------------------------------------------------------
-# Ana Orkestrasyon
-# ---------------------------------------------------------------------------
-
 def load_state() -> Dict[str, Any]:
     if STATE_JSON_PATH.exists():
         try:
-            return json.loads(STATE_JSON_PATH.read_text(encoding="utf-8"))
+            st = json.loads(STATE_JSON_PATH.read_text(encoding="utf-8"))
+            st.setdefault("renderedVideos", {})
+            st.setdefault("fbPostedVideos", {})
+            st.setdefault("fbPostedDailyDigest", {})
+            st.setdefault("igPostedReels", {})
+            st.setdefault("igPostedDailyDigest", {})
+            return st
         except Exception:
             pass
-    return {"renderedVideos": {}, "fbPostedVideos": {}, "fbPostedDailyDigest": {}}
+    return {
+        "renderedVideos": {},
+        "fbPostedVideos": {},
+        "fbPostedDailyDigest": {},
+        "igPostedReels": {},
+        "igPostedDailyDigest": {},
+    }
 
 
 def save_state(st: Dict[str, Any]) -> None:
@@ -527,7 +728,7 @@ def build_default_pkg_from_item(item: Dict[str, Any], slot: int) -> Dict[str, An
         "card3": f"Son Başvuru: {deadline}",
         "voiceover": (
             f"Kamu adayları dikkat! {item.get('summary', title)} "
-            f"Detaylar ve resmi başvuru bağlantısı için onlinepdr nokta com kamu atama sayfasını ziyaret edebilirsiniz."
+            f"Detaylar ve resmi başvuru bağlantısı için Online P D R nokta com kamu atama sayfasını ziyaret edebilirsiniz."
         ),
         "fbVideoCaption": (
             f"🚨 ÖNEMLİ KAMU ALIMI (Önem: {score}/10) | {title}\n\n"
@@ -590,9 +791,11 @@ def attach_video_url_to_feed(feed: Dict[str, Any], date_iso: str, item_order: in
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Kamu Atama MP4 Video ve Facebook Otomasyonu")
-    parser.add_argument("--force-video", action="store_true", help="Mevcut MP4 olsa bile yeniden üret")
-    parser.add_argument("--skip-facebook", action="store_true", help="Sadece MP4 üret, Facebook paylaşımı yapma")
+    parser = argparse.ArgumentParser(description="Kamu Atama MP4 Video + Facebook & Instagram Otomasyonu")
+    parser.add_argument("--stage", choices=["render", "publish", "all"], default="all")
+    parser.add_argument("--commit-sha", default="", help="Instagram raw GitHub URL için commit SHA")
+    parser.add_argument("--force-video", action="store_true", help="Mevcut MP4/JPG olsa bile yeniden üret")
+    parser.add_argument("--skip-facebook", action="store_true", help="Sosyal medya paylaşımını atla")
     args = parser.parse_args()
 
     if not DATA_JSON_PATH.exists():
@@ -607,92 +810,163 @@ def main() -> None:
     date_iso = str(latest.get("dateIso") or dt.date.today().isoformat())
     date_label = str(latest.get("dateLabel") or date_iso)
     state = load_state()
-    ffmpeg_bin = find_ffmpeg_binary()
-    print(f"[Bilgi] Tarih: {date_iso} ({date_label}) | FFmpeg: {ffmpeg_bin}")
-
-    prune_old_videos(feed)
     targets = select_video_targets(latest)
-    print(f"[Bilgi] Önem puanı >= {MIN_VIDEO_IMPORTANCE} olan seçili video hedefi: {len(targets)} adet")
+    ig_card_name = f"{date_iso}-gunluk-ozet.jpg"
+    ig_card_path = VIDEOS_DIR / ig_card_name
+    ig_card_rel = f"kamu-atama/videos/{ig_card_name}"
 
-    rendered_entries: List[Tuple[str, Path, Dict[str, Any], Dict[str, Any]]] = []
+    rendered_entries: List[Tuple[str, Path, str, Dict[str, Any], Dict[str, Any]]] = []
 
-    for idx, (item, pkg) in enumerate(targets, start=1):
-        ord_num = int(item.get("order") or idx)
-        vid_key = f"{date_iso}:order-{ord_num}"
-        mp4_name = f"{date_iso}-ilan-{ord_num}.mp4"
-        mp4_path = VIDEOS_DIR / mp4_name
-        rel_url = f"kamu-atama/videos/{mp4_name}"
+    # -----------------------------------------------------------------------
+    # AŞAMA 1: RENDER (9:16 MP4 Videolar + 4:5 Instagram Özet Kartı)
+    # -----------------------------------------------------------------------
+    if args.stage in ("render", "all"):
+        ffmpeg_bin = find_ffmpeg_binary()
+        print(f"[Render] Tarih: {date_iso} ({date_label}) | Hedef video: {len(targets)} adet")
+        prune_old_videos(feed)
 
-        if not mp4_path.exists() or args.force_video:
-            print(f"[Video {idx}] Üretiliyor -> {mp4_name} ({item.get('title')})")
-            with tempfile.TemporaryDirectory() as tmp:
-                tmp_dir = Path(tmp)
-                voice_mp3 = tmp_dir / "voiceover.mp3"
-                voice_text = str(pkg.get("voiceover") or "").strip()
-                if not voice_text:
-                    voice_text = build_default_pkg_from_item(item, idx)["voiceover"]
-                synthesize_voiceover(voice_text, voice_mp3)
-                slides = render_four_slides(item, pkg, date_label, tmp_dir)
-                compose_mp4_video(ffmpeg_bin, slides, voice_mp3, mp4_path)
+        for idx, (item, pkg) in enumerate(targets, start=1):
+            ord_num = int(item.get("order") or idx)
+            vid_key = f"{date_iso}:order-{ord_num}"
+            mp4_name = f"{date_iso}-ilan-{ord_num}.mp4"
+            mp4_path = VIDEOS_DIR / mp4_name
+            rel_url = f"kamu-atama/videos/{mp4_name}"
 
-            state.setdefault("renderedVideos", {})[vid_key] = {
-                "file": rel_url,
-                "renderedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
-            }
-            print(f"[Video {idx}] Tamamlandı -> {mp4_path} ({mp4_path.stat().st_size // 1024} KB)")
-        else:
-            print(f"[Video {idx}] Zaten mevcut -> {mp4_name}")
+            if not mp4_path.exists() or args.force_video:
+                print(f"[Video {idx}] Üretiliyor -> {mp4_name}")
+                with tempfile.TemporaryDirectory() as tmp:
+                    tmp_dir = Path(tmp)
+                    voice_mp3 = tmp_dir / "voiceover.mp3"
+                    voice_text = str(pkg.get("voiceover") or "").strip()
+                    if not voice_text:
+                        voice_text = build_default_pkg_from_item(item, idx)["voiceover"]
+                    synthesize_voiceover(voice_text, voice_mp3)
+                    slides = render_four_slides(item, pkg, date_label, tmp_dir)
+                    compose_mp4_video(ffmpeg_bin, slides, voice_mp3, mp4_path)
 
-        attach_video_url_to_feed(feed, date_iso, ord_num, rel_url)
-        rendered_entries.append((vid_key, mp4_path, item, pkg))
+                state["renderedVideos"][vid_key] = {
+                    "file": rel_url,
+                    "renderedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+                }
+                print(f"[Video {idx}] Tamamlandı -> {mp4_name} ({mp4_path.stat().st_size // 1024} KB)")
+            else:
+                print(f"[Video {idx}] Zaten mevcut -> {mp4_name}")
 
-    # Facebook "Kamu Atama" Sayfası Paylaşımı
+            attach_video_url_to_feed(feed, date_iso, ord_num, rel_url)
+            rendered_entries.append((vid_key, mp4_path, rel_url, item, pkg))
+
+        if not ig_card_path.exists() or args.force_video:
+            render_daily_instagram_summary_jpg(latest, ig_card_path)
+            print(f"[IG Kart] Günlük 4:5 özet kartı üretildi -> {ig_card_name}")
+
+        DATA_JSON_PATH.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        save_state(state)
+    else:
+        for idx, (item, pkg) in enumerate(targets, start=1):
+            ord_num = int(item.get("order") or idx)
+            vid_key = f"{date_iso}:order-{ord_num}"
+            mp4_name = f"{date_iso}-ilan-{ord_num}.mp4"
+            mp4_path = VIDEOS_DIR / mp4_name
+            rel_url = f"kamu-atama/videos/{mp4_name}"
+            if mp4_path.exists():
+                rendered_entries.append((vid_key, mp4_path, rel_url, item, pkg))
+
+    if args.stage == "render":
+        print("[Render Tamamlandı]")
+        return
+
+    # -----------------------------------------------------------------------
+    # AŞAMA 2: PUBLISH (Facebook "Kamu Atama" + Eş Zamanlı Instagram)
+    # -----------------------------------------------------------------------
+    if args.skip_facebook:
+        print("[Paylaşım] --skip-facebook nedeniyle sosyal medya paylaşımı atlandı.")
+        return
+
     fb_page_id = os.environ.get("FB_PAGE_ID", "").strip()
     fb_page_token = os.environ.get("FB_PAGE_ACCESS_TOKEN", "").strip()
+    ig_token = os.environ.get("IG_ACCESS_TOKEN", "").strip() or fb_page_token
 
-    if args.skip_facebook:
-        print("[Facebook] --skip-facebook bayrağı nedeniyle Facebook paylaşımı atlandı.")
-    elif not fb_page_id or not fb_page_token:
-        print(
-            "[Facebook] FB_PAGE_ID veya FB_PAGE_ACCESS_TOKEN tanımlı değil; "
-            "MP4 videolar üretildi ve siteye bağlandı, Facebook paylaşımı atlandı."
-        )
-    else:
-        # 1) Önemli Alım Videolarını Yükle
-        for vid_key, mp4_path, item, pkg in rendered_entries:
-            if vid_key in state.get("fbPostedVideos", {}):
-                print(f"[Facebook] Video zaten paylaşılmış, atlanıyor: {vid_key}")
+    if not fb_page_id or not fb_page_token:
+        print("[Paylaşım] FB_PAGE_ID veya FB_PAGE_ACCESS_TOKEN tanımlı değil; paylaşım atlandı.")
+        return
+
+    daily_msg = str(latest.get("facebookDailyPost") or "").strip()
+
+    # --- A) FACEBOOK "KAMU ATAMA" SAYFASI ---
+    try:
+        for vid_key, mp4_path, _rel_url, item, pkg in rendered_entries:
+            if vid_key in state["fbPostedVideos"]:
+                print(f"[Facebook] Video zaten paylaşılmış: {vid_key}")
                 continue
-            caption = str(pkg.get("fbVideoCaption") or "").strip()
-            if not caption:
-                caption = build_default_pkg_from_item(item, 1)["fbVideoCaption"]
+            caption = str(pkg.get("fbVideoCaption") or "").strip() or build_default_pkg_from_item(item, 1)["fbVideoCaption"]
             v_title = str(pkg.get("shortTitle") or item.get("title") or "Kamu Personel Alımı")
             print(f"[Facebook] Video yükleniyor: {v_title}")
             fb_vid_id = upload_video_to_facebook_page(fb_page_id, fb_page_token, mp4_path, v_title, caption)
-            state.setdefault("fbPostedVideos", {})[vid_key] = {
+            state["fbPostedVideos"][vid_key] = {
                 "fbVideoId": fb_vid_id,
                 "postedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
             }
+            save_state(state)
             print(f"[Facebook] Video yayınlandı! ID: {fb_vid_id}")
 
-        # 2) Günlük Toplu Kamu Atama Haber Özetini Paylaş
-        if date_iso not in state.get("fbPostedDailyDigest", {}):
-            daily_msg = str(latest.get("facebookDailyPost") or "").strip()
-            if daily_msg:
-                print(f"[Facebook] Günlük Kamu Atama haber raporu paylaşılıyor ({date_iso})...")
-                fb_post_id = post_daily_summary_to_facebook_page(fb_page_id, fb_page_token, daily_msg)
-                state.setdefault("fbPostedDailyDigest", {})[date_iso] = {
-                    "fbPostId": fb_post_id,
-                    "postedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
-                }
-                print(f"[Facebook] Günlük haber raporu yayınlandı! ID: {fb_post_id}")
+        if date_iso not in state["fbPostedDailyDigest"] and daily_msg:
+            print(f"[Facebook] Günlük Kamu Atama haber raporu paylaşılıyor ({date_iso})...")
+            fb_post_id = post_daily_summary_to_facebook_page(fb_page_id, fb_page_token, daily_msg)
+            state["fbPostedDailyDigest"][date_iso] = {
+                "fbPostId": fb_post_id,
+                "postedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+            }
+            save_state(state)
+            print(f"[Facebook] Günlük haber raporu yayınlandı! ID: {fb_post_id}")
         else:
             print(f"[Facebook] {date_iso} günlük haber raporu zaten paylaşılmış.")
+    except Exception as fb_err:
+        print(f"[Facebook Uyarı] {fb_err}")
 
-    # Güncellenmiş JSON ve durum defterini kaydet
-    DATA_JSON_PATH.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # --- B) INSTAGRAM EŞ ZAMANLI PAYLAŞIM (Reels + 4:5 Günlük Özet Kartı) ---
+    try:
+        ig_user_id, ig_username = discover_instagram_account(fb_page_id, ig_token)
+        if not ig_user_id:
+            print(
+                "[Instagram] Facebook sayfasına bağlı bir Instagram Profesyonel Hesabı henüz algılanmadı "
+                "(veya token'da instagram_basic / instagram_content_publish izni yok). "
+                "Hesabı bağladığınızda otomatik eş zamanlı paylaşım başlayacaktır."
+            )
+        else:
+            print(f"[Instagram] Bağlı hesap algılandı: @{ig_username or ig_user_id}")
+
+            for vid_key, _mp4_path, rel_url, item, pkg in rendered_entries:
+                if vid_key in state["igPostedReels"]:
+                    print(f"[Instagram] Reels zaten paylaşılmış: {vid_key}")
+                    continue
+                caption = str(pkg.get("fbVideoCaption") or "").strip() or build_default_pkg_from_item(item, 1)["fbVideoCaption"]
+                public_mp4 = build_public_raw_url(rel_url, args.commit_sha)
+                print(f"[Instagram] Reels yayınlanıyor -> {public_mp4}")
+                ig_media_id = publish_reel_to_instagram(ig_user_id, ig_token, public_mp4, caption)
+                state["igPostedReels"][vid_key] = {
+                    "igMediaId": ig_media_id,
+                    "postedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+                }
+                save_state(state)
+                print(f"[Instagram] Reels yayınlandı! ID: {ig_media_id}")
+
+            if date_iso not in state["igPostedDailyDigest"] and ig_card_path.exists() and daily_msg:
+                public_jpg = build_public_raw_url(ig_card_rel, args.commit_sha)
+                print(f"[Instagram] Günlük 4:5 özet gönderisi yayınlanıyor -> {public_jpg}")
+                ig_post_id = publish_photo_to_instagram(ig_user_id, ig_token, public_jpg, daily_msg)
+                state["igPostedDailyDigest"][date_iso] = {
+                    "igMediaId": ig_post_id,
+                    "postedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+                }
+                save_state(state)
+                print(f"[Instagram] Günlük özet gönderisi yayınlandı! ID: {ig_post_id}")
+            else:
+                print(f"[Instagram] {date_iso} günlük özet gönderisi zaten paylaşılmış.")
+    except Exception as ig_err:
+        print(f"[Instagram Uyarı] {ig_err}")
+
     save_state(state)
-    print("[Tamamlandı] data/kamu-atama.json ve otomasyon durumu güncellendi.")
+    print("[Tamamlandı] Eş zamanlı sosyal medya paylaşım adımı tamamlandı.")
 
 
 if __name__ == "__main__":
