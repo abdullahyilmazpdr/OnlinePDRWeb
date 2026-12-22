@@ -1,2 +1,5 @@
 User-agent: *
 Disallow: /meram-mobil-uygulama/
+Disallow: /yozgat-kanuni-mobil-uygulama/
+
+Sitemap: https://onlinepdr.com/sitemap.xml

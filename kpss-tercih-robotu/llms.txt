@@ -1,0 +1,37 @@
+# OnlinePDR KPSS Tercih Robotu
+
+> URL: https://onlinepdr.com/kpss-tercih-robotu/
+> Yayıncı: OnlinePDR (https://onlinepdr.com/)
+> İletişim: abdullahyilmazpdr@gmail.com
+
+## Özet
+OnlinePDR KPSS Tercih Robotu, ÖSYM tarafından yayımlanan resmî KPSS Merkezi Yerleştirme kılavuzlarına göre hazırlanmış, ücretsiz ve üyelik gerektirmeyen etkileşimli bir tercih aracıdır.
+
+## Aktif Dönem Verileri (KPSS 2026/2)
+- **Lisans (Tablo-3):** 982 kadro satırı, 2.180 kontenjan, 1.247 mezuniyet programı, 527 nitelik kodu (genel kod: 4001)
+- **Ön Lisans (Tablo-2):** 656 kadro satırı, 1.030 kontenjan, 873 mezuniyet programı, 334 nitelik kodu (genel kod: 3001)
+- **Ortaöğretim / Lise (Tablo-1):** 184 kadro satırı, 568 kontenjan, 671 alan/dal kaydı, 99 nitelik kodu (genel kod: 2001)
+- **Özel Koşullar:** 263 kod (cinsiyet, sürücü belgesi, MEB sertifikası, YDS, vardiya ve kılavuz başvurma özel şartları)
+- **Toplam:** 1.822 kadro satırı, 3.778 kontenjan
+
+## Temel Özellikler
+- Mezuniyet kodu veya bölüm/alan/dal adına göre tüm uygun nitelik kodlarını otomatik bulma
+- Bölüme özel ve genel kodlar (4001 / 3001 / 2001) arasında anlık geçiş ve genel kod akıllı arama
+- 9 haneli ÖSYM tercih kodu (çapraz düzey algılamalı), il, kurum, unvan, istihdam şekli, cinsiyet ve çoklu özel koşul hariç tutma filtreleri
+- 2022–2025 geçmiş yıllar taban puanları ve OnlinePDR nitelik kodu bazlı detaylı analiz sayfalarına bağlantılar
+- 30'lu sürükle-bırak kişisel tercih listesi, Excel/CSV indirme, Yazdır/PDF taslağı ve ÖSYM AİS adım adım kod aktarım yardımcısı
+
+## URL Parametreleri
+- `https://onlinepdr.com/kpss-tercih-robotu/?level=lisans` (veya `onlisans`, `ortaogretim`)
+- `https://onlinepdr.com/kpss-tercih-robotu/?q=4431` (tercih kodu, kurum, il veya nitelik kodu ile doğrudan arama)
+- `https://onlinepdr.com/kpss-tercih-robotu/?period=2026-2`
+
+## İlgili OnlinePDR Sayfaları
+- KPSS Lisans Geçmiş Yıllar (2022–2025): https://onlinepdr.com/kpss-lisans-arastirmasi.html
+- KPSS Ön Lisans Geçmiş Yıllar (2022–2025): https://onlinepdr.com/kpss-onlisans-arastirmasi.html
+- KPSS Ortaöğretim Geçmiş Yıllar (2022–2025): https://onlinepdr.com/kpss-ortaogretim-arastirmasi.html
+- Tercih Robotları Ana Sayfası: https://onlinepdr.com/tercih-robotu.html
+- Günlük Eğitim ve PDR Gündemi: https://onlinepdr.com/gundem.html
+
+## Bilgilendirme
+Veriler ÖSYM resmî kılavuz tabloları esas alınarak ve yapay zekâ desteğiyle hazırlanmıştır. Adayların tercihlerini ais.osym.gov.tr üzerinden onaylamadan önce resmî ÖSYM kılavuzundaki tüm özel şartları kontrol etmesi gerekir.

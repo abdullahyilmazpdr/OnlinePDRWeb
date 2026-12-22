@@ -191,12 +191,38 @@
     },
     {
       keywords: [
+        'kpss',
+        'kpss tercih',
+        'kpss tercih robotu',
+        'kpss robot',
+        'kpss 2026',
+        'kpss atama',
+        'nitelik kodu',
+        'mezuniyet kodu',
+        '4001',
+        '3001',
+        '2001',
+        'ozel kosul',
+        'ais aktar',
+      ],
+      answer:
+        '**OnlinePDR KPSS Tercih Robotu (Lisans, Ön Lisans, Ortaöğretim):**\n' +
+        '• **Robot:** [onlinepdr.com/kpss-tercih-robotu](https://onlinepdr.com/kpss-tercih-robotu/) — ÖSYM KPSS 2026/2 kılavuzundaki tüm **Lisans (Tablo-3)**, **Ön Lisans (Tablo-2)** ve **Ortaöğretim (Tablo-1)** kadrolarını ücretsiz tarayabilirsiniz.\n' +
+        '• **Nasıl Kullanılır?** Öğrenim düzeyinizi ve mezuniyet kodunuzu/bölümünüzü seçin; uygun nitelik kodları ve **4001/3001/2001** genel kadroları anında listelenir. Sahip olmadığınız özel koşulları (ehliyet, YDS, sertifika, vardiya vb.) çoklu olarak hariç tutup 30\'lu listenizi **ÖSYM AİS\'e Sırayla Aktar** ile kopyalayabilirsiniz.\n' +
+        '• **Geçmiş Yıllar (2022–2025):** [KPSS Lisans](https://onlinepdr.com/kpss-lisans-arastirmasi.html), [KPSS Ön Lisans](https://onlinepdr.com/kpss-onlisans-arastirmasi.html) ve [KPSS Ortaöğretim](https://onlinepdr.com/kpss-ortaogretim-arastirmasi.html) taban puan istatistiklerine her kadrodan tek tıkla ulaşabilirsiniz.',
+      suggestions: [
+        'YKS Tercih Robotu ve YÖK Atlas',
+        'Günlük Eğitim Gündemi nedir?',
+        'RİBA Otomasyonu nasıl çalışır?',
+      ],
+    },
+    {
+      keywords: [
         'tercih',
         'yks',
         'yok atlas',
         'tyt',
         'ayt',
-        'kpss',
         'taban puan',
         'atama',
         'lisans',
@@ -205,11 +231,12 @@
         'yas hesaplama',
       ],
       answer:
-        '**YKS Tercih Robotu, KPSS Araştırması ve Hesaplama Araçları:**\n' +
-        '• **YKS & Üniversite:** [Tercih Robotu](https://onlinepdr.com/tercih-robotu.html), [YÖK Atlas Kullanım Rehberi](https://onlinepdr.com/yok-atlas-kullanim-rehberi.html), [Çift Anadal & Yandal](https://onlinepdr.com/cift-anadal-yandal.html), [Yatay/Dikey Geçiş](https://onlinepdr.com/yatay-dikey-gecis.html).\n' +
-        '• **KPSS Verileri:** [KPSS Araştırması](https://onlinepdr.com/kpss-arastirmasi.html) ([Lisans](https://onlinepdr.com/kpss-lisans-arastirmasi.html), [Önlisans](https://onlinepdr.com/kpss-onlisans-arastirmasi.html), [Ortaöğretim](https://onlinepdr.com/kpss-ortaogretim-arastirmasi.html)).\n' +
+        '**KPSS & YKS Tercih Robotları ve Hesaplama Araçları:**\n' +
+        '• **KPSS Tercih Robotu & İstatistikler:** [KPSS 2026/2 Tercih Robotu](https://onlinepdr.com/kpss-tercih-robotu/) ve 2022–2025 [KPSS Araştırması](https://onlinepdr.com/kpss-arastirmasi.html) ([Lisans](https://onlinepdr.com/kpss-lisans-arastirmasi.html), [Önlisans](https://onlinepdr.com/kpss-onlisans-arastirmasi.html), [Ortaöğretim](https://onlinepdr.com/kpss-ortaogretim-arastirmasi.html)).\n' +
+        '• **YKS & Üniversite:** [Tercih Robotları](https://onlinepdr.com/tercih-robotu.html), [YÖK Atlas Kullanım Rehberi](https://onlinepdr.com/yok-atlas-kullanim-rehberi.html), [Çift Anadal & Yandal](https://onlinepdr.com/cift-anadal-yandal.html), [Yatay/Dikey Geçiş](https://onlinepdr.com/yatay-dikey-gecis.html).\n' +
         '• **İlkokul Kayıt Yaşı:** [Okul Kayıt Yaşı Hesaplama](https://onlinepdr.com/okul-kayit-yasi-hesaplama.html) (66-68-69+ ay MEB mevzuatına göre anlık hesaplama).',
       suggestions: [
+        'KPSS Tercih Robotu nasıl kullanılır?',
         'Test ve envanterler nelerdir?',
         'RİBA Otomasyonu nasıl çalışır?',
       ],
@@ -265,8 +292,11 @@
       keywords: ['araclar', 'neler var', 'programlar', 'iletisim', 'hakkinda', 'kim yapti'],
       answer:
         '**OnlinePDR Eğitimciler İçin Ücretsiz Kaynak Platformu:**\n' +
+        '• **KPSS Tercih Robotu:** [onlinepdr.com/kpss-tercih-robotu](https://onlinepdr.com/kpss-tercih-robotu/)\n' +
         '• **RİBA Otomasyonu:** [riba.onlinepdr.com](https://riba.onlinepdr.com)\n' +
         '• **Okul Risk Haritası & ŞÖK:** [risk.onlinepdr.com](https://risk.onlinepdr.com)\n' +
+        '• **BİLSEM Hazırlık Oyunları:** [onlinepdr.com/bilsem](https://onlinepdr.com/bilsem/)\n' +
+        '• **Günlük Eğitim Gündemi:** [onlinepdr.com/gundem.html](https://onlinepdr.com/gundem.html)\n' +
         '• **Rehberlik Araçları:** [onlinepdr.com/rehberlik.html](https://onlinepdr.com/rehberlik.html)\n' +
         '• **Test & Ölçekler:** [onlinepdr.com/test-anket-olcek.html](https://onlinepdr.com/test-anket-olcek.html)\n' +
         '• **Akıllı BEP:** [onlinepdr.com/akillibep.html](https://onlinepdr.com/akillibep.html)\n' +

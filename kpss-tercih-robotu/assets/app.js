@@ -173,6 +173,20 @@
     toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
   }
 
+  function trackEvent(eventName, params = {}) {
+    try {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", eventName, {
+          kpss_period: state.periodId || "",
+          kpss_level: state.level || "",
+          ...params
+        });
+      }
+    } catch {
+      // Analytics engelli ise sessizce geç
+    }
+  }
+
   async function copyText(text, successMsg) {
     try {
       if (navigator.clipboard && window.isSecureContext) {
@@ -395,7 +409,19 @@
         state.level = requestedLevel;
       }
 
-      await loadActivePeriodAndLevel();
+      const requestedQuery = (params.get("q") || "").trim();
+      if (requestedQuery) {
+        state.query = requestedQuery;
+        const sqInput = document.getElementById("searchQueryInput");
+        const sqClear = document.getElementById("searchQueryClear");
+        if (sqInput) sqInput.value = requestedQuery;
+        if (sqClear) sqClear.classList.remove("hidden");
+      }
+
+      await loadActivePeriodAndLevel(Boolean(requestedQuery));
+      if (requestedQuery) {
+        trackEvent("kpss_url_search", { search_term: requestedQuery.slice(0, 60) });
+      }
       setLoading(false);
     } catch (err) {
       console.error(err);
@@ -1552,6 +1578,7 @@
     renderSelectedMezunSummary(entry);
     updateScopeButtonsUI();
     applyRobotFilters();
+    trackEvent("kpss_mezuniyet_select", { mezun_code: entry.codeLabel });
   }
 
   function selectDirectNitInRobot(nitCode) {
@@ -2286,6 +2313,7 @@
       state.shortlist.push({ kod, note: "" });
       saveShortlist();
       showToast(`${kod} tercih listenize (#${state.shortlist.length}) eklendi`);
+      trackEvent("kpss_shortlist_add", { osym_code: kod, list_size: state.shortlist.length });
     }
     renderRobotResults(state.lastFiltered);
     if (state.activeDetailKod === kod) updateDetailModalShortlistBtn();
@@ -2909,6 +2937,7 @@
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
     showToast("Excel uyumlu tercih listeniz indirildi");
+    trackEvent("kpss_export_csv", { list_size: state.shortlist.length });
   }
 
   function printShortlist() {
@@ -2916,6 +2945,7 @@
       showToast("Yazdırılacak tercih bulunmuyor");
       return;
     }
+    trackEvent("kpss_print_list", { list_size: state.shortlist.length });
     const pMeta = state.periodsIndex.periods.find((p) => p.id === state.periodId);
     const title = `${pMeta ? pMeta.label : state.periodId} — ${LEVEL_CONFIG[state.level].name} Tercih Taslak Listesi`;
     const today = new Date().toLocaleDateString("tr-TR");
