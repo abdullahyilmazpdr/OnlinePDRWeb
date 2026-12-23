@@ -203,8 +203,8 @@
       ],
       answer:
         '**OnlinePDR Kamu Atama & İŞKUR Günlük Alım Raporu:**\n' +
-        '• **Sayfa:** [onlinepdr.com/kamu-atama](https://onlinepdr.com/kamu-atama/) — İŞKUR, ÖSYM, Kariyer Kapısı, SBB Kamu İlan ve bakanlıkların günlük memur, sözleşmeli personel ve KPSS şartsız işçi alım duyurularını tek ekranda sunar.\n' +
-        '• **Önem Derecesi (1–10 Puan):** İlanlar hitap ettiği aday sayısına göre (kontenjan, 81 il kapsamı, öğrenim genişliği ve KPSS esnekliği) puanlanarak en çok kişiyi ilgilendiren alımlar en üstte listelenir ve kritik alımlar için kısa sesli özet videolar yayınlanır.',
+        '• **Sayfa:** [onlinepdr.com/kamu-atama](https://onlinepdr.com/kamu-atama/) — **Bütün Kamu Personel Atamalarını Takip Edebilirsiniz!** İŞKUR, ÖSYM, Kariyer Kapısı, SBB Kamu İlan, Resmî Gazete, bakanlık, üniversite ve belediyelerin günlük memur, sözleşmeli personel ve KPSS şartsız işçi alım duyurularını tek ekranda sunar.\n' +
+        '• **Akıllı Filtreleme & Sesli Özet Videolar:** İŞKUR, KPSS şartsız, Lise, Önlisans ve Lisans filtreleriyle size uygun kadroları anında süzebilir, öne çıkan alımlar için hazırlanan kısa sesli özet videoları izleyebilirsiniz.',
       suggestions: [
         'KPSS Tercih Robotu nasıl kullanılır?',
         'Günlük Eğitim Gündemi nedir?',

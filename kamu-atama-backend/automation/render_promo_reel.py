@@ -119,16 +119,16 @@ def render_og_banner() -> None:
     d.text((58 * S, 196 * S), "& İŞKUR ALIM RAPORU", font=f_h2, fill=(253, 224, 71))
 
     # Sol Alt Açıklama
-    f_desc = load_font(24 * S, bold=False)
+    f_desc = load_font(24 * S, bold=True)
     desc_lines = [
-        "En çok kişiyi ilgilendiren memur, sözleşmeli",
-        "personel ve KPSS şartsız işçi alımları her sabah",
-        "10 üzerinden önem sırasıyla tek ekranda!",
+        "Bütün Kamu Personel Atamalarını",
+        "Tek Ekrandan Takip Edebilirsiniz!",
     ]
-    dy = 268 * S
+    dy = 266 * S
     for ln in desc_lines:
-        d.text((58 * S, dy), ln, font=f_desc, fill=(203, 213, 225))
-        dy += 34 * S
+        d.text((58 * S, dy), ln, font=f_desc, fill=(255, 255, 255))
+        dy += 36 * S
+    d.text((58 * S, dy + 4 * S), "İŞKUR • ÖSYM • Kariyer Kapısı • Resmî Gazete", font=load_font(20 * S, bold=False), fill=(203, 213, 225))
 
     # Sol Özellik Etiketleri (2x2)
     chips = [
@@ -148,16 +148,16 @@ def render_og_banner() -> None:
     d.rounded_rectangle([58 * S, 524 * S, 600 * S, 588 * S], radius=16 * S, fill=(249, 115, 22))
     d.text((84 * S, 538 * S), "onlinepdr.com/kamu-atama", font=load_font(29 * S, bold=True), fill=(255, 255, 255))
 
-    # Sağ Sütun: Gerçekçi Önem Dereceli İlan Vitrin Kartları (Dikkat çekici görsel odak!)
+    # Sağ Sütun: Bütün Kamu Atama Kanalları Vitrin Kartları
     rx0, rx1 = 648 * S, 1148 * S
     d.rounded_rectangle([rx0, 44 * S, rx1, 588 * S], radius=26 * S, fill=(17, 30, 54), outline=(51, 78, 118), width=2 * S)
-    d.text((rx0 + 26 * S, 64 * S), "ÖNEM SIRASINA GÖRE GÜNCEL ALIMLAR", font=load_font(20 * S, bold=True), fill=(148, 163, 184))
+    d.text((rx0 + 26 * S, 64 * S), "HER SABAH GÜNCELLENEN KAMU İLANLARI", font=load_font(19 * S, bold=True), fill=(253, 224, 71))
 
     sample_cards = [
-        ("ÖNEM: 10/10 • KRİTİK", (220, 38, 38), "Kamu Kurumu & Bakanlık İşçi Alımı", "Binlerce Kadro  •  KPSS Şartsız Kura"),
-        ("ÖNEM: 9/10 • KRİTİK", (234, 88, 12), "ÖSYM KPSS Merkezi Memur Ataması", "81 İl  •  Lise / Önlisans / Lisans"),
-        ("ÖNEM: 8/10 • YÜKSEK", (217, 119, 6), "Kariyer Kapısı Sözleşmeli Personel", "Mülakatsız Puan Sıralaması  •  e-Devlet"),
-        ("ÖNEM: 7/10 • YÜKSEK", (2, 132, 199), "Üniversite & Belediye Kadro İlanları", "Büro • Güvenlik • Destek • Sağlık"),
+        ("İŞKUR & İŞÇİ ALIMI", (16, 185, 129), "Bakanlık & Kamu Sürekli İşçi İlanları", "KPSS Şartsız Kura  •  81 İl Kadrolar"),
+        ("ÖSYM MERKEZİ ATAMA", (37, 99, 235), "KPSS Memur & Personel Yerleştirmeleri", "Mülakatsız Atama  •  Lise / Önlisans / Lisans"),
+        ("KARİYER KAPISI", (234, 88, 12), "4/B Sözleşmeli Personel & Uzman Alımı", "e-Devlet Başvuru  •  Bakanlık & Kurumlar"),
+        ("ÜNİVERSİTE & BELEDİYE", (139, 92, 246), "Belediye, Hastane, SYDV & Akademik", "Büro • Güvenlik • Destek • Sağlık • Zabıta"),
     ]
     cy = 108 * S
     for badge_txt, bcol, ctitle, csub in sample_cards:
@@ -189,10 +189,10 @@ def render_og_banner() -> None:
 
 PROMO_VOICEOVER = (
     "Kamu ve İşkur ilanları arasında kaybolmaya son! "
-    "Yeni yayına giren Online P D R Kamu Atama sayfası; İşkur, Ö S Y M, Kariyer Kapısı ve tüm bakanlık alımlarını her sabah tarayıp, "
-    "hitap ettiği kişi sayısına göre on üzerinden önem sırasıyla tek ekranda sunuyor! "
+    "Yeni yayına giren Online P D R Kamu Atama sayfasıyla artık bütün kamu personel atamalarını tek ekrandan takip edebilirsiniz! "
+    "İşkur, Ö S Y M, Kariyer Kapısı, Resmi Gazete, bakanlık, belediye ve üniversite alımları her sabah taranarak sizin için bir araya getiriliyor. "
     "K P S S şartsız işçi alımlarını, lise, önlisans ve lisans kadrolarını tek tıkla filtreleyebilir; "
-    "kritik alımların sesli özet videolarını izleyip doğrudan resmi başvuru ekranına ulaşabilirsiniz. "
+    "öne çıkan alımların sesli özet videolarını izleyip doğrudan resmi başvuru ekranına ulaşabilirsiniz. "
     "Tek bir alımı bile kaçırmamak için hemen sayfamızı takip edin ve Online P D R nokta com kamu atama adresini ziyaret edin!"
 )
 
@@ -261,31 +261,28 @@ def render_promo_slides(out_dir: Path) -> List[Path]:
     im1.save(p1)
     slides.append(p1)
 
-    # SAHNE 2: ÖNEM DERECESİ SİSTEMİ
-    im2, d2 = draw_reel_frame_shell(1, 6, "10 ÜZERİNDEN ÖNEM PUANI", (234, 88, 12), (24, 40, 72))
+    # SAHNE 2: TEMEL MOTTO (BÜTÜN KAMU PERSONEL ATAMALARI)
+    im2, d2 = draw_reel_frame_shell(1, 6, "TEK MERKEZDEN GÜNLÜK TAKİP", (234, 88, 12), (24, 40, 72))
     y = 335
-    for ln in wrap_lines(d2, "EN ÇOK KİŞİYİ İLGİLENDİREN ALIM EN ÜSTTE!", load_font(60, bold=True), W - 130):
-        d2.text((65, y), ln, font=load_font(60, bold=True), fill=(253, 224, 71))
-        y += 76
+    for ln in wrap_lines(d2, "BÜTÜN KAMU PERSONEL ATAMALARINI TAKİP EDEBİLİRSİNİZ!", load_font(56, bold=True), W - 130):
+        d2.text((65, y), ln, font=load_font(56, bold=True), fill=(253, 224, 71))
+        y += 72
 
     tiers = [
-        ("10/10 • KRİTİK ÖNEM", (220, 38, 38), "81 İl Dev Bakanlık & İŞKUR İşçi Alımları", "Binlerce kontenjan + geniş mezuniyet kitlesi"),
-        ("8/10 • YÜKSEK ÖNEM", (234, 88, 12), "ÖSYM Merkezi Atama & Kariyer Kapısı", "Mülakatsız memur ve sözleşmeli kadrolar"),
-        ("6/10 • ORTA ÖNEM", (2, 132, 199), "Üniversite, Belediye & Kurum İlanları", "Bölgesel memur, güvenlik, büro ve sağlık"),
+        ("İŞKUR & SÜREKLİ İŞÇİ", (16, 185, 129), "Bakanlık & Kamu Kurumu İşçi İlanları", "KPSS şartsız noter kurası, TYP ve İUP alımları"),
+        ("MEMUR & SÖZLEŞMELİ 4/B", (37, 99, 235), "ÖSYM Merkezi Atama & Kariyer Kapısı", "Lise, önlisans ve lisans mülakatsız kadrolar"),
+        ("ÜNİVERSİTE & BELEDİYE", (234, 88, 12), "Hastane, Belediye, SYDV & Akademik", "81 ildeki tüm güncel kamu personel duyuruları"),
     ]
     cy = 670
     for badge, col, ttl, sub in tiers:
-        d2.rounded_rectangle([60, cy, W - 60, cy + 285], radius=28, fill=(22, 38, 65), outline=col, width=3)
+        d2.rounded_rectangle([60, cy, W - 60, cy + 275], radius=28, fill=(22, 38, 65), outline=col, width=3)
         fb = load_font(27, bold=True)
         bb = d2.textbbox((0, 0), badge, font=fb)
         d2.rounded_rectangle([92, cy + 28, 92 + (bb[2] - bb[0]) + 40, cy + 78], radius=22, fill=col)
         d2.text((112, cy + 37), badge, font=fb, fill=(255, 255, 255))
-        d2.text((92, cy + 105), ttl, font=load_font(36, bold=True), fill=(255, 255, 255))
-        d2.text((92, cy + 162), sub, font=load_font(30, bold=False), fill=(148, 163, 184))
-        d2.rounded_rectangle([92, cy + 225, W - 120, cy + 245], radius=10, fill=(38, 58, 90))
-        fill_w = int((W - 212) * (1.0 if "10/10" in badge else (0.8 if "8/10" in badge else 0.6)))
-        d2.rounded_rectangle([92, cy + 225, 92 + fill_w, cy + 245], radius=10, fill=col)
-        cy += 320
+        d2.text((92, cy + 108), ttl, font=load_font(36, bold=True), fill=(255, 255, 255))
+        d2.text((92, cy + 168), sub, font=load_font(30, bold=False), fill=(203, 213, 225))
+        cy += 310
     p2 = out_dir / "promo_2.png"
     im2.save(p2)
     slides.append(p2)

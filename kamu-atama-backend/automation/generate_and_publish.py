@@ -189,15 +189,15 @@ def wrap_lines(draw: ImageDraw.ImageDraw, text: str, font: Any, max_width: int) 
 def draw_header_and_footer(
     img: Image.Image,
     date_label: str,
-    score: int,
-    level: str,
+    category_label: str,
+    accent_rgb: Tuple[int, int, int],
     step_idx: int,
     total_steps: int = 4,
 ) -> ImageDraw.ImageDraw:
     draw = ImageDraw.Draw(img)
-    f_brand = load_font(34, bold=True)
-    f_sub = load_font(26, bold=False)
-    f_badge = load_font(30, bold=True)
+    f_brand = load_font(33, bold=True)
+    f_sub = load_font(24, bold=False)
+    f_badge = load_font(29, bold=True)
 
     bar_gap = 14
     bar_w = (WIDTH - 120 - bar_gap * (total_steps - 1)) // total_steps
@@ -206,13 +206,15 @@ def draw_header_and_footer(
         fill = (249, 115, 22) if i <= step_idx else (65, 85, 110)
         draw.rounded_rectangle([x0, 56, x0 + bar_w, 68], radius=6, fill=fill)
 
-    draw.rounded_rectangle([60, 96, WIDTH - 60, 192], radius=24, fill=(15, 27, 45))
-    draw.text((92, 114), "ONLINEPDR • KAMU ATAMA", font=f_brand, fill=(255, 255, 255))
-    draw.text((92, 152), f"Günlük İŞKUR & Kamu Alım Raporu  |  {date_label}", font=f_sub, fill=(148, 163, 184))
+    draw.rounded_rectangle([60, 96, WIDTH - 60, 194], radius=24, fill=(15, 27, 45))
+    draw.text((92, 112), f"ONLINEPDR • KAMU ATAMA  |  {date_label}", font=f_brand, fill=(255, 255, 255))
+    draw.text((92, 152), "Bütün Kamu Personel Atamalarını Takip Edebilirsiniz", font=f_sub, fill=(253, 224, 71))
 
-    badge_bg = (220, 38, 38) if score >= 9 else ((234, 88, 12) if score >= 7 else (2, 132, 199))
-    draw.rounded_rectangle([60, 224, 540, 294], radius=35, fill=badge_bg)
-    draw.text((90, 240), f"ÖNEM DERECESİ: {score}/10 • {level}", font=f_badge, fill=(255, 255, 255))
+    cat_upper = (category_label or "KAMU PERSONEL ALIMI").upper()[:36]
+    bb = draw.textbbox((0, 0), cat_upper, font=f_badge)
+    pill_w = (bb[2] - bb[0]) + 60
+    draw.rounded_rectangle([60, 224, 60 + pill_w, 292], radius=34, fill=accent_rgb)
+    draw.text((90, 240), cat_upper, font=f_badge, fill=(255, 255, 255))
 
     draw.rounded_rectangle([60, HEIGHT - 180, WIDTH - 60, HEIGHT - 76], radius=26, fill=(15, 27, 45))
     draw.text(
@@ -223,8 +225,8 @@ def draw_header_and_footer(
     )
     draw.text(
         (96, HEIGHT - 114),
-        "Facebook & Instagram: Kamu Atama",
-        font=load_font(26, bold=False),
+        "Facebook & Instagram: Kamu Atama (@kamu_atama)",
+        font=load_font(25, bold=False),
         fill=(226, 232, 240),
     )
     return draw
@@ -234,9 +236,10 @@ def render_four_slides(
     item: Dict[str, Any], pkg: Dict[str, Any], date_label: str, out_dir: Path
 ) -> List[Path]:
     score = max(1, min(10, int(item.get("importanceScore") or 8)))
-    level = str(item.get("importanceLevel") or ("KRİTİK" if score >= 9 else "YÜKSEK"))
-    top_color = (58, 12, 20) if score >= 9 else (24, 38, 64)
-    bot_color = (13, 23, 42)
+    category_label = str(item.get("category") or "KAMU PERSONEL ALIMI")
+    accent_rgb = (2, 132, 199) if score < 9 else (234, 88, 12)
+    top_color = (22, 42, 74)
+    bot_color = (12, 21, 38)
 
     short_title = (pkg.get("shortTitle") or item.get("title") or "KAMU PERSONEL ALIMI").upper()
     subtitle = pkg.get("subtitle") or f"{item.get('category', 'Kamu İlanı')} • {item.get('kpss', '')}"
@@ -255,7 +258,7 @@ def render_four_slides(
     # SAHNE 1
     im1 = Image.new("RGB", (WIDTH, HEIGHT), bot_color)
     draw_vertical_gradient(im1, top_color, bot_color)
-    d1 = draw_header_and_footer(im1, date_label, score, level, step_idx=0)
+    d1 = draw_header_and_footer(im1, date_label, category_label, accent_rgb, step_idx=0)
 
     f_hero = load_font(66, bold=True)
     y = 355
@@ -285,7 +288,7 @@ def render_four_slides(
     # SAHNE 2
     im2 = Image.new("RGB", (WIDTH, HEIGHT), bot_color)
     draw_vertical_gradient(im2, (20, 38, 68), bot_color)
-    d2 = draw_header_and_footer(im2, date_label, score, level, step_idx=1)
+    d2 = draw_header_and_footer(im2, date_label, category_label, accent_rgb, step_idx=1)
     d2.text((70, 340), "BAŞVURU ÖZETİ VE ŞARTLAR", font=load_font(48, bold=True), fill=(255, 255, 255))
 
     cards = [
@@ -313,7 +316,7 @@ def render_four_slides(
     # SAHNE 3
     im3 = Image.new("RGB", (WIDTH, HEIGHT), bot_color)
     draw_vertical_gradient(im3, top_color, bot_color)
-    d3 = draw_header_and_footer(im3, date_label, score, level, step_idx=2)
+    d3 = draw_header_and_footer(im3, date_label, category_label, accent_rgb, step_idx=2)
     d3.text((70, 340), "İLAN DETAYLARI", font=load_font(48, bold=True), fill=(253, 224, 71))
     d3.rounded_rectangle([60, 430, WIDTH - 60, 1210], radius=32, fill=(22, 37, 60))
 
@@ -335,7 +338,7 @@ def render_four_slides(
     # SAHNE 4
     im4 = Image.new("RGB", (WIDTH, HEIGHT), bot_color)
     draw_vertical_gradient(im4, (15, 42, 74), (9, 16, 30))
-    d4 = draw_header_and_footer(im4, date_label, score, level, step_idx=3)
+    d4 = draw_header_and_footer(im4, date_label, category_label, accent_rgb, step_idx=3)
 
     d4.rounded_rectangle([60, 420, WIDTH - 60, 1500], radius=38, fill=(22, 40, 68), outline=(56, 189, 248), width=4)
     d4.text((110, 500), "RESMİ BAŞVURU EKRANI", font=load_font(46, bold=True), fill=(255, 255, 255))
@@ -350,7 +353,7 @@ def render_four_slides(
 
     f_note = load_font(33, bold=False)
     ny = 1140
-    cta_note = "İŞKUR, ÖSYM, Kariyer Kapısı ve bakanlık alımları her sabah önem derecesine göre sıralanarak güncellenir."
+    cta_note = "Bütün kamu personel atamalarını takip edebilirsiniz: İŞKUR, ÖSYM, Kariyer Kapısı ve bakanlık ilanları her sabah güncellenir."
     for ln in wrap_lines(d4, cta_note, f_note, WIDTH - 220):
         d4.text((110, ny), ln, font=f_note, fill=(226, 232, 240))
         ny += 48
@@ -371,7 +374,7 @@ def render_daily_instagram_summary_jpg(latest: Dict[str, Any], out_jpg: Path) ->
     date_label = str(latest.get("dateLabel") or latest.get("dateIso") or "")
     draw.rounded_rectangle([48, 42, IG_CARD_WIDTH - 48, 180], radius=26, fill=(15, 27, 45), outline=(249, 115, 22), width=3)
     draw.text((80, 62), "GÜNÜN KAMU ATAMA & İŞKUR RAPORU", font=load_font(36, bold=True), fill=(255, 255, 255))
-    draw.text((80, 116), f"{date_label}  •  Önem Derecesine Göre İlk 5 Alım", font=load_font(26, bold=False), fill=(253, 224, 71))
+    draw.text((80, 116), f"{date_label}  •  Bütün Kamu Personel Atamalarını Takip Edin", font=load_font(25, bold=False), fill=(253, 224, 71))
 
     items = sorted(
         list(latest.get("items") or []),
@@ -385,22 +388,22 @@ def render_daily_instagram_summary_jpg(latest: Dict[str, Any], out_jpg: Path) ->
     f_title = load_font(27, bold=True)
     f_meta = load_font(22, bold=False)
 
-    for it in items:
-        sc = max(1, min(10, int(it.get("importanceScore") or 5)))
-        lvl = str(it.get("importanceLevel") or ("KRİTİK" if sc >= 9 else ("YÜKSEK" if sc >= 7 else "ORTA")))
-        accent = (220, 38, 38) if sc >= 9 else ((234, 88, 12) if sc >= 7 else (2, 132, 199))
+    palette = [(234, 88, 12), (37, 99, 235), (16, 185, 129), (14, 165, 233), (139, 92, 246)]
+
+    for idx_card, it in enumerate(items):
+        accent = palette[idx_card % len(palette)]
 
         draw.rounded_rectangle([48, y, IG_CARD_WIDTH - 48, y + card_h], radius=22, fill=(22, 38, 63))
         draw.rounded_rectangle([48, y, 64, y + card_h], radius=8, fill=accent)
 
-        badge_text = f"ÖNEM: {sc}/10 • {lvl}"
+        badge_text = str(it.get("category") or "KAMU İLANI").upper()[:30]
         bb = draw.textbbox((0, 0), badge_text, font=f_badge)
         pill_right = 84 + (bb[2] - bb[0]) + 34
         draw.rounded_rectangle([84, y + 16, pill_right, y + 52], radius=18, fill=accent)
         draw.text((101, y + 22), badge_text, font=f_badge, fill=(255, 255, 255))
 
-        cat_txt = str(it.get("category") or "Kamu İlanı")
-        draw.text((pill_right + 18, y + 22), cat_txt[:44], font=f_meta, fill=(148, 163, 184))
+        src_txt = str(it.get("sourceName") or "Resmî Duyuru")
+        draw.text((pill_right + 18, y + 22), src_txt[:40], font=f_meta, fill=(148, 163, 184))
 
         t_lines = wrap_lines(draw, str(it.get("title") or ""), f_title, IG_CARD_WIDTH - 170)[:2]
         ty = y + 64
@@ -649,8 +652,15 @@ def publish_photo_to_instagram(
     return wait_and_publish_ig_container(ig_user_id, token, str(cdata["id"]))
 
 
+def sanitize_social_caption(raw_text: str) -> str:
+    txt = str(raw_text or "").strip()
+    txt = re.sub(r"\s*<https?://(?:www\.)?google\.com/url\?[^>]+>", "", txt)
+    txt = re.sub(r"^\s*[🔴🟠🟡⚪]\s*(?:Kritik|Yüksek|Orta|Yerel)\s*\|\s*", "📌 ", txt, flags=re.MULTILINE | re.IGNORECASE)
+    return txt.strip()
+
+
 def adapt_caption_for_instagram(fb_text: str) -> str:
-    txt = str(fb_text or "").strip()
+    txt = sanitize_social_caption(fb_text)
     if "profildeki" not in txt.lower():
         txt += "\n\n🔗 Doğrudan başvuru ekranları profildeki bağlantıda: onlinepdr.com/kamu-atama"
     return txt
@@ -731,12 +741,12 @@ def build_default_pkg_from_item(item: Dict[str, Any], slot: int) -> Dict[str, An
             f"Detaylar ve resmi başvuru bağlantısı için Online P D R nokta com kamu atama sayfasını ziyaret edebilirsiniz."
         ),
         "fbVideoCaption": (
-            f"🚨 ÖNEMLİ KAMU ALIMI (Önem: {score}/10) | {title}\n\n"
+            f"📢 KAMU PERSONEL ALIMI | {title}\n\n"
             f"👥 Kontenjan: {quota}\n"
             f"🎓 Öğrenim: {edu}\n"
             f"📋 KPSS: {kpss}\n"
             f"⏰ Son Başvuru: {deadline}\n\n"
-            f"👉 Başvuru ekranı ve tüm detaylar:\nhttps://onlinepdr.com/kamu-atama/\n\n"
+            f"👉 Bütün kamu personel atamalarını takip etmek ve başvurmak için:\nhttps://onlinepdr.com/kamu-atama/\n\n"
             f"#KamuAtama #İŞKUR #KamuPersoneliAlımı #KPSS #MemurAlımı"
         ),
     }
@@ -793,13 +803,13 @@ def attach_video_url_to_feed(feed: Dict[str, Any], date_iso: str, item_order: in
 PROMO_REEL_REL_PATH = "kamu-atama/videos/kamu-atama-tanitim-reels.mp4"
 PROMO_REEL_TITLE = "OnlinePDR Kamu Atama & İŞKUR Günlük Takip Merkezi Yayında!"
 PROMO_REEL_CAPTION = (
-    "🚀 YÜZLERCE KAMU VE İŞKUR İLANI ARASINDA KAYBOLMAYA SON!\n\n"
+    "🚀 BÜTÜN KAMU PERSONEL ATAMALARINI TEK YERDEN TAKİP EDEBİLİRSİNİZ!\n\n"
     "Yeni yayına giren OnlinePDR Kamu Atama & İŞKUR Günlük Alım Merkezi ile her sabah:\n"
-    "🔴 En çok kişiyi ilgilendiren alımlar 10 üzerinden ÖNEM SIRASIYLA en üstte!\n"
+    "🏛️ İŞKUR, ÖSYM, Kariyer Kapısı, SBB Kamu İlan, Resmî Gazete, bakanlık, belediye ve üniversite alımları tek ekranda\n"
     "🔓 KPSS Şartsız İŞKUR işçi ve kura ilanlarını tek tıkla filtreleme\n"
     "🎓 Lise, Önlisans ve Lisans mezuniyetine göre anında süzme\n"
-    "🎬 Kritik alımlar için 30 saniyelik Türkçe sesli özet videolar\n"
-    "🏛️ İŞKUR, ÖSYM, Kariyer Kapısı, SBB Kamu İlan ve Resmî Gazete doğrudan başvuru bağlantıları!\n\n"
+    "🎬 Öne çıkan alımlar için 30 saniyelik Türkçe sesli özet videolar\n"
+    "🔗 Doğrudan resmî başvuru ekranı bağlantıları!\n\n"
     "👉 Hemen incelemek için:\n"
     "https://onlinepdr.com/kamu-atama/\n\n"
     "📌 Tek bir alımı bile kaçırmamak için sayfamızı takip etmeyi, gönderiyi kaydetmeyi ve iş arayan arkadaşlarınızla paylaşmayı unutmayın!\n\n"
@@ -908,7 +918,7 @@ def main() -> None:
         print("[Paylaşım] FB_PAGE_ID veya FB_PAGE_ACCESS_TOKEN tanımlı değil; paylaşım atlandı.")
         return
 
-    daily_msg = str(latest.get("facebookDailyPost") or "").strip()
+    daily_msg = sanitize_social_caption(str(latest.get("facebookDailyPost") or ""))
 
     # --- A) FACEBOOK "KAMU ATAMA" SAYFASI ---
     try:
@@ -916,7 +926,7 @@ def main() -> None:
             if vid_key in state["fbPostedVideos"]:
                 print(f"[Facebook] Video zaten paylaşılmış: {vid_key}")
                 continue
-            caption = str(pkg.get("fbVideoCaption") or "").strip() or build_default_pkg_from_item(item, 1)["fbVideoCaption"]
+            caption = sanitize_social_caption(str(pkg.get("fbVideoCaption") or "") or build_default_pkg_from_item(item, 1)["fbVideoCaption"])
             v_title = str(pkg.get("shortTitle") or item.get("title") or "Kamu Personel Alımı")
             print(f"[Facebook] Video yükleniyor: {v_title}")
             fb_vid_id = upload_video_to_facebook_page(fb_page_id, fb_page_token, mp4_path, v_title, caption)

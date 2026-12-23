@@ -69,7 +69,7 @@ KART_1: (Ekranda görünecek 1. net bilgi maddesi - kontenjan ve kurum, maks 80 
 KART_2: (Ekranda görünecek 2. net bilgi maddesi - kimler başvurabilir / şartlar, maks 80 karakter)
 KART_3: (Ekranda görünecek 3. net bilgi maddesi - başvuru yeri ve son tarih, maks 80 karakter)
 SESLENDIRME: (Doğal Türkçe spiker metni: dikkat çekici giriş, kurum ve kontenjan, kimlerin başvurabileceği, son başvuru tarihi ve "Detaylar ve başvuru bağlantısı için onlinepdr nokta com kamu atama sayfasını ziyaret edebilirsiniz." kapanışı.)
-FB_VIDEO_METNI: (Facebook "Kamu Atama" sayfasında Reels/Video açıklaması olarak paylaşılacak dikkat çekici emojili metin + temel şartlar + https://onlinepdr.com/kamu-atama/ bağlantısı + #KamuAtama #İŞKUR #PersonelAlımı #KPSS #MemurAlımı etiketleri)
+FB_VIDEO_METNI: (Facebook ve Instagram "Kamu Atama" hesaplarında Reels/Video açıklaması olarak paylaşılacak dikkat çekici emojili metin — kullanıcıya önem puanı yazmadan doğrudan kurum, kontenjan, temel şartlar + "Bütün kamu personel atamalarını takip edebilirsiniz: https://onlinepdr.com/kamu-atama/" bağlantısı + #KamuAtama #İŞKUR #PersonelAlımı #KPSS #MemurAlımı etiketleri)
 [/VIDEO_1]
 
 (İkinci bir yüksek önemli alım varsa aynı şablonla `[VIDEO_2] ... [/VIDEO_2]` ekle; yoksa ekleme.)
@@ -78,10 +78,11 @@ Ardından Facebook "Kamu Atama" sayfasında günlük toplu haber bülteni olarak
 
 [GUNLUK_FACEBOOK_POST]
 📢 GÜNÜN KAMU ATAMA VE İŞKUR ALIM RAPORU (<GG Ay YYYY>)
+Bütün Kamu Personel Atamalarını Takip Edebilirsiniz!
 
-(En yüksek önemli ilk 4-5 alımı önem rozetiyle [🔴 Kritik / 🟠 Yüksek / 🟡 Orta], kontenjanı ve son tarihiyle tek satırlık maddeler halinde özetle)
+(En çok kişiyi ilgilendiren ilk 4-5 alımı, önem puanı/seviyesi YAZMADAN yalnızca 📌 emojisi, kurum adı, kontenjanı ve son başvuru tarihiyle tek satırlık maddeler halinde özetle)
 
-👉 Tüm ilanların başvuru şartları, kontenjan dağılımı ve resmi başvuru ekranları için:
+👉 Bütün kamu personel atamalarının başvuru şartları ve resmi başvuru ekranları için:
 https://onlinepdr.com/kamu-atama/
 
 #KamuAtama #İŞKUR #KamuPersoneliAlımı #KPSS #MemurAlımı #İşİlanları

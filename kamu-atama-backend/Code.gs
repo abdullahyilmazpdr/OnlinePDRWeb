@@ -492,21 +492,27 @@ function extractAutomationPackage_(text) {
 
   var fbMatch = text.match(/\[GUNLUK_FACEBOOK_POST\]([\s\S]*?)\[\/GUNLUK_FACEBOOK_POST\]/i);
   if (fbMatch && fbMatch[1]) {
-    result.facebookDailyPost = fbMatch[1].trim();
+    result.facebookDailyPost = cleanGmailRedirectArtifacts_(fbMatch[1].trim());
   }
   return result;
 }
 
+function cleanGmailRedirectArtifacts_(txt) {
+  return String(txt || '')
+    .replace(/\s*<https?:\/\/(?:www\.)?google\.com\/url\?[^>]+>/gi, '')
+    .trim();
+}
+
 function extractField_(block, key) {
-  var re = new RegExp('^\\s*' + key + '\\s*:\\s*(.+)$', 'im');
+  var re = new RegExp('(?:^|\\n)\\s*' + key + '\\s*:\\s*([\\s\\S]*?)(?=\\n\\s*[A-Z_0-9]{3,}\\s*:|$)', 'i');
   var m = String(block || '').match(re);
-  return m ? m[1].trim() : '';
+  return m ? cleanGmailRedirectArtifacts_(m[1].replace(/\s*\n\s*/g, ' ').trim()) : '';
 }
 
 function extractMultilineField_(block, key) {
   var re = new RegExp(key + '\\s*:\\s*([\\s\\S]*)$', 'i');
   var m = String(block || '').match(re);
-  return m ? m[1].trim() : '';
+  return m ? cleanGmailRedirectArtifacts_(m[1].trim()) : '';
 }
 
 function estimateImportanceScore_(head, summary) {
@@ -557,12 +563,15 @@ function buildFallbackVideoPackages_(items, dateLabel) {
 }
 
 function buildFallbackFbDailyPost_(items, dateLabel) {
-  var lines = ['📢 GÜNÜN KAMU ATAMA VE İŞKUR ALIM RAPORU (' + dateLabel + ')', ''];
+  var lines = [
+    '📢 GÜNÜN KAMU ATAMA VE İŞKUR ALIM RAPORU (' + dateLabel + ')',
+    'Bütün Kamu Personel Atamalarını Takip Edebilirsiniz!',
+    ''
+  ];
   var top = items.slice(0, 5);
   for (var i = 0; i < top.length; i++) {
     var it = top[i];
-    var em = it.importanceScore >= 9 ? '🔴' : (it.importanceScore >= 7 ? '🟠' : '🟡');
-    lines.push(em + ' [' + it.importanceScore + '/10] ' + it.title + ' (' + (it.quota || '') + ' • Son: ' + (it.deadline || 'Güncel') + ')');
+    lines.push('📌 ' + it.title + ' (' + (it.quota || '') + ' • Son: ' + (it.deadline || 'Güncel') + ')');
   }
   lines.push('');
   lines.push('👉 Tüm ilanların başvuru şartları ve resmi başvuru ekranları için:');
@@ -584,6 +593,7 @@ function saveEditionToSheet_(edition) {
 
   edSh.getRange('A:B').setNumberFormat('@');
   itSh.getRange('A:B').setNumberFormat('@');
+  itSh.getRange('K:K').setNumberFormat('@');
   vdSh.getRange('A:A').setNumberFormat('@');
 
   // Varsa mevcut videoUrl bağlantılarını koru
@@ -699,7 +709,7 @@ function buildFeedPayload_() {
       quotaCount: Number(itRows[i][7]) || 0,
       education: String(itRows[i][8] || ''),
       kpss: String(itRows[i][9] || ''),
-      deadline: String(itRows[i][10] || ''),
+      deadline: formatDisplayDateCell_(itRows[i][10], ''),
       title: String(itRows[i][11] || ''),
       summary: String(itRows[i][12] || ''),
       sourceName: String(itRows[i][13] || ''),
@@ -735,7 +745,7 @@ function buildFeedPayload_() {
     });
     editionsByDate[iso] = {
       dateIso: iso,
-      dateLabel: String(edRows[j][1] || iso),
+      dateLabel: formatDisplayDateCell_(edRows[j][1], iso),
       subject: String(edRows[j][2] || ''),
       facebookDailyPost: String(edRows[j][5] || ''),
       publishedAt: String(edRows[j][6] || ''),
@@ -949,6 +959,25 @@ function normalizeDateIso_(val) {
   if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
   var d = new Date(s);
   return (!isNaN(d.getTime())) ? Utilities.formatDate(d, 'Europe/Istanbul', 'yyyy-MM-dd') : '';
+}
+
+function formatDisplayDateCell_(val, fallbackIso) {
+  if (val instanceof Date && !isNaN(val.getTime())) {
+    return formatTurkishDate_(val);
+  }
+  var s = String(val || '').trim();
+  if (s && !/GMT|UTC|^\w{3}\s+\w{3}\s+\d{1,2}\s+\d{4}/i.test(s) && !/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+    return s;
+  }
+  if (s) {
+    var d = new Date(s);
+    if (!isNaN(d.getTime())) return formatTurkishDate_(d);
+  }
+  if (/^\d{4}-\d{2}-\d{2}$/.test(String(fallbackIso || ''))) {
+    var d2 = new Date(fallbackIso + 'T12:00:00+03:00');
+    if (!isNaN(d2.getTime())) return formatTurkishDate_(d2);
+  }
+  return s || String(fallbackIso || '');
 }
 
 function formatTurkishDate_(d) {

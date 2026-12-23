@@ -1,9 +1,7 @@
 /**
- * OnlinePDR Kamu Atama & İŞKUR Günlük Raporu — Önem Dereceli İlan, Hikaye ve Reels İstemcisi
- *
- * KURULUM: Google Apps Script Web Uygulamasını dağıttıktan sonra
- * aşağıdaki KAMU_ATAMA_API_URL değerine https://script.google.com/macros/s/.../exec adresinizi,
- * KAMU_ATAMA_FB_URL değerine ise Facebook "Kamu Atama" sayfanızın tam bağlantısını yapıştırabilirsiniz.
+ * OnlinePDR Kamu Atama & İŞKUR Günlük Raporu — Hikaye, Reels ve İlan İstemcisi
+ * Motto: "Bütün Kamu Personel Atamalarını Takip Edebilirsiniz"
+ * (Önem puanı yalnızca arka planda yayın sıralaması için kullanılır, arayüzde gösterilmez.)
  */
 (function (global) {
   'use strict';
@@ -12,10 +10,15 @@
   var FALLBACK_JSON_URL = '../data/kamu-atama.json';
   var KAMU_ATAMA_FB_URL = 'https://www.facebook.com/kamuatama';
   var KAMU_ATAMA_IG_URL = 'https://www.instagram.com/kamu_atama/';
-  var CACHE_KEY = 'onlinepdr_kamu_atama_cache_v1';
+  var CACHE_KEY = 'onlinepdr_kamu_atama_cache_v2';
   var SEEN_KEY = 'onlinepdr_kamu_atama_seen_v1';
   var STORY_DURATION_MS = 9500;
   var VISIBLE_RECENT_DAYS = 5;
+
+  var TR_MONTHS = [
+    'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+    'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'
+  ];
 
   var state = {
     feed: null,
@@ -27,11 +30,9 @@
     elapsedMs: 0,
     rafId: null,
     lastTick: 0,
-    importanceFilter: 'ALL',
     quickTag: 'ALL',
     searchQuery: '',
-    sortBy: 'importance',
-    archiveDrawerOpen: false
+    sortBy: 'editorial'
   };
 
   function normalizeTr(text) {
@@ -57,6 +58,44 @@
       .replace(/"/g, '&quot;');
   }
 
+  /**
+   * Google Sheets Date nesnesi dizgelerini ("Wed Dec 23 2026 00:00:00 GMT+0300...")
+   * veya ISO tarihleri ("2026-12-23") temiz Türkçe tarihe ("23 Aralık 2026") dönüştürür.
+   */
+  function formatCleanTurkishDate(rawVal, fallbackIso) {
+    var s = String(rawVal || '').trim();
+    if (s && !/GMT|UTC|^\w{3}\s+\w{3}\s+\d{1,2}\s+\d{4}/i.test(s) && !/^\d{4}-\d{2}-\d{2}(?:T|$)/.test(s)) {
+      return s;
+    }
+    var isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})/) || String(fallbackIso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (isoMatch) {
+      var yr = isoMatch[1];
+      var mo = parseInt(isoMatch[2], 10) - 1;
+      var dy = parseInt(isoMatch[3], 10);
+      if (TR_MONTHS[mo]) return dy + ' ' + TR_MONTHS[mo] + ' ' + yr;
+    }
+    if (s) {
+      var parsed = new Date(s);
+      if (!isNaN(parsed.getTime())) {
+        return parsed.getDate() + ' ' + TR_MONTHS[parsed.getMonth()] + ' ' + parsed.getFullYear();
+      }
+    }
+    return s || String(fallbackIso || '');
+  }
+
+  function sanitizeEditionDates(ed) {
+    if (!ed) return ed;
+    ed.dateLabel = formatCleanTurkishDate(ed.dateLabel, ed.dateIso);
+    if (Array.isArray(ed.items)) {
+      ed.items.forEach(function (it) {
+        if (it && it.deadline) {
+          it.deadline = formatCleanTurkishDate(it.deadline, '');
+        }
+      });
+    }
+    return ed;
+  }
+
   function resolveVideoUrl(rawUrl) {
     var u = String(rawUrl || '').trim();
     if (!u) return '';
@@ -67,57 +106,97 @@
     return u;
   }
 
-  function getImportanceMeta(score) {
-    var s = Math.max(1, Math.min(10, Number(score) || 5));
-    if (s >= 9) {
+  /**
+   * Kurum ve kadro türüne göre modern Bootstrap ikonu ve renk teması döndürür.
+   */
+  function getCategoryTheme(item) {
+    var hay = normalizeTr((item.category || '') + ' ' + (item.title || '') + ' ' + (item.sourceName || ''));
+
+    if (hay.indexOf('saglik') !== -1 || hay.indexOf('hastane') !== -1 || hay.indexOf('hemsire') !== -1) {
       return {
-        score: s,
-        key: 'kritik',
-        label: 'KRİTİK ÖNEM',
-        emoji: '🔴',
-        badgeClass: 'ka-imp-kritik',
-        cardClass: 'ka-level-kritik',
-        ringClass: 'ka-ring-kritik',
-        fillColor: 'linear-gradient(90deg, #dc2626, #ea580c)',
-        storyBg: 'linear-gradient(155deg, #450a0a 0%, #b91c1c 55%, #ea580c 100%)'
+        icon: 'bi-hospital-fill',
+        accent: '#059669',
+        badgeBg: '#ecfdf5',
+        badgeColor: '#065f46',
+        badgeBorder: '#a7f3d0',
+        avatarBg: 'linear-gradient(145deg, #065f46 0%, #10b981 100%)',
+        storyBg: 'linear-gradient(155deg, #064e3b 0%, #047857 55%, #0d9488 100%)'
       };
     }
-    if (s >= 7) {
+    if (hay.indexOf('osym') !== -1 || hay.indexOf('merkezi') !== -1) {
       return {
-        score: s,
-        key: 'yuksek',
-        label: 'YÜKSEK ÖNEM',
-        emoji: '🟠',
-        badgeClass: 'ka-imp-yuksek',
-        cardClass: 'ka-level-yuksek',
-        ringClass: 'ka-ring-yuksek',
-        fillColor: 'linear-gradient(90deg, #ea580c, #f59e0b)',
-        storyBg: 'linear-gradient(155deg, #431407 0%, #c2410c 55%, #d97706 100%)'
+        icon: 'bi-patch-check-fill',
+        accent: '#2563eb',
+        badgeBg: '#eff6ff',
+        badgeColor: '#1e40af',
+        badgeBorder: '#bfdbfe',
+        avatarBg: 'linear-gradient(145deg, #1e3a8a 0%, #2563eb 100%)',
+        storyBg: 'linear-gradient(155deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%)'
       };
     }
-    if (s >= 4) {
+    if (hay.indexOf('siber') !== -1 || hay.indexOf('polis') !== -1 || hay.indexOf('paem') !== -1 || hay.indexOf('jandarma') !== -1 || hay.indexOf('icisleri') !== -1 || hay.indexOf('msb') !== -1) {
       return {
-        score: s,
-        key: 'orta',
-        label: 'ORTA ÖNEM',
-        emoji: '🟡',
-        badgeClass: 'ka-imp-orta',
-        cardClass: 'ka-level-orta',
-        ringClass: 'ka-ring-orta',
-        fillColor: 'linear-gradient(90deg, #0284c7, #38bdf8)',
-        storyBg: 'linear-gradient(155deg, #0f172a 0%, #1d4ed8 55%, #0284c7 100%)'
+        icon: 'bi-shield-lock-fill',
+        accent: '#1d4ed8',
+        badgeBg: '#eef2ff',
+        badgeColor: '#3730a3',
+        badgeBorder: '#c7d2fe',
+        avatarBg: 'linear-gradient(145deg, #1e293b 0%, #3b82f6 100%)',
+        storyBg: 'linear-gradient(155deg, #0f172a 0%, #1e3a5f 55%, #1d4ed8 100%)'
+      };
+    }
+    if (hay.indexOf('tcdd') !== -1 || hay.indexOf('metro') !== -1 || hay.indexOf('ulastirma') !== -1 || hay.indexOf('kiyi emniyeti') !== -1) {
+      return {
+        icon: 'bi-train-front-fill',
+        accent: '#0284c7',
+        badgeBg: '#f0f9ff',
+        badgeColor: '#075985',
+        badgeBorder: '#bae6fd',
+        avatarBg: 'linear-gradient(145deg, #0c4a6e 0%, #0284c7 100%)',
+        storyBg: 'linear-gradient(155deg, #082f49 0%, #0369a1 55%, #0284c7 100%)'
+      };
+    }
+    if (hay.indexOf('universite') !== -1 || hay.indexOf('akademik') !== -1 || hay.indexOf('ogretim uyesi') !== -1 || hay.indexOf('meb') !== -1 || hay.indexOf('ogretmen') !== -1) {
+      return {
+        icon: 'bi-mortarboard-fill',
+        accent: '#6d28d9',
+        badgeBg: '#f5f3ff',
+        badgeColor: '#5b21b6',
+        badgeBorder: '#ddd6fe',
+        avatarBg: 'linear-gradient(145deg, #4c1d95 0%, #7c3aed 100%)',
+        storyBg: 'linear-gradient(155deg, #1e1b4b 0%, #4c1d95 55%, #6d28d9 100%)'
+      };
+    }
+    if (hay.indexOf('belediye') !== -1 || hay.indexOf('sydv') !== -1 || hay.indexOf('zabita') !== -1 || hay.indexOf('valilik') !== -1) {
+      return {
+        icon: 'bi-buildings-fill',
+        accent: '#d97706',
+        badgeBg: '#fffbeb',
+        badgeColor: '#92400e',
+        badgeBorder: '#fde68a',
+        avatarBg: 'linear-gradient(145deg, #9a3412 0%, #ea580c 100%)',
+        storyBg: 'linear-gradient(155deg, #431407 0%, #9a3412 55%, #d97706 100%)'
+      };
+    }
+    if (hay.indexOf('iskur') !== -1 || hay.indexOf('isci') !== -1) {
+      return {
+        icon: 'bi-briefcase-fill',
+        accent: '#0d9488',
+        badgeBg: '#f0fdfa',
+        badgeColor: '#115e59',
+        badgeBorder: '#99f6e4',
+        avatarBg: 'linear-gradient(145deg, #115e59 0%, #0d9488 100%)',
+        storyBg: 'linear-gradient(155deg, #134e4a 0%, #0f766e 55%, #0284c7 100%)'
       };
     }
     return {
-      score: s,
-      key: 'yerel',
-      label: 'YEREL / ÖZEL',
-      emoji: '⚪',
-      badgeClass: 'ka-imp-yerel',
-      cardClass: 'ka-level-yerel',
-      ringClass: 'ka-ring-yerel',
-      fillColor: '#64748b',
-      storyBg: 'linear-gradient(155deg, #1e293b 0%, #334155 60%, #475569 100%)'
+      icon: 'bi-bank2',
+      accent: '#1b2f45',
+      badgeBg: '#f1f5f9',
+      badgeColor: '#1e293b',
+      badgeBorder: '#cbd5e1',
+      avatarBg: 'linear-gradient(145deg, #1b2f45 0%, #2980b9 100%)',
+      storyBg: 'linear-gradient(155deg, #0f172a 0%, #1b2f45 55%, #2980b9 100%)'
     };
   }
 
@@ -188,7 +267,7 @@
     return Boolean(feed && feed.latest && Array.isArray(feed.latest.items) && feed.latest.items.length > 0);
   }
 
-  function fetchFeed(forceBust) {
+  function fetchFeed() {
     var bust = 't=' + Date.now();
     var staticPromise = fetch(FALLBACK_JSON_URL + '?' + bust, { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
@@ -206,7 +285,6 @@
       var chosen = null;
 
       if (hasValidItems(apiData) && hasValidItems(staticData)) {
-        // Daha güncel tarihi seç ve GitHub Actions'ın ürettiği MP4 videoUrl bağlantılarını birleştir
         if (String(staticData.latest.dateIso) > String(apiData.latest.dateIso)) {
           chosen = mergeVideoUrlsFromStatic(staticData, apiData);
         } else {
@@ -230,14 +308,21 @@
 
   function applyFeed(data) {
     if (!data || !data.latest) return;
-    state.feed = data;
+    sanitizeEditionDates(data.latest);
     var archive = Array.isArray(data.archive) && data.archive.length ? data.archive : [data.latest];
     archive.forEach(function (ed) {
+      sanitizeEditionDates(ed);
       if (ed && ed.dateIso) state.loadedDays[ed.dateIso] = ed;
     });
+    if (Array.isArray(data.availableDates)) {
+      data.availableDates.forEach(function (d) {
+        if (d) d.dateLabel = formatCleanTurkishDate(d.dateLabel, d.dateIso);
+      });
+    }
     if (data.latest.dateIso) {
       state.loadedDays[data.latest.dateIso] = data.latest;
     }
+    state.feed = data;
     state.activeEdition = data.latest;
     renderAll();
   }
@@ -246,7 +331,7 @@
   // EKRAN ÇİZİMİ
   // --------------------------------------------------------------------------
   function renderAll() {
-    renderFbButtons();
+    renderSocialLinks();
     renderStatusStrip();
     renderKpiStrip();
     renderVideoShowcase();
@@ -254,10 +339,10 @@
     renderJobCards();
   }
 
-  function renderFbButtons() {
-    var links = document.querySelectorAll('.js-kamu-fb-page-link');
-    for (var i = 0; i < links.length; i++) {
-      links[i].setAttribute('href', KAMU_ATAMA_FB_URL);
+  function renderSocialLinks() {
+    var fbLinks = document.querySelectorAll('.js-kamu-fb-page-link');
+    for (var i = 0; i < fbLinks.length; i++) {
+      fbLinks[i].setAttribute('href', KAMU_ATAMA_FB_URL);
     }
     var igLinks = document.querySelectorAll('.js-kamu-ig-page-link');
     for (var j = 0; j < igLinks.length; j++) {
@@ -270,21 +355,20 @@
     if (!el || !state.activeEdition) return;
     var items = state.activeEdition.items || [];
     var totalQuota = 0;
-    var highCount = 0;
     var kpssFreeCount = 0;
 
     items.forEach(function (it) {
       totalQuota += parseQuotaNumber(it.quota, it.quotaCount);
-      if ((Number(it.importanceScore) || 0) >= 7) highCount++;
       if (isKpssFree(it)) kpssFreeCount++;
     });
 
+    var kpssReqCount = Math.max(0, items.length - kpssFreeCount);
     var quotaLabel = totalQuota > 0 ? totalQuota.toLocaleString('tr-TR') + '+' : (items.length + ' Kurum');
 
     el.innerHTML =
       '<div class="ka-kpi-card">' +
-        '<div class="ka-kpi-icon" style="background:#fef2f2;color:#dc2626;"><i class="bi bi-fire"></i></div>' +
-        '<div><div class="ka-kpi-val">' + highCount + ' İlan</div><div class="ka-kpi-lbl">Kritik & Yüksek Önem</div></div>' +
+        '<div class="ka-kpi-icon" style="background:#eff6ff;color:#2563eb;"><i class="bi bi-megaphone-fill"></i></div>' +
+        '<div><div class="ka-kpi-val">' + items.length + ' Aktif İlan</div><div class="ka-kpi-lbl">' + escapeHtml(state.activeEdition.dateLabel || '') + ' Raporu</div></div>' +
       '</div>' +
       '<div class="ka-kpi-card">' +
         '<div class="ka-kpi-icon" style="background:#ecfdf5;color:#059669;"><i class="bi bi-people-fill"></i></div>' +
@@ -292,11 +376,11 @@
       '</div>' +
       '<div class="ka-kpi-card">' +
         '<div class="ka-kpi-icon" style="background:#fefce8;color:#ca8a04;"><i class="bi bi-check2-all"></i></div>' +
-        '<div><div class="ka-kpi-val">' + kpssFreeCount + ' İlan</div><div class="ka-kpi-lbl">KPSS Şartsız / İŞKUR Kura</div></div>' +
+        '<div><div class="ka-kpi-val">' + kpssFreeCount + ' Duyuru</div><div class="ka-kpi-lbl">KPSS Şartsız / İŞKUR Kura</div></div>' +
       '</div>' +
       '<div class="ka-kpi-card">' +
-        '<div class="ka-kpi-icon" style="background:#eff6ff;color:#2563eb;"><i class="bi bi-megaphone-fill"></i></div>' +
-        '<div><div class="ka-kpi-val">' + items.length + ' Duyuru</div><div class="ka-kpi-lbl">' + escapeHtml(state.activeEdition.dateLabel || '') + ' Raporu</div></div>' +
+        '<div class="ka-kpi-icon" style="background:#f5f3ff;color:#6d28d9;"><i class="bi bi-award-fill"></i></div>' +
+        '<div><div class="ka-kpi-val">' + kpssReqCount + ' Duyuru</div><div class="ka-kpi-lbl">Memur, Sözleşmeli &amp; Akademik</div></div>' +
       '</div>';
   }
 
@@ -304,23 +388,23 @@
     var container = document.getElementById('ka-status-strip');
     if (!container || !state.activeEdition) return;
     var ed = state.activeEdition;
-    var items = (ed.items || []).slice().sort(function (a, b) {
-      return (Number(b.importanceScore) || 0) - (Number(a.importanceScore) || 0);
-    });
+    var items = getStoryItems();
 
-    var ringsHtml = items.map(function (it, idx) {
-      var meta = getImportanceMeta(it.importanceScore);
-      var seenCls = isSeen(ed.dateIso, it.order) ? ' seen' : '';
+    var tilesHtml = items.map(function (it, idx) {
+      var theme = getCategoryTheme(it);
+      var seenCls = isSeen(ed.dateIso, it.order) ? ' is-seen' : '';
+      var shortChip = it.quota && it.quota !== 'Çoklu Kadro' ? it.quota : (it.category || 'Kamu İlanı');
+
       return (
-        '<button type="button" class="opdr-ring-btn" data-story-idx="' + idx + '" title="' + escapeHtml(it.title) + '">' +
-          '<span class="opdr-ring-wrap ' + meta.ringClass + seenCls + '">' +
-            '<span class="opdr-ring-inner" style="background:' + meta.storyBg + ';">' +
-              '<span class="opdr-ring-emoji">' + meta.emoji + '</span>' +
-              '<span class="opdr-ring-num">' + meta.score + '/10</span>' +
+        '<button type="button" class="ka-story-tile' + seenCls + '" data-story-idx="' + idx + '" title="' + escapeHtml(it.title) + '">' +
+          '<span class="ka-story-avatar-ring">' +
+            '<span class="ka-story-avatar-core" style="background:' + theme.avatarBg + ';">' +
+              '<i class="bi ' + theme.icon + '"></i>' +
             '</span>' +
+            '<span class="ka-story-order-dot">' + (idx + 1) + '</span>' +
           '</span>' +
-          '<span class="opdr-ring-cat">' + escapeHtml(it.quota || it.category) + '</span>' +
-          '<span class="opdr-ring-caption">' + escapeHtml(it.title) + '</span>' +
+          '<span class="ka-story-quota-pill">' + escapeHtml(shortChip) + '</span>' +
+          '<span class="ka-story-title">' + escapeHtml(it.category || it.title) + '</span>' +
         '</button>'
       );
     }).join('');
@@ -329,16 +413,17 @@
       '<div class="opdr-status-shell">' +
         '<div class="opdr-status-head">' +
           '<div class="opdr-status-title-group">' +
-            '<span class="opdr-live-pill"><span class="opdr-live-dot"></span> ÖNEM SIRALI HİKAYELER</span>' +
-            '<h2 class="opdr-status-heading">Günün Kamu &amp; İŞKUR Alımlarını Hızlı Geç</h2>' +
+            '<span class="opdr-live-pill"><span class="opdr-live-dot"></span> GÜNLÜK CANLI AKIŞ</span>' +
+            '<h2 class="opdr-status-heading">Bütün Kamu Personel Atamalarını Takip Edebilirsiniz</h2>' +
             '<span class="opdr-status-date">' + escapeHtml(ed.dateLabel || '') + '</span>' +
           '</div>' +
           '<div class="opdr-status-actions">' +
-            '<button type="button" class="opdr-btn-play" id="ka-play-all-stories"><i class="bi bi-play-fill"></i> Tümünü Oynat</button>' +
-            '<a href="' + escapeHtml(KAMU_ATAMA_FB_URL) + '" target="_blank" rel="noopener noreferrer" class="opdr-btn-sub" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;"><i class="bi bi-facebook"></i> Kamu Atama Facebook</a>' +
+            '<button type="button" class="opdr-btn-play" id="ka-play-all-stories"><i class="bi bi-play-fill"></i> Hikaye Modunda Oynat</button>' +
+            '<a href="' + escapeHtml(KAMU_ATAMA_FB_URL) + '" target="_blank" rel="noopener noreferrer" class="opdr-btn-sub" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;"><i class="bi bi-facebook"></i> Facebook</a>' +
+            '<a href="' + escapeHtml(KAMU_ATAMA_IG_URL) + '" target="_blank" rel="noopener noreferrer" class="opdr-btn-sub" style="background:#fdf2f8;color:#be185d;border-color:#fbcfe8;"><i class="bi bi-instagram"></i> Instagram</a>' +
           '</div>' +
         '</div>' +
-        '<div class="opdr-rings-track">' + ringsHtml + '</div>' +
+        '<div class="ka-stories-track">' + tilesHtml + '</div>' +
       '</div>';
 
     var btns = container.querySelectorAll('[data-story-idx]');
@@ -393,7 +478,6 @@
     var cardsHtml = videoItems.map(function (entry) {
       var it = entry.item;
       var pkg = entry.pkg || {};
-      var meta = getImportanceMeta(it.importanceScore);
       var shareUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent('https://onlinepdr.com/kamu-atama/');
 
       var mediaHtml = '';
@@ -407,7 +491,7 @@
           '<div class="ka-video-frame-wrap">' +
             '<div class="ka-video-preview-poster">' +
               '<div>' +
-                '<span class="ka-video-badge">' + meta.emoji + ' ÖNEM: ' + meta.score + '/10</span>' +
+                '<span class="ka-video-badge">' + escapeHtml(it.category || 'Kamu İlanı') + '</span>' +
                 '<div style="font-size:1.02rem;font-weight:900;line-height:1.25;margin-top:10px;">' +
                   escapeHtml(pkg.shortTitle || it.title) +
                 '</div>' +
@@ -420,7 +504,7 @@
                 '<div class="mb-1">🎓 ' + escapeHtml(pkg.card2 || it.education) + '</div>' +
                 '<div>⏰ ' + escapeHtml(pkg.card3 || ('Son: ' + it.deadline)) + '</div>' +
               '</div>' +
-              '<div style="font-size:11px;font-weight:700;opacity:0.85;text-align:center;">🎬 GitHub Actions MP4 Hazırlanıyor / Senaryo Hazır</div>' +
+              '<div style="font-size:11px;font-weight:700;opacity:0.85;text-align:center;">🎬 Sesli Özet Hazırlanıyor</div>' +
             '</div>' +
           '</div>';
       }
@@ -446,8 +530,8 @@
     wrap.innerHTML =
       '<div class="ka-video-showcase">' +
         '<div class="ka-video-showcase-head">' +
-          '<h2><i class="bi bi-camera-reels-fill text-warning"></i> Günün Önemli Kamu Alım Videoları (Reels / Shorts)</h2>' +
-          '<span class="ka-video-badge">🔥 EN ÇOK KİŞİYİ İLGİLENDİREN ALIMLAR</span>' +
+          '<h2><i class="bi bi-camera-reels-fill text-warning"></i> Günün Öne Çıkan Kamu Alım Videoları</h2>' +
+          '<span class="ka-video-badge"><i class="bi bi-volume-up-fill me-1"></i> TÜRKÇE SESLİ ÖZET</span>' +
         '</div>' +
         '<div class="ka-video-grid">' + cardsHtml + '</div>' +
       '</div>';
@@ -463,9 +547,10 @@
     var recent = dates.slice(0, VISIBLE_RECENT_DAYS);
     bar.innerHTML = recent.map(function (d) {
       var activeCls = state.activeEdition && state.activeEdition.dateIso === d.dateIso ? ' active' : '';
+      var cleanLbl = formatCleanTurkishDate(d.dateLabel, d.dateIso);
       return (
         '<button type="button" class="gundem-date-pill' + activeCls + '" data-date-iso="' + escapeHtml(d.dateIso) + '">' +
-          '<i class="bi bi-calendar3 me-1"></i>' + escapeHtml(d.dateLabel) +
+          '<i class="bi bi-calendar3 me-1"></i>' + escapeHtml(cleanLbl) +
         '</button>'
       );
     }).join('');
@@ -490,6 +575,7 @@
       .then(function (r) { return r.json(); })
       .then(function (res) {
         if (res && res.ok && res.edition) {
+          sanitizeEditionDates(res.edition);
           state.loadedDays[dateIso] = res.edition;
           state.activeEdition = res.edition;
           renderAll();
@@ -503,16 +589,13 @@
     var q = normalizeTr(state.searchQuery);
 
     var filtered = state.activeEdition.items.filter(function (it) {
-      var meta = getImportanceMeta(it.importanceScore);
-      if (state.importanceFilter !== 'ALL' && meta.key !== state.importanceFilter) {
-        return false;
-      }
       var hay = normalizeTr(
         [it.title, it.summary, it.category, it.quota, it.education, it.kpss, it.sourceName].join(' ')
       );
-      if (state.quickTag === 'ISKUR' && hay.indexOf('iskur') === -1) return false;
+      if (state.quickTag === 'ISKUR' && hay.indexOf('iskur') === -1 && hay.indexOf('isci') === -1) return false;
       if (state.quickTag === 'KPSS_FREE' && !isKpssFree(it)) return false;
-      if (state.quickTag === 'LISE' && hay.indexOf('lise') === -1 && hay.indexOf('ortaogretim') === -1) return false;
+      if (state.quickTag === 'MEMUR' && isKpssFree(it)) return false;
+      if (state.quickTag === 'LISE' && hay.indexOf('lise') === -1 && hay.indexOf('ortaogretim') === -1 && hay.indexOf('ilkogretim') === -1) return false;
       if (state.quickTag === 'ONLISANS' && hay.indexOf('onlisans') === -1 && hay.indexOf('on lisans') === -1) return false;
       if (state.quickTag === 'LISANS' && hay.indexOf('lisans') === -1) return false;
 
@@ -520,6 +603,7 @@
       return true;
     });
 
+    // Arka plan yayın politikası: önem puanı yüksek ve geniş kapsamlı ilanlar doğal olarak üstte yer alır
     filtered.sort(function (a, b) {
       var impDiff = (Number(b.importanceScore) || 0) - (Number(a.importanceScore) || 0);
       var quotaDiff = parseQuotaNumber(b.quota, b.quotaCount) - parseQuotaNumber(a.quota, a.quotaCount);
@@ -541,7 +625,7 @@
       listEl.innerHTML =
         '<div class="col-12">' +
           '<div class="alert alert-light border text-center py-4">' +
-            'Seçtiğiniz filtreye uygun kamu alım ilanı bulunamadı. Filtreleri sıfırlayarak tüm ilanları görebilirsiniz.' +
+            'Seçtiğiniz filtreye uygun kamu alım ilanı bulunamadı. Filtreleri sıfırlayarak bütün kamu personel atamalarını görebilirsiniz.' +
           '</div>' +
         '</div>';
       return;
@@ -549,31 +633,26 @@
 
     var pageUrl = 'https://onlinepdr.com/kamu-atama/';
     listEl.innerHTML = items.map(function (it) {
-      var meta = getImportanceMeta(it.importanceScore);
-      var pct = meta.score * 10;
+      var theme = getCategoryTheme(it);
       var kpssCls = isKpssFree(it) ? ' ka-chip-kpss-free' : '';
-      var shareText = meta.emoji + ' [' + meta.score + '/10 ' + meta.label + '] ' + it.title + ' (' + (it.quota || '') + ') — Detaylar: ' + pageUrl;
+      var cleanDeadline = formatCleanTurkishDate(it.deadline, '');
+      var shareText = '📢 ' + it.title + (it.quota ? ' (' + it.quota + ')' : '') + ' — Bütün kamu personel atamaları için: ' + pageUrl;
       var waHref = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(shareText);
       var fbHref = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(pageUrl) + '&quote=' + encodeURIComponent(shareText);
       var vUrl = resolveVideoUrl(it.videoUrl);
 
       var videoBtnHtml = vUrl
-        ? '<a href="' + escapeHtml(vUrl) + '" target="_blank" rel="noopener noreferrer" class="ka-icon-btn" style="background:#fef2f2;color:#b91c1c;border-color:#fecaca;"><i class="bi bi-play-circle-fill"></i> İzle</a>'
+        ? '<a href="' + escapeHtml(vUrl) + '" target="_blank" rel="noopener noreferrer" class="ka-icon-btn" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;"><i class="bi bi-play-circle-fill"></i> Videoyu İzle</a>'
         : '';
 
       return (
         '<div class="col-12">' +
-          '<article class="ka-job-card ' + meta.cardClass + '">' +
+          '<article class="ka-job-card" style="border-left-color:' + theme.accent + ';">' +
             '<div class="ka-card-header">' +
-              '<div class="d-flex flex-wrap align-items-center gap-2">' +
-                '<span class="ka-imp-badge ' + meta.badgeClass + '">' +
-                  meta.emoji + ' ÖNEM: ' + meta.score + '/10 • ' + meta.label +
-                '</span>' +
-                '<span class="badge bg-light text-dark border fw-bold">' + escapeHtml(it.category || 'Kamu İlanı') + '</span>' +
-              '</div>' +
-              '<div class="ka-meter-wrap" title="Hitap ettiği kitle büyüklüğüne göre önem puanı: ' + meta.score + '/10">' +
-                '<div class="ka-meter-track"><div class="ka-meter-fill" style="width:' + pct + '%;background:' + meta.fillColor + ';"></div></div>' +
-              '</div>' +
+              '<span class="ka-cat-badge" style="background:' + theme.badgeBg + ';color:' + theme.badgeColor + ';border:1px solid ' + theme.badgeBorder + ';">' +
+                '<i class="bi ' + theme.icon + '"></i> ' + escapeHtml(it.category || 'Kamu İlanı') +
+              '</span>' +
+              '<span class="ka-source-tag"><i class="bi bi-link-45deg"></i> ' + escapeHtml(it.sourceName || 'Resmî İlan') + '</span>' +
             '</div>' +
 
             '<h3 class="ka-job-title">' + escapeHtml(it.title) + '</h3>' +
@@ -582,7 +661,7 @@
               (it.quota ? '<span class="ka-chip ka-chip-quota"><i class="bi bi-people-fill"></i> Kontenjan: ' + escapeHtml(it.quota) + '</span>' : '') +
               (it.education ? '<span class="ka-chip"><i class="bi bi-mortarboard-fill"></i> ' + escapeHtml(it.education) + '</span>' : '') +
               (it.kpss ? '<span class="ka-chip' + kpssCls + '"><i class="bi bi-award-fill"></i> ' + escapeHtml(it.kpss) + '</span>' : '') +
-              (it.deadline ? '<span class="ka-chip ka-chip-deadline"><i class="bi bi-alarm-fill"></i> Son: ' + escapeHtml(it.deadline) + '</span>' : '') +
+              (cleanDeadline ? '<span class="ka-chip ka-chip-deadline"><i class="bi bi-calendar-event-fill"></i> Son Başvuru: ' + escapeHtml(cleanDeadline) + '</span>' : '') +
             '</div>' +
 
             '<p class="ka-job-summary">' + escapeHtml(it.summary) + '</p>' +
@@ -618,7 +697,7 @@
         '<div class="opdr-story-bars" id="ka-story-bars"></div>' +
         '<div class="opdr-story-topbar">' +
           '<div class="opdr-story-brand">' +
-            '<span class="opdr-story-avatar">📢</span>' +
+            '<span class="opdr-story-avatar"><i class="bi bi-megaphone-fill"></i></span>' +
             '<div>' +
               '<div class="opdr-story-brand-name">OnlinePDR Kamu Atama</div>' +
               '<div class="opdr-story-brand-date" id="ka-story-date"></div>' +
@@ -651,7 +730,9 @@
   function getStoryItems() {
     if (!state.activeEdition || !state.activeEdition.items) return [];
     return state.activeEdition.items.slice().sort(function (a, b) {
-      return (Number(b.importanceScore) || 0) - (Number(a.importanceScore) || 0);
+      var impDiff = (Number(b.importanceScore) || 0) - (Number(a.importanceScore) || 0);
+      if (impDiff !== 0) return impDiff;
+      return parseQuotaNumber(b.quota, b.quotaCount) - parseQuotaNumber(a.quota, a.quotaCount);
     });
   }
 
@@ -691,11 +772,12 @@
     var items = getStoryItems();
     var it = items[state.storyIndex];
     if (!it) return;
-    var meta = getImportanceMeta(it.importanceScore);
+    var theme = getCategoryTheme(it);
+    var cleanDeadline = formatCleanTurkishDate(it.deadline, '');
     markSeen(state.activeEdition.dateIso, it.order);
 
     var card = document.getElementById('ka-story-card');
-    card.style.background = meta.storyBg;
+    card.style.background = theme.storyBg;
     document.getElementById('ka-story-date').textContent = state.activeEdition.dateLabel || '';
 
     var barsEl = document.getElementById('ka-story-bars');
@@ -705,12 +787,12 @@
     }).join('');
 
     document.getElementById('ka-story-body').innerHTML =
-      '<div class="opdr-story-chip">' + meta.emoji + ' ÖNEM: ' + meta.score + '/10 • ' + meta.label + '</div>' +
+      '<div class="opdr-story-chip"><i class="bi ' + theme.icon + ' me-1"></i> ' + escapeHtml(it.category || 'Kamu Personel Alımı') + '</div>' +
       '<h3 class="opdr-story-title">' + escapeHtml(it.title) + '</h3>' +
       '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">' +
         (it.quota ? '<span style="background:rgba(255,255,255,0.18);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;">👥 ' + escapeHtml(it.quota) + '</span>' : '') +
         (it.kpss ? '<span style="background:rgba(255,255,255,0.18);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;">📋 ' + escapeHtml(it.kpss) + '</span>' : '') +
-        (it.deadline ? '<span style="background:rgba(255,255,255,0.18);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;">⏰ Son: ' + escapeHtml(it.deadline) + '</span>' : '') +
+        (cleanDeadline ? '<span style="background:rgba(255,255,255,0.18);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;">⏰ Son: ' + escapeHtml(cleanDeadline) + '</span>' : '') +
       '</div>' +
       '<p class="opdr-story-summary">' + escapeHtml(it.summary) + '</p>';
 
@@ -746,16 +828,6 @@
   // FİLTRE VE ETKİLEŞİM BAĞLANTILARI
   // --------------------------------------------------------------------------
   function bindControls() {
-    var impBtns = document.querySelectorAll('[data-imp-filter]');
-    for (var i = 0; i < impBtns.length; i++) {
-      impBtns[i].addEventListener('click', function () {
-        state.importanceFilter = this.getAttribute('data-imp-filter') || 'ALL';
-        for (var j = 0; j < impBtns.length; j++) impBtns[j].classList.remove('active');
-        this.classList.add('active');
-        renderJobCards();
-      });
-    }
-
     var tagBtns = document.querySelectorAll('[data-quick-tag]');
     for (var k = 0; k < tagBtns.length; k++) {
       tagBtns[k].addEventListener('click', function () {
@@ -777,7 +849,7 @@
     var sortSelect = document.getElementById('ka-sort-select');
     if (sortSelect) {
       sortSelect.addEventListener('change', function () {
-        state.sortBy = this.value || 'importance';
+        state.sortBy = this.value || 'editorial';
         renderJobCards();
       });
     }
@@ -792,7 +864,7 @@
       }
     } catch (e) {}
 
-    fetchFeed(true)
+    fetchFeed()
       .then(function (data) {
         applyFeed(data);
       })
