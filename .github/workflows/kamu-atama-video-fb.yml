@@ -1,6 +1,8 @@
 name: Kamu Atama Otomatik MP4 Video ve Facebook-Instagram Paylasimi
 
 on:
+  schedule:
+    - cron: '50 5 * * *'
   push:
     branches:
       - main
@@ -57,6 +59,10 @@ jobs:
       - name: Python kutuphanelerini yukle
         run: |
           pip install -r kamu-atama-backend/automation/requirements.txt
+
+      - name: 0. Asama - 3 Resmi ISKUR Portalindaki (Memur + Kurumdisi Isci + e-Sube Kamu) tum ilanlari analiz et ve birlestir
+        run: |
+          python -u kamu-atama-backend/automation/iskur_analyzer.py
 
       - name: 1. Asama - 9x16 MP4 Reels ve 4x5 Instagram Ozet Kartini uret
         env:

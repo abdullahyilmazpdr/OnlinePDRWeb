@@ -137,7 +137,7 @@
   <!-- Main, Stories & Kamu Atama CSS -->
   <link href="../assets/css/main.css" rel="stylesheet">
   <link href="../assets/css/gundem-stories.css?v=4" rel="stylesheet">
-  <link href="../assets/css/kamu-atama.css?v=2" rel="stylesheet">
+  <link href="../assets/css/kamu-atama.css?v=3" rel="stylesheet">
 
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6640600529852358"
     crossorigin="anonymous"></script>
@@ -381,15 +381,24 @@
             <!-- Günlük Arşiv Sekmeleri -->
             <div class="gundem-archive-bar" id="ka-archive-tabs"></div>
 
-            <!-- Akıllı Filtreleme & Arama -->
+            <!-- Akıllı Filtreleme, Kaynak Sekmeleri, 81 İl Seçici & Arama -->
             <div class="ka-filter-shell">
               <div class="ka-filter-row">
+                <div class="ka-tag-pills" id="ka-portal-pills">
+                  <button type="button" class="ka-pill-btn active" data-portal-filter="ALL">Tüm Kaynaklar</button>
+                  <button type="button" class="ka-pill-btn" data-portal-filter="ESUBE_KAMU">İŞKUR Açık İş (e-Şube)</button>
+                  <button type="button" class="ka-pill-btn" data-portal-filter="KURUMDISI_ISCI">İŞKUR Kurumdışı İşçi</button>
+                  <button type="button" class="ka-pill-btn" data-portal-filter="KAMU_MEMUR">İŞKUR Kamu Memur</button>
+                  <button type="button" class="ka-pill-btn" data-portal-filter="GENEL_KAMU">ÖSYM &amp; Kariyer Kapısı</button>
+                </div>
+              </div>
+
+              <div class="ka-filter-row">
                 <div class="ka-tag-pills">
-                  <button type="button" class="ka-pill-btn active" data-quick-tag="ALL">Tüm İlanlar</button>
-                  <button type="button" class="ka-pill-btn" data-quick-tag="ISKUR">İŞKUR &amp; İşçi</button>
+                  <button type="button" class="ka-pill-btn active" data-quick-tag="ALL">Tüm Kadrolar</button>
                   <button type="button" class="ka-pill-btn" data-quick-tag="KPSS_FREE">KPSS Şartsız</button>
-                  <button type="button" class="ka-pill-btn" data-quick-tag="MEMUR">Memur &amp; Sözleşmeli</button>
-                  <button type="button" class="ka-pill-btn" data-quick-tag="LISE">Lise</button>
+                  <button type="button" class="ka-pill-btn" data-quick-tag="MEMUR">KPSS / Sınavlı</button>
+                  <button type="button" class="ka-pill-btn" data-quick-tag="LISE">Lise / İlköğretim</button>
                   <button type="button" class="ka-pill-btn" data-quick-tag="ONLISANS">Önlisans</button>
                   <button type="button" class="ka-pill-btn" data-quick-tag="LISANS">Lisans</button>
                 </div>
@@ -398,8 +407,11 @@
               <div class="ka-filter-row">
                 <div class="ka-search-wrap" style="max-width:100%;">
                   <i class="bi bi-search"></i>
-                  <input type="search" id="ka-search-input" placeholder="Kurum, kadro, şehir veya başvuru şartı ara..." autocomplete="off">
+                  <input type="search" id="ka-search-input" placeholder="Kurum, kadro, meslek, İŞKUR ilan no veya şart ara..." autocomplete="off">
                 </div>
+                <select id="ka-province-select" class="ka-sort-select" aria-label="İl Seçimi">
+                  <option value="ALL">📍 Tüm İller (81 İl)</option>
+                </select>
                 <select id="ka-sort-select" class="ka-sort-select" aria-label="Sıralama Ölçütü">
                   <option value="editorial">📋 Öne Çıkan Sıralama</option>
                   <option value="quota">👥 Kontenjan Sayısına Göre</option>
@@ -573,7 +585,7 @@
 
   <!-- Main & Kamu Atama JS -->
   <script src="../assets/js/main.js"></script>
-  <script src="../assets/js/kamu-atama.js?v=4"></script>
+  <script src="../assets/js/kamu-atama.js?v=5"></script>
 
 </body>
 

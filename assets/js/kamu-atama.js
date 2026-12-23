@@ -14,6 +14,7 @@
   var SEEN_KEY = 'onlinepdr_kamu_atama_seen_v1';
   var STORY_DURATION_MS = 9500;
   var VISIBLE_RECENT_DAYS = 5;
+  var PAGE_STEP = 25;
 
   var TR_MONTHS = [
     'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
@@ -30,9 +31,12 @@
     elapsedMs: 0,
     rafId: null,
     lastTick: 0,
+    portalFilter: 'ALL',
+    provinceFilter: 'ALL',
     quickTag: 'ALL',
     searchQuery: '',
-    sortBy: 'editorial'
+    sortBy: 'editorial',
+    visibleLimit: PAGE_STEP
   };
 
   function normalizeTr(text) {
@@ -285,15 +289,19 @@
       var chosen = null;
 
       if (hasValidItems(apiData) && hasValidItems(staticData)) {
-        if (String(staticData.latest.dateIso) > String(apiData.latest.dateIso)) {
+        var staticIso = String(staticData.latest.dateIso);
+        var apiIso = String(apiData.latest.dateIso);
+        var staticLen = (staticData.latest.items || []).length;
+        var apiLen = (apiData.latest.items || []).length;
+        if (staticIso > apiIso || (staticIso === apiIso && staticLen >= apiLen)) {
           chosen = mergeVideoUrlsFromStatic(staticData, apiData);
         } else {
           chosen = mergeVideoUrlsFromStatic(apiData, staticData);
         }
-      } else if (hasValidItems(apiData)) {
-        chosen = apiData;
       } else if (hasValidItems(staticData)) {
         chosen = staticData;
+      } else if (hasValidItems(apiData)) {
+        chosen = apiData;
       }
 
       if (!chosen) {
@@ -332,11 +340,69 @@
   // --------------------------------------------------------------------------
   function renderAll() {
     renderSocialLinks();
+    populateProvinceOptions();
+    updatePortalPillCounts();
     renderStatusStrip();
     renderKpiStrip();
     renderVideoShowcase();
     renderArchiveTabs();
     renderJobCards();
+  }
+
+  function getItemPortalGroup(it) {
+    var p = String(it.portalSource || '');
+    var tag = String(it.iskurPortalTag || '');
+    if (p === 'ESUBE_KAMU' || tag === 'ESUBE_KAMU') return 'ESUBE_KAMU';
+    if (p === 'KURUMDISI_ISCI' || tag === 'KURUMDISI_ISCI') return 'KURUMDISI_ISCI';
+    if (p === 'KAMU_MEMUR' || tag === 'KAMU_MEMUR') return 'KAMU_MEMUR';
+    var sUrl = String(it.sourceUrl || '').toLowerCase();
+    if (sUrl.indexOf('esube.iskur.gov.tr') !== -1) return 'ESUBE_KAMU';
+    if (sUrl.indexOf('kurumdisi') !== -1) return 'KURUMDISI_ISCI';
+    return 'GENEL_KAMU';
+  }
+
+  function updatePortalPillCounts() {
+    if (!state.activeEdition || !Array.isArray(state.activeEdition.items)) return;
+    var items = state.activeEdition.items;
+    var counts = { ALL: items.length, ESUBE_KAMU: 0, KURUMDISI_ISCI: 0, KAMU_MEMUR: 0, GENEL_KAMU: 0 };
+    items.forEach(function (it) {
+      var g = getItemPortalGroup(it);
+      counts[g] = (counts[g] || 0) + 1;
+    });
+    var labels = {
+      ALL: 'Tüm Kaynaklar (' + counts.ALL + ')',
+      ESUBE_KAMU: 'İŞKUR Açık İş / e-Şube (' + counts.ESUBE_KAMU + ')',
+      KURUMDISI_ISCI: 'İŞKUR Kurumdışı İşçi (' + counts.KURUMDISI_ISCI + ')',
+      KAMU_MEMUR: 'İŞKUR Kamu Memur (' + counts.KAMU_MEMUR + ')',
+      GENEL_KAMU: 'ÖSYM & Kariyer Kapısı (' + counts.GENEL_KAMU + ')'
+    };
+    var btns = document.querySelectorAll('[data-portal-filter]');
+    for (var i = 0; i < btns.length; i++) {
+      var key = btns[i].getAttribute('data-portal-filter');
+      if (labels[key]) btns[i].textContent = labels[key];
+    }
+  }
+
+  function populateProvinceOptions() {
+    var sel = document.getElementById('ka-province-select');
+    if (!sel || !state.activeEdition || !Array.isArray(state.activeEdition.items)) return;
+    var provCounts = {};
+    state.activeEdition.items.forEach(function (it) {
+      var ps = Array.isArray(it.provinces) ? it.provinces : [];
+      ps.forEach(function (pv) {
+        if (pv) provCounts[pv] = (provCounts[pv] || 0) + 1;
+      });
+    });
+    var sortedProvs = Object.keys(provCounts).sort(function (a, b) {
+      return a.localeCompare(b, 'tr');
+    });
+    var prevVal = state.provinceFilter || 'ALL';
+    var htmlOpts = '<option value="ALL">📍 Tüm İller (81 İl)</option>';
+    sortedProvs.forEach(function (pv) {
+      var selAttr = pv === prevVal ? ' selected' : '';
+      htmlOpts += '<option value="' + escapeHtml(pv) + '"' + selAttr + '>' + escapeHtml(pv) + ' (' + provCounts[pv] + ')</option>';
+    });
+    sel.innerHTML = htmlOpts;
   }
 
   function renderSocialLinks() {
@@ -587,15 +653,35 @@
   function getFilteredAndSortedItems() {
     if (!state.activeEdition || !Array.isArray(state.activeEdition.items)) return [];
     var q = normalizeTr(state.searchQuery);
+    var provTarget = state.provinceFilter !== 'ALL' ? normalizeTr(state.provinceFilter) : '';
 
     var filtered = state.activeEdition.items.filter(function (it) {
+      if (state.portalFilter !== 'ALL') {
+        var grp = getItemPortalGroup(it);
+        if (grp !== state.portalFilter && !(state.portalFilter === 'ESUBE_KAMU' && it.iskurPortalTag === 'ESUBE_KAMU')) {
+          return false;
+        }
+      }
+
+      if (provTarget) {
+        var itemProvs = Array.isArray(it.provinces) ? it.provinces.map(normalizeTr) : [];
+        var inProvs = itemProvs.indexOf(provTarget) !== -1;
+        var inText = normalizeTr((it.title || '') + ' ' + (it.summary || '')).indexOf(provTarget) !== -1;
+        var isNationwide = normalizeTr((it.title || '') + ' ' + (it.summary || '')).indexOf('81 il') !== -1;
+        if (!inProvs && !inText && !isNationwide) return false;
+      }
+
+      var subText = '';
+      if (Array.isArray(it.subItems) && it.subItems.length) {
+        subText = it.subItems.map(function (s) { return (s.jobNo || '') + ' ' + (s.province || '') + ' ' + (s.profession || ''); }).join(' ');
+      }
       var hay = normalizeTr(
-        [it.title, it.summary, it.category, it.quota, it.education, it.kpss, it.sourceName].join(' ')
+        [it.title, it.summary, it.category, it.quota, it.education, it.kpss, it.sourceName, (it.provinces || []).join(' '), subText].join(' ')
       );
       if (state.quickTag === 'ISKUR' && hay.indexOf('iskur') === -1 && hay.indexOf('isci') === -1) return false;
       if (state.quickTag === 'KPSS_FREE' && !isKpssFree(it)) return false;
       if (state.quickTag === 'MEMUR' && isKpssFree(it)) return false;
-      if (state.quickTag === 'LISE' && hay.indexOf('lise') === -1 && hay.indexOf('ortaogretim') === -1 && hay.indexOf('ilkogretim') === -1) return false;
+      if (state.quickTag === 'LISE' && hay.indexOf('lise') === -1 && hay.indexOf('ortaogretim') === -1 && hay.indexOf('ilkogretim') === -1 && hay.indexOf('ilkokul') === -1) return false;
       if (state.quickTag === 'ONLISANS' && hay.indexOf('onlisans') === -1 && hay.indexOf('on lisans') === -1) return false;
       if (state.quickTag === 'LISANS' && hay.indexOf('lisans') === -1) return false;
 
@@ -603,7 +689,6 @@
       return true;
     });
 
-    // Arka plan yayın politikası: önem puanı yüksek ve geniş kapsamlı ilanlar doğal olarak üstte yer alır
     filtered.sort(function (a, b) {
       var impDiff = (Number(b.importanceScore) || 0) - (Number(a.importanceScore) || 0);
       var quotaDiff = parseQuotaNumber(b.quota, b.quotaCount) - parseQuotaNumber(a.quota, a.quotaCount);
@@ -616,12 +701,51 @@
     return filtered;
   }
 
+  function renderSubItemsDrawer(it, cardIdx) {
+    if (!Array.isArray(it.subItems) || it.subItems.length <= 1) return '';
+    var provTarget = state.provinceFilter !== 'ALL' ? normalizeTr(state.provinceFilter) : '';
+    var subs = it.subItems;
+    if (provTarget) {
+      var matchedSubs = subs.filter(function (s) { return normalizeTr(s.province) === provTarget; });
+      if (matchedSubs.length) subs = matchedSubs;
+    }
+
+    var rowsHtml = subs.map(function (s) {
+      return (
+        '<tr>' +
+          '<td><strong>' + escapeHtml(s.province || '-') + '</strong></td>' +
+          '<td>' + escapeHtml(s.profession || '-') + '</td>' +
+          '<td><span class="badge bg-success-subtle text-success border">' + escapeHtml(String(s.quota || 1)) + ' Kişi</span></td>' +
+          '<td><code>' + escapeHtml(s.jobNo || '') + '</code></td>' +
+          '<td class="text-end"><a href="' + escapeHtml(s.url || '#') + '" target="_blank" rel="noopener noreferrer" class="ka-subitems-link">İlana Git <i class="bi bi-box-arrow-up-right"></i></a></td>' +
+        '</tr>'
+      );
+    }).join('');
+
+    var drawerId = 'ka-subdrawer-' + cardIdx;
+    var autoOpen = Boolean(provTarget);
+    return (
+      '<div class="ka-subitems-wrap">' +
+        '<button type="button" class="ka-subitems-toggle" data-toggle-sub="' + drawerId + '">' +
+          '<span><i class="bi bi-geo-alt-fill me-1"></i> İl ve Branş Dağılımını Gör (' + subs.length + ' Açık İŞKUR İlanı)</span>' +
+          '<i class="bi ' + (autoOpen ? 'bi-chevron-up' : 'bi-chevron-down') + '"></i>' +
+        '</button>' +
+        '<div class="ka-subitems-body" id="' + drawerId + '" style="display:' + (autoOpen ? 'block' : 'none') + ';">' +
+          '<table class="ka-subitems-table">' +
+            '<thead><tr><th>İl</th><th>Meslek / Kadro</th><th>Kontenjan</th><th>İŞKUR İlan No</th><th></th></tr></thead>' +
+            '<tbody>' + rowsHtml + '</tbody>' +
+          '</table>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
   function renderJobCards() {
     var listEl = document.getElementById('ka-cards-list');
     if (!listEl) return;
-    var items = getFilteredAndSortedItems();
+    var allItems = getFilteredAndSortedItems();
 
-    if (!items.length) {
+    if (!allItems.length) {
       listEl.innerHTML =
         '<div class="col-12">' +
           '<div class="alert alert-light border text-center py-4">' +
@@ -631,8 +755,11 @@
       return;
     }
 
+    var items = allItems.slice(0, state.visibleLimit);
+    var remaining = allItems.length - items.length;
     var pageUrl = 'https://onlinepdr.com/kamu-atama/';
-    listEl.innerHTML = items.map(function (it) {
+
+    var cardsHtml = items.map(function (it, idx) {
       var theme = getCategoryTheme(it);
       var kpssCls = isKpssFree(it) ? ' ka-chip-kpss-free' : '';
       var cleanDeadline = formatCleanTurkishDate(it.deadline, '');
@@ -643,6 +770,10 @@
 
       var videoBtnHtml = vUrl
         ? '<a href="' + escapeHtml(vUrl) + '" target="_blank" rel="noopener noreferrer" class="ka-icon-btn" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;"><i class="bi bi-play-circle-fill"></i> Videoyu İzle</a>'
+        : '';
+
+      var pdfBtnHtml = it.officialPdfUrl
+        ? '<a href="' + escapeHtml(it.officialPdfUrl) + '" target="_blank" rel="noopener noreferrer" class="ka-icon-btn" style="background:#fef2f2;color:#b91c1c;border-color:#fecaca;"><i class="bi bi-file-earmark-pdf-fill"></i> Resmî PDF</a>'
         : '';
 
       return (
@@ -666,11 +797,14 @@
 
             '<p class="ka-job-summary">' + escapeHtml(it.summary) + '</p>' +
 
+            renderSubItemsDrawer(it, idx) +
+
             '<div class="ka-card-footer">' +
               '<a href="' + escapeHtml(it.sourceUrl || '#') + '" target="_blank" rel="noopener noreferrer" class="ka-btn-source">' +
                 '<i class="bi bi-box-arrow-up-right"></i> Başvuru &amp; Kaynak (' + escapeHtml(it.sourceName || 'Resmî İlan') + ')' +
               '</a>' +
               '<div class="ka-share-group">' +
+                pdfBtnHtml +
                 videoBtnHtml +
                 '<a href="' + fbHref + '" target="_blank" rel="noopener noreferrer" class="ka-icon-btn ka-fb-share" title="Facebook\'ta Paylaş"><i class="bi bi-facebook"></i> Paylaş</a>' +
                 '<a href="' + waHref + '" target="_blank" rel="noopener noreferrer" class="ka-icon-btn ka-wa-share" title="WhatsApp\'ta Paylaş"><i class="bi bi-whatsapp"></i> WhatsApp</a>' +
@@ -680,6 +814,47 @@
         '</div>'
       );
     }).join('');
+
+    var moreHtml = '';
+    if (remaining > 0) {
+      moreHtml =
+        '<div class="col-12 text-center pt-2">' +
+          '<button type="button" class="ka-load-more-btn me-2" id="ka-btn-load-more">' +
+            '<i class="bi bi-plus-circle me-1"></i> Daha Fazla İlan Göster (+' + Math.min(PAGE_STEP, remaining) + ' / Kalan: ' + remaining + ')' +
+          '</button>' +
+          '<button type="button" class="ka-pill-btn" id="ka-btn-load-all">Tümünü Aç (' + allItems.length + ')</button>' +
+        '</div>';
+    }
+
+    listEl.innerHTML = cardsHtml + moreHtml;
+
+    var subToggles = listEl.querySelectorAll('[data-toggle-sub]');
+    for (var t = 0; t < subToggles.length; t++) {
+      subToggles[t].addEventListener('click', function () {
+        var targetId = this.getAttribute('data-toggle-sub');
+        var body = document.getElementById(targetId);
+        if (!body) return;
+        var open = body.style.display !== 'none';
+        body.style.display = open ? 'none' : 'block';
+        var ic = this.querySelector('i.bi-chevron-down, i.bi-chevron-up');
+        if (ic) ic.className = open ? 'bi bi-chevron-down' : 'bi bi-chevron-up';
+      });
+    }
+
+    var btnMore = document.getElementById('ka-btn-load-more');
+    if (btnMore) {
+      btnMore.addEventListener('click', function () {
+        state.visibleLimit += PAGE_STEP;
+        renderJobCards();
+      });
+    }
+    var btnAll = document.getElementById('ka-btn-load-all');
+    if (btnAll) {
+      btnAll.addEventListener('click', function () {
+        state.visibleLimit = allItems.length + 100;
+        renderJobCards();
+      });
+    }
   }
 
   // --------------------------------------------------------------------------
@@ -733,7 +908,7 @@
       var impDiff = (Number(b.importanceScore) || 0) - (Number(a.importanceScore) || 0);
       if (impDiff !== 0) return impDiff;
       return parseQuotaNumber(b.quota, b.quotaCount) - parseQuotaNumber(a.quota, a.quotaCount);
-    });
+    }).slice(0, 15);
   }
 
   function openStoryModal(idx) {
@@ -828,12 +1003,33 @@
   // FİLTRE VE ETKİLEŞİM BAĞLANTILARI
   // --------------------------------------------------------------------------
   function bindControls() {
+    var portalBtns = document.querySelectorAll('[data-portal-filter]');
+    for (var p = 0; p < portalBtns.length; p++) {
+      portalBtns[p].addEventListener('click', function () {
+        state.portalFilter = this.getAttribute('data-portal-filter') || 'ALL';
+        state.visibleLimit = PAGE_STEP;
+        for (var q = 0; q < portalBtns.length; q++) portalBtns[q].classList.remove('active');
+        this.classList.add('active');
+        renderJobCards();
+      });
+    }
+
     var tagBtns = document.querySelectorAll('[data-quick-tag]');
     for (var k = 0; k < tagBtns.length; k++) {
       tagBtns[k].addEventListener('click', function () {
         state.quickTag = this.getAttribute('data-quick-tag') || 'ALL';
+        state.visibleLimit = PAGE_STEP;
         for (var m = 0; m < tagBtns.length; m++) tagBtns[m].classList.remove('active');
         this.classList.add('active');
+        renderJobCards();
+      });
+    }
+
+    var provSelect = document.getElementById('ka-province-select');
+    if (provSelect) {
+      provSelect.addEventListener('change', function () {
+        state.provinceFilter = this.value || 'ALL';
+        state.visibleLimit = PAGE_STEP;
         renderJobCards();
       });
     }
@@ -842,6 +1038,7 @@
     if (searchInput) {
       searchInput.addEventListener('input', function () {
         state.searchQuery = this.value || '';
+        state.visibleLimit = PAGE_STEP;
         renderJobCards();
       });
     }
@@ -850,6 +1047,7 @@
     if (sortSelect) {
       sortSelect.addEventListener('change', function () {
         state.sortBy = this.value || 'editorial';
+        state.visibleLimit = PAGE_STEP;
         renderJobCards();
       });
     }
