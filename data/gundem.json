@@ -1,97 +1,185 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-22T05:14:29.826Z",
+  "updatedAt": "2026-12-23T05:14:21.616Z",
   "schedule": "Hafta içi 07:30 · Hafta sonu 10:30",
-  "totalDays": 13,
+  "totalDays": 14,
   "latest": {
-    "dateIso": "2026-12-22",
-    "dateLabel": "22 Aralık 2026",
-    "subject": "OnlinePDR Eğitim Gündemi | 22 Aralık 2026",
-    "publishedAt": "2026-12-22T07:30:40+03:00",
+    "dateIso": "2026-12-23",
+    "dateLabel": "23 Aralık 2026",
+    "subject": "OnlinePDR Eğitim Gündemi | 23 Aralık 2026",
+    "publishedAt": "2026-12-23T07:38:26+03:00",
     "items": [
       {
         "order": 1,
-        "category": "Resmî Gazete / YÖK / Özel Eğitim",
-        "title": "Engelli bireylere yönelik sınav uygulamaları ve engelli kontenjanı yönetmeliği değişti",
-        "summary": "22 Aralık 2026 tarihli ve 33468 sayılı Resmî Gazete'de, Yükseköğretim Kurulu Başkanlığı tarafından hazırlanan \"Engelli Bireylere Yönelik Sınav Uygulamalarında ve Engelli Kontenjanında Aranacak Sağlık Şartlarına Dair Yönetmelikte Değişiklik Yapılmasına Dair Yönetmelik\" yayımlanarak yürürlüğe girdi. Düzenleme, özel gereksinimli adayların yükseköğretim sınav uyarlamaları ve engelli kontenjanı şartlarını yakından ilgilendiriyor.",
-        "sourceName": "Ogretmenler.Net",
-        "sourceUrl": "https://www.ogretmenler.net/22-aralik-2026-tarihli-ve-33468-sayili-resmi-gazete"
+        "category": "MEB / Resmî Gazete / Özel Eğitim",
+        "title": "Özel Eğitim Kurumları Yönetmeliği değişti: Ders süresi 50 dakika, grup eğitimi 6 saat",
+        "summary": "23 Aralık 2026 tarihli ve 33469 sayılı Resmî Gazete'de yayımlanan değişiklikle özel eğitim ve rehabilitasyon merkezlerinde ders süresi 60 dakikadan 50 dakikaya (40 dakika ders, 10 dakika dinlenme/hazırlık) indirildi; aile bilgilendirmesi gün içinde yüz yüze veya uzaktan yapılacak. Grup eğitimi sınırı 4 saatten 6 saate çıkarılırken 1 Nisan 2027'de başlayacak erken telafi eğitimi, yıllık 96 saat bireysel ödeme üst sınırı, evde destek eğitiminde ÇÖZGER şartı ve her 350 bireye...",
+        "sourceName": "Memurlar.net",
+        "sourceUrl": "https://www.memurlar.net/haber/1188102/ozel-egitimde-ders-suresi-50-dakikaya-indirildi.html"
       },
       {
         "order": 2,
-        "category": "TÜBİTAK / Burslar",
-        "title": "TÜBİTAK'ın 2027 yılı öğrenci ve araştırmacı burs miktarları artırıldı",
-        "summary": "Sanayi ve Teknoloji Bakanı Mehmet Fatih Kacır, 21 Aralık'ta yaptığı açıklamayla TÜBİTAK'ın 2027 yılında geçerli olacak burs tutarlarını duyurdu. Buna göre lisans öğrencilerine aylık 7.500 TL, yüksek lisans öğrencilerine 28.000 TL, doktora öğrencilerine 40.000 TL (artı 13.500 TL'ye kadar performans ödemesi) ve doktora sonrası araştırmacılara 54.000 TL (artı 16.500 TL'ye kadar performans ödemesi) verilecek.",
+        "category": "Resmî Gazete / YÖK",
+        "title": "Yükseköğretim Kurulu (YÖK) üyeliklerine dört yeni atama yapıldı",
+        "summary": "23 Aralık 2026 tarihli Resmî Gazete'de yayımlanan Cumhurbaşkanlığı kararıyla Yükseköğretim Kurulu (YÖK) üyeliklerine Prof. Dr. Naci Gündoğan, Prof. Dr. Burhaneddin Sandıkçı, Prof. Dr. Erol Arcaklıoğlu ve Prof. Dr. Arif Bilgin seçildi.",
         "sourceName": "Anadolu Ajansı",
-        "sourceUrl": "https://www.aa.com.tr/tr/ekonomi/tubitakin-arastirmaci-ve-ogrencilere-sundugu-burs-miktarlari-artirildi/4165585"
+        "sourceUrl": "https://aa.com.tr/tr/gundem/yok-uyeliklerine-secme-karari-resmi-gazetede/4167881"
       },
       {
         "order": 3,
-        "category": "TÜBİTAK / Doktora",
-        "title": "2244-Sanayi Doktora Programı 2026 çağrısında bugün son gün",
-        "summary": "Sanayide doktoralı araştırmacı istihdamını teşvik etmeyi amaçlayan TÜBİTAK 2244-Sanayi Doktora Programı 2026 yılı çağrısı için çevrim içi başvurular 22 Aralık 2026 itibarıyla TÜBİTAK Yönetim Bilgi Sistemi (TYBS) üzerinden sona eriyor.",
-        "sourceName": "TÜBİTAK",
-        "sourceUrl": "https://tubitak.gov.tr/tr/duyuru/2244-sanayi-doktora-programi-2026-yili-cagrisi-acildi-0"
+        "category": "ÖSYM / KPSS",
+        "title": "KPSS-2026/2 tercihlerinde son 48 saat: 102 kurumda 3.778 kadro",
+        "summary": "ÖSYM'nin 2026 yılının ikinci merkezi yerleştirme sürecinde 102 kamu kurumuna ait 1.822 unvanda toplam 3.778 kadro ve pozisyon için tercih süreci yarın (24 Aralık) saat 23.59'da sona eriyor. Adaylar ÖSYM AİS üzerinden en fazla 30 tercih yapabiliyor.",
+        "sourceName": "Memurlar.net",
+        "sourceUrl": "https://www.memurlar.net/haber/1188099/23-aralik-2026-dan-onemli-gundem-basliklari.html"
       },
       {
         "order": 4,
-        "category": "DergiPark / PDR",
-        "title": "Üniversite öğrencilerinde DEHB belirtileri ve akademik erteleme incelendi",
-        "summary": "Gazi Eğitim Fakültesi Dergisi'nin 21 Aralık 2026 tarihli sayısında yayımlanan rehberlik ve psikolojik danışmanlık çalışmasında, üniversite öğrencilerinde dikkat eksikliği ve hiperaktivite bozukluğu (DEHB) belirtileri ile akademik erteleme davranışı arasındaki ilişki analiz edildi.",
-        "sourceName": "DergiPark",
-        "sourceUrl": "https://dergipark.org.tr/tr/pub/gefad/article/1811964"
+        "category": "Sendika / Norm Kadro",
+        "title": "Türk Eğitim-Sen'den 217 bin yeni norm önerisi",
+        "summary": "MEB'in 16–17 Aralık Norm Kadro Çalıştayı'na sunulan sahaya dayalı önerilerini 22 Aralık'ta paylaşan Türk Eğitim-Sen, öğretmen norm kadro barajının 21 saatten önce 18, ardından 15 saate indirilmesini ve toplam 217 bin yeni norm oluşturulmasını talep etti.",
+        "sourceName": "Türkiye Eğitim",
+        "sourceUrl": "https://www.turkiyeegitim.com/turk-egitim-senden-norm-kadro-reformu-217-bin-yeni-norm-onerisi-144181h.htm"
       },
       {
         "order": 5,
-        "category": "DergiPark / Ergen Psikolojisi",
-        "title": "Ergenlerde Yeme Arzusu Ölçeği Kısa Formu Türkçeye uyarlandı",
-        "summary": "21 Aralık 2026 tarihinde DergiPark'ta yayımlanan psikolojik danışmanlık çalışmasıyla, ergenlerde yeme tutumu ve yeme arzusunu değerlendirmek üzere geliştirilen Yeme Arzusu Ölçeği Kısa Formu'nun Türkçe geçerlik ve güvenirlik çalışması alan yazına kazandırıldı.",
-        "sourceName": "DergiPark",
-        "sourceUrl": "https://dergipark.org.tr/tr/pub/ktppdergisi/article/1815983"
+        "category": "Eğitimpedia / Dünyadan",
+        "title": "Japonya'da okul personeline sabıka taraması uygulaması başlıyor",
+        "summary": "Eğitimpedia'nın 22–23 Aralık dünya eğitim gündeminde öne çıkan habere göre Japonya, çocukların okul güvenliğini güçlendirmek amacıyla öğretmen ve okul personeline yönelik kapsamlı sabıka taraması sistemini devreye alıyor.",
+        "sourceName": "Eğitimpedia",
+        "sourceUrl": "https://egitimpedia.com/"
       },
       {
         "order": 6,
-        "category": "DergiPark / Çocuk Hakları",
-        "title": "Çocuğun üstün yararı bağlamında çocuk teslimi üzerine yeni makale",
-        "summary": "Türkiye Sosyal Hizmet Araştırmaları Dergisi'nin 22 Aralık 2026 tarihli sayısında, boşanma ve aile süreçlerinde çocuğun üstün yararı ilkesi çerçevesinde çocuk teslimi uygulamalarını değerlendiren yeni akademik çalışma yayımlandı.",
-        "sourceName": "DergiPark",
-        "sourceUrl": "https://dergipark.org.tr/tr/pub/tushad/article/1999886"
+        "category": "Eğitim Teknolojisi / EdSurge",
+        "title": "2027'de eğitim ve EdTech: Yapay zekâ çağında öğrenci özerkliği ve iyi oluş öne çıkıyor",
+        "summary": "EdSurge'ün 22 Aralık'ta yayımladığı 2027 öngörülerine göre yapay zekânın temel bilgi hatırlamayı sıradanlaştırmasıyla birlikte eğitim sistemleri akademik becerilerin yanında öğrenci özerkliği, merak, amaç duygusu, aidiyet ve psikolojik iyi oluşu daha fazla ölçmeye yönelecek.",
+        "sourceName": "EdSurge",
+        "sourceUrl": "https://www.edsurge.com/news/whats-ahead-for-education-and-edtech-in-2027"
       },
       {
         "order": 7,
-        "category": "EdSurge / Okul İklimi",
-        "title": "Disiplin odasında ceza yerine bağ kurma: Alarm durumundaki çocukla iletişim",
-        "summary": "EdSurge'te 21 Aralık'ta yayımlanan değerlendirmede, sınıfta istenmeyen davranış sergileyen bir öğrencinin beyni alarm durumundayken sonuçlardan öğrenemeyeceği vurgulandı. Okul yöneticilerinin ve rehberlik servislerinin ilk dakikalarda ses tonunu düşürerek güven ve bağ kurmasının, salt itaat yerine gerçek duygusal düzenleme sağladığı aktarıldı.",
-        "sourceName": "EdSurge",
-        "sourceUrl": "https://www.edsurge.com/news/i-never-sent-students-to-the-office-now-i-am-the-office"
+        "category": "Uluslararası / UNESCO",
+        "title": "UNESCO Campus programı 163 ülkede 11.800'ü aşkın öğrenci ve eğitimciye ulaştı",
+        "summary": "UNESCO ve Huawei iş birliğiyle yürütülen UNESCO Campus programının 22 Aralık'ta paylaşılan verilerine göre 2021'den bu yana 163 ülkede 5.045 öğrenci ve 6.800 eğitimci eleştirel düşünme ve küresel farkındalık oturumlarına katıldı.",
+        "sourceName": "Huawei / UNESCO",
+        "sourceUrl": "https://www.huawei.com/en/news/2026/12/unesco-campus-programme"
       },
       {
         "order": 8,
-        "category": "Education Week / Okul Liderliği",
-        "title": "2026'nın öne çıkan eğitim grafikleri ve öğrencilerde duygu düzenleme",
-        "summary": "Education Week'in 21 Aralık tarihli yıl sonu içeriklerinde, 2026 eğitim gündemini şekillendiren temel göstergeler grafiklerle özetlenirken okul yöneticilerinin öğrencilerin yoğun duygularını anlamlandırma ve duygu düzenleme becerilerini destekleme yaklaşımları öne çıkarıldı.",
-        "sourceName": "Education Week",
-        "sourceUrl": "https://www.edweek.org/"
+        "category": "DergiPark / Yapay Zekâ",
+        "title": "Eğitimde İlerlemeler Dergisi'nin yeni sayısı yayımlandı",
+        "summary": "DergiPark'ta yer alan Eğitimde İlerlemeler Dergisi'nin 22 Aralık 2026 tarihli yeni açık erişim sayısında eğitimde yapay zekâ uygulamalarını inceleyen güncel araştırma makalesi erişime açıldı.",
+        "sourceName": "DergiPark",
+        "sourceUrl": "https://dergipark.org.tr/tr/pub/jae/issue/109264"
       },
       {
         "order": 9,
-        "category": "Uluslararası / UNICEF",
-        "title": "UNICEF'ten çocuğun üstün yararı ve kurumsal bakımı önleme mekanizmaları",
-        "summary": "UNICEF, 21 Aralık'ta yaptığı duyuruda çocukların aile ortamında güvenle büyümesini korumak ve gereksiz kurumsal bakımı önlemek için çocuğun üstün yararına dayalı değerlendirme mekanizmalarının güçlendirilmesinin önemini vurguladı.",
-        "sourceName": "UNICEF",
-        "sourceUrl": "https://www.unicef.org/moldova/en/press-releases/decisions-best-interests-child-strengthening-mechanisms-prevent-institutionalization"
+        "category": "Yükseköğretim / Akademik İlan",
+        "title": "SDÜ öğretim görevlisi alımında özel şart tartışması",
+        "summary": "Süleyman Demirel Üniversitesi'nin yayımladığı öğretim görevlisi alım ilanında adaylardan Kültür ve Turizm Bakanlığı tarafından verilen Ebru branşında Sanatçı Tanıtma Kartı istenmesi, yükseköğretimde kişiye özel kadro şartı tartışmalarını yeniden gündeme taşıdı.",
+        "sourceName": "Memurlar.net",
+        "sourceUrl": "https://www.memurlar.net/haber/1188099/23-aralik-2026-dan-onemli-gundem-basliklari.html"
       },
       {
         "order": 10,
-        "category": "Uluslararası / UNICEF & Eğitim Teknolojisi",
-        "title": "UNICEF'ten okullara yenilikçi öğrenme kaynakları desteği",
-        "summary": "UNICEF, 21–22 Aralık tarihlerinde Filipinler Eğitim Bakanlığı (DepEd Angeles City) okullarına erişilebilir ve yenilikçi dijital/basılı öğrenme kaynakları teslim ettiğini duyurdu.",
-        "sourceName": "Pampanga News Now",
-        "sourceUrl": "https://pampanganewsnow.com/unicef-turns-over-innovative-learning-resources-to-deped-angeles-city/"
+        "category": "Uluslararası Eğitim",
+        "title": "İklim dayanıklı okullar ve medya okuryazarlığı girişimleri",
+        "summary": "The Global Education Horizon'ın 22 Aralık sayısında Laos'un okulları ve öğrenme sürekliliğini iklim krizine karşı koruyan yeni eğitim planı ile Salamanca'da medya okuryazarlığı ve eleştirel düşünme programı öne çıktı.",
+        "sourceName": "The Global Education Horizon",
+        "sourceUrl": "https://globaleducationhorizon.com/edition-2026-12-22.html"
       }
     ]
   },
   "archive": [
+    {
+      "dateIso": "2026-12-23",
+      "dateLabel": "23 Aralık 2026",
+      "subject": "OnlinePDR Eğitim Gündemi | 23 Aralık 2026",
+      "publishedAt": "2026-12-23T07:38:26+03:00",
+      "items": [
+        {
+          "order": 1,
+          "category": "MEB / Resmî Gazete / Özel Eğitim",
+          "title": "Özel Eğitim Kurumları Yönetmeliği değişti: Ders süresi 50 dakika, grup eğitimi 6 saat",
+          "summary": "23 Aralık 2026 tarihli ve 33469 sayılı Resmî Gazete'de yayımlanan değişiklikle özel eğitim ve rehabilitasyon merkezlerinde ders süresi 60 dakikadan 50 dakikaya (40 dakika ders, 10 dakika dinlenme/hazırlık) indirildi; aile bilgilendirmesi gün içinde yüz yüze veya uzaktan yapılacak. Grup eğitimi sınırı 4 saatten 6 saate çıkarılırken 1 Nisan 2027'de başlayacak erken telafi eğitimi, yıllık 96 saat bireysel ödeme üst sınırı, evde destek eğitiminde ÇÖZGER şartı ve her 350 bireye...",
+          "sourceName": "Memurlar.net",
+          "sourceUrl": "https://www.memurlar.net/haber/1188102/ozel-egitimde-ders-suresi-50-dakikaya-indirildi.html"
+        },
+        {
+          "order": 2,
+          "category": "Resmî Gazete / YÖK",
+          "title": "Yükseköğretim Kurulu (YÖK) üyeliklerine dört yeni atama yapıldı",
+          "summary": "23 Aralık 2026 tarihli Resmî Gazete'de yayımlanan Cumhurbaşkanlığı kararıyla Yükseköğretim Kurulu (YÖK) üyeliklerine Prof. Dr. Naci Gündoğan, Prof. Dr. Burhaneddin Sandıkçı, Prof. Dr. Erol Arcaklıoğlu ve Prof. Dr. Arif Bilgin seçildi.",
+          "sourceName": "Anadolu Ajansı",
+          "sourceUrl": "https://aa.com.tr/tr/gundem/yok-uyeliklerine-secme-karari-resmi-gazetede/4167881"
+        },
+        {
+          "order": 3,
+          "category": "ÖSYM / KPSS",
+          "title": "KPSS-2026/2 tercihlerinde son 48 saat: 102 kurumda 3.778 kadro",
+          "summary": "ÖSYM'nin 2026 yılının ikinci merkezi yerleştirme sürecinde 102 kamu kurumuna ait 1.822 unvanda toplam 3.778 kadro ve pozisyon için tercih süreci yarın (24 Aralık) saat 23.59'da sona eriyor. Adaylar ÖSYM AİS üzerinden en fazla 30 tercih yapabiliyor.",
+          "sourceName": "Memurlar.net",
+          "sourceUrl": "https://www.memurlar.net/haber/1188099/23-aralik-2026-dan-onemli-gundem-basliklari.html"
+        },
+        {
+          "order": 4,
+          "category": "Sendika / Norm Kadro",
+          "title": "Türk Eğitim-Sen'den 217 bin yeni norm önerisi",
+          "summary": "MEB'in 16–17 Aralık Norm Kadro Çalıştayı'na sunulan sahaya dayalı önerilerini 22 Aralık'ta paylaşan Türk Eğitim-Sen, öğretmen norm kadro barajının 21 saatten önce 18, ardından 15 saate indirilmesini ve toplam 217 bin yeni norm oluşturulmasını talep etti.",
+          "sourceName": "Türkiye Eğitim",
+          "sourceUrl": "https://www.turkiyeegitim.com/turk-egitim-senden-norm-kadro-reformu-217-bin-yeni-norm-onerisi-144181h.htm"
+        },
+        {
+          "order": 5,
+          "category": "Eğitimpedia / Dünyadan",
+          "title": "Japonya'da okul personeline sabıka taraması uygulaması başlıyor",
+          "summary": "Eğitimpedia'nın 22–23 Aralık dünya eğitim gündeminde öne çıkan habere göre Japonya, çocukların okul güvenliğini güçlendirmek amacıyla öğretmen ve okul personeline yönelik kapsamlı sabıka taraması sistemini devreye alıyor.",
+          "sourceName": "Eğitimpedia",
+          "sourceUrl": "https://egitimpedia.com/"
+        },
+        {
+          "order": 6,
+          "category": "Eğitim Teknolojisi / EdSurge",
+          "title": "2027'de eğitim ve EdTech: Yapay zekâ çağında öğrenci özerkliği ve iyi oluş öne çıkıyor",
+          "summary": "EdSurge'ün 22 Aralık'ta yayımladığı 2027 öngörülerine göre yapay zekânın temel bilgi hatırlamayı sıradanlaştırmasıyla birlikte eğitim sistemleri akademik becerilerin yanında öğrenci özerkliği, merak, amaç duygusu, aidiyet ve psikolojik iyi oluşu daha fazla ölçmeye yönelecek.",
+          "sourceName": "EdSurge",
+          "sourceUrl": "https://www.edsurge.com/news/whats-ahead-for-education-and-edtech-in-2027"
+        },
+        {
+          "order": 7,
+          "category": "Uluslararası / UNESCO",
+          "title": "UNESCO Campus programı 163 ülkede 11.800'ü aşkın öğrenci ve eğitimciye ulaştı",
+          "summary": "UNESCO ve Huawei iş birliğiyle yürütülen UNESCO Campus programının 22 Aralık'ta paylaşılan verilerine göre 2021'den bu yana 163 ülkede 5.045 öğrenci ve 6.800 eğitimci eleştirel düşünme ve küresel farkındalık oturumlarına katıldı.",
+          "sourceName": "Huawei / UNESCO",
+          "sourceUrl": "https://www.huawei.com/en/news/2026/12/unesco-campus-programme"
+        },
+        {
+          "order": 8,
+          "category": "DergiPark / Yapay Zekâ",
+          "title": "Eğitimde İlerlemeler Dergisi'nin yeni sayısı yayımlandı",
+          "summary": "DergiPark'ta yer alan Eğitimde İlerlemeler Dergisi'nin 22 Aralık 2026 tarihli yeni açık erişim sayısında eğitimde yapay zekâ uygulamalarını inceleyen güncel araştırma makalesi erişime açıldı.",
+          "sourceName": "DergiPark",
+          "sourceUrl": "https://dergipark.org.tr/tr/pub/jae/issue/109264"
+        },
+        {
+          "order": 9,
+          "category": "Yükseköğretim / Akademik İlan",
+          "title": "SDÜ öğretim görevlisi alımında özel şart tartışması",
+          "summary": "Süleyman Demirel Üniversitesi'nin yayımladığı öğretim görevlisi alım ilanında adaylardan Kültür ve Turizm Bakanlığı tarafından verilen Ebru branşında Sanatçı Tanıtma Kartı istenmesi, yükseköğretimde kişiye özel kadro şartı tartışmalarını yeniden gündeme taşıdı.",
+          "sourceName": "Memurlar.net",
+          "sourceUrl": "https://www.memurlar.net/haber/1188099/23-aralik-2026-dan-onemli-gundem-basliklari.html"
+        },
+        {
+          "order": 10,
+          "category": "Uluslararası Eğitim",
+          "title": "İklim dayanıklı okullar ve medya okuryazarlığı girişimleri",
+          "summary": "The Global Education Horizon'ın 22 Aralık sayısında Laos'un okulları ve öğrenme sürekliliğini iklim krizine karşı koruyan yeni eğitim planı ile Salamanca'da medya okuryazarlığı ve eleştirel düşünme programı öne çıktı.",
+          "sourceName": "The Global Education Horizon",
+          "sourceUrl": "https://globaleducationhorizon.com/edition-2026-12-22.html"
+        }
+      ]
+    },
     {
       "dateIso": "2026-12-22",
       "dateLabel": "22 Aralık 2026",
@@ -595,89 +683,14 @@
           "sourceUrl": "https://www.hurriyet.com.tr/bilgi/galeri/bugun-resmi-gazete-kararlari-17-aralik-2026-resmi-gazete-atama-kararlari-neler-istanbul-gelisim-universitesi-akademik-personel-alimi-43416860"
         }
       ]
-    },
-    {
-      "dateIso": "2026-12-16",
-      "dateLabel": "16 Aralık 2026",
-      "subject": "OnlinePDR Eğitim Gündemi | 16 Aralık 2026",
-      "publishedAt": "2026-12-16T07:49:48+03:00",
-      "items": [
-        {
-          "order": 1,
-          "category": "MEB / Norm Kadro",
-          "title": "MEB Norm Kadro Yönetmeliği Çalıştayı bugün başlıyor: Her okula rehber öğretmen talebi masada",
-          "summary": "Millî Eğitim Bakanlığı, 16–17 Aralık 2026 tarihlerinde sendika temsilcilerinin katılımıyla Norm Kadro Yönetmeliği Çalıştayı düzenliyor. Çalıştayda öne çıkan başlıklar arasında öğrenci sayısına bakılmaksızın her eğitim kurumuna en az bir rehber öğretmen normu verilmesi, yöneticilerin derse girme zorunluluğunun kaldırılması ve norm fazlası öğretmenlerin bir sonraki güncellemeye kadar görev yerlerinin korunması yer alıyor.",
-          "sourceName": "Memurlar.net",
-          "sourceUrl": "https://www.memurlar.net/haber/1187323/meb-den-norm-kadro-hamlesi-calistay-yarin-basliyor.html"
-        },
-        {
-          "order": 2,
-          "category": "MEB / Akademi",
-          "title": "15 bin öğretmen adayı başvuruları tamamlandı; sonuçlar yarın açıklanıyor",
-          "summary": "Millî Eğitim Akademisi hazırlık eğitimine alınacak 15 bin öğretmen adayı için 9 Aralık'ta başlayan başvurular 15 Aralık saat 16.00 itibarıyla sona erdi. MEB-AGS puan üstünlüğüne göre belirlenen 15 bin asıl ve %10 yedek aday yarın (17 Aralık 2026) ilan edilecek; kayıt ve ek duyurular personel.meb.gov.tr ve akademi.meb.gov.tr üzerinden takip edilecek.",
-          "sourceName": "TRT Haber",
-          "sourceUrl": "https://www.trthaber.com/haber/gundem/15-bin-ogretmen-adayi-icin-kontenjanlar-ve-basvuru-takvimi-aciklandi-964617.html"
-        },
-        {
-          "order": 3,
-          "category": "Resmî Gazete / Yükseköğretim",
-          "title": "Millî Savunma Üniversitesi Harp Okulları Yönetmeliğinde değişiklik yapıldı",
-          "summary": "16 Aralık 2026 tarihli ve 33462 sayılı Resmî Gazete'de yürürlüğe giren değişiklikle bütünleme, çift ders ve 2,00 SANO altı not yükseltme sınavı kuralları yeniden düzenlendi. Yönetmelikte ayrıca olağanüstü durumlarda çevrim içi eğitim ve süre kısaltma yetkisi ile sınav ve proje evraklarının beş yıl süreyle saklanması hükme bağlandı.",
-          "sourceName": "Çanakkale Kalem",
-          "sourceUrl": "https://www.canakkalekalem.com/haber/29342179/milli-savunma-universitesi-harp-okullarinda-egitim-sistemi-degisti"
-        },
-        {
-          "order": 4,
-          "category": "TÜBİTAK",
-          "title": "Uluslararası Lider ve Genç Araştırmacılar Programları 2026 çağrıları açıldı",
-          "summary": "TÜBİTAK tarafından yürütülen Uluslararası Lider Araştırmacılar Programı ve Uluslararası Genç Araştırmacılar Programı'nın 2026 yılı çağrıları 15 Aralık'ta başvuruya açıldı. Adaylar başvurularını 22 Şubat 2027 tarihine kadar TÜBİTAK Yönetim Bilgi Sistemi (TYBS) üzerinden çevrim içi olarak yapabilecek.",
-          "sourceName": "Memurlar.net",
-          "sourceUrl": "https://www.memurlar.net/haber/1187335/tubitak-in-2026-yili-arastirmaci-programlari-basvurulari-basladi.html"
-        },
-        {
-          "order": 5,
-          "category": "Resmî Gazete / Dijital Mevzuat",
-          "title": "6563 sayılı Elektronik Ticaret Kanunu 2027 idari para cezaları yayımlandı",
-          "summary": "16 Aralık 2026 tarihli Resmî Gazete'de, ticari elektronik ileti ve dijital platform yükümlülüklerini düzenleyen 6563 sayılı Kanun'un 12. maddesi kapsamında 2027 yılında uygulanacak idari para cezalarına ilişkin tebliğ yayımlandı. Tebliğ, e-bülten ve dijital bildirim sistemleri işleten eğitim platformları açısından yasal uyumun önemini bir kez daha öne çıkarıyor.",
-          "sourceName": "Samsun Gazetesi",
-          "sourceUrl": "https://www.samsungazetesi.com/16-aralik-2026-resmi-gazete-kararlari-yayimlandi"
-        },
-        {
-          "order": 6,
-          "category": "Eğitim Teknolojisi / EdSurge",
-          "title": "Okullarda telefon yasağını uygulamak için yeni teknolojiler ve maliyet tartışması",
-          "summary": "EdSurge'ün 15 Aralık tarihli incelemesine göre okullar telefon yasaklarını uygulamak için RFID destekli sinyal engelleyici kilitli çantalar ve okul sınırında uygulamaları kısıtlayan coğrafi çit (geofencing) yazılımlarını deniyor. Buna karşın 2026 NBER araştırması öğrencilerin %49'unun hâlâ maliyetsiz çanta/cep kuralı ile, yalnızca %8'inin kilitli kılıf uygulamasıyla karşılaştığını ortaya koydu.",
-          "sourceName": "EdSurge",
-          "sourceUrl": "https://www.edsurge.com/news/phone-bans-bring-new-edtech-challenge-for-administrators-whats-the-best-way-to-enforce-the-rules"
-        },
-        {
-          "order": 7,
-          "category": "DergiPark / Özel Yetenek",
-          "title": "Öğretmenlerin üstün yetenek ve üstün zekâ kavramlarına yönelik metaforik algıları",
-          "summary": "Cumhuriyet İlahiyat Dergisi'nin 15 Aralık 2026 tarihli sayısında yayımlanan çalışmada, öğretmenlerin üstün yetenek ve üstün zekâ kavramlarına ilişkin metaforik algıları analiz edildi. Araştırma, BİLSEM tanılama süreci devam ederken öğretmenlerin özel yetenekli öğrencilere yönelik bakış açılarına ışık tutuyor.",
-          "sourceName": "DergiPark",
-          "sourceUrl": "https://dergipark.org.tr/tr/pub/cuid/article/1995836"
-        },
-        {
-          "order": 8,
-          "category": "DergiPark / Kapsayıcı Eğitim",
-          "title": "Mültecilerin eğitim bağlamında yaşadıkları ayrımcılık araştırması yayımlandı",
-          "summary": "Memleket Siyaset Yönetim dergisinin 15 Aralık 2026 tarihli açık erişim sayısında, mülteci öğrencilerin eğitim ortamlarında karşılaştıkları ayrımcılık ve sosyal uyum sorunlarını inceleyen güncel akademik çalışma yayımlandı.",
-          "sourceName": "DergiPark",
-          "sourceUrl": "https://dergipark.org.tr/tr/pub/msydergi/issue/109241"
-        },
-        {
-          "order": 9,
-          "category": "Üniversite / PDR",
-          "title": "Selçuk Üniversitesi PDR Merkezi'nden \"İletişim ve Psikolojik İyi Oluş\" semineri",
-          "summary": "Selçuk Üniversitesi Psikolojik Danışmanlık ve Rehberlik Uygulama ve Araştırma Merkezi Müdürlüğü tarafından 15 Aralık'ta üniversite öğrencileri ve eğitim paydaşlarına yönelik \"İletişim ve Psikolojik İyi Oluş\" semineri gerçekleştirildi.",
-          "sourceName": "Selçuk Üniversitesi",
-          "sourceUrl": "https://etkinlik.selcuk.edu.tr/etkinlikler?tur=seminer"
-        }
-      ]
     }
   ],
   "availableDates": [
+    {
+      "dateIso": "2026-12-23",
+      "dateLabel": "23 Aralık 2026",
+      "itemCount": 10
+    },
     {
       "dateIso": "2026-12-22",
       "dateLabel": "22 Aralık 2026",
