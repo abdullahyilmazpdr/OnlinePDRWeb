@@ -1,97 +1,153 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-23T05:14:21.616Z",
+  "updatedAt": "2026-12-24T05:14:20.967Z",
   "schedule": "Hafta içi 07:30 · Hafta sonu 10:30",
-  "totalDays": 14,
+  "totalDays": 15,
   "latest": {
-    "dateIso": "2026-12-23",
-    "dateLabel": "23 Aralık 2026",
-    "subject": "OnlinePDR Eğitim Gündemi | 23 Aralık 2026",
-    "publishedAt": "2026-12-23T07:38:26+03:00",
+    "dateIso": "2026-12-24",
+    "dateLabel": "24 Aralık 2026",
+    "subject": "OnlinePDR Eğitim Gündemi | 24 Aralık 2026",
+    "publishedAt": "2026-12-24T07:15:48+03:00",
     "items": [
       {
         "order": 1,
-        "category": "MEB / Resmî Gazete / Özel Eğitim",
-        "title": "Özel Eğitim Kurumları Yönetmeliği değişti: Ders süresi 50 dakika, grup eğitimi 6 saat",
-        "summary": "23 Aralık 2026 tarihli ve 33469 sayılı Resmî Gazete'de yayımlanan değişiklikle özel eğitim ve rehabilitasyon merkezlerinde ders süresi 60 dakikadan 50 dakikaya (40 dakika ders, 10 dakika dinlenme/hazırlık) indirildi; aile bilgilendirmesi gün içinde yüz yüze veya uzaktan yapılacak. Grup eğitimi sınırı 4 saatten 6 saate çıkarılırken 1 Nisan 2027'de başlayacak erken telafi eğitimi, yıllık 96 saat bireysel ödeme üst sınırı, evde destek eğitiminde ÇÖZGER şartı ve her 350 bireye...",
-        "sourceName": "Memurlar.net",
-        "sourceUrl": "https://www.memurlar.net/haber/1188102/ozel-egitimde-ders-suresi-50-dakikaya-indirildi.html"
+        "category": "MEB / Eğitim Teknolojisi",
+        "title": "MEB'in yapay zekâ destekli dil platformu DİLİM 453 bin kullanıcıyı aştı",
+        "summary": "Millî Eğitim Bakanlığı'nın yapay zekâ destekli yabancı dil öğrenme platformu DİLİM, 453 bini aşkın kullanıcıya ulaştı. 2027 yılında platforma Almanca ve Arapça seçenekleri, C1 ileri düzey materyaller, oyunlaştırma odaklı \"DİLİM Genç\" yapısı ve yılın ikinci çeyreğinde yurt dışına açılacak DİLİM Türkçe modülü eklenecek.",
+        "sourceName": "Anadolu Ajansı",
+        "sourceUrl": "https://www.aa.com.tr/tr/gundem/mebin-yapay-zeka-destekli-dil-platformu-dilim-453-bin-kullaniciyi-asti-/4168144"
       },
       {
         "order": 2,
-        "category": "Resmî Gazete / YÖK",
-        "title": "Yükseköğretim Kurulu (YÖK) üyeliklerine dört yeni atama yapıldı",
-        "summary": "23 Aralık 2026 tarihli Resmî Gazete'de yayımlanan Cumhurbaşkanlığı kararıyla Yükseköğretim Kurulu (YÖK) üyeliklerine Prof. Dr. Naci Gündoğan, Prof. Dr. Burhaneddin Sandıkçı, Prof. Dr. Erol Arcaklıoğlu ve Prof. Dr. Arif Bilgin seçildi.",
-        "sourceName": "Anadolu Ajansı",
-        "sourceUrl": "https://aa.com.tr/tr/gundem/yok-uyeliklerine-secme-karari-resmi-gazetede/4167881"
+        "category": "ÖSYM",
+        "title": "ÖSYM bilişim altyapısı bakımı bugün saat 08.00'de bitiyor; KPSS-2026/2 tercihlerinde son gün",
+        "summary": "ÖSYM'nin 23 Aralık saat 17.30'da başlattığı planlı bilişim altyapısı bakım çalışması 24 Aralık Perşembe saat 08.00'de tamamlanıyor. Erişimin normale dönmesinin ardından adaylar KPSS-2026/2 merkezi yerleştirme tercihlerini bu akşam saat 23.59'a kadar ÖSYM AİS üzerinden tamamlayabilecek.",
+        "sourceName": "Kamudan Haber",
+        "sourceUrl": "https://www.kamudanhaber.net/oysm-duyurdu-bu-tarihler-arasinda-osymye-ulasilamayacak"
       },
       {
         "order": 3,
-        "category": "ÖSYM / KPSS",
-        "title": "KPSS-2026/2 tercihlerinde son 48 saat: 102 kurumda 3.778 kadro",
-        "summary": "ÖSYM'nin 2026 yılının ikinci merkezi yerleştirme sürecinde 102 kamu kurumuna ait 1.822 unvanda toplam 3.778 kadro ve pozisyon için tercih süreci yarın (24 Aralık) saat 23.59'da sona eriyor. Adaylar ÖSYM AİS üzerinden en fazla 30 tercih yapabiliyor.",
-        "sourceName": "Memurlar.net",
-        "sourceUrl": "https://www.memurlar.net/haber/1188099/23-aralik-2026-dan-onemli-gundem-basliklari.html"
+        "category": "UNESCO / Küresel Eğitim",
+        "title": "UNESCO uyardı: Küresel eğitim yardımları %30 düşebilir, 273 milyon çocuk okul dışında",
+        "summary": "UNESCO'nun yıl sonu eğitim değerlendirmesine göre uluslararası eğitim yardımları 2023–2027 döneminde %30'a varan daralma riski taşıyor. Raporda 113 ülkenin eğitimden çok borç ödemesine kaynak ayırdığı ve dünya genelinde 273 milyon çocuk ile gencin okul dışında kaldığı bildirildi.",
+        "sourceName": "Firat",
+        "sourceUrl": "https://www.firat.ng/articles/unesco-warns-global-education-aid-could-fall-30-percent-as-273-million-children-remain-out-of-school"
       },
       {
         "order": 4,
-        "category": "Sendika / Norm Kadro",
-        "title": "Türk Eğitim-Sen'den 217 bin yeni norm önerisi",
-        "summary": "MEB'in 16–17 Aralık Norm Kadro Çalıştayı'na sunulan sahaya dayalı önerilerini 22 Aralık'ta paylaşan Türk Eğitim-Sen, öğretmen norm kadro barajının 21 saatten önce 18, ardından 15 saate indirilmesini ve toplam 217 bin yeni norm oluşturulmasını talep etti.",
-        "sourceName": "Türkiye Eğitim",
-        "sourceUrl": "https://www.turkiyeegitim.com/turk-egitim-senden-norm-kadro-reformu-217-bin-yeni-norm-onerisi-144181h.htm"
+        "category": "DergiPark / Öğretmen İyi Oluşu",
+        "title": "Okul öncesi öğretmenlerinin teneffüs olmadan çalışma deneyimleri araştırıldı",
+        "summary": "Temel Eğitim Araştırmaları Dergisi'nin 23 Aralık 2026 tarihli sayısında yayımlanan çalışmada, okul öncesi öğretmenlerinin teneffüs arası vermeden kesintisiz çalışma koşullarının mesleki tükenmişlik, fiziksel yorgunluk ve sınıf içi etkileşim üzerindeki yansımaları incelendi.",
+        "sourceName": "DergiPark",
+        "sourceUrl": "https://dergipark.org.tr/tr/pub/te-ad/article/2022406"
       },
       {
         "order": 5,
-        "category": "Eğitimpedia / Dünyadan",
-        "title": "Japonya'da okul personeline sabıka taraması uygulaması başlıyor",
-        "summary": "Eğitimpedia'nın 22–23 Aralık dünya eğitim gündeminde öne çıkan habere göre Japonya, çocukların okul güvenliğini güçlendirmek amacıyla öğretmen ve okul personeline yönelik kapsamlı sabıka taraması sistemini devreye alıyor.",
-        "sourceName": "Eğitimpedia",
-        "sourceUrl": "https://egitimpedia.com/"
+        "category": "DergiPark / Özel Eğitim & Sağlık",
+        "title": "Türkiye'de dil ve konuşma terapisi mesleğinin eğitimi ve geleceği",
+        "summary": "Gazi Sağlık Bilimleri Dergisi'nde 23 Aralık'ta yayımlanan araştırmada, Türkiye'de dil ve konuşma terapisi alanının tarihsel gelişimi, lisans/lisansüstü eğitim standartları, istihdam olanakları ve gelecek perspektifi kapsamlı biçimde değerlendirildi.",
+        "sourceName": "DergiPark",
+        "sourceUrl": "https://dergipark.org.tr/tr/pub/gsbdergi/article/2119515"
       },
       {
         "order": 6,
-        "category": "Eğitim Teknolojisi / EdSurge",
-        "title": "2027'de eğitim ve EdTech: Yapay zekâ çağında öğrenci özerkliği ve iyi oluş öne çıkıyor",
-        "summary": "EdSurge'ün 22 Aralık'ta yayımladığı 2027 öngörülerine göre yapay zekânın temel bilgi hatırlamayı sıradanlaştırmasıyla birlikte eğitim sistemleri akademik becerilerin yanında öğrenci özerkliği, merak, amaç duygusu, aidiyet ve psikolojik iyi oluşu daha fazla ölçmeye yönelecek.",
+        "category": "EdSurge / Yapay Zekâ & Müfredat",
+        "title": "Yapay zekâ entegreli müfredat neden çoğu öğrenciye tek başına yetmeyebilir?",
+        "summary": "EdSurge'te 23 Aralık'ta yayımlanan incelemede, güçlü bir pedagojik temel ve kanıta dayalı okuma-anlama stratejileri olmadan ders planlarına yapay zekâ eklemenin öğrenme açıklarını kendiliğinden kapatamayacağı vurgulandı. Araştırma, teknoloji entegrasyonunda öğretmen rehberliğinin hâlâ belirleyici olduğunu ortaya koyuyor.",
         "sourceName": "EdSurge",
-        "sourceUrl": "https://www.edsurge.com/news/whats-ahead-for-education-and-edtech-in-2027"
+        "sourceUrl": "https://www.edsurge.com/news/why-an-ai-infused-curriculum-wont-help-most-students"
       },
       {
         "order": 7,
-        "category": "Uluslararası / UNESCO",
-        "title": "UNESCO Campus programı 163 ülkede 11.800'ü aşkın öğrenci ve eğitimciye ulaştı",
-        "summary": "UNESCO ve Huawei iş birliğiyle yürütülen UNESCO Campus programının 22 Aralık'ta paylaşılan verilerine göre 2021'den bu yana 163 ülkede 5.045 öğrenci ve 6.800 eğitimci eleştirel düşünme ve küresel farkındalık oturumlarına katıldı.",
-        "sourceName": "Huawei / UNESCO",
-        "sourceUrl": "https://www.huawei.com/en/news/2026/12/unesco-campus-programme"
+        "category": "EdSurge / 2026 Değerlendirmesi",
+        "title": "Yapay zekâ yılında eğitimciler en çok insan bağını değerli buldu",
+        "summary": "EdSurge'ün yıl sonu derlemesinin 23 Aralık'ta yayımlanan ikinci bölümünde öğretmenler, araştırmacılar ve eğitim teknolojisi liderleri, yapay zekânın hızla yayıldığı 2026 yılında okul ortamında en kalıcı değerin insan ilişkileri, empati ve topluluk bağı olduğunu belirtti.",
+        "sourceName": "EdSurge",
+        "sourceUrl": "https://www.edsurge.com/news/it-has-reminded-us-of-what-matters-most-educations-bright-spots-in-2026"
       },
       {
         "order": 8,
-        "category": "DergiPark / Yapay Zekâ",
-        "title": "Eğitimde İlerlemeler Dergisi'nin yeni sayısı yayımlandı",
-        "summary": "DergiPark'ta yer alan Eğitimde İlerlemeler Dergisi'nin 22 Aralık 2026 tarihli yeni açık erişim sayısında eğitimde yapay zekâ uygulamalarını inceleyen güncel araştırma makalesi erişime açıldı.",
-        "sourceName": "DergiPark",
-        "sourceUrl": "https://dergipark.org.tr/tr/pub/jae/issue/109264"
-      },
-      {
-        "order": 9,
-        "category": "Yükseköğretim / Akademik İlan",
-        "title": "SDÜ öğretim görevlisi alımında özel şart tartışması",
-        "summary": "Süleyman Demirel Üniversitesi'nin yayımladığı öğretim görevlisi alım ilanında adaylardan Kültür ve Turizm Bakanlığı tarafından verilen Ebru branşında Sanatçı Tanıtma Kartı istenmesi, yükseköğretimde kişiye özel kadro şartı tartışmalarını yeniden gündeme taşıdı.",
-        "sourceName": "Memurlar.net",
-        "sourceUrl": "https://www.memurlar.net/haber/1188099/23-aralik-2026-dan-onemli-gundem-basliklari.html"
-      },
-      {
-        "order": 10,
-        "category": "Uluslararası Eğitim",
-        "title": "İklim dayanıklı okullar ve medya okuryazarlığı girişimleri",
-        "summary": "The Global Education Horizon'ın 22 Aralık sayısında Laos'un okulları ve öğrenme sürekliliğini iklim krizine karşı koruyan yeni eğitim planı ile Salamanca'da medya okuryazarlığı ve eleştirel düşünme programı öne çıktı.",
-        "sourceName": "The Global Education Horizon",
-        "sourceUrl": "https://globaleducationhorizon.com/edition-2026-12-22.html"
+        "category": "UNESCO / Yeşil Eğitim",
+        "title": "UNESCO Yeşil Eğitim Ortaklığı 2030 hedefiyle genişliyor",
+        "summary": "UNESCO'nun 2030 yılına kadar her ülkedeki okulların en az %50'sini Yeşil Okul Kalite Standardı'na ulaştırmayı hedefleyen Yeşil Eğitim Ortaklığı (GEP), 23 Aralık'ta duyurulan yeni deneyimsel öğrenme iş birlikleriyle kapsamını genişletti.",
+        "sourceName": "India Education Diary",
+        "sourceUrl": "https://indiaeducationdiary.in/organo-et-school-joins-unescos-greening-education-partnership-bringing-its-experiential-learning-approach-to-schools-across-telangana/"
       }
     ]
   },
   "archive": [
+    {
+      "dateIso": "2026-12-24",
+      "dateLabel": "24 Aralık 2026",
+      "subject": "OnlinePDR Eğitim Gündemi | 24 Aralık 2026",
+      "publishedAt": "2026-12-24T07:15:48+03:00",
+      "items": [
+        {
+          "order": 1,
+          "category": "MEB / Eğitim Teknolojisi",
+          "title": "MEB'in yapay zekâ destekli dil platformu DİLİM 453 bin kullanıcıyı aştı",
+          "summary": "Millî Eğitim Bakanlığı'nın yapay zekâ destekli yabancı dil öğrenme platformu DİLİM, 453 bini aşkın kullanıcıya ulaştı. 2027 yılında platforma Almanca ve Arapça seçenekleri, C1 ileri düzey materyaller, oyunlaştırma odaklı \"DİLİM Genç\" yapısı ve yılın ikinci çeyreğinde yurt dışına açılacak DİLİM Türkçe modülü eklenecek.",
+          "sourceName": "Anadolu Ajansı",
+          "sourceUrl": "https://www.aa.com.tr/tr/gundem/mebin-yapay-zeka-destekli-dil-platformu-dilim-453-bin-kullaniciyi-asti-/4168144"
+        },
+        {
+          "order": 2,
+          "category": "ÖSYM",
+          "title": "ÖSYM bilişim altyapısı bakımı bugün saat 08.00'de bitiyor; KPSS-2026/2 tercihlerinde son gün",
+          "summary": "ÖSYM'nin 23 Aralık saat 17.30'da başlattığı planlı bilişim altyapısı bakım çalışması 24 Aralık Perşembe saat 08.00'de tamamlanıyor. Erişimin normale dönmesinin ardından adaylar KPSS-2026/2 merkezi yerleştirme tercihlerini bu akşam saat 23.59'a kadar ÖSYM AİS üzerinden tamamlayabilecek.",
+          "sourceName": "Kamudan Haber",
+          "sourceUrl": "https://www.kamudanhaber.net/oysm-duyurdu-bu-tarihler-arasinda-osymye-ulasilamayacak"
+        },
+        {
+          "order": 3,
+          "category": "UNESCO / Küresel Eğitim",
+          "title": "UNESCO uyardı: Küresel eğitim yardımları %30 düşebilir, 273 milyon çocuk okul dışında",
+          "summary": "UNESCO'nun yıl sonu eğitim değerlendirmesine göre uluslararası eğitim yardımları 2023–2027 döneminde %30'a varan daralma riski taşıyor. Raporda 113 ülkenin eğitimden çok borç ödemesine kaynak ayırdığı ve dünya genelinde 273 milyon çocuk ile gencin okul dışında kaldığı bildirildi.",
+          "sourceName": "Firat",
+          "sourceUrl": "https://www.firat.ng/articles/unesco-warns-global-education-aid-could-fall-30-percent-as-273-million-children-remain-out-of-school"
+        },
+        {
+          "order": 4,
+          "category": "DergiPark / Öğretmen İyi Oluşu",
+          "title": "Okul öncesi öğretmenlerinin teneffüs olmadan çalışma deneyimleri araştırıldı",
+          "summary": "Temel Eğitim Araştırmaları Dergisi'nin 23 Aralık 2026 tarihli sayısında yayımlanan çalışmada, okul öncesi öğretmenlerinin teneffüs arası vermeden kesintisiz çalışma koşullarının mesleki tükenmişlik, fiziksel yorgunluk ve sınıf içi etkileşim üzerindeki yansımaları incelendi.",
+          "sourceName": "DergiPark",
+          "sourceUrl": "https://dergipark.org.tr/tr/pub/te-ad/article/2022406"
+        },
+        {
+          "order": 5,
+          "category": "DergiPark / Özel Eğitim & Sağlık",
+          "title": "Türkiye'de dil ve konuşma terapisi mesleğinin eğitimi ve geleceği",
+          "summary": "Gazi Sağlık Bilimleri Dergisi'nde 23 Aralık'ta yayımlanan araştırmada, Türkiye'de dil ve konuşma terapisi alanının tarihsel gelişimi, lisans/lisansüstü eğitim standartları, istihdam olanakları ve gelecek perspektifi kapsamlı biçimde değerlendirildi.",
+          "sourceName": "DergiPark",
+          "sourceUrl": "https://dergipark.org.tr/tr/pub/gsbdergi/article/2119515"
+        },
+        {
+          "order": 6,
+          "category": "EdSurge / Yapay Zekâ & Müfredat",
+          "title": "Yapay zekâ entegreli müfredat neden çoğu öğrenciye tek başına yetmeyebilir?",
+          "summary": "EdSurge'te 23 Aralık'ta yayımlanan incelemede, güçlü bir pedagojik temel ve kanıta dayalı okuma-anlama stratejileri olmadan ders planlarına yapay zekâ eklemenin öğrenme açıklarını kendiliğinden kapatamayacağı vurgulandı. Araştırma, teknoloji entegrasyonunda öğretmen rehberliğinin hâlâ belirleyici olduğunu ortaya koyuyor.",
+          "sourceName": "EdSurge",
+          "sourceUrl": "https://www.edsurge.com/news/why-an-ai-infused-curriculum-wont-help-most-students"
+        },
+        {
+          "order": 7,
+          "category": "EdSurge / 2026 Değerlendirmesi",
+          "title": "Yapay zekâ yılında eğitimciler en çok insan bağını değerli buldu",
+          "summary": "EdSurge'ün yıl sonu derlemesinin 23 Aralık'ta yayımlanan ikinci bölümünde öğretmenler, araştırmacılar ve eğitim teknolojisi liderleri, yapay zekânın hızla yayıldığı 2026 yılında okul ortamında en kalıcı değerin insan ilişkileri, empati ve topluluk bağı olduğunu belirtti.",
+          "sourceName": "EdSurge",
+          "sourceUrl": "https://www.edsurge.com/news/it-has-reminded-us-of-what-matters-most-educations-bright-spots-in-2026"
+        },
+        {
+          "order": 8,
+          "category": "UNESCO / Yeşil Eğitim",
+          "title": "UNESCO Yeşil Eğitim Ortaklığı 2030 hedefiyle genişliyor",
+          "summary": "UNESCO'nun 2030 yılına kadar her ülkedeki okulların en az %50'sini Yeşil Okul Kalite Standardı'na ulaştırmayı hedefleyen Yeşil Eğitim Ortaklığı (GEP), 23 Aralık'ta duyurulan yeni deneyimsel öğrenme iş birlikleriyle kapsamını genişletti.",
+          "sourceName": "India Education Diary",
+          "sourceUrl": "https://indiaeducationdiary.in/organo-et-school-joins-unescos-greening-education-partnership-bringing-its-experiential-learning-approach-to-schools-across-telangana/"
+        }
+      ]
+    },
     {
       "dateIso": "2026-12-23",
       "dateLabel": "23 Aralık 2026",
@@ -595,97 +651,14 @@
           "sourceUrl": "https://www.unicef.org/guatemala/en/press-releases/ministry-culture-and-sports-and-unicef-expand-juego-limpio-new-sports-disciplines"
         }
       ]
-    },
-    {
-      "dateIso": "2026-12-17",
-      "dateLabel": "17 Aralık 2026",
-      "subject": "OnlinePDR Eğitim Gündemi | 17 Aralık 2026",
-      "publishedAt": "2026-12-17T07:59:41+03:00",
-      "items": [
-        {
-          "order": 1,
-          "category": "MEB / Akademi",
-          "title": "MEB 15 bin öğretmen adayı yerleştirme sonuçları bugün açıklanıyor",
-          "summary": "Millî Eğitim Akademisi hazırlık eğitimi için 15 bin öğretmen adayının yerleştirme sonuçları 17 Aralık 2026 Perşembe günü personel.meb.gov.tr üzerinden ilan ediliyor. Asıl ve %10 yedek adayların güvenlik soruşturmasının ardından kayıt hakkı kazanan asıl adaylar 4 Şubat 2027'de açıklanacak, hazırlık eğitimi ise 22 Şubat 2027'de başlayacak.",
-          "sourceName": "Sabah",
-          "sourceUrl": "https://www.sabah.com.tr/yasam/meb-15-bin-ogretmen-atamasi-sonuclari-sorgulama-meb-ags-basvuru-sonuclari-ne-zaman-aciklanacak-7723731"
-        },
-        {
-          "order": 2,
-          "category": "ÖSYM / KPSS",
-          "title": "KPSS-2026/2 merkezi yerleştirme tercihleri bugün başlıyor",
-          "summary": "ÖSYM takvimine göre kamuya 2026 yılının ikinci merkezi yerleştirme süreci olan KPSS-2026/2 tercihleri 17 Aralık 2026 Perşembe günü başlıyor. Adaylar sekiz gün sürecek tercih işlemlerini 24 Aralık 2026 tarihine kadar ÖSYM Aday İşlemleri Sistemi (AİS) üzerinden elektronik ortamda tamamlayabilecek.",
-          "sourceName": "Habertürk",
-          "sourceUrl": "https://www.haberturk.com/bilgi/foto/kpss-merkezi-atama-tarihleri-2026-osym-ile-kpss-tercihleri-ne-zaman-basliyor-tercih-kilavuzu-yayimlandi-mi-3935525"
-        },
-        {
-          "order": 3,
-          "category": "MEB / Norm Kadro",
-          "title": "MEB Norm Kadro Çalıştayı'nda TTK 9 sayılı Karar ve rehberlik öğrenci sınırı masada",
-          "summary": "16–17 Aralık tarihlerinde süren MEB Norm Kadro Yönetmeliği Çalıştayı'nda il-ilçe grupları ile Talim ve Terbiye Kurulu'nun (TTK) 9 sayılı Kararı da değerlendiriliyor. Gündemde rehber öğretmen normunda esas alınan öğrenci sayısının düşürülmesi ve branş öğretmenlerinde norm hesabının 21 saatten 15 saate çekilmesi başlıkları öne çıkıyor.",
-          "sourceName": "Eğitimge",
-          "sourceUrl": "https://www.egitimge.com/mebden-norm-kadro-yonetmeligi-icin-calistay-karari-16-17-aralik-2026da-kritik-basliklar-masada/"
-        },
-        {
-          "order": 4,
-          "category": "MEB / Tebliğler Dergisi",
-          "title": "MEB Aralık 2026 Tebliğler Dergisi: İYEP ve öğrenci servisi yönergeleri güncellendi",
-          "summary": "2829 sayılı Aralık 2026 Tebliğler Dergisi'nde İlkokullarda Yetiştirme Programı (İYEP), Destek Hizmetleri GM Öğrenci Servisi Takip Sistemi ve MTEGM İç Hizmet yönergeleri güncellendi. Yeni İYEP düzenlemesinde grup büyüklüğü 1–6 öğrenci (en fazla 10), haftalık ders sınırı 10 saat olarak belirlenirken 2026–2027'de 3. sınıflara hem 2. hem 3. sınıf İYEP uygulanacağı hükme bağlandı.",
-          "sourceName": "Eğitimge",
-          "sourceUrl": "https://www.egitimge.com/aralik-2026-tebligler-dergisi-yayimlandi/"
-        },
-        {
-          "order": 5,
-          "category": "ÖSYM / EUS & DUS",
-          "title": "ÖSYM 2026-EUS ve 2026-DUS 2. Dönem tercihlerinde bugün son gün",
-          "summary": "Eczacılıkta Uzmanlık Eğitimi (2026-EUS) ve Diş Hekimliğinde Uzmanlık Eğitimi (2026-DUS 2. Dönem) için 11 Aralık'ta başlayan tercih işlemleri 17 Aralık 2026 saat 23.59'da sona eriyor. Adaylar listelerini ÖSYM Aday İşlemleri Sistemi üzerinden güncelleyebiliyor.",
-          "sourceName": "Mezun Kampüsü",
-          "sourceUrl": "https://mezunkampusu.com.tr/haberler/eus-tercihleri-2026"
-        },
-        {
-          "order": 6,
-          "category": "MEB / Yarışma",
-          "title": "Uluslararası Sıfır Atık ve Sürdürülebilirlik Yarışması (SAS2027) başvuruları uzatıldı",
-          "summary": "MEB ve Sıfır Atık Vakfı iş birliğiyle tüm eğitim kademelerindeki öğrencilere yönelik düzenlenen SAS2027 yarışmasının başvuru süresi 15 Ocak 2027 tarihine kadar uzatıldı. Yarışma, öğrencilerin geri dönüşüm ve ileri dönüşümle özgün sanat ve tasarım projeleri üretmesini amaçlıyor.",
-          "sourceName": "Haberci TV",
-          "sourceUrl": "https://www.habercitv.com.tr/sifir-atik-yarismasi-basvurusu-ne-zaman-bitiyor-sure-uzatildi"
-        },
-        {
-          "order": 7,
-          "category": "DergiPark / Okul Öncesi",
-          "title": "Türkiye Yüzyılı Maarif Modeli Okul Öncesi Programı üzerine yeni araştırma yayımlandı",
-          "summary": "Araştırma ve Deneyim Dergisi'nin 17 Aralık 2026 tarihli sayısında, Millî Eğitim Bakanlığı tarafından yenilenen Türkiye Yüzyılı Maarif Modeli Okul Öncesi Eğitim Programı'nı gelişimsel açıdan ele alan yeni akademik çalışma erişime açıldı.",
-          "sourceName": "DergiPark",
-          "sourceUrl": "https://dergipark.org.tr/tr/pub/adeder/article/2052301"
-        },
-        {
-          "order": 8,
-          "category": "DergiPark / Yükseköğretim",
-          "title": "İŞKUR Gençlik Programı'ndaki üniversite öğrencilerinin akademik motivasyonu incelendi",
-          "summary": "16 Aralık 2026'da DergiPark'ta yayımlanan araştırmada, İŞKUR Gençlik Programı'nda görev alan üniversite öğrencilerinin bağlılık, akademik motivasyon ve program katılım düzeyleri analiz edildi.",
-          "sourceName": "DergiPark",
-          "sourceUrl": "https://dergipark.org.tr/tr/pub/sgd/article/2109044"
-        },
-        {
-          "order": 9,
-          "category": "Eğitim Teknolojisi / EdSurge",
-          "title": "Yapay zekânın ölçemediği değer: Okullarda aidiyet ve topluluk inşası",
-          "summary": "EdSurge'te 16 Aralık'ta yayımlanan değerlendirmede, yapay zekâ çağında öğrencileri geleceğe hazırlamanın yalnızca teknolojik hızla ölçülemeyeceği vurgulandı. Öğrencilerin daha az teknoloji ve öğretmenle daha fazla etkileşim talep ettiğine dikkat çekilerek okul içi aidiyet, empati ve insan odaklı rehberliğin önemi öne çıkarıldı.",
-          "sourceName": "EdSurge",
-          "sourceUrl": "https://www.edsurge.com/news/what-ai-cant-measure-building-belonging-in-a-new-kind-of-school"
-        },
-        {
-          "order": 10,
-          "category": "Resmî Gazete / Akademik",
-          "title": "17 Aralık Resmî Gazete'de üniversite akademik personel alım ilanı yayımlandı",
-          "summary": "17 Aralık 2026 tarihli ve 33463 sayılı Resmî Gazete'de İstanbul Gelişim Üniversitesi profesör, doçent ve doktor öğretim üyesi kadrolarına yönelik 31 Aralık 2026 son başvuru tarihli akademik personel alım ilanı yayımlandı.",
-          "sourceName": "Hürriyet",
-          "sourceUrl": "https://www.hurriyet.com.tr/bilgi/galeri/bugun-resmi-gazete-kararlari-17-aralik-2026-resmi-gazete-atama-kararlari-neler-istanbul-gelisim-universitesi-akademik-personel-alimi-43416860"
-        }
-      ]
     }
   ],
   "availableDates": [
+    {
+      "dateIso": "2026-12-24",
+      "dateLabel": "24 Aralık 2026",
+      "itemCount": 8
+    },
     {
       "dateIso": "2026-12-23",
       "dateLabel": "23 Aralık 2026",
