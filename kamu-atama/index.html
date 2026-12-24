@@ -137,7 +137,7 @@
   <!-- Main, Stories & Kamu Atama CSS -->
   <link href="../assets/css/main.css" rel="stylesheet">
   <link href="../assets/css/gundem-stories.css?v=4" rel="stylesheet">
-  <link href="../assets/css/kamu-atama.css?v=3" rel="stylesheet">
+  <link href="../assets/css/kamu-atama.css?v=4" rel="stylesheet">
 
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6640600529852358"
     crossorigin="anonymous"></script>
@@ -370,6 +370,21 @@
         <!-- Günün KPI Özet Kartları -->
         <div class="ka-kpi-grid" id="ka-kpi-strip"></div>
 
+        <!-- 6 Resmî Kamu İlan ve İstatistik Portalı Doğrudan Erişim Barı -->
+        <div class="ka-official-bar">
+          <div class="ka-official-bar-title">
+            <i class="bi bi-shield-fill-check text-primary"></i> Günlük Taranan Resmî Kamu İlan &amp; İstatistik Portalları
+          </div>
+          <div class="firsat-linkleri">
+            <a href="https://kamuilan.sbb.gov.tr/" target="_blank" rel="noopener noreferrer" class="firsat-btn"><i class="bi bi-megaphone"></i> Kamu İlan Platformu</a>
+            <a href="https://kariyerkapisi.gov.tr/isealim" target="_blank" rel="noopener noreferrer" class="firsat-btn"><i class="bi bi-door-open"></i> Kariyer Kapısı İşe Alım</a>
+            <a href="https://www.iskur.gov.tr/ilanlar/kamu-memur-alim-ilanlari/" target="_blank" rel="noopener noreferrer" class="firsat-btn"><i class="bi bi-building"></i> İŞKUR Kamu Memur İlanları</a>
+            <a href="https://www.iskur.gov.tr/ilanlar/kurumdisi-kamu-isci-alim-ilanlari/" target="_blank" rel="noopener noreferrer" class="firsat-btn"><i class="bi bi-briefcase"></i> İŞKUR Kurum Dışı Kamu İşçi Alımları</a>
+            <a href="https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx" target="_blank" rel="noopener noreferrer" class="firsat-btn" title="Açılan sayfada 'Kamu' seçeneğini işaretleyip Ara butonuna basınız."><i class="bi bi-search"></i> İŞKUR Açık İş İlanları <span style="font-size:0.75rem; font-weight:normal; opacity:0.85;">(Açılan Sayfada 'Kamu' Seçiniz)</span></a>
+            <a href="https://www.iskur.gov.tr/kurumsal/istatistikler/" target="_blank" rel="noopener noreferrer" class="firsat-btn"><i class="bi bi-bar-chart-line"></i> İŞKUR İstatistikleri</a>
+          </div>
+        </div>
+
         <div class="row gy-4 align-items-start">
 
           <!-- Sol Sütun: Öne Çıkan Alım Videoları + Tarih Arşivi + Filtreler + İlan Kartları -->
@@ -386,10 +401,11 @@
               <div class="ka-filter-row">
                 <div class="ka-tag-pills" id="ka-portal-pills">
                   <button type="button" class="ka-pill-btn active" data-portal-filter="ALL">Tüm Kaynaklar</button>
+                  <button type="button" class="ka-pill-btn" data-portal-filter="SBB_KAMUILAN">Kamu İlan Platformu (SBB)</button>
+                  <button type="button" class="ka-pill-btn" data-portal-filter="KARIYER_KAPISI">Kariyer Kapısı &amp; ÖSYM</button>
                   <button type="button" class="ka-pill-btn" data-portal-filter="ESUBE_KAMU">İŞKUR Açık İş (e-Şube)</button>
-                  <button type="button" class="ka-pill-btn" data-portal-filter="KURUMDISI_ISCI">İŞKUR Kurumdışı İşçi</button>
+                  <button type="button" class="ka-pill-btn" data-portal-filter="KURUMDISI_ISCI">İŞKUR Kurum Dışı İşçi</button>
                   <button type="button" class="ka-pill-btn" data-portal-filter="KAMU_MEMUR">İŞKUR Kamu Memur</button>
-                  <button type="button" class="ka-pill-btn" data-portal-filter="GENEL_KAMU">ÖSYM &amp; Kariyer Kapısı</button>
                 </div>
               </div>
 
@@ -585,7 +601,7 @@
 
   <!-- Main & Kamu Atama JS -->
   <script src="../assets/js/main.js"></script>
-  <script src="../assets/js/kamu-atama.js?v=5"></script>
+  <script src="../assets/js/kamu-atama.js?v=6"></script>
 
 </body>
 

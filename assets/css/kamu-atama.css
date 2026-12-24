@@ -52,6 +52,65 @@
   margin-top: 2px;
 }
 
+/* 6 Resmî Kamu İlan & İstatistik Fırsat Linkleri Barı */
+.ka-official-bar {
+  background: #ffffff;
+  border: 1px solid #e2ecf5;
+  border-radius: 16px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 18px rgba(27, 47, 69, 0.04);
+}
+
+.ka-official-bar-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #1b2f45;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.firsat-linkleri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.firsat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  background: #f8fafd;
+  border: 1px solid #d5e3f0;
+  color: #1b2f45;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.16s ease;
+}
+
+.firsat-btn i {
+  color: #2563eb;
+  font-size: 14px;
+}
+
+.firsat-btn:hover {
+  background: #1b2f45;
+  border-color: #1b2f45;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.firsat-btn:hover i {
+  color: #38bdf8;
+}
+
 /* ============================================================================
    YENİLENMİŞ HİKAYE / BİLDİRİM İKONLARI ŞERİDİ (Kurum İkonlu Modern Kartlar)
    ============================================================================ */

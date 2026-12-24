@@ -60,7 +60,7 @@ jobs:
         run: |
           pip install -r kamu-atama-backend/automation/requirements.txt
 
-      - name: 0. Asama - 3 Resmi ISKUR Portalindaki (Memur + Kurumdisi Isci + e-Sube Kamu) tum ilanlari analiz et ve birlestir
+      - name: 0. Asama - 6 Resmi Kamu Portalindaki (SBB Kamu Ilan + Kariyer Kapisi + ISKUR) tum ilanlari analiz et ve birlestir
         run: |
           python -u kamu-atama-backend/automation/iskur_analyzer.py
 

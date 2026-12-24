@@ -323,6 +323,7 @@ function parseItemsFromHtml_(html) {
     if (summary.length > 480) summary = summary.slice(0, 477).trim() + '...';
 
     var finalScore = head.importanceScore || estimateImportanceScore_(head, summary);
+    var safeSource = enforceOfficialSource_(sourceUrl, sourceName, head.title + ' ' + summary + ' ' + head.category);
     items.push({
       order: head.order,
       importanceScore: finalScore,
@@ -335,8 +336,8 @@ function parseItemsFromHtml_(html) {
       deadline: head.deadline || 'Güncel İlan',
       title: head.title,
       summary: summary,
-      sourceName: sourceName || extractHostLabel_(sourceUrl) || 'Resmî İlan',
-      sourceUrl: sourceUrl || 'https://kamuilan.sbb.gov.tr/',
+      sourceName: safeSource.name,
+      sourceUrl: safeSource.url,
       videoUrl: ''
     });
   }
@@ -393,6 +394,7 @@ function finalizePlainItem_(cur) {
   var h = cur.head;
   var summary = cur.summary.length > 480 ? cur.summary.slice(0, 477).trim() + '...' : cur.summary;
   var sc = h.importanceScore || estimateImportanceScore_(h, summary);
+  var safeSource = enforceOfficialSource_(cur.sourceUrl, cur.sourceName, h.title + ' ' + summary + ' ' + h.category);
   return {
     order: h.order,
     importanceScore: sc,
@@ -405,10 +407,44 @@ function finalizePlainItem_(cur) {
     deadline: h.deadline || 'Güncel İlan',
     title: h.title,
     summary: summary,
-    sourceName: cur.sourceName || extractHostLabel_(cur.sourceUrl) || 'Resmî İlan',
-    sourceUrl: cur.sourceUrl || 'https://kamuilan.sbb.gov.tr/',
+    sourceName: safeSource.name,
+    sourceUrl: safeSource.url,
     videoUrl: ''
   };
+}
+
+/**
+ * Üçüncü taraf derleme/haber sitelerini (memurlar.net vb.) kaynak olarak yayınlamaz;
+ * yalnızca .gov.tr / .edu.tr / .bel.tr / .org.tr resmî adreslerini kabul eder.
+ */
+function enforceOfficialSource_(rawUrl, rawName, contextText) {
+  var u = String(rawUrl || '').trim();
+  var host = extractHostLabel_(u).toLowerCase();
+  var isOfficial = /\.(gov\.tr|edu\.tr|bel\.tr|tsk\.tr|pol\.tr|k12\.tr|org\.tr)$/i.test(host);
+  if (isOfficial) {
+    var cleanName = String(rawName || '').trim();
+    if (!cleanName || /memurlar|isinolsa|kamuajans|kamubulteni/i.test(cleanName)) {
+      cleanName = host;
+    }
+    return { url: u, name: cleanName };
+  }
+  var ctx = String(contextText || '').toLowerCase();
+  if (ctx.indexOf('ösym') !== -1 || ctx.indexOf('osym') !== -1 || ctx.indexOf('merkezi yerleştirme') !== -1) {
+    return { url: 'https://www.osym.gov.tr/', name: 'ÖSYM Resmî Duyuruları' };
+  }
+  if (ctx.indexOf('kariyer kapısı') !== -1 || ctx.indexOf('4/b') !== -1) {
+    return { url: 'https://kariyerkapisi.gov.tr/isealim', name: 'Kariyer Kapısı İşe Alım' };
+  }
+  if (ctx.indexOf('sydv') !== -1 || ctx.indexOf('kurum dışı') !== -1 || ctx.indexOf('kurumdışı') !== -1 || ctx.indexOf('personel a.ş') !== -1) {
+    return { url: 'https://www.iskur.gov.tr/ilanlar/kurumdisi-kamu-isci-alim-ilanlari/', name: 'İŞKUR Kurum Dışı Kamu İşçi' };
+  }
+  if (ctx.indexOf('işkur') !== -1 || ctx.indexOf('iskur') !== -1 || ctx.indexOf('sürekli işçi') !== -1 || ctx.indexOf('daimi işçi') !== -1 || ctx.indexOf('noter kurası') !== -1) {
+    return { url: 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx', name: 'İŞKUR Açık İş İlanları' };
+  }
+  if (ctx.indexOf('resmî gazete') !== -1 || ctx.indexOf('öğretim üyesi') !== -1) {
+    return { url: 'https://www.resmigazete.gov.tr/', name: 'Resmî Gazete' };
+  }
+  return { url: 'https://kamuilan.sbb.gov.tr/', name: 'SBB Kamu İlan Platformu' };
 }
 
 /**

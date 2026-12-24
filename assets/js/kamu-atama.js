@@ -87,6 +87,40 @@
     return s || String(fallbackIso || '');
   }
 
+  function enforceClientOfficialSource(it) {
+    if (!it) return;
+    var u = String(it.sourceUrl || '').trim();
+    var isOff = /^https?:\/\/[^\/?#]+\.(gov\.tr|edu\.tr|bel\.tr|tsk\.tr|pol\.tr|k12\.tr|org\.tr)(?:[\/?#]|$)/i.test(u);
+    if (isOff) {
+      if (/memurlar|isinolsa|kamuajans|kamubulteni/i.test(String(it.sourceName || ''))) {
+        it.sourceName = 'Resmî Kurum Duyurusu';
+      }
+      return;
+    }
+    if (it.officialPdfUrl && /^https?:\/\/[^\/?#]+\.gov\.tr/i.test(it.officialPdfUrl)) {
+      it.sourceUrl = it.officialPdfUrl;
+      it.sourceName = 'İŞKUR Resmî İlan (PDF)';
+      return;
+    }
+    var hay = normalizeTr((it.title || '') + ' ' + (it.summary || '') + ' ' + (it.category || ''));
+    if (hay.indexOf('osym') !== -1 || hay.indexOf('merkezi yerlestirme') !== -1) {
+      it.sourceUrl = 'https://www.osym.gov.tr/';
+      it.sourceName = 'ÖSYM Resmî Duyuruları';
+    } else if (hay.indexOf('kariyer kapisi') !== -1 || hay.indexOf('4/b') !== -1) {
+      it.sourceUrl = 'https://kariyerkapisi.gov.tr/isealim';
+      it.sourceName = 'Kariyer Kapısı İşe Alım';
+    } else if (hay.indexOf('sydv') !== -1 || hay.indexOf('kurum disi') !== -1 || hay.indexOf('kurumdisi') !== -1) {
+      it.sourceUrl = 'https://www.iskur.gov.tr/ilanlar/kurumdisi-kamu-isci-alim-ilanlari/';
+      it.sourceName = 'İŞKUR Kurum Dışı Kamu İşçi';
+    } else if (hay.indexOf('iskur') !== -1 || hay.indexOf('isci') !== -1) {
+      it.sourceUrl = 'https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx';
+      it.sourceName = 'İŞKUR Açık İş İlanları';
+    } else {
+      it.sourceUrl = 'https://kamuilan.sbb.gov.tr/';
+      it.sourceName = 'SBB Kamu İlan Platformu';
+    }
+  }
+
   function sanitizeEditionDates(ed) {
     if (!ed) return ed;
     ed.dateLabel = formatCleanTurkishDate(ed.dateLabel, ed.dateIso);
@@ -95,6 +129,7 @@
         if (it && it.deadline) {
           it.deadline = formatCleanTurkishDate(it.deadline, '');
         }
+        enforceClientOfficialSource(it);
       });
     }
     return ed;
@@ -352,29 +387,30 @@
   function getItemPortalGroup(it) {
     var p = String(it.portalSource || '');
     var tag = String(it.iskurPortalTag || '');
-    if (p === 'ESUBE_KAMU' || tag === 'ESUBE_KAMU') return 'ESUBE_KAMU';
-    if (p === 'KURUMDISI_ISCI' || tag === 'KURUMDISI_ISCI') return 'KURUMDISI_ISCI';
-    if (p === 'KAMU_MEMUR' || tag === 'KAMU_MEMUR') return 'KAMU_MEMUR';
     var sUrl = String(it.sourceUrl || '').toLowerCase();
-    if (sUrl.indexOf('esube.iskur.gov.tr') !== -1) return 'ESUBE_KAMU';
-    if (sUrl.indexOf('kurumdisi') !== -1) return 'KURUMDISI_ISCI';
-    return 'GENEL_KAMU';
+    if (p === 'SBB_KAMUILAN' || tag === 'SBB_KAMUILAN' || sUrl.indexOf('kamuilan.sbb.gov.tr') !== -1) return 'SBB_KAMUILAN';
+    if (p === 'KARIYER_KAPISI' || tag === 'KARIYER_KAPISI' || sUrl.indexOf('kariyerkapisi') !== -1 || sUrl.indexOf('osym.gov.tr') !== -1) return 'KARIYER_KAPISI';
+    if (p === 'ESUBE_KAMU' || tag === 'ESUBE_KAMU' || sUrl.indexOf('esube.iskur.gov.tr') !== -1) return 'ESUBE_KAMU';
+    if (p === 'KURUMDISI_ISCI' || tag === 'KURUMDISI_ISCI' || sUrl.indexOf('kurumdisi') !== -1) return 'KURUMDISI_ISCI';
+    if (p === 'KAMU_MEMUR' || tag === 'KAMU_MEMUR') return 'KAMU_MEMUR';
+    return 'SBB_KAMUILAN';
   }
 
   function updatePortalPillCounts() {
     if (!state.activeEdition || !Array.isArray(state.activeEdition.items)) return;
     var items = state.activeEdition.items;
-    var counts = { ALL: items.length, ESUBE_KAMU: 0, KURUMDISI_ISCI: 0, KAMU_MEMUR: 0, GENEL_KAMU: 0 };
+    var counts = { ALL: items.length, SBB_KAMUILAN: 0, KARIYER_KAPISI: 0, ESUBE_KAMU: 0, KURUMDISI_ISCI: 0, KAMU_MEMUR: 0 };
     items.forEach(function (it) {
       var g = getItemPortalGroup(it);
       counts[g] = (counts[g] || 0) + 1;
     });
     var labels = {
       ALL: 'Tüm Kaynaklar (' + counts.ALL + ')',
+      SBB_KAMUILAN: 'Kamu İlan Platformu (' + counts.SBB_KAMUILAN + ')',
+      KARIYER_KAPISI: 'Kariyer Kapısı & ÖSYM (' + counts.KARIYER_KAPISI + ')',
       ESUBE_KAMU: 'İŞKUR Açık İş / e-Şube (' + counts.ESUBE_KAMU + ')',
-      KURUMDISI_ISCI: 'İŞKUR Kurumdışı İşçi (' + counts.KURUMDISI_ISCI + ')',
-      KAMU_MEMUR: 'İŞKUR Kamu Memur (' + counts.KAMU_MEMUR + ')',
-      GENEL_KAMU: 'ÖSYM & Kariyer Kapısı (' + counts.GENEL_KAMU + ')'
+      KURUMDISI_ISCI: 'İŞKUR Kurum Dışı İşçi (' + counts.KURUMDISI_ISCI + ')',
+      KAMU_MEMUR: 'İŞKUR Kamu Memur (' + counts.KAMU_MEMUR + ')'
     };
     var btns = document.querySelectorAll('[data-portal-filter]');
     for (var i = 0; i < btns.length; i++) {

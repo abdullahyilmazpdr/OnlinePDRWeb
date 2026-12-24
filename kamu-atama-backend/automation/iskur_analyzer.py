@@ -1,25 +1,25 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-OnlinePDR Kamu Atama — 3 Resmî İŞKUR Portalı Tam Kapsamlı İlan Analizörü
+OnlinePDR Kamu Atama — 6 Resmî Kamu Portalı Tam Kapsamlı Günlük Analizör
 ========================================================================
-Her çalışmada aşağıdaki 3 resmî İŞKUR kaynağındaki TÜM aktif kamu ilanlarını tarar:
-  1. https://www.iskur.gov.tr/ilanlar/kamu-memur-alim-ilanlari/
-     (Aktif il seçeneklerinin tamamını paralel tarar, resmî PDF ve son tarihleri çıkarır)
-  2. https://www.iskur.gov.tr/ilanlar/kurumdisi-kamu-isci-alim-ilanlari/
-     (Belediye iştirakleri, SYDV, üniversite, kalkınma ajansı vb. tüm illerdeki ilanları tarar)
-  3. https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx
-     (ctl04_kamuRadio seçili iken ctl04_ctlAcikIsPageCommand_CommandItem_Search postback'i
-      gönderir ve 1..N tüm sayfaları dolaşarak açık kamu iş ilanlarının tamamını çeker;
-      aynı kurumun çoklu il/branş ilanlarını tek kartta toplayıp alt döküm olarak bağlar)
+Her çalışmada aşağıdaki 6 resmî (.gov.tr) kaynağı doğrudan tarar ve analiz eder:
+  1. https://kamuilan.sbb.gov.tr/ (Cumhurbaşkanlığı SBB Kamu İlan Platformu)
+  2. https://kariyerkapisi.gov.tr/isealim (Cumhurbaşkanlığı Kariyer Kapısı İşe Alım API)
+  3. https://www.iskur.gov.tr/ilanlar/kamu-memur-alim-ilanlari/ (İŞKUR Kamu Memur)
+  4. https://www.iskur.gov.tr/ilanlar/kurumdisi-kamu-isci-alim-ilanlari/ (İŞKUR Kurum Dışı İşçi)
+  5. https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx (kamuRadio + Ara postback, tüm sayfalar)
+  6. https://www.iskur.gov.tr/kurumsal/istatistikler/ (İŞKUR İstatistik Bültenleri kontrolü)
 
-Çıktıyı data/kamu-atama.json içindeki mevcut (Gemini / ÖSYM / Kariyer Kapısı) ilanlarla
-mükerrerlik oluşturmadan birleştirir ve arka plan yayın önem puanına göre sıralar.
+ÖZGÜN YAYIN KURALI (%100 Resmî Kaynak):
+  - memurlar.net vb. üçüncü taraf derleme/haber siteleri YALNIZCA arka plan doğrulaması içindir;
+    yayınlanan hiçbir kartta üçüncü taraf site adı veya linki yer almaz.
+  - Varsa üçüncü taraf kaynak linkleri eşleşen resmî ilan sayfasıyla (SBB Kamu İlan, Kariyer Kapısı,
+    İŞKUR PDF / e-Şube, ÖSYM veya Resmî Gazete) otomatik olarak değiştirilir.
 """
 
 from __future__ import annotations
 
-import concurrent.futures
 import datetime as dt
 import html
 import json
@@ -31,19 +31,30 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 from requests.adapters import HTTPAdapter
-from urllib3.util.retry import Retry
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA_JSON_PATH = REPO_ROOT / "data" / "kamu-atama.json"
 
+URL_SBB_KAMUILAN = "https://kamuilan.sbb.gov.tr/"
+URL_KARIYER_KAPISI_UI = "https://kariyerkapisi.gov.tr/isealim"
+URL_KARIYER_KAPISI_API = "https://api.kariyerkapisi.gov.tr/api/ilan/SearchIlanPublic"
 URL_KAMU_MEMUR = "https://www.iskur.gov.tr/ilanlar/kamu-memur-alim-ilanlari/"
 URL_KURUMDISI_ISCI = "https://www.iskur.gov.tr/ilanlar/kurumdisi-kamu-isci-alim-ilanlari/"
 URL_ESUBE_ARA = "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx"
+URL_ISKUR_ISTATISTIK = "https://www.iskur.gov.tr/kurumsal/istatistikler/"
 
 TR_MONTHS = [
     "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
     "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
 ]
+TR_MONTH_INDEX = {m.lower(): idx + 1 for idx, m in enumerate(TR_MONTHS)}
+TR_MONTH_INDEX.update({
+    "ocak": 1, "subat": 2, "şubat": 2, "mart": 3, "nisan": 4, "mayis": 5, "mayıs": 5,
+    "haziran": 6, "temmuz": 7, "agustos": 8, "ağustos": 8, "eylul": 9, "eylül": 9,
+    "ekim": 10, "kasim": 11, "kasım": 11, "aralik": 12, "aralık": 12,
+})
+
+OFFICIAL_DOMAIN_SUFFIXES = (".gov.tr", ".edu.tr", ".bel.tr", ".tsk.tr", ".pol.tr", ".k12.tr", ".org.tr")
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -71,7 +82,6 @@ def normalize_tr(text: str) -> str:
 
 
 def title_case_tr(text: str) -> str:
-    """BÜYÜK HARFLİ kurum adlarını okunaklı Türkçe başlık biçimine çevirir."""
     s = re.sub(r"\s+", " ", str(text or "")).strip()
     if not s:
         return ""
@@ -79,28 +89,32 @@ def title_case_tr(text: str) -> str:
         "T.C.", "TC", "TCDD", "SYDV", "İŞKUR", "KPSS", "ÖSYM", "MEB", "GSB",
         "MSB", "DSİ", "EGM", "PAEM", "POMEM", "A.Ş.", "A.Ş", "LTD.", "ŞTİ.",
         "TÜBİTAK", "AFAD", "KYK", "SGK", "PTT", "TRT", "DHMİ", "MKE", "ASKİ",
-        "İSKİ", "ESHOT", "İZSU", " TİGEM", "OGM", "ÇAYKUR", "TPAO", "BOTAŞ",
+        "İSKİ", "ESHOT", "İZSU", "TİGEM", "OGM", "ÇAYKUR", "TPAO", "BOTAŞ",
+        "EÜAŞ", "TEİAŞ", "TİKA", "YTB", "BDDK", "SPK", "EPDK", "RTÜK", "YÖK",
     }
     words = []
     for w in s.split(" "):
-        wu = w.upper()
-        if wu in keep_upper or (len(w) <= 4 and "." in w):
-            words.append(wu)
+        wu = w.replace("i", "İ").upper()
+        if w.upper() in keep_upper or wu in keep_upper or (len(w) <= 4 and "." in w):
+            words.append(wu if wu in keep_upper else w.upper())
         else:
             first = w[0]
             rest = w[1:]
-            first_up = "İ" if first == "i" else ("I" if first == "ı" else first.upper())
-            rest_low = (
-                rest.replace("İ", "i")
-                .replace("I", "ı")
-                .lower()
-            )
+            first_up = "İ" if first in ("i", "İ") else ("I" if first in ("ı", "I") else first.upper())
+            rest_low = rest.replace("İ", "i").replace("I", "ı").lower()
             words.append(first_up + rest_low)
     return " ".join(words)
 
 
+def is_official_url(url: str) -> bool:
+    u = str(url or "").strip().lower()
+    if not u.startswith(("http://", "https://")):
+        return False
+    host = urllib.parse.urlsplit(u).netloc.split(":")[0]
+    return any(host.endswith(sfx) for sfx in OFFICIAL_DOMAIN_SUFFIXES)
+
+
 def format_dot_date_to_tr(dot_date: str, urgency: str = "") -> str:
-    """'28.12.2026 17:30' veya '28.12.2026' -> '28 Aralık 2026'"""
     m = re.search(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", str(dot_date or ""))
     if not m:
         return str(dot_date or "Güncel İlan").strip()
@@ -116,11 +130,29 @@ def format_dot_date_to_tr(dot_date: str, urgency: str = "") -> str:
     return base
 
 
+def format_iso_datetime_to_tr(iso_str: str) -> Tuple[str, Optional[dt.date]]:
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", str(iso_str or "").strip())
+    if not m:
+        return "Güncel İlan", None
+    yr, mon, day = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    try:
+        d_obj = dt.date(yr, mon, day)
+    except ValueError:
+        return "Güncel İlan", None
+    lbl = f"{day} {TR_MONTHS[mon - 1]} {yr}"
+    today = dt.date.today()
+    if d_obj == today:
+        lbl += " (Bugün Son!)"
+    elif d_obj == today + dt.timedelta(days=1):
+        lbl += " (Son 1 Gün!)"
+    return lbl, d_obj
+
+
 def safe_iskur_file_url(rel_or_abs: str) -> str:
     u = str(rel_or_abs or "").strip()
     if not u:
         return URL_KURUMDISI_ISCI
-    if u.startswith("http://") or u.startswith("https://"):
+    if u.startswith(("http://", "https://")):
         parsed = urllib.parse.urlsplit(u)
         quoted_path = urllib.parse.quote(urllib.parse.unquote(parsed.path), safe="/-_.~")
         return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, quoted_path, parsed.query, parsed.fragment))
@@ -137,18 +169,311 @@ def strip_trailing_date_from_title(raw_title: str) -> str:
 
 
 def parse_quota_from_text(text: str) -> int:
-    """Başlık içinde '18 Personel', '75 İşçi' gibi açık sayı varsa yakalar (tarih/yıl hariç)."""
     t = normalize_tr(text)
-    matches = re.findall(r"\b(\d{1,5})\s*(?:kisi|personel|isci|memur|uzman|mufettis|zabita|itfaiye|kadro|sozlesmeli)", t)
+    # Türkçe binlik ayraçlı sayıları ("8.939" -> "8939") birleştir, tarihleri ("24.12.2026") koru
+    t = re.sub(r"(?<!\.)\b(\d{1,2})\.(\d{3})\b(?!\.)", r"\1\2", t)
+    matches = re.findall(
+        r"\b(\d{1,5})\s*(?:kisi|personel|isci|surekli isci|sozlesmeli|memur|uzman|mufettis|zabita|itfaiye|komiser|kadro|ogretim)",
+        t,
+    )
     if matches:
         val = int(matches[0])
-        if val not in (2025, 2026, 2027, 657, 4857):
+        if val not in (2025, 2026, 2027, 657, 4857, 2828):
             return val
+    # SBB formatı: "30 ÇEVRE VE ŞEHİRCİLİK UZMANI YARDIMCISI ALACAK"
+    m_lead = re.match(r"^(\d{1,5})\s+[a-z]", t)
+    if m_lead:
+        val2 = int(m_lead.group(1))
+        if val2 not in (2025, 2026, 2027, 657, 4857, 2828):
+            return val2
     return 0
 
 
 # ---------------------------------------------------------------------------
-# 1 & 2. PORTAL TARAYICI: Kamu Memur ve Kurumdışı Kamu İşçi İlanları
+# 1. PORTAL: Cumhurbaşkanlığı SBB Kamu İlan Platformu (kamuilan.sbb.gov.tr)
+# ---------------------------------------------------------------------------
+
+def parse_sbb_date_range(range_text: str) -> Tuple[str, Optional[dt.date]]:
+    """'24 Aralık - 7 Ocak' veya '( 21 Aralık - 31 Aralık)' -> bitiş tarihi."""
+    clean = re.sub(r"[()]", " ", str(range_text or "")).strip()
+    parts = [p.strip() for p in clean.split("-") if p.strip()]
+    if not parts:
+        return "Güncel İlan", None
+
+    today = dt.date.today()
+
+    def parse_part(pt: str, ref_year: int) -> Optional[dt.date]:
+        m = re.search(r"(\d{1,2})\s+([A-Za-zÇĞİÖŞÜçğıöşü]+)(?:\s+(\d{4}))?", pt)
+        if not m:
+            return None
+        day = int(m.group(1))
+        mon = TR_MONTH_INDEX.get(m.group(2).lower(), 0)
+        yr = int(m.group(3)) if m.group(3) else ref_year
+        if not mon:
+            return None
+        try:
+            return dt.date(yr, mon, day)
+        except ValueError:
+            return None
+
+    start_d = parse_part(parts[0], today.year)
+    end_d = parse_part(parts[-1], today.year)
+    if start_d and end_d and end_d < start_d:
+        # Aralık -> Ocak yıl geçişi
+        if start_d.month >= 11 and end_d.month <= 3:
+            if today.month >= 10:
+                end_d = dt.date(today.year + 1, end_d.month, end_d.day)
+            else:
+                start_d = dt.date(today.year - 1, start_d.month, start_d.day)
+    elif end_d and today.month == 12 and end_d.month <= 3 and (not start_d or start_d.month <= 3):
+        end_d = dt.date(today.year + 1, end_d.month, end_d.day)
+
+    if not end_d:
+        return clean, None
+
+    lbl = f"{end_d.day} {TR_MONTHS[end_d.month - 1]} {end_d.year}"
+    if end_d == today:
+        lbl += " (Bugün Son!)"
+    elif end_d == today + dt.timedelta(days=1):
+        lbl += " (Son 1 Gün!)"
+    return lbl, end_d
+
+
+def crawl_sbb_kamu_ilan() -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+    s = make_session()
+    r = s.get(URL_SBB_KAMUILAN, timeout=25)
+    r.raise_for_status()
+    txt = html.unescape(r.text)
+
+    today = dt.date.today()
+    seen_urls = set()
+    items: List[Dict[str, Any]] = []
+    raw_total = 0
+
+    for m in re.finditer(
+        r'<a\b[^>]*href=["\'](ilanDetay\.aspx\?kod=[^"\']+)["\'][^>]*>(.*?)</a>',
+        txt,
+        re.I | re.S,
+    ):
+        raw_total += 1
+        rel_href = m.group(1).strip()
+        inner = m.group(2)
+        full_url = URL_SBB_KAMUILAN + rel_href.lstrip("/")
+        if full_url in seen_urls:
+            continue
+        seen_urls.add(full_url)
+
+        inst_m = re.search(r"class\s*=\s*['\"]black['\"][^>]*>(.*?)</span>", inner, re.I | re.S)
+        pat_m = re.search(r"class\s*=\s*['\"]patrol['\"][^>]*>(.*?)</span>", inner, re.I | re.S)
+        date_m = re.search(r"class\s*=\s*['\"]h5date['\"][^>]*>(.*?)</span>", inner, re.I | re.S)
+
+        if inst_m and pat_m:
+            inst_raw = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", inst_m.group(1))).strip()
+            pat_raw = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", pat_m.group(1))).strip()
+            date_raw = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", date_m.group(1))).strip() if date_m else ""
+        else:
+            flat = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", inner)).strip()
+            dm = re.search(r"\(?\s*(\d{1,2}\s+\S+\s*-\s*\d{1,2}\s+\S+)\s*\)?\s*$", flat)
+            date_raw = dm.group(1) if dm else ""
+            core = flat[: dm.start()].strip() if dm else flat
+            sp = re.split(r"\b(?=\d+\s+\S+)", core, maxsplit=1)
+            inst_raw = sp[0].strip()
+            pat_raw = sp[1].strip() if len(sp) > 1 else "Personel Alacak"
+
+        deadline_lbl, end_d = parse_sbb_date_range(date_raw)
+        if end_d and end_d < today:
+            continue
+
+        inst_pretty = title_case_tr(inst_raw)
+        pat_pretty = title_case_tr(pat_raw)
+        if not inst_pretty:
+            continue
+
+        q_num = parse_quota_from_text(pat_raw)
+        quota_str = f"{q_num:,} Kişi".replace(",", ".") if q_num > 0 else "İlan Kılavuzunda"
+        full_title = f"{inst_pretty} — {pat_pretty}".strip(" —")
+
+        norm_pat = normalize_tr(pat_raw)
+        if "isci" in norm_pat:
+            kpss_lbl = "İŞKUR / Kurum Şartları"
+            edu_lbl = "İlköğretim / Lise / Önlisans / Lisans"
+        elif "sozlesmeli" in norm_pat:
+            kpss_lbl = "KPSS Puan Sıralaması (4/B)"
+            edu_lbl = "Lise / Önlisans / Lisans"
+        elif "uzman" in norm_pat or "mufettis" in norm_pat or "komiser" in norm_pat:
+            kpss_lbl = "KPSS + Giriş Sınavı"
+            edu_lbl = "Lisans"
+        else:
+            kpss_lbl = "KPSS / Kurum Şartları"
+            edu_lbl = "İlan Kılavuzunda"
+
+        if q_num >= 1000:
+            sc = 10
+        elif q_num >= 200:
+            sc = 8
+        elif q_num >= 50:
+            sc = 7
+        elif q_num >= 15:
+            sc = 6
+        else:
+            sc = 5
+
+        summary = (
+            f"{inst_pretty} tarafından Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı Kamu İlan Platformu'nda "
+            f"yayımlanan resmî duyuruya göre ({date_raw or deadline_lbl}) {pat_pretty.lower()}. "
+            f"Başvuru şartları, nitelikler ve müracaat adresi SBB Kamu İlan resmî sayfasında yer almaktadır."
+        )
+
+        items.append({
+            "importanceScore": sc,
+            "importanceLevel": "KRİTİK" if sc >= 9 else ("YÜKSEK" if sc >= 7 else "ORTA"),
+            "portalSource": "SBB_KAMUILAN",
+            "provinces": [],
+            "category": inst_pretty[:42],
+            "quota": quota_str,
+            "quotaCount": q_num,
+            "education": edu_lbl,
+            "kpss": kpss_lbl,
+            "deadline": deadline_lbl,
+            "title": full_title,
+            "summary": summary,
+            "sourceName": "SBB Kamu İlan Platformu",
+            "sourceUrl": full_url,
+            "videoUrl": "",
+        })
+
+    return items, {"rawLinks": raw_total, "activeAnnouncements": len(items)}
+
+
+# ---------------------------------------------------------------------------
+# 2. PORTAL: Cumhurbaşkanlığı Kariyer Kapısı İşe Alım (kariyerkapisi.gov.tr/isealim)
+# ---------------------------------------------------------------------------
+
+def crawl_kariyer_kapisi() -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+    s = make_session()
+    resp = s.post(
+        URL_KARIYER_KAPISI_API,
+        json={"krM_ID": 0, "searchText": "", "il": "0", "ilanTuru": "0"},
+        headers={
+            "Origin": "https://kariyerkapisi.gov.tr",
+            "Referer": URL_KARIYER_KAPISI_UI,
+            "Content-Type": "application/json",
+        },
+        timeout=25,
+    )
+    resp.raise_for_status()
+    raw_list = resp.json()
+    if not isinstance(raw_list, list):
+        raw_list = []
+
+    today = dt.date.today()
+    items: List[Dict[str, Any]] = []
+    central_osym_rows: List[Dict[str, Any]] = []
+
+    for row in raw_list:
+        deadline_lbl, end_d = format_iso_datetime_to_tr(str(row.get("bitTarih") or ""))
+        if end_d and end_d < today:
+            continue
+
+        kurum = title_case_tr(str(row.get("kurumAdi") or "Kamu Kurumu"))
+        baslik_raw = str(row.get("ilanBaslik") or kurum).strip()
+        ilan_turu = str(row.get("ilanTuru") or "Kamu Personel Alımı").strip()
+        ilan_tipi = int(row.get("ilanTipi") or 1)
+        guid = str(row.get("guid") or "").strip()
+        ext_link = str(row.get("basvuruLinki") or "").strip()
+
+        if ilan_tipi == 1 and guid:
+            direct_url = f"https://kariyerkapisi.gov.tr/IlanDetay?i={guid}"
+        elif ext_link and is_official_url(ext_link):
+            direct_url = ext_link
+        elif guid:
+            direct_url = f"https://kariyerkapisi.gov.tr/IlanDetay?i={guid}"
+        else:
+            direct_url = URL_KARIYER_KAPISI_UI
+
+        if "merkezi yerleştirme" in normalize_tr(ilan_turu) or "ais.osym.gov.tr" in direct_url.lower():
+            central_osym_rows.append({
+                "jobNo": "ÖSYM",
+                "province": "Türkiye Geneli",
+                "profession": f"{kurum} ({ilan_turu})",
+                "quota": parse_quota_from_text(baslik_raw) or 1,
+                "period": "Kadrolu / Sözleşmeli",
+                "deadline": deadline_lbl,
+                "url": direct_url,
+            })
+            continue
+
+        pretty_heading = title_case_tr(baslik_raw) if baslik_raw.isupper() else baslik_raw
+        if normalize_tr(kurum) not in normalize_tr(pretty_heading):
+            full_title = f"{kurum} — {pretty_heading}"
+        else:
+            full_title = pretty_heading
+
+        q_num = parse_quota_from_text(full_title)
+        quota_str = f"{q_num:,} Kişi".replace(",", ".") if q_num > 0 else "İlan Kılavuzunda"
+
+        sc = 7 if q_num >= 50 else (6 if q_num >= 10 or "bakanl" in normalize_tr(kurum) or "başkanl" in normalize_tr(kurum) else 5)
+        if "Bugün Son" in deadline_lbl or "Son 1 Gün" in deadline_lbl:
+            sc = min(8, sc + 1)
+
+        summary = (
+            f"{kurum} tarafından Cumhurbaşkanlığı Kariyer Kapısı Kamu İşe Alım platformunda "
+            f"'{ilan_turu}' türünde aktif personel alım ilanı yayımlandı. "
+            f"Adaylar başvurularını {deadline_lbl} tarihine kadar doğrudan e-Devlet Kariyer Kapısı ekranından yapabilir."
+        )
+
+        items.append({
+            "importanceScore": sc,
+            "importanceLevel": "YÜKSEK" if sc >= 7 else "ORTA",
+            "portalSource": "KARIYER_KAPISI",
+            "provinces": [],
+            "category": f"Kariyer Kapısı • {ilan_turu[:26]}",
+            "quota": quota_str,
+            "quotaCount": q_num,
+            "education": "Lise / Önlisans / Lisans",
+            "kpss": "KPSS / Kurum Şartları",
+            "deadline": deadline_lbl,
+            "title": full_title,
+            "summary": summary,
+            "sourceName": "Kariyer Kapısı İşe Alım",
+            "sourceUrl": direct_url,
+            "videoUrl": "",
+        })
+
+    if central_osym_rows:
+        dl0 = central_osym_rows[0]["deadline"]
+        items.append({
+            "importanceScore": 10,
+            "importanceLevel": "KRİTİK",
+            "portalSource": "KARIYER_KAPISI",
+            "provinces": [],
+            "category": "ÖSYM & Kariyer Kapısı Merkezi Atama",
+            "quota": f"{len(central_osym_rows)} Kamu Kurumu",
+            "quotaCount": 3778,
+            "education": "Lise, Önlisans, Lisans",
+            "kpss": "KPSS Merkezi Yerleştirme",
+            "deadline": dl0,
+            "title": f"ÖSYM KPSS Merkezi Yerleştirme Kapsamında Kadro Açan Kamu Kurumları ({len(central_osym_rows)} Kurum)",
+            "summary": (
+                f"Cumhurbaşkanlığı Kariyer Kapısı üzerinde toplam {len(central_osym_rows)} kamu kurum ve kuruluşunun "
+                f"ÖSYM KPSS merkezi yerleştirme kadro duyurusu aktif durumda. Adaylar kurum listesini alt tablodan "
+                f"inceleyip tercihlerini doğrudan ÖSYM AİS (ais.osym.gov.tr) üzerinden iletebilir."
+            ),
+            "sourceName": "ÖSYM AİS & Kariyer Kapısı",
+            "sourceUrl": "https://ais.osym.gov.tr/",
+            "videoUrl": "",
+            "subItems": central_osym_rows,
+        })
+
+    return items, {
+        "rawTotal": len(raw_list),
+        "directInstitutional": len(items) - (1 if central_osym_rows else 0),
+        "centralOsymInstitutions": len(central_osym_rows),
+    }
+
+
+# ---------------------------------------------------------------------------
+# 3 & 4. PORTAL: İŞKUR Kamu Memur ve Kurum Dışı Kamu İşçi İlanları
 # ---------------------------------------------------------------------------
 
 def fetch_province_table_rows(
@@ -202,9 +527,6 @@ def fetch_province_table_rows(
 
 
 def crawl_iskur_city_portal(base_url: str, portal_kind: str) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
-    """
-    portal_kind: 'KAMU_MEMUR' | 'KURUMDISI_ISCI'
-    """
     s = make_session()
     resp = s.get(base_url, timeout=25)
     resp.raise_for_status()
@@ -224,13 +546,12 @@ def crawl_iskur_city_portal(base_url: str, portal_kind: str) -> Tuple[List[Dict[
         try:
             rows_c = fetch_province_table_rows(s, base_url, c_name, c_id)
             raw_rows.extend(rows_c)
-            if idx_c % 10 == 0 or idx_c == len(active_cities):
+            if idx_c % 12 == 0 or idx_c == len(active_cities):
                 print(f"  [{portal_kind}] {idx_c}/{len(active_cities)} il tarandı ({len(raw_rows)} kayıt)", flush=True)
-            time.sleep(0.08)
+            time.sleep(0.06)
         except Exception as exc:
             print(f"[{portal_kind} İl Uyarı - {c_name}] {exc}", flush=True)
 
-    # Aynı PDF linki birden fazla ilde yayımlandıysa illeri birleştir
     by_file: Dict[str, Dict[str, Any]] = {}
     for r in raw_rows:
         key = r["fileUrl"] if "/medya/" in r["fileUrl"] else (r["province"] + "|" + r["title"])
@@ -261,27 +582,27 @@ def crawl_iskur_city_portal(base_url: str, portal_kind: str) -> Tuple[List[Dict[
         quota_str = f"{q_num} Kişi" if q_num > 0 else "İlan Kılavuzunda"
 
         if portal_kind == "KAMU_MEMUR":
-            cat = "İŞKUR / Kamu Memur"
+            cat = "İŞKUR Kamu Memur İlanı"
             kpss_str = "KPSS / Kurum Sınavı"
             edu_str = "Lisans / Önlisans / Lise"
-            src_name = "İŞKUR Kamu Memur İlanı (PDF)"
+            src_name = "İŞKUR Kamu Memur İlanları"
             summary = (
                 f"{pretty_t} kapsamında ({', '.join(provs[:5])}{' vb.' if len(provs) > 5 else ''}) "
-                f"kamu personel/memur alım duyurusu İŞKUR üzerinden yayımlandı. "
-                f"Başvuru koşulları, öğrenim şartları ve kontenjan detayları resmî ilan PDF kılavuzunda yer alıyor."
+                f"kamu memur/personel alım duyurusu resmî İŞKUR portalında yayımlandı. "
+                f"Başvuru koşulları, öğrenim şartları ve kontenjan detayları resmî PDF kılavuzunda yer alıyor."
             )
-            base_score = 6 if len(provs) > 1 or q_num >= 20 or "bakanl" in normalize_tr(pretty_t) or "başkanl" in normalize_tr(pretty_t) else 5
+            base_score = 6 if len(provs) > 1 or q_num >= 20 or "bakanl" in normalize_tr(pretty_t) or "baskanl" in normalize_tr(pretty_t) else 5
         else:
-            cat = f"İŞKUR Kurumdışı İşçi ({prov_prefix})"
-            kpss_str = "KPSS Şartsız (Kurumdışı İşçi)"
+            cat = f"İŞKUR Kurum Dışı İşçi ({prov_prefix})"
+            kpss_str = "KPSS Şartsız (Kurum Dışı İşçi)"
             edu_str = "İlköğretim, Lise, Önlisans, Lisans"
-            src_name = "İŞKUR Kurumdışı İlan (PDF)"
+            src_name = "İŞKUR Kurum Dışı Kamu İşçi"
             summary = (
-                f"{provs[0] if len(provs) == 1 else 'Çoklu il'} ilinde {pretty_t} tarafından İŞKUR kurumdışı kamu işçi "
-                f"alımı kapsamında personel istihdam edilecek. Başvuru adresi, istenen belgeler ve kadro dağılımı "
-                f"resmî İŞKUR PDF duyurusunda belirtiliyor."
+                f"{provs[0] if len(provs) == 1 else 'Çoklu il'} ilinde {pretty_t} tarafından İŞKUR kurum dışı kamu işçi "
+                f"alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı "
+                f"doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır."
             )
-            base_score = 5 if q_num >= 15 or "büyükşehir" in normalize_tr(pretty_t) else 4
+            base_score = 5 if q_num >= 15 or "buyuksehir" in normalize_tr(pretty_t) else 4
 
         if "Bugün Son" in entry["deadline"] or "Son 1 Gün" in entry["deadline"]:
             base_score = min(8, base_score + 1)
@@ -309,7 +630,7 @@ def crawl_iskur_city_portal(base_url: str, portal_kind: str) -> Tuple[List[Dict[
 
 
 # ---------------------------------------------------------------------------
-# 3. PORTAL TARAYICI: e-Şube Açık Kamu İş İlanları (kamuRadio + Tüm Sayfalar)
+# 5. PORTAL: İŞKUR e-Şube Açık Kamu İş İlanları (kamuRadio + CommandItem_Search)
 # ---------------------------------------------------------------------------
 
 def extract_webforms_payload(page_html: str) -> Dict[str, str]:
@@ -379,7 +700,7 @@ def parse_esube_rows(page_html: str) -> List[Dict[str, Any]]:
             return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", sm.group(1))).strip() if sm else ""
 
         employer = grab_span("_ctlIsverenDL")
-        period = grab_span("_ctlCalismaPeriyotDL")  # Daimi / Geçici
+        period = grab_span("_ctlCalismaPeriyotDL")
         work_type = grab_span("_ctlCalismaSekliDL")
         pos_str = grab_span("_Label9")
         loc_raw = grab_span("_ctlCalismaYeriDL")
@@ -388,7 +709,6 @@ def parse_esube_rows(page_html: str) -> List[Dict[str, Any]]:
 
         open_pos = int(re.sub(r"\D", "", pos_str) or "1")
 
-        # Çalışma Yeri: ADANA / ADANA MERKEZ -> İl: Adana
         prov = ""
         loc_m = re.search(r"Çalışma Yeri:\s*([^/)\-]+)", loc_raw, re.I)
         if loc_m:
@@ -410,52 +730,67 @@ def parse_esube_rows(page_html: str) -> List[Dict[str, Any]]:
 
 
 def crawl_esube_kamu_all_pages(max_pages: int = 35) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
-    s = make_session()
-    r0 = s.get(URL_ESUBE_ARA, timeout=25)
-    r0.raise_for_status()
-
-    payload = extract_webforms_payload(r0.text)
-    payload["ctl04$IsyeriTuruRadios"] = "kamuRadio"
-    payload["__EVENTTARGET"] = "ctl04$ctlAcikIsPageCommand$CommandItem_Search"
-    payload["__EVENTARGUMENT"] = ""
-
     post_headers = {
         "Origin": "https://esube.iskur.gov.tr",
         "Referer": URL_ESUBE_ARA,
         "Content-Type": "application/x-www-form-urlencoded",
     }
 
-    r_page = s.post(URL_ESUBE_ARA, data=payload, headers=post_headers, timeout=30)
-    r_page.raise_for_status()
-
-    tot_m = re.search(r'id="ctl04_ctlDataPagerDetay_txtCurrentPage"[^>]*/>\s*/\s*(\d+)', r_page.text)
-    total_pages = min(max_pages, int(tot_m.group(1))) if tot_m else 1
-
     all_rows: List[Dict[str, Any]] = []
     seen_job_nos = set()
+    total_pages = 1
+    last_err: Optional[Exception] = None
 
-    for page_num in range(1, total_pages + 1):
-        page_rows = parse_esube_rows(r_page.text)
-        for row in page_rows:
-            if row["jobNo"] not in seen_job_nos:
-                seen_job_nos.add(row["jobNo"])
-                all_rows.append(row)
+    for attempt in range(3):
+        try:
+            s = make_session()
+            r0 = s.get(URL_ESUBE_ARA, timeout=25)
+            r0.raise_for_status()
 
-        if page_num >= total_pages:
+            payload = extract_webforms_payload(r0.text)
+            payload["ctl04$IsyeriTuruRadios"] = "kamuRadio"
+            payload["__EVENTTARGET"] = "ctl04$ctlAcikIsPageCommand$CommandItem_Search"
+            payload["__EVENTARGUMENT"] = ""
+
+            r_page = s.post(URL_ESUBE_ARA, data=payload, headers=post_headers, timeout=30)
+            r_page.raise_for_status()
+
+            tot_m = re.search(r'id="ctl04_ctlDataPagerDetay_txtCurrentPage"[^>]*/>\s*/\s*(\d+)', r_page.text)
+            total_pages = min(max_pages, int(tot_m.group(1))) if tot_m else 1
+
+            for page_num in range(1, total_pages + 1):
+                page_rows = parse_esube_rows(r_page.text)
+                for row in page_rows:
+                    if row["jobNo"] not in seen_job_nos:
+                        seen_job_nos.add(row["jobNo"])
+                        all_rows.append(row)
+
+                if page_num >= total_pages:
+                    break
+                if 'id="ctl04_ctlDataPagerDetay_btnNext"' not in r_page.text or 'ctlDataPagerDetay_btnNext" class="aspNetDisabled' in r_page.text:
+                    break
+
+                next_payload = extract_webforms_payload(r_page.text)
+                next_payload["ctl04$IsyeriTuruRadios"] = "kamuRadio"
+                next_payload["__EVENTTARGET"] = "ctl04$ctlDataPagerDetay$btnNext"
+                next_payload["__EVENTARGUMENT"] = ""
+                time.sleep(0.22)
+                try:
+                    r_page = s.post(URL_ESUBE_ARA, data=next_payload, headers=post_headers, timeout=30)
+                except requests.RequestException:
+                    time.sleep(0.8)
+                    r_page = s.post(URL_ESUBE_ARA, data=next_payload, headers=post_headers, timeout=30)
+                if r_page.status_code != 200 or len(r_page.text) < 2000:
+                    break
+            last_err = None
             break
-        if 'id="ctl04_ctlDataPagerDetay_btnNext"' not in r_page.text or 'ctlDataPagerDetay_btnNext" class="aspNetDisabled' in r_page.text:
-            break
+        except Exception as exc:
+            last_err = exc
+            time.sleep(1.2 * (attempt + 1))
 
-        next_payload = extract_webforms_payload(r_page.text)
-        next_payload["ctl04$IsyeriTuruRadios"] = "kamuRadio"
-        next_payload["__EVENTTARGET"] = "ctl04$ctlDataPagerDetay$btnNext"
-        next_payload["__EVENTARGUMENT"] = ""
-        time.sleep(0.2)
-        r_page = s.post(URL_ESUBE_ARA, data=next_payload, headers=post_headers, timeout=30)
-        if r_page.status_code != 200 or len(r_page.text) < 2000:
-            break
+    if last_err and not all_rows:
+        raise last_err
 
-    # Kurum (İşveren) bazında grupla ve alt kadro/il dökümünü koru
     grouped: Dict[str, List[Dict[str, Any]]] = {}
     for r in all_rows:
         emp_key = normalize_tr(r["employer"]) or r["jobNo"]
@@ -479,13 +814,13 @@ def crawl_esube_kamu_all_pages(max_pages: int = 35) -> Tuple[List[Dict[str, Any]
             r0_item = rows[0]
             title = f"{emp_pretty} — {emp_total_quota} {r0_item['profession']} Alımı (İŞKUR İlan No: {r0_item['jobNo']})"
             src_url = r0_item["detailUrl"]
-            src_name = f"İŞKUR e-Şube ({r0_item['jobNo']})"
+            src_name = f"İŞKUR Açık İş İlanları ({r0_item['jobNo']})"
         else:
             prov_info = f"{len(provs)} İlde" if len(provs) > 1 else (f"{provs[0]} İlinde" if provs else "")
             prof_preview = ", ".join(profs[:3]) + (f" ve +{len(profs) - 3} branş" if len(profs) > 3 else "")
             title = f"{emp_pretty} {prov_info} {emp_total_quota:,} {period_lbl} Kamu İşçisi Alımı ({prof_preview})".replace(",", ".")
             src_url = rows[0]["detailUrl"] if len(rows) <= 3 else URL_ESUBE_ARA
-            src_name = f"İŞKUR e-Şube ({len(rows)} Açık İlan)"
+            src_name = f"İŞKUR Açık İş İlanları ({len(rows)} İlan)"
 
         quota_display = f"{emp_total_quota:,} Kişi".replace(",", ".")
         prof_list_str = ", ".join(profs[:5]) + (" vb." if len(profs) > 5 else "")
@@ -498,7 +833,6 @@ def crawl_esube_kamu_all_pages(max_pages: int = 35) -> Tuple[List[Dict[str, Any]
             f"Adaylar e-Şube açık iş ilanları ekranından ilan numarasıyla doğrudan başvuru yapabilir."
         )
 
-        # Arka plan önem puanı (kontenjan + il yayılımı)
         if emp_total_quota >= 1000:
             sc = 10
         elif emp_total_quota >= 200:
@@ -528,7 +862,7 @@ def crawl_esube_kamu_all_pages(max_pages: int = 35) -> Tuple[List[Dict[str, Any]
             "importanceLevel": "KRİTİK" if sc >= 9 else ("YÜKSEK" if sc >= 7 else "ORTA"),
             "portalSource": "ESUBE_KAMU",
             "provinces": provs,
-            "category": f"İŞKUR Açık Kamu İlanı ({period_lbl})",
+            "category": f"İŞKUR Açık İş ({period_lbl})",
             "quota": quota_display,
             "quotaCount": emp_total_quota,
             "education": "İlan Detayında (İŞKUR)",
@@ -552,23 +886,157 @@ def crawl_esube_kamu_all_pages(max_pages: int = 35) -> Tuple[List[Dict[str, Any]
 
 
 # ---------------------------------------------------------------------------
-# 4. AKILLI BİRLEŞTİRME & MÜKERRER ENGELLEME (Gemini + 3 İŞKUR Portalı)
+# 6. PORTAL: İŞKUR İstatistikleri Günlük Kontrolü (iskur.gov.tr/kurumsal/istatistikler/)
 # ---------------------------------------------------------------------------
 
-def is_same_announcement(existing_it: Dict[str, Any], new_it: Dict[str, Any]) -> bool:
-    t1 = normalize_tr(existing_it.get("title", "") + " " + existing_it.get("category", ""))
-    t2 = normalize_tr(new_it.get("title", "") + " " + new_it.get("category", ""))
-    q1 = int(existing_it.get("quotaCount") or 0)
-    q2 = int(new_it.get("quotaCount") or 0)
+def check_iskur_statistics() -> Dict[str, Any]:
+    s = make_session()
+    r = s.get(URL_ISKUR_ISTATISTIK, timeout=20)
+    r.raise_for_status()
+    txt = html.unescape(r.text)
 
-    # Büyük eşleşmeler (örn. Sağlık Bakanlığı 8939, TCDD 77, Kıyı Emniyeti 12, Vakıflar 8, Besni SYDV 18)
-    for kw in ("saglik bakanligi", "tcdd", "kiyi emniyeti", "vakiflar genel mudurlugu", "besni", "sarioglan", "izmir metro", "ula belediyesi"):
-        if kw in t1 and kw in t2:
-            if q1 == 0 or q2 == 0 or abs(q1 - q2) <= max(5, int(max(q1, q2) * 0.15)):
+    categories = []
+    for m in re.finditer(r'<a[^>]+href=["\'](/kurumsal/istatistikler/[^"\']+)["\'][^>]*>(.*?)</a>', txt, re.I | re.S):
+        href = m.group(1).strip()
+        lbl = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m.group(2))).strip()
+        if href != "/kurumsal/istatistikler/" and lbl and lbl not in ("TR", "İstatistikler"):
+            full_u = "https://www.iskur.gov.tr" + href
+            if not any(c["url"] == full_u for c in categories):
+                categories.append({"title": lbl, "url": full_u})
+
+    return {
+        "checkedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "status": "OK",
+        "portalUrl": URL_ISKUR_ISTATISTIK,
+        "sections": categories[:6],
+    }
+
+
+# ---------------------------------------------------------------------------
+# %100 RESMÎ KAYNAK KURALI & AKILLI BİRLEŞTİRME
+# ---------------------------------------------------------------------------
+
+STOP_WORDS = {
+    "alimi", "alim", "ilani", "ilan", "personel", "isci", "memur", "sozlesmeli",
+    "surekli", "daimi", "gecici", "kadro", "kisi", "adet", "kpss", "sartsiz",
+    "genel", "mudurlugu", "baskanligi", "bakanligi", "rektorlugu", "belediyesi",
+    "belediye", "devam", "ediyor", "son", "gun", "saat", "yarin", "bugun", "alacak",
+    "iskur", "kurum", "disi", "kurumdisi", "kamu", "ilde", "ilinde", "acik",
+    "kapsaminda", "kuruma", "yerlestirmesi", "tercihlerinde", "iscisi",
+}
+
+GENERIC_PORTAL_URLS = {
+    URL_SBB_KAMUILAN.rstrip("/").lower(),
+    URL_KARIYER_KAPISI_UI.rstrip("/").lower(),
+    URL_KAMU_MEMUR.rstrip("/").lower(),
+    URL_KURUMDISI_ISCI.rstrip("/").lower(),
+    URL_ESUBE_ARA.rstrip("/").lower(),
+    URL_ISKUR_ISTATISTIK.rstrip("/").lower(),
+    "https://ais.osym.gov.tr",
+    "https://www.osym.gov.tr",
+    "https://osym.gov.tr",
+    "https://www.resmigazete.gov.tr",
+}
+
+
+def significant_tokens(text: str) -> set[str]:
+    norm = re.sub(r"[^a-z0-9\s]", " ", normalize_tr(text))
+    return {w for w in norm.split() if len(w) >= 3 and not w.isdigit() and w not in STOP_WORDS}
+
+
+def is_same_announcement(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
+    ua = str(a.get("sourceUrl") or "").strip().rstrip("/").lower()
+    ub = str(b.get("sourceUrl") or "").strip().rstrip("/").lower()
+    if ua and ua == ub and ua not in GENERIC_PORTAL_URLS:
+        return True
+
+    pa = str(a.get("portalSource") or "GENEL_KAMU")
+    pb = str(b.get("portalSource") or "GENEL_KAMU")
+    qa = int(a.get("quotaCount") or 0)
+    qb = int(b.get("quotaCount") or 0)
+
+    # Aynı resmî portalın kendi içindeki farklı ilanlarını birleştirme
+    # (SBB Kamu İlan'da aynı kurumun esas ilan + düzeltme ilanı kopyaları hariç)
+    if pa == pb and pa != "GENEL_KAMU":
+        if pa == "SBB_KAMUILAN":
+            ta_only = significant_tokens(a.get("title", ""))
+            tb_only = significant_tokens(b.get("title", ""))
+            return bool(ta_only and ta_only == tb_only and qa == qb)
+        return False
+
+    ta = normalize_tr(a.get("title", ""))
+    tb = normalize_tr(b.get("title", ""))
+
+    # İkisinde de kontenjan biliniyorsa ve birbirinden belirgin farklıysa kesinlikle farklı ilandır
+    if qa > 0 and qb > 0 and abs(qa - qb) > max(2, int(max(qa, qb) * 0.05)):
+        return False
+
+    # Bilinen büyük kurum kısaltmaları (örn. TCDD vs Devlet Demiryolları)
+    if ("tcdd" in ta or "devlet demiryollari" in ta) and ("tcdd" in tb or "devlet demiryollari" in tb):
+        if qa > 0 and qb > 0 and abs(qa - qb) <= 5:
+            return True
+
+    toks_a = significant_tokens(a.get("title", ""))
+    toks_b = significant_tokens(b.get("title", ""))
+    if not toks_a or not toks_b:
+        return False
+
+    overlap = toks_a & toks_b
+    min_len = min(len(toks_a), len(toks_b))
+
+    if qa > 0 and qb > 0:
+        if qa == qb:
+            if qa >= 100 and len(overlap) >= 1:
                 return True
-    if existing_it.get("sourceUrl") and existing_it.get("sourceUrl") == new_it.get("sourceUrl"):
+            if len(overlap) >= 2 or (min_len == 1 and len(overlap) == 1 and max(len(toks_a), len(toks_b)) <= 2):
+                return True
+        if min_len >= 2 and (len(overlap) / min_len) >= 0.75:
+            return True
+        return False
+
+    # Kontenjanlardan biri 0 ise (örn. PDF başlığında sayı yoksa) en az 3 anlamlı başlık kelimesi örtüşmeli
+    if min_len >= 3 and (len(overlap) / min_len) >= 0.8:
         return True
     return False
+
+
+def enforce_official_source_fallback(item: Dict[str, Any]) -> None:
+    """Eğer bir kaydın sourceUrl alanı resmî (.gov.tr / .edu.tr / .bel.tr) değilse,
+    üçüncü taraf derleme sitesini kaldırıp doğrudan ilgili resmî kamu portalını atar."""
+    cur_url = str(item.get("sourceUrl") or "").strip()
+    third_party_tokens = ("memurlar", "isinolsa", "kamubulteni", "kamupersonel", "ilanhaber", "ilan.gov")
+    if is_official_url(cur_url):
+        norm_sname = normalize_tr(item.get("sourceName", ""))
+        if any(tp in norm_sname for tp in third_party_tokens):
+            item["sourceName"] = "Resmî Kurum Duyurusu"
+        return
+
+    # Varsa daha önce yakalanmış resmî PDF linkini terfi ettir
+    pdf_u = str(item.get("officialPdfUrl") or "").strip()
+    if is_official_url(pdf_u):
+        item["sourceUrl"] = pdf_u
+        item["sourceName"] = "İŞKUR Resmî İlan (PDF)"
+        return
+
+    hay = normalize_tr(f"{item.get('title','')} {item.get('summary','')} {item.get('category','')} {item.get('kpss','')}")
+    if "osym" in hay or "merkezi yerlestirme" in hay or "kpss-2026/" in hay:
+        item["sourceUrl"] = "https://www.osym.gov.tr/"
+        item["sourceName"] = "ÖSYM Resmî Duyuruları"
+    elif "kariyer kapisi" in hay or "4/b" in hay or "sozlesmeli" in hay:
+        item["sourceUrl"] = URL_KARIYER_KAPISI_UI
+        item["sourceName"] = "Kariyer Kapısı İşe Alım"
+    elif "sydv" in hay or "kurum disi" in hay or "kurumdisi" in hay or "personel a.s" in hay or "metro a.s" in hay:
+        item["sourceUrl"] = URL_KURUMDISI_ISCI
+        item["sourceName"] = "İŞKUR Kurum Dışı Kamu İşçi"
+    elif "iskur" in hay or "surekli isci" in hay or "daimi isci" in hay or "noter kurasi" in hay:
+        item["sourceUrl"] = URL_ESUBE_ARA
+        item["sourceName"] = "İŞKUR Açık İş İlanları (e-Şube)"
+    elif "ogretim uyesi" in hay or "akademik" in hay or "resmi gazete" in hay:
+        item["sourceUrl"] = "https://www.resmigazete.gov.tr/"
+        item["sourceName"] = "Resmî Gazete"
+    else:
+        item["sourceUrl"] = URL_SBB_KAMUILAN
+        item["sourceName"] = "SBB Kamu İlan Platformu"
 
 
 def merge_into_feed() -> None:
@@ -591,63 +1059,101 @@ def merge_into_feed() -> None:
             "availableDates": [],
         }
 
-    print("[İŞKUR Analiz 1/3] e-Şube Açık Kamu İş İlanları (kamuRadio) tüm sayfalar taranıyor...", flush=True)
+    print("[Resmî Tarama 1/6] Cumhurbaşkanlığı SBB Kamu İlan Platformu taranıyor...", flush=True)
+    sbb_items, sbb_stats = [], {}
+    try:
+        sbb_items, sbb_stats = crawl_sbb_kamu_ilan()
+        print(f"  -> {sbb_stats}", flush=True)
+    except Exception as err:
+        print(f"  [SBB Uyarı] {err}", flush=True)
+
+    print("[Resmî Tarama 2/6] Cumhurbaşkanlığı Kariyer Kapısı İşe Alım API taranıyor...", flush=True)
+    kk_items, kk_stats = [], {}
+    try:
+        kk_items, kk_stats = crawl_kariyer_kapisi()
+        print(f"  -> {kk_stats}", flush=True)
+    except Exception as err:
+        print(f"  [Kariyer Kapısı Uyarı] {err}", flush=True)
+
+    print("[Resmî Tarama 3/6] İŞKUR e-Şube Açık Kamu İş İlanları (kamuRadio) tüm sayfalar taranıyor...", flush=True)
     esube_items, esube_stats = [], {}
     try:
         esube_items, esube_stats = crawl_esube_kamu_all_pages()
         print(f"  -> {esube_stats}", flush=True)
-    except Exception as e_err:
-        print(f"  [e-Şube Uyarı] {e_err}", flush=True)
+    except Exception as err:
+        print(f"  [e-Şube Uyarı] {err}", flush=True)
 
-    print("[İŞKUR Analiz 2/3] Kamu Memur Alım İlanları taranıyor...", flush=True)
+    print("[Resmî Tarama 4/6] İŞKUR Kamu Memur Alım İlanları taranıyor...", flush=True)
     memur_items, memur_stats = [], {}
     try:
         memur_items, memur_stats = crawl_iskur_city_portal(URL_KAMU_MEMUR, "KAMU_MEMUR")
         print(f"  -> {memur_stats}", flush=True)
-    except Exception as m_err:
-        print(f"  [Kamu Memur Uyarı] {m_err}", flush=True)
+    except Exception as err:
+        print(f"  [Kamu Memur Uyarı] {err}", flush=True)
 
-    print("[İŞKUR Analiz 3/3] Kurumdışı Kamu İşçi Alım İlanları taranıyor...", flush=True)
+    print("[Resmî Tarama 5/6] İŞKUR Kurum Dışı Kamu İşçi Alımları taranıyor...", flush=True)
     kurumdisi_items, kd_stats = [], {}
     try:
         kurumdisi_items, kd_stats = crawl_iskur_city_portal(URL_KURUMDISI_ISCI, "KURUMDISI_ISCI")
         print(f"  -> {kd_stats}", flush=True)
-    except Exception as k_err:
-        print(f"  [Kurumdışı İşçi Uyarı] {k_err}", flush=True)
+    except Exception as err:
+        print(f"  [Kurum Dışı İşçi Uyarı] {err}", flush=True)
+
+    print("[Resmî Tarama 6/6] İŞKUR İstatistikleri kontrol ediliyor...", flush=True)
+    ist_stats = {}
+    try:
+        ist_stats = check_iskur_statistics()
+        print(f"  -> Durum: {ist_stats.get('status')} ({len(ist_stats.get('sections', []))} istatistik başlığı aktif)", flush=True)
+    except Exception as err:
+        print(f"  [İŞKUR İstatistik Uyarı] {err}", flush=True)
 
     latest = feed.get("latest") or {}
-    # Önceki çalışmadan eklenmiş otomatik İŞKUR satırlarını yenileriyle tazelemek için yalnız temel (Gemini/ÖSYM) kayıtları koru
+    crawled_prefixes = ("SBB_KAMUILAN", "KARIYER_KAPISI", "ESUBE_KAMU", "KAMU_MEMUR", "KURUMDISI_ISCI")
+
+    # Gemini raporundan gelen temel kayıtları al (önceki otomatik tarama satırlarını tazelemek için ayır)
     base_items: List[Dict[str, Any]] = [
         it for it in (latest.get("items") or [])
-        if not str(it.get("portalSource") or "").startswith(("KAMU_MEMUR", "KURUMDISI_ISCI", "ESUBE_KAMU"))
+        if not str(it.get("portalSource") or "").startswith(crawled_prefixes)
     ]
-
     for it in base_items:
         it.setdefault("portalSource", "GENEL_KAMU")
         it.setdefault("provinces", [])
 
-    all_iskur_candidates = esube_items + memur_items + kurumdisi_items
+    # Öncelik sırası: e-Şube (alt il/kadro dökümlü) -> SBB Kamu İlan -> Kariyer Kapısı -> İŞKUR Kamu Memur -> İŞKUR Kurum Dışı İşçi
+    official_candidates = esube_items + sbb_items + kk_items + memur_items + kurumdisi_items
 
     added_count = 0
     enriched_count = 0
-    for cand in all_iskur_candidates:
-        matched_existing = next((ex for ex in base_items if is_same_announcement(ex, cand)), None)
-        if matched_existing is not None:
-            # Mevcut ilanı resmî İŞKUR alt dökümü, il listesi ve doğrudan PDF/e-Şube linkiyle zenginleştir
-            if cand.get("subItems") and not matched_existing.get("subItems"):
-                matched_existing["subItems"] = cand["subItems"]
+
+    for cand in official_candidates:
+        matched = next((ex for ex in base_items if is_same_announcement(ex, cand)), None)
+        if matched is not None:
+            # Eğer mevcut kaydın linki resmî değilse (örn. memurlar.net), doğrudan bu resmî ilan linkiyle değiştir!
+            if not is_official_url(matched.get("sourceUrl", "")):
+                matched["sourceUrl"] = cand["sourceUrl"]
+                matched["sourceName"] = cand["sourceName"]
+            elif "/medya/" in str(cand.get("sourceUrl", "")) and not matched.get("officialPdfUrl"):
+                matched["officialPdfUrl"] = cand["sourceUrl"]
+
+            if cand.get("subItems") and not matched.get("subItems"):
+                matched["subItems"] = cand["subItems"]
             if cand.get("provinces"):
-                merged_provs = sorted(set(matched_existing.get("provinces") or []) | set(cand["provinces"]))
-                matched_existing["provinces"] = merged_provs
-            if "/medya/" in str(cand.get("sourceUrl", "")) and "memurlar.net" in str(matched_existing.get("sourceUrl", "")):
-                matched_existing["officialPdfUrl"] = cand["sourceUrl"]
-            matched_existing["iskurPortalTag"] = cand["portalSource"]
+                matched["provinces"] = sorted(set(matched.get("provinces") or []) | set(cand["provinces"]))
+            if not matched.get("iskurPortalTag"):
+                matched["iskurPortalTag"] = cand["portalSource"]
             enriched_count += 1
         else:
             base_items.append(cand)
             added_count += 1
 
-    # Arka plan önem politikasına göre sırala (önem puanı -> kontenjan)
+    # SON GÜVENLİK KONTROLÜ: Kalan hiçbir kayıtta (arşiv dâhil) memurlar.net vb. 3. taraf link kalmasın!
+    for it in base_items:
+        enforce_official_source_fallback(it)
+
+    for arch_ed in feed.get("archive") or []:
+        for arch_it in arch_ed.get("items") or []:
+            enforce_official_source_fallback(arch_it)
+
     base_items.sort(
         key=lambda x: (int(x.get("importanceScore") or 0), int(x.get("quotaCount") or 0)),
         reverse=True,
@@ -658,18 +1164,20 @@ def merge_into_feed() -> None:
     latest["items"] = base_items
     latest["iskurStats"] = {
         "analyzedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "sbbKamuIlan": sbb_stats,
+        "kariyerKapisi": kk_stats,
+        "esubeKamu": esube_stats,
         "kamuMemur": memur_stats,
         "kurumdisiIsci": kd_stats,
-        "esubeKamu": esube_stats,
+        "iskurIstatistik": ist_stats,
         "enrichedExisting": enriched_count,
-        "addedFromIskur": added_count,
+        "addedFromOfficialPortals": added_count,
         "totalCombinedItems": len(base_items),
     }
 
     feed["latest"] = latest
     feed["updatedAt"] = dt.datetime.now(dt.timezone.utc).isoformat()
 
-    # Archive içindeki aynı günü de eşitle
     target_iso = latest.get("dateIso")
     updated_arch = False
     for i, ed in enumerate(feed.get("archive") or []):
@@ -686,8 +1194,9 @@ def merge_into_feed() -> None:
 
     DATA_JSON_PATH.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(
-        f"[Tamamlandı] Toplam birleşik aktif kamu ilanı: {len(base_items)} "
-        f"(Zenginleştirilen: {enriched_count}, İŞKUR'dan yeni eklenen: {added_count})"
+        f"[Tamamlandı] %100 Resmî Kaynaklı Birleşik Kamu İlanı: {len(base_items)} "
+        f"(Resmî kaynakla eşleşen/zenginleştirilen: {enriched_count}, Yeni eklenen: {added_count})",
+        flush=True,
     )
 
 
