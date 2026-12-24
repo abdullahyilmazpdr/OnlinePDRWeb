@@ -20,7 +20,7 @@
       shortName: 'Uzay',
       icon: '🚀',
       brandTitle: 'BİLSEM Uzay Akademisi',
-      mapTitle: '🌌 24 BİLSEM Gezegeni — Seviye Seviye Çalış',
+      mapTitle: '🌌 25 BİLSEM Gezegeni — Seviye Seviye Çalış',
       metaThemeColor: '#0b1026',
       desc: 'Yıldızlar, gezegenler ve uzay keşfi teması',
       previewColors: ['#0b1026', '#4f46e5', '#f59e0b'],
@@ -31,7 +31,7 @@
       shortName: 'Ekoloji',
       icon: '🌿',
       brandTitle: 'BİLSEM Ekoloji Kaşifi',
-      mapTitle: '🌳 24 BİLSEM Doğa İstasyonu — Seviye Seviye Çalış',
+      mapTitle: '🌳 25 BİLSEM Doğa İstasyonu — Seviye Seviye Çalış',
       metaThemeColor: '#082f23',
       desc: 'Orman, doğa ve ekolojik keşif teması',
       previewColors: ['#082f23', '#10b981', '#eab308'],
@@ -42,7 +42,7 @@
       shortName: 'Bulut Bahçesi',
       icon: '☀️',
       brandTitle: 'BİLSEM Bulut Bahçesi',
-      mapTitle: '☁️ 24 BİLSEM Zeka Durağı — Seviye Seviye Çalış',
+      mapTitle: '☁️ 25 BİLSEM Zeka Durağı — Seviye Seviye Çalış',
       metaThemeColor: '#eff6ff',
       desc: 'Açık renkli, aydınlık ve göz yormayan ferah tema',
       previewColors: ['#eff6ff', '#2563eb', '#f97316'],
@@ -129,7 +129,7 @@
     {
       id: 'attention',
       name: 'Dikkat, Sayısal ve Bellek',
-      subtitle: 'Odaklanma, Takip, Sayısal Mantık ve Hafıza',
+      subtitle: 'Odaklanma, Saatler, Sayısal Mantık ve Hafıza',
       icon: '⚡',
       color: '#F59E0B',
     },
@@ -389,6 +389,17 @@
       shortDesc: 'Karışık çizgiyi gözlerinle takip et, ucu nereye varıyor?',
       parentTip: 'Gerçek BİLSEM sınavlarında sıkça ölçülen görsel izleme, algı hızı ve odak sürekliliği becerisi.',
     },
+    {
+      id: 'saatler',
+      name: 'Saatler',
+      planetName: 'Zaman İstasyonu',
+      galaxy: 'attention',
+      icon: '🕒',
+      color: '#0D9488',
+      isNew: true,
+      shortDesc: 'Saat örüntülerini, zaman farkını ve ayna saatini çöz!',
+      parentTip: 'Gerçek BİLSEM tablet sınavlarında çıkan analog saat okuma, ilerleyen saat dizileri, saat matrisi ve aynadaki saat simetrisi becerisi.',
+    },
   ];
 
   App.DOMAIN_MAP = {};
@@ -415,6 +426,7 @@
     { id: 'memory_master', name: 'Süper Hafıza', icon: '💫', desc: 'Kısa Süreli Bellek alanında 10 doğru yaptın!' },
     { id: 'cube_architect', name: 'Küp Mimarı', icon: '🧊', desc: 'Küpler, Perspektif veya Küp Açılımında 10 doğru!' },
     { id: 'cipher_hero', name: 'Şifre ve Denge Ustası', icon: '🔐', desc: 'Şifreleme, Algoritma veya Terazide 10 doğru!' },
+    { id: 'time_master', name: 'Zaman Ustası', icon: '🕒', desc: 'Saatler kategorisinde 10 doğru yaptın!' },
     { id: 'exam_hero', name: 'Sınav Kahramanı', icon: '🎓', desc: 'İlk BİLSEM Deneme Sınavını tamamladın!' },
     { id: 'hundred_club', name: '100 Doğru Kulübü', icon: '⭐', desc: 'Toplam 100 doğru cevaba ulaştın!' },
   ];

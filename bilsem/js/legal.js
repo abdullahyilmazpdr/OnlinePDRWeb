@@ -43,7 +43,7 @@
         <div style="background:var(--bg-pill);border:1.5px solid var(--border-card);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:12px">
           <p style="margin:0 0 7px"><strong>Verileri neden ve nasıl saklıyoruz?</strong></p>
           <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px">
-            <li><strong>Kesintisiz Eğitim İlerlemesi:</strong> Öğrencinin 24 BİLSEM alanındaki seviyesi, yıldızları, rozetleri ve günlük çalışma takvimi sayfa yenilendiğinde kaybolmaması için <strong>kendi cihazınızda</strong> (LocalStorage / IndexedDB) saklanır.</li>
+            <li><strong>Kesintisiz Eğitim İlerlemesi:</strong> Öğrencinin ${App.DOMAINS.length} BİLSEM alanındaki seviyesi, yıldızları, rozetleri ve günlük çalışma takvimi sayfa yenilendiğinde kaybolmaması için <strong>kendi cihazınızda</strong> (LocalStorage / IndexedDB) saklanır.</li>
             <li><strong>%100 Reklamsız ve Hassas Verisiz:</strong> Çocukların dikkat güvenliği için bu sayfada <strong>hiçbir reklam gösterilmez</strong> ve reklam çerezi kullanılmaz. T.C. Kimlik No, doğum tarihi, okul, telefon, e-posta veya konum <strong>kesinlikle alınmaz</strong>.</li>
             <li><strong>Anonim İstatistik (İsteğe Bağlı):</strong> Yalnızca onayınız halinde eğitimi geliştirmek amacıyla IP anonimleştirmeli ve reklam profillemesi kapalı anonim ziyaret istatistiği (Google Analytics 4) kullanılır.</li>
             <li><strong>Tam Kontrol Velide:</strong> Dilediğiniz an Veli Paneli veya sayfa altından tüm cihaz verilerini silebilir, onayınızı geri çekebilirsiniz.</li>
@@ -90,7 +90,7 @@
 
           <h4>2. Hangi Veriler Saklanır? (Veri Minimizasyonu)</h4>
           <ul>
-            <li><strong>Saklanan Eğitim Verileri:</strong> Tercih edilen rumuz/takma ad, avatar, sınıf düzeyi (1/2/3), tema seçimi, 24 BİLSEM alanındaki soru/doğru/süre istatistikleri, açık seviyeler, yıldızlar, rozetler ve günlük çalışma tarihleri.</li>
+            <li><strong>Saklanan Eğitim Verileri:</strong> Tercih edilen rumuz/takma ad, avatar, sınıf düzeyi (1/2/3), tema seçimi, ${App.DOMAINS.length} BİLSEM alanındaki soru/doğru/süre istatistikleri, açık seviyeler, yıldızlar, rozetler ve günlük çalışma tarihleri.</li>
             <li><strong>Kesinlikle Toplanmayan Veriler:</strong> T.C. Kimlik Numarası, doğum tarihi, ev adresi, telefon numarası, e-posta, okul/şube adı, fotoğraf, ses kaydı, GPS konumu veya <strong>reklam/profilleme verisi toplanmaz</strong>.</li>
           </ul>
 
@@ -98,7 +98,7 @@
           <ul>
             <li><strong>İlerlemenin Kaybolmaması:</strong> Sayfa yenilendiğinde veya uygulama kapatıldığında öğrencinin seviye, yıldız ve rozetlerinin sıfırlanmaması için cihaz içi depolama (LocalStorage / IndexedDB) teknik olarak zorunludur.</li>
             <li><strong>Akıllı Günlük Antrenman:</strong> Sistem, öğrencinin zorlandığı alanları belirleyip günlük antrenmanda öncelik verebilmek için alan bazlı başarı oranlarını kullanır.</li>
-            <li><strong>Veli Takibi:</strong> Velinin son 14 günlük çalışma grafiğini ve 24 alandaki gelişimi takip edebilmesi için tarih bazlı özetler tutulur.</li>
+            <li><strong>Veli Takibi:</strong> Velinin son 14 günlük çalışma grafiğini ve ${App.DOMAINS.length} alandaki gelişimi takip edebilmesi için tarih bazlı özetler tutulur.</li>
           </ul>
 
           <h4>4. Verilerin Saklama Yeri ve Aktarımı</h4>
@@ -127,7 +127,7 @@
           <h4>📋 Kullanım Koşulları ve Eğitim Sorumluluk Bildirimi</h4>
           <ul>
             <li>Bu uygulama <strong>OnlinePDR</strong> (<a href="https://onlinepdr.com/" target="_blank" rel="noopener" style="color:var(--accent-primary)">onlinepdr.com</a>) tarafından sunulan bağımsız, ücretsiz ve reklamsız bir BİLSEM Grup Tarama Sınavı hazırlık aracıdır; T.C. Millî Eğitim Bakanlığı (MEB) resmi sınav uygulaması değildir.</li>
-            <li>Sorular; 1., 2. ve 3. sınıf düzeyinde BİLSEM grup tarama sınavlarında yoklanan 24 bilişsel alanı geliştirmek üzere özgün algoritmalarla anlık olarak üretilir.</li>
+            <li>Sorular; 1., 2. ve 3. sınıf düzeyinde BİLSEM grup tarama sınavlarında yoklanan ${App.DOMAINS.length} bilişsel alanı geliştirmek üzere özgün algoritmalarla anlık olarak üretilir.</li>
             <li>Günlük 10–15 dakikalık ekran süresi ile veli rehberliğinde kullanılması önerilir. İletişim: <code>abdullahyilmazpdr@gmail.com</code></li>
           </ul>
         `;

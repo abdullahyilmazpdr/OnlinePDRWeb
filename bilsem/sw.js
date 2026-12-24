@@ -1,7 +1,7 @@
 /* ============================================================
    BİLSEM Zeka Akademisi — Offline-First PWA Service Worker
    ============================================================ */
-const CACHE_NAME = 'bilsem-akademi-v7';
+const CACHE_NAME = 'bilsem-akademi-v8';
 const CORE_ASSETS = [
   './',
   './index.html',

@@ -117,7 +117,7 @@
   function generateDailyMission() {
     const state = App.Storage.getState();
     const gConf = App.GRADES[state.profile.grade] || App.GRADES[1];
-    const totalCount = Math.max(8, Math.min(24, state.settings.dailyGoalQuestions || gConf.dailyCount));
+    const totalCount = Math.max(8, Math.min(App.DOMAINS.length, state.settings.dailyGoalQuestions || gConf.dailyCount));
 
     const scored = App.DOMAINS.map((dom) => {
       const d = state.domains[dom.id];
@@ -163,8 +163,8 @@
     const maxDiff = gConf.examMaxDiff;
 
     let domainQueue = [];
-    let durationSec = 20 * 60;
-    let title = `${gConf.label} 24 Alan Tarama Sınavı`;
+    let durationSec = 21 * 60;
+    let title = `${gConf.label} ${App.DOMAINS.length} Alan Tarama Sınavı`;
 
     if (examType === 'full30') {
       const coreExtras = [
@@ -174,15 +174,16 @@
         'perspektif',
         'kup_acilimi',
         'terazi_denge',
-      ];
+        'saatler',
+      ].slice(0, Math.max(0, 30 - App.DOMAINS.length));
       domainQueue = R.shuffle([...App.DOMAINS.map((d) => d.id), ...coreExtras]);
       durationSec = gConf.grade === 3 ? 25 * 60 : 22 * 60;
       title = `${gConf.label} Tam BİLSEM Denemesi (30 Soru)`;
     } else {
-      // Exact 24 questions — 1 from EVERY SINGLE BİLSEM cognitive domain!
+      // Exact 1 question from EVERY SINGLE BİLSEM cognitive domain (25 domains)!
       domainQueue = R.shuffle(App.DOMAINS.map((d) => d.id));
-      durationSec = gConf.grade === 1 ? 18 * 60 : 20 * 60;
-      title = `${gConf.label} 24 Alan Tarama Sınavı`;
+      durationSec = gConf.grade === 1 ? 19 * 60 : 21 * 60;
+      title = `${gConf.label} ${App.DOMAINS.length} Alan Tarama Sınavı`;
     }
 
     const questions = domainQueue.map((domId, idx) => {

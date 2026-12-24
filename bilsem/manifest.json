@@ -1,7 +1,7 @@
 {
   "name": "BİLSEM Zeka Akademisi — onlinepdr.com",
   "short_name": "BİLSEM Akademi",
-  "description": "1., 2. ve 3. sınıflar için 24 alanlı günlük BİLSEM grup tarama sınavı hazırlık uygulaması.",
+  "description": "1., 2. ve 3. sınıflar için 25 alanlı günlük BİLSEM grup tarama sınavı hazırlık uygulaması.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

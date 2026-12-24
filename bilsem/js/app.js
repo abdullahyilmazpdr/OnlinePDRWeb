@@ -553,13 +553,13 @@
       </p>
       <div style="display:flex;flex-direction:column;gap:10px">
         <button class="btn btn-amber" id="m-reh24" style="justify-content:flex-start;text-align:left">
-          🖥️ 3 Aşamalı Gerçek Tablet Provası (Örnek İzle → Alıştırma → 24 Soru)
+          🖥️ 3 Aşamalı Gerçek Tablet Provası (Örnek İzle → Alıştırma → ${App.DOMAINS.length} Soru)
         </button>
         <button class="btn btn-emerald" id="m-reh30" style="justify-content:flex-start;text-align:left">
           🖥️ 3 Aşamalı Genişletilmiş Tablet Provası (Örnek → Alıştırma → 30 Soru)
         </button>
         <div style="height:1px;background:var(--border-subtle);margin:2px 0"></div>
-        <button class="btn btn-cyan btn-sm" id="m-ex24">📋 Klasik 24 Alan Tarama Sınavı (Serbest Gezinmeli · ${gConf.grade === 1 ? '18' : '20'} dk)</button>
+        <button class="btn btn-cyan btn-sm" id="m-ex24">📋 Klasik ${App.DOMAINS.length} Alan Tarama Sınavı (Serbest Gezinmeli · ${gConf.grade === 1 ? '19' : '21'} dk)</button>
         <button class="btn btn-primary btn-sm" id="m-ex30">🏆 Klasik 30 Soru BİLSEM Denemesi (Serbest Gezinmeli · ${gConf.grade === 3 ? '25' : '22'} dk)</button>
         <button class="btn btn-ghost btn-sm" id="m-exclose">Vazgeç</button>
       </div>
@@ -932,10 +932,10 @@
         <div class="mode-card" id="card-exam-24">
           <div class="mode-card-icon">📋</div>
           <div>
-            <h3>24 Alan Tarama Sınavı</h3>
-            <p>${gConf.label} düzeyinde tüm 24 alandan 1’er soru ile eksiksiz seviye kontrolü.</p>
+            <h3>${App.DOMAINS.length} Alan Tarama Sınavı</h3>
+            <p>${gConf.label} düzeyinde tüm ${App.DOMAINS.length} alandan 1’er soru ile eksiksiz seviye kontrolü.</p>
           </div>
-          <span class="btn btn-cyan btn-sm" style="align-self:flex-start">24 Soru Başla →</span>
+          <span class="btn btn-cyan btn-sm" style="align-self:flex-start">${App.DOMAINS.length} Soru Başla →</span>
         </div>
 
         <div class="mode-card" id="card-exam-30">
@@ -2432,7 +2432,7 @@
             const p = Math.round((ex.score / Math.max(1, ex.total)) * 100);
             return `
               <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:11px;background:var(--bg-pill);border:1px solid var(--border-subtle);font-size:13.5px">
-                <span><strong>${ex.grade || s.profile.grade}. Sınıf</strong> · ${ex.mode === 'full30' ? 'Tam Deneme (30)' : '24 Alan Tarama'} · <span style="color:var(--text-muted)">${dt}</span></span>
+                <span><strong>${ex.grade || s.profile.grade}. Sınıf</strong> · ${ex.mode === 'full30' ? 'Tam Deneme (30)' : `${ex.total || App.DOMAINS.length} Alan Tarama`} · <span style="color:var(--text-muted)">${dt}</span></span>
                 <strong style="color:${p >= 75 ? '#10b981' : '#f59e0b'}">${ex.score}/${ex.total} (%${p})</strong>
               </div>
             `;

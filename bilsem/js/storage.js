@@ -728,6 +728,9 @@
     ) {
       grant('cipher_hero');
     }
+    if (((s.domains.saatler && s.domains.saatler.correct) || 0) >= 10) {
+      grant('time_master');
+    }
 
     return earned;
   }

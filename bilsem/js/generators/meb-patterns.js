@@ -39,24 +39,36 @@
     return S.svgWrap(g, totalW, h + 24);
   }
 
-  // Analog Saat Çizici (1-12 rakamlı, akrep ve yelkovanlı net vektör saat)
-  function renderAnalogClock(hour, minute, size = 100) {
+  // Analog Saat Çizici (1-12 rakamlı veya aynalı sorular için rakamsız 12 kadranlı net vektör saat)
+  function renderAnalogClockInner(hour, minute, opts = {}) {
+    const showNumbers = opts.showNumbers !== false;
+    const dialBg = opts.dialBg || '#FFFFFF';
+    const rimStroke = opts.rimStroke || '#1E293B';
     const hNorm = ((hour % 12) + 12) % 12 || 12;
     const mNorm = ((minute % 60) + 60) % 60;
     const cx = 50, cy = 50, r = 42;
-    let g = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.2"/>`;
+    let g = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${dialBg}" stroke="${rimStroke}" stroke-width="3.2"/>`;
     g += `<circle cx="${cx}" cy="${cy}" r="${r - 3.5}" fill="none" stroke="#E2E8F0" stroke-width="1.2"/>`;
 
     for (let i = 1; i <= 12; i++) {
       const ang = ((i * 30 - 90) * Math.PI) / 180;
-      const tx = cx + Math.cos(ang) * 31.5;
-      const ty = cy + Math.sin(ang) * 31.5 + 3.4;
-      const kx1 = cx + Math.cos(ang) * 37.5;
-      const ky1 = cy + Math.sin(ang) * 37.5;
+      const isQuarter = i % 3 === 0;
+      const innerR = showNumbers ? 37.5 : (isQuarter ? 33.5 : 36.2);
+      const kx1 = cx + Math.cos(ang) * innerR;
+      const ky1 = cy + Math.sin(ang) * innerR;
       const kx2 = cx + Math.cos(ang) * 40.5;
       const ky2 = cy + Math.sin(ang) * 40.5;
-      g += `<line x1="${kx1.toFixed(1)}" y1="${ky1.toFixed(1)}" x2="${kx2.toFixed(1)}" y2="${ky2.toFixed(1)}" stroke="#475569" stroke-width="${i % 3 === 0 ? 2.2 : 1.3}"/>`;
-      g += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="8.6" font-weight="900" fill="#0F172A">${i}</text>`;
+      g += `<line x1="${kx1.toFixed(1)}" y1="${ky1.toFixed(1)}" x2="${kx2.toFixed(1)}" y2="${ky2.toFixed(1)}" stroke="${
+        isQuarter ? '#0F172A' : '#475569'
+      }" stroke-width="${isQuarter ? 2.6 : 1.5}" stroke-linecap="round"/>`;
+      if (showNumbers) {
+        const tx = cx + Math.cos(ang) * 31.5;
+        const ty = cy + Math.sin(ang) * 31.5 + 3.4;
+        g += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="8.6" font-weight="900" fill="#0F172A">${i}</text>`;
+      } else if (i === 12) {
+        // Rakamsız ayna saatlerinde 12 yönünü belli eden simetrik tepe noktası
+        g += `<polygon points="50,18 47.2,13.5 52.8,13.5" fill="#0F172A"/>`;
+      }
     }
 
     const minDeg = mNorm * 6 - 90;
@@ -69,13 +81,28 @@
     const hy = cy + Math.sin(hrRad) * 18.5;
     g += `<line x1="${cx}" y1="${cy}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#0F172A" stroke-width="4.4" stroke-linecap="round"/>`;
 
-    // Yelkovan (uzun, belirgin kırmızı/mavi vurgu)
+    // Yelkovan (uzun, belirgin kırmızı vurgu)
     const mx = cx + Math.cos(minRad) * 26.5;
     const my = cy + Math.sin(minRad) * 26.5;
     g += `<line x1="${cx}" y1="${cy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#DC2626" stroke-width="2.9" stroke-linecap="round"/>`;
     g += `<circle cx="${cx}" cy="${cy}" r="3.4" fill="#0F172A"/>`;
+    return g;
+  }
 
-    return S.svgWrap(g, size, size);
+  function renderAnalogClock(hour, minute, size = 100, opts = {}) {
+    return S.svgWrap(renderAnalogClockInner(hour, minute, opts), size, size);
+  }
+
+  function renderDigitalClock(hour, minute, size = 100) {
+    const hNorm = ((hour % 12) + 12) % 12 || 12;
+    const mNorm = ((minute % 60) + 60) % 60;
+    const txt = `${String(hNorm).padStart(2, '0')}:${String(mNorm).padStart(2, '0')}`;
+    const inner = `
+      <rect x="6" y="22" width="88" height="56" rx="14" fill="#0F172A" stroke="#334155" stroke-width="3"/>
+      <rect x="12" y="28" width="76" height="44" rx="9" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+      <text x="50" y="57" text-anchor="middle" font-size="22" font-weight="900" letter-spacing="1.5" fill="#38BDF8">${txt}</text>
+    `;
+    return S.svgWrap(inner, size, size);
   }
 
   // =========================================================================
@@ -1475,6 +1502,436 @@
   wrapAdditive('kupler', 0.5, [genMebArchAndTerraceCubes]);
 
   // =========================================================================
+  // 6. SAATLER VE ZAMAN MANTIĞI (25. KATEGORİ — Seviye 1–10)
+  //   L1-2: Analog <-> Dijital Eşleştirme & Temel Yarım/Tam Saat İleri-Geri
+  //   L3-5: İlerleyen ve Hızlanan Saat Örüntüleri (4'lü Saat Dizisi)
+  //   L5-7: Saat Dönüşüm Analojisi (Saat A -> Saat B :: Saat C -> ?)
+  //   L6-9: 2x2 ve 3x3 Saat Matrisi (Satır ve sütunda bağımsız zaman adımları)
+  //   L7-10: Aynadaki Saat (Duvar Saatinin Dikey Ayna Simetrisi!) & Çift Adımlı Zaman Zinciri
+  // =========================================================================
+  function normClockTotal(totalMins) {
+    return ((Math.round(totalMins) % 720) + 720) % 720;
+  }
+
+  function partsFromTotal(totalMins) {
+    const t = normClockTotal(totalMins);
+    const h = Math.floor(t / 60) || 12;
+    const m = t % 60;
+    return {
+      total: t,
+      h,
+      m,
+      label: `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`,
+    };
+  }
+
+  function formatDeltaTurkish(deltaMins) {
+    const abs = Math.abs(deltaMins);
+    const dir = deltaMins >= 0 ? 'ileri' : 'geri';
+    const hrs = Math.floor(abs / 60);
+    const mins = abs % 60;
+    if (hrs > 0 && mins > 0) return `${hrs} saat ${mins} dakika ${dir}`;
+    if (hrs > 0) return `${hrs} saat ${dir}`;
+    return `${mins} dakika ${dir}`;
+  }
+
+  function buildDistinctClockOptions(ansTotal, extraCandidateTotals = [], renderMode = 'analog', clockOpts = {}) {
+    const ansP = partsFromTotal(ansTotal);
+    // Akrep-yelkovan karıştırma çeldiricisi
+    const swappedH = Math.max(1, Math.min(12, Math.round(ansP.m / 5) || 12));
+    const swappedM = ((ansP.h % 12) * 5) % 60;
+    const swappedTot = normClockTotal((swappedH % 12) * 60 + swappedM);
+
+    const rawCands = [
+      ...extraCandidateTotals,
+      swappedTot,
+      ansP.total + 60,
+      ansP.total - 60,
+      ansP.total + 30,
+      ansP.total - 30,
+      ansP.total + 15,
+      ansP.total - 15,
+      720 - ansP.total,
+      ansP.total + 90,
+      ansP.total + 120,
+    ];
+
+    const renderFn = (tot) => {
+      const p = partsFromTotal(tot);
+      return renderMode === 'digital'
+        ? renderDigitalClock(p.h, p.m, 100)
+        : renderAnalogClock(p.h, p.m, 100, clockOpts);
+    };
+
+    return S.buildOptions(
+      { sig: `clk_${renderMode}_${ansP.total}`, svg: renderFn(ansP.total) },
+      rawCands.map((t) => {
+        const nt = normClockTotal(t);
+        return { sig: `clk_${renderMode}_${nt}`, svg: renderFn(nt) };
+      })
+    );
+  }
+
+  // 6A. Analog <-> Dijital Saat Eşleştirme (Seviye 1-2)
+  function genClockDigitalMatch(level) {
+    const minsPool = level === 1 ? [0, 30] : [0, 15, 30, 45];
+    const h = R.int(1, 12);
+    let m = R.pick(minsPool);
+    if (Math.abs((h % 12) * 5 - m) <= 3) m = (m + 30) % 60;
+    const ansTot = normClockTotal((h % 12) * 60 + m);
+    const p = partsFromTotal(ansTot);
+    const analogToDigital = Math.random() < 0.5;
+
+    const stim = analogToDigital
+      ? S.svgWrap(
+          `<rect x="10" y="6" width="136" height="136" rx="20" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/>
+           <g transform="translate(18 14) scale(1.2)">${renderAnalogClockInner(p.h, p.m)}</g>`,
+          156,
+          148
+        )
+      : S.svgWrap(
+          `<rect x="10" y="8" width="160" height="104" rx="18" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/>
+           <g transform="translate(30 4) scale(1.2)">${renderDigitalClock(p.h, p.m, 100).replace(/<svg[^>]*>|<\/svg>/g, '')}</g>`,
+          180,
+          120
+        );
+
+    const built = buildDistinctClockOptions(ansTot, [], analogToDigital ? 'digital' : 'analog');
+    const prompt = analogToDigital
+      ? 'Yukarıdaki duvar saatinin dijital saatteki karşılığı hangisidir?'
+      : `Dijital saatte ${p.label} olarak görünen zamanı doğru gösteren duvar saati hangisidir?`;
+
+    return {
+      domain: 'saatler',
+      level,
+      prompt,
+      speech: prompt,
+      stimulusSvg: stim,
+      options: built.options,
+      correctIndex: built.correctIndex,
+      hint: 'Kısa koyu kol (akrep) saati, uzun kırmızı kol (yelkovan) dakikayı gösterir! 6’nın üzeri 30 dakika (buçuk), 3’ün üzeri 15 dakikadır.',
+      explanation: `Akrep ${p.h} yönünü, yelkovan ise ${p.m === 0 ? '12 (00)' : p.m + ' dakika'} yönünü gösterdiği için saat ${p.label} olur.`,
+    };
+  }
+
+  // 6B. Tek veya Çift Adımlı Zaman Kaydırma (Seviye 1-4 ve 8-10 zincir)
+  function genClockStepShift(level) {
+    const twoSteps = level >= 8;
+    const baseH = R.int(1, 12);
+    const baseM = level <= 2 ? R.pick([0, 30]) : R.pick([0, 15, 30, 45, 20, 40]);
+    const startTot = normClockTotal((baseH % 12) * 60 + baseM);
+
+    const step1 =
+      level <= 2
+        ? R.pick([30, 60, -60, 120])
+        : level <= 5
+        ? R.pick([45, 90, -45, 75, -90])
+        : R.pick([75, 105, -45, 135, -75]);
+    const step2 = twoSteps ? R.pick([-30, -45, 45, -20, 35]) : 0;
+    const ansTot = normClockTotal(startTot + step1 + step2);
+
+    const startP = partsFromTotal(startTot);
+    const ansP = partsFromTotal(ansTot);
+
+    const badgeText = (d) => {
+      const sign = d >= 0 ? '+' : '−';
+      const abs = Math.abs(d);
+      const hr = Math.floor(abs / 60);
+      const mn = abs % 60;
+      if (hr > 0 && mn > 0) return `${sign}${hr} sa ${mn} dk`;
+      if (hr > 0) return `${sign}${hr} Saat`;
+      return `${sign}${mn} Dakika`;
+    };
+
+    const w = twoSteps ? 364 : 288;
+    let stim = `<rect x="10" y="12" width="96" height="96" rx="16" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.4"/>`;
+    stim += `<g transform="translate(14 16) scale(0.88)">${renderAnalogClockInner(startP.h, startP.m)}</g>`;
+    stim += `<rect x="118" y="42" width="76" height="36" rx="11" fill="${step1 >= 0 ? '#FEF3C7' : '#FCE7F3'}" stroke="${
+      step1 >= 0 ? '#F59E0B' : '#EC4899'
+    }" stroke-width="2"/>`;
+    stim += `<text x="156" y="65" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0F172A">${badgeText(step1)}</text>`;
+
+    let qBoxX = 206;
+    if (twoSteps) {
+      stim += `<rect x="202" y="42" width="74" height="36" rx="11" fill="${step2 >= 0 ? '#DCFCE7' : '#FEE2E2'}" stroke="${
+        step2 >= 0 ? '#10B981' : '#EF4444'
+      }" stroke-width="2"/>`;
+      stim += `<text x="239" y="65" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0F172A">${badgeText(step2)}</text>`;
+      qBoxX = 286;
+    }
+    stim += `<rect x="${qBoxX}" y="12" width="68" height="96" rx="16" fill="#EEF2FF" stroke="#6366F1" stroke-width="2.8" stroke-dasharray="6 4"/>`;
+    stim += `<text x="${qBoxX + 34}" y="72" text-anchor="middle" font-size="34" font-weight="900" fill="#4338CA">?</text>`;
+
+    const built = buildDistinctClockOptions(ansTot, [
+      startTot - step1 - step2,
+      startTot + step1,
+      startTot,
+    ]);
+
+    const prompt = twoSteps
+      ? 'Başlangıç saatine sırasıyla verilen iki zaman değişimi uygulanırsa saat kaçı gösterir?'
+      : `Gösterilen saatten ${formatDeltaTurkish(step1)} gidilirse saat kaçı gösterir?`;
+
+    return {
+      domain: 'saatler',
+      level,
+      prompt,
+      speech: prompt,
+      stimulusSvg: S.svgWrap(stim, w, 120),
+      options: built.options,
+      correctIndex: built.correctIndex,
+      hint: 'Önce dakikaları (yelkovanı), sonra saati (akrebi) ilerlet! 60 dakikayı geçince akrebin bir sonraki saate geçtiğini unutma.',
+      explanation: `Başlangıç saati ${startP.label} üzerine toplam ${formatDeltaTurkish(step1 + step2)} uygulandığında saat ${ansP.label} olur.`,
+    };
+  }
+
+  // 6C. 4'lü İlerleyen / Hızlanan Saat Örüntüsü (Seviye 3-6)
+  function genClockSequence(level) {
+    const accelerating = level >= 5 && Math.random() < 0.5;
+    const startTot = normClockTotal(R.int(1, 12) * 60 + R.pick([0, 15, 30, 45]));
+    const constStep = R.pick([30, 45, 60, 90, -30, -45, -60]);
+    const baseAccel = R.pick([15, 20, 30]);
+
+    const times = [startTot];
+    for (let i = 1; i < 4; i++) {
+      const delta = accelerating ? baseAccel * i : constStep;
+      times.push(normClockTotal(times[i - 1] + delta));
+    }
+
+    const missingIdx = level <= 4 ? 3 : R.pick([2, 3]);
+    const ansTot = times[missingIdx];
+    const ansP = partsFromTotal(ansTot);
+
+    const boxS = 74, gap = 18;
+    const totalW = 4 * boxS + 3 * gap + 20;
+    let stim = '';
+    times.forEach((tot, idx) => {
+      const x = 10 + idx * (boxS + gap);
+      const y = 12;
+      if (idx === missingIdx) {
+        stim += `<rect x="${x}" y="${y}" width="${boxS}" height="${boxS}" rx="14" fill="#EEF2FF" stroke="#6366F1" stroke-width="2.8" stroke-dasharray="6 4"/>`;
+        stim += `<text x="${x + boxS / 2}" y="${y + boxS / 2 + 12}" text-anchor="middle" font-size="32" font-weight="900" fill="#4338CA">?</text>`;
+      } else {
+        const p = partsFromTotal(tot);
+        stim += `<rect x="${x}" y="${y}" width="${boxS}" height="${boxS}" rx="14" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>`;
+        stim += `<g transform="translate(${(x + 4).toFixed(1)} ${(y + 4).toFixed(1)}) scale(${((boxS - 8) / 100).toFixed(3)})">${renderAnalogClockInner(p.h, p.m)}</g>`;
+      }
+      if (idx < 3) {
+        stim += `<text x="${x + boxS + gap / 2}" y="${y + boxS / 2 + 7}" text-anchor="middle" font-size="18" font-weight="900" fill="#64748B">→</text>`;
+      }
+    });
+
+    const built = buildDistinctClockOptions(ansTot, [
+      ansTot + (accelerating ? baseAccel : constStep),
+      ansTot - (accelerating ? baseAccel : constStep),
+    ]);
+
+    const ruleDesc = accelerating
+      ? `Saatler sırasıyla +${baseAccel} dk, +${baseAccel * 2} dk ve +${baseAccel * 3} dk artarak ilerliyor.`
+      : `Saatler her adımda düzenli olarak ${formatDeltaTurkish(constStep)} gidiyor.`;
+
+    return {
+      domain: 'saatler',
+      level,
+      prompt: 'Saat dizisindeki zaman kuralını bul! Soru işareti (?) yerine hangi saat gelmelidir?',
+      speech: 'Saatlerin her adımda kaç dakika ileri veya geri gittiğini bul! Soru işareti yerine hangi saat gelmelidir?',
+      stimulusSvg: S.svgWrap(stim, totalW, boxS + 24),
+      options: built.options,
+      correctIndex: built.correctIndex,
+      hint: 'Yan yana duran iki saat arasındaki dakika farkını hesapla; tüm adımlarda sabit mi yoksa artarak mı ilerliyor kontrol et!',
+      explanation: `${ruleDesc} Buna göre eksik saat ${ansP.label} olmalıdır.`,
+    };
+  }
+
+  // 6D. Saat Dönüşüm Analojisi: Saat A -> Saat B :: Saat C -> ? (Seviye 5-8)
+  function genClockAnalogy(level) {
+    const delta = R.pick([45, 75, 90, 105, 135, -45, -75, -90, 150]);
+    const tA = normClockTotal(R.int(1, 12) * 60 + R.pick([0, 15, 30, 45]));
+    const tB = normClockTotal(tA + delta);
+    let tC = normClockTotal(R.int(1, 12) * 60 + R.pick([0, 15, 30, 45, 10, 20]));
+    if (tC === tA) tC = normClockTotal(tC + 135);
+    const ansTot = normClockTotal(tC + delta);
+
+    const pA = partsFromTotal(tA), pB = partsFromTotal(tB), pC = partsFromTotal(tC), pAns = partsFromTotal(ansTot);
+
+    const drawBox = (p, x, y) =>
+      `<rect x="${x}" y="${y}" width="80" height="80" rx="14" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.2"/>
+       <g transform="translate(${x + 4} ${y + 4}) scale(0.72)">${renderAnalogClockInner(p.h, p.m)}</g>`;
+
+    const stim =
+      drawBox(pA, 14, 8) +
+      `<text x="116" y="56" text-anchor="middle" font-size="25" font-weight="900" fill="#0D9488">→</text>` +
+      drawBox(pB, 138, 8) +
+      `<line x1="16" y1="98" x2="216" y2="98" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 4"/>` +
+      drawBox(pC, 14, 108) +
+      `<text x="116" y="156" text-anchor="middle" font-size="25" font-weight="900" fill="#0D9488">→</text>` +
+      `<rect x="138" y="108" width="80" height="80" rx="14" fill="#F0FDFA" stroke="#0D9488" stroke-width="2.8" stroke-dasharray="6 4"/>` +
+      `<text x="178" y="160" text-anchor="middle" font-size="34" font-weight="900" fill="#0F766E">?</text>`;
+
+    const built = buildDistinctClockOptions(ansTot, [normClockTotal(tC - delta), tB]);
+
+    return {
+      domain: 'saatler',
+      level,
+      prompt: 'Üstteki birinci saatten ikinci saate geçiş kuralını bul ve alttaki saate uygula!',
+      speech: 'Üstteki iki saat arasındaki zaman değişimini bul ve aynı değişimi alttaki saate uygula!',
+      stimulusSvg: S.svgWrap(stim, 232, 198),
+      options: built.options,
+      correctIndex: built.correctIndex,
+      hint: `Üst satırda ${pA.label} iken ${pB.label} olmuş. Aradaki süre farkını alttaki ${pC.label} saatine ekle (veya çıkar)!`,
+      explanation: `Üstteki saat ${formatDeltaTurkish(delta)} gitmiştir (${pA.label} → ${pB.label}). Alttaki ${pC.label} saatine aynı kural uygulandığında ${pAns.label} bulunur.`,
+    };
+  }
+
+  // 6E. 2x2 ve 3x3 Saat Matrisi (Seviye 6-9)
+  function genClockMatrix(level) {
+    const N = level <= 6 ? 2 : 3;
+    const baseTot = normClockTotal(R.int(1, 12) * 60 + R.pick([0, 15, 30]));
+    const colStep = R.pick([15, 20, 30, 45]);
+    const rowStep = R.pick([60, 90, 120, 180]);
+
+    const grid = Array.from({ length: N }, (_, r) =>
+      Array.from({ length: N }, (_, c) => normClockTotal(baseTot + c * colStep + r * rowStep))
+    );
+
+    const missR = N - 1, missC = N - 1;
+    const ansTot = grid[missR][missC];
+    const ansP = partsFromTotal(ansTot);
+
+    const stimulusSvg = render3x3MatrixFrame(
+      (r, c) => {
+        const p = partsFromTotal(grid[r][c]);
+        return renderAnalogClockInner(p.h, p.m);
+      },
+      missR,
+      missC,
+      N
+    );
+
+    const built = buildDistinctClockOptions(ansTot, [
+      ansTot - colStep,
+      ansTot + colStep,
+      ansTot - rowStep,
+    ]);
+
+    return {
+      domain: 'saatler',
+      level,
+      prompt: 'Saat tablosunda soldan sağa ve yukarıdan aşağıya zaman kuralını çöz! Soru işareti (?) yerine hangisi gelir?',
+      speech: 'Saat tablosunda satır ve sütunlardaki ilerleme kuralını bul! Soru işareti yerine hangi saat gelmelidir?',
+      stimulusSvg,
+      options: built.options,
+      correctIndex: built.correctIndex,
+      hint: `Soldan sağa her kutuda +${colStep} dakika, yukarıdan aşağıya her kutuda +${formatDeltaTurkish(rowStep).replace(' ileri', '')} ekleniyor!`,
+      explanation: `Satırlarda soldan sağa +${colStep} dk, sütunlarda aşağıya doğru +${rowStep} dk ilerliyor. Eksik kutudaki saat ${ansP.label} olur.`,
+    };
+  }
+
+  // 6F. Aynadaki Saat / Duvar Saati Ayna Simetrisi (Seviye 7-10 — Gerçek BİLSEM Klasiği!)
+  function genClockMirror(level) {
+    // 12:00 (0) ve 06:00 (360) dikey aynada kendisine eşit olduğu için hariç tutulur;
+    // ayrıca buçuklu/çeyrekli saatler seçilir ki akrebin ara konumu gerçek BİLSEM ayna farkını ölçsün!
+    const validHours = [1, 2, 3, 4, 5, 7, 8, 9, 10, 11];
+    const h = R.pick(validHours);
+    const m = level <= 8 ? R.pick([0, 15, 30, 45]) : R.pick([15, 20, 30, 40, 45, 50]);
+    const realTot = normClockTotal((h % 12) * 60 + m);
+    const mirrorTot = normClockTotal(720 - realTot);
+
+    const askRealFromMirror = Math.random() < 0.55;
+    const realP = partsFromTotal(realTot);
+    const mirrorP = partsFromTotal(mirrorTot);
+
+    // Klasik BİLSEM tuzağı: Akrebin ara kaymasını unutup sadece "12 - saat" yapmak! (Örn. 2:30 aynada 9:30'dur, 10:30 tuzağı!)
+    const naiveTrapH = ((12 - realP.h) % 12) || 12;
+    const naiveTrapM = (60 - realP.m) % 60;
+    const naiveTrapTot = normClockTotal((naiveTrapH % 12) * 60 + naiveTrapM);
+
+    if (askRealFromMirror) {
+      // Aynadaki rakamsız saat verilir -> Gerçekte saat kaçtır? (Rakamlı analog veya dijital şıklar!)
+      const useDigitalOpts = Math.random() < 0.45;
+      const stim = S.svgWrap(
+        `<rect x="12" y="8" width="166" height="138" rx="18" fill="#ECFEFF" stroke="#0891B2" stroke-width="3"/>
+         <line x1="22" y1="26" x2="36" y2="14" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round"/>
+         <line x1="22" y1="38" x2="46" y2="14" stroke="#67E8F9" stroke-width="2.5" stroke-linecap="round"/>
+         <g transform="translate(45 13) scale(1.0)">${renderAnalogClockInner(mirrorP.h, mirrorP.m, { showNumbers: false })}</g>
+         <rect x="27" y="117" width="136" height="21" rx="10.5" fill="#0E7490"/>
+         <text x="95" y="131" text-anchor="middle" font-size="10" font-weight="900" letter-spacing="0.4" fill="#FFFFFF">AYNA GÖRÜNTÜSÜ</text>`,
+        190,
+        154
+      );
+
+      const built = buildDistinctClockOptions(
+        realTot,
+        [mirrorTot, naiveTrapTot, normClockTotal(realTot + 60)],
+        useDigitalOpts ? 'digital' : 'analog'
+      );
+
+      const prompt = 'Dikey aynadaki görüntüsü verilen rakamsız duvar saati, GERÇEKTE kaçı göstermektedir?';
+      return {
+        domain: 'saatler',
+        level,
+        prompt,
+        speech: prompt,
+        stimulusSvg: stim,
+        options: built.options,
+        correctIndex: built.correctIndex,
+        hint: 'Dikey aynada sağ ve sol yer değiştirir (3 yönü ↔ 9 yönü olur)! Pratik kural: Gerçek saati bulmak için ayna saatini 12:00’den çıkarabilirsin.',
+        explanation: `Aynadaki saat ${mirrorP.label} konumundadır. 12:00’den çıkardığımızda duvar saatinin gerçekte ${realP.label} olduğu bulunur!`,
+      };
+    }
+
+    // Solda rakamsız saat + ortada dikey AYNA çizgisi + sağda [ ? ] -> Rakamsız ayna görüntüsünü seç!
+    const stim = S.svgWrap(
+      `<rect x="10" y="12" width="100" height="100" rx="16" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.2"/>
+       <g transform="translate(14 16) scale(0.92)">${renderAnalogClockInner(realP.h, realP.m, { showNumbers: false })}</g>
+       <line x1="130" y1="8" x2="130" y2="116" stroke="#0284C7" stroke-width="3.5" stroke-dasharray="6 4"/>
+       <text x="130" y="128" text-anchor="middle" font-size="11" font-weight="900" fill="#0369A1">AYNA</text>
+       <rect x="150" y="12" width="100" height="100" rx="16" fill="#ECFEFF" stroke="#0891B2" stroke-width="2.8" stroke-dasharray="6 4"/>
+       <text x="200" y="74" text-anchor="middle" font-size="36" font-weight="900" fill="#0E7490">?</text>`,
+      260,
+      134
+    );
+
+    const built = buildDistinctClockOptions(
+      mirrorTot,
+      [realTot, naiveTrapTot, normClockTotal(mirrorTot + 60)],
+      'analog',
+      { showNumbers: false }
+    );
+
+    const prompt = 'Soldaki rakamsız duvar saatinin dikey AYNADAKİ YANSIMASI aşağıdakilerden hangisidir?';
+    return {
+      domain: 'saatler',
+      level,
+      prompt,
+      speech: prompt,
+      stimulusSvg: stim,
+      options: built.options,
+      correctIndex: built.correctIndex,
+      hint: 'Aynaya yakın olan kol yansımada da aynaya yakın olur; sola bakan kol sağa, sağa bakan kol sola döner!',
+      explanation: 'Dikey ayna simetrisinde akrep ve yelkovanın sağ-sol yönleri tam tersine (12–6 eksenine göre simetrik) döner.',
+    };
+  }
+
+  function genSaatler(level) {
+    if (level <= 2) {
+      return Math.random() < 0.55 ? genClockDigitalMatch(level) : genClockStepShift(level);
+    }
+    if (level <= 4) {
+      return Math.random() < 0.65 ? genClockSequence(level) : genClockStepShift(level);
+    }
+    if (level <= 6) {
+      return R.pick([genClockSequence, genClockAnalogy, genClockMatrix])(level);
+    }
+    if (level <= 8) {
+      return R.pick([genClockMatrix, genClockMirror, genClockAnalogy])(level);
+    }
+    return R.pick([genClockMirror, genClockMatrix, genClockStepShift])(level);
+  }
+
+  App.Generators.saatler = genSaatler;
+
+  // =========================================================================
   // 3 AŞAMALI TABLET SINAV PROVASI İÇİN ÖRNEK İZLEME VE ALIŞTIRMA SETLERİ
   //   Aşama 1 (Örnekleri İzleyelim): Dokunmadan animasyonlu el ile çözülen 3 örnek
   //   Aşama 2 (Tablet Alıştırmaları): Seç + "Sıradaki Soru" pratiği için 3 alıştırma
@@ -1568,6 +2025,7 @@
   App.MebPatterns = {
     renderRecallQuestionCard,
     renderAnalogClock,
+    renderDigitalClock,
     genMebClockMemory,
     genMebStripMemory,
     genMebAbstractFrameMemory,
@@ -1581,6 +2039,13 @@
     genMebShuffledCipher,
     genMebOperationTable,
     genMebArchAndTerraceCubes,
+    genClockDigitalMatch,
+    genClockStepShift,
+    genClockSequence,
+    genClockAnalogy,
+    genClockMatrix,
+    genClockMirror,
+    genSaatler,
     buildShowcaseDemos,
     buildWarmupExercises,
   };

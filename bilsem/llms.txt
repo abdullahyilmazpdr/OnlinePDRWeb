@@ -1,6 +1,6 @@
 # OnlinePDR — BİLSEM Zeka Akademisi (Ücretsiz 1., 2. ve 3. Sınıf BİLSEM Hazırlık Oyunu)
 
-> OnlinePDR tarafından geliştirilen **BİLSEM Zeka Akademisi** (https://onlinepdr.com/bilsem/), Bilim ve Sanat Merkezleri (BİLSEM) Genel Zihinsel Yetenek Grup Tarama Sınavı'na hazırlanan ilkokul 1., 2. ve 3. sınıf (6-9 yaş) öğrencileri için tamamen ücretsiz, Türkçe sesli destekli, 24 bilişsel alanı kapsayan, PWA mobil uygulama olarak indirilebilen ve veli takip paneline sahip etkileşimli bir zeka ve sınav hazırlık platformudur.
+> OnlinePDR tarafından geliştirilen **BİLSEM Zeka Akademisi** (https://onlinepdr.com/bilsem/), Bilim ve Sanat Merkezleri (BİLSEM) Genel Zihinsel Yetenek Grup Tarama Sınavı'na hazırlanan ilkokul 1., 2. ve 3. sınıf (6-9 yaş) öğrencileri için tamamen ücretsiz, Türkçe sesli destekli, 25 bilişsel alanı kapsayan, 3 aşamalı gerçek tablet sınav provası sunan, PWA mobil uygulama olarak indirilebilen ve veli takip paneline sahip etkileşimli bir zeka ve sınav hazırlık platformudur.
 
 ## Temel Özellikler
 - **URL:** https://onlinepdr.com/bilsem/
@@ -10,10 +10,10 @@
 - **Platform:** Web (PC/Mac), Tablet ve Mobil PWA ("Uygulamayı İndir" ile Android/iOS ana ekran kurulumu ve çevrimdışı çalışma)
 - **Temalar:** 3 seçilebilir tema — Uzay Akademisi, Ekoloji Kaşifi ve Bulut Bahçesi (açık renkli ferah tema)
 - **Erişilebilirlik:** 1. sınıf öğrencileri için okuma yükü gerektirmeyen otomatik Türkçe sesli soru okuma (Web Speech API)
-- **Veli Takibi ve Kalıcı Hafıza:** Çarpma işlemi korumalı Veli Paneli, son 14 günlük çalışma grafiği, 24 alan başarı yüzdeleri, ortalama cevap süresi, LocalStorage + IndexedDB çift katmanlı yerel koruma ve isteğe bağlı ücretsiz Google E-Tablolar bulut eşitlemesi.
+- **Veli Takibi ve Kalıcı Hafıza:** Çarpma işlemi korumalı Veli Paneli, son 14 günlük çalışma grafiği, 25 alan başarı yüzdeleri, ortalama cevap süresi, LocalStorage + IndexedDB çift katmanlı yerel koruma ve isteğe bağlı ücretsiz Google E-Tablolar bulut eşitlemesi.
 - **KVKK ve Gizlilik:** 6698 sayılı KVKK uyumlu ilk açılış veli onay ekranı, hassas veri (T.C. Kimlik No, okul, telefon vb.) toplanmaması, misafir modu (kayıt tutmama) ve tek tıkla veri silme hakkı.
 
-## Kapsanan Tüm 24 BİLSEM Bilişsel Alanı (Her Biri Seviye 1 → 10)
+## Kapsanan Tüm 25 BİLSEM Bilişsel Alanı (Her Biri Seviye 1 → 10)
 
 ### 1. Şekil ve Uzay Galaksisi (6 Alan)
 - **Şekil Çevirme:** 90°, 180°, 270° asimetrik şekil döndürme ve ayna tuzakları
@@ -39,17 +39,18 @@
 - **Görsel Sıralama:** Adet, boyut, yakıt seviyesi, açısal dönme ve yörünge ilerlemesi
 - **Sınıflama (Kural Bozucu):** Dolu/boş, köşeli/yuvarlak, iç-dış eşleşme, kenar sayısı = nokta sayısı ve döndürme/ayna ayrımı
 
-### 4. Dikkat, Sayısal ve Bellek Galaksisi (6 Alan)
+### 4. Dikkat, Sayısal, Saat ve Bellek Galaksisi (7 Alan)
 - **Dikkat:** Farklı robotu yakalama, hedef tarama-sayma ve 3×3 mikro fark karşılaştırma
 - **Eşleştirme:** Asimetrik gölge eşleştirme, çok özellikli rozet ikizi ve kilit-anahtar girintisi
 - **Dizilim:** Yer değiştirme, sağ/sol konumsal kural yerleştirme ve döngüsel kaydırma
-- **Kısa Süreli Bellek:** Süreli iki aşamalı inceleme-hatırlama (eksilen nesne, 2×2 konum ve 3×3 renk tablosu)
+- **Kısa Süreli Bellek:** Süreli iki aşamalı inceleme-hatırlama (eksilen nesne, 2×2 konum, renk/şekil şeridi, soyut çizgi çerçeve, 5 çizgili porte, renkli tablo ve oyun evi mikro fark belleği)
 - **Sayısal Mantık:** 1. sınıfta domino nokta örüntüleri, 2. sınıfta çokgen kenar-sayı ve ritmik diziler, 3. sınıfta üçgen sayı bulmacaları
 - **Görsel Takip (Yol Bulma):** Kesişen kabloları gözle kesintisiz takip ederek hedefi bulma
+- **Saatler:** Analog-dijital eşleştirme, tek/çift adımlı zaman kaydırma, ilerleyen ve hızlanan saat örüntüleri, saat analojisi, 2×2/3×3 saat matrisi ve rakamsız duvar saati ayna simetrisi
 
 ## Sınıf Seviyelerine Göre Zorluk Kalibrasyonu
-- **1. Sınıf (6-7 yaş):** Zorluk bandı 1–6, günde 10 soru, +750 ms destekleyici bellek süresi, 18 dk 24 Alan Tarama Sınavı.
-- **2. Sınıf (7-8 yaş):** Zorluk bandı 3–8, günde 12 soru, 20 dk 24 Alan Tarama Sınavı.
+- **1. Sınıf (6-7 yaş):** Zorluk bandı 1–6, günde 10 soru, +750 ms destekleyici bellek süresi, 19 dk 25 Alan Tarama Sınavı ve 3 Aşamalı Gerçek Tablet Sınav Provası.
+- **2. Sınıf (7-8 yaş):** Zorluk bandı 3–8, günde 12 soru, 21 dk 25 Alan Tarama Sınavı ve 3 Aşamalı Gerçek Tablet Sınav Provası.
 - **3. Sınıf (8-9 yaş):** Zorluk bandı 5–10, günde 15 soru, hızlı bellek modu, 25 dk 30 Soruluk Tam Deneme.
 
 ## OnlinePDR Ekosistemi ve İletişim
