@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-25T05:44:36.212620+00:00",
+  "updatedAt": "2026-12-25T12:47:15.974383+00:00",
   "schedule": "Her gün 08:15 otomatik tarama",
   "totalDays": 3,
   "latest": {
@@ -1605,7 +1605,8 @@
         "provinces": [
           "Ankara"
         ],
-        "iskurPortalTag": "KAMU_MEMUR"
+        "iskurPortalTag": "KAMU_MEMUR",
+        "officialPdfUrl": "https://www.iskur.gov.tr/medya/wfbjq1z0/orman-genel-mueduerlue%C4%9Fue-soezle%C5%9Fmeli-koruma-ve-guevenlik-goerevlisi-al%C4%B1m-ilan%C4%B1-28122026.pdf"
       },
       {
         "order": 7,
@@ -2020,42 +2021,21 @@
       {
         "importanceScore": 5,
         "importanceLevel": "ORTA",
-        "portalSource": "ESUBE_KAMU",
+        "portalSource": "KURUMDISI_ISCI",
         "provinces": [
-          "Kastamonu",
-          "Uşak"
+          "Erzurum"
         ],
-        "category": "İŞKUR Açık İş (Daimi)",
-        "quota": "6 Kişi",
-        "quotaCount": 6,
-        "education": "İlan Detayında (İŞKUR)",
-        "kpss": "İŞKUR / Kura veya KPSS",
-        "deadline": "29 Aralık 2026",
-        "title": "Türkiye Şeker Fabrikaları Anonim Şirketi 2 İlde 6 Daimi Kamu İşçisi Alımı (Marangoz(İnşaat Marangozu))",
-        "summary": "Türkiye Şeker Fabrikaları Anonim Şirketi bünyesinde (Daimi) Marangoz(İnşaat Marangozu) kadrolarında toplam 6 Kişi açık kamu iş pozisyonu için İŞKUR e-Şube başvuruları alınıyor (Kastamonu, Uşak). Adaylar e-Şube açık iş ilanları ekranından ilan numarasıyla doğrudan başvuru yapabilir.",
-        "sourceName": "İŞKUR Açık İş İlanları (2 İlan)",
-        "sourceUrl": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=dJYCokhriC7ow%2b9YUSvNfQ%3d%3d",
+        "category": "İŞKUR Kurum Dışı İşçi (Erzurum)",
+        "quota": "25 Kişi",
+        "quotaCount": 25,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "8 Ocak 2027",
+        "title": "Erzurum Esker İnş. Taah. Enerji Üretim Gıda ve Deri Mam. San. Tic. A.Ş (Tecrübeli Dikiş Personeli 25 kişi)",
+        "summary": "Erzurum ilinde Erzurum Esker İnş. Taah. Enerji Üretim Gıda ve Deri Mam. San. Tic. A.Ş (Tecrübeli Dikiş Personeli 25 kişi) tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/ujift1tr/esker.pdf",
         "videoUrl": "",
-        "subItems": [
-          {
-            "jobNo": "00009941864",
-            "province": "Uşak",
-            "profession": "Marangoz(İnşaat Marangozu)",
-            "quota": 4,
-            "period": "Daimi",
-            "deadline": "29 Aralık 2026",
-            "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=dJYCokhriC7ow%2b9YUSvNfQ%3d%3d"
-          },
-          {
-            "jobNo": "00009941754",
-            "province": "Kastamonu",
-            "profession": "Marangoz(İnşaat Marangozu)",
-            "quota": 2,
-            "period": "Daimi",
-            "deadline": "29 Aralık 2026",
-            "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=mVseAHlcx0YR7JlctU4cbg%3d%3d"
-          }
-        ],
         "order": 27
       },
       {
@@ -2507,18 +2487,18 @@
         "importanceLevel": "ORTA",
         "portalSource": "KURUMDISI_ISCI",
         "provinces": [
-          "Ankara"
+          "Ağrı"
         ],
-        "category": "İŞKUR Kurum Dışı İşçi (Ankara)",
+        "category": "İŞKUR Kurum Dışı İşçi (Ağrı)",
         "quota": "İlan Kılavuzunda",
         "quotaCount": 0,
         "education": "İlköğretim, Lise, Önlisans, Lisans",
         "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
         "deadline": "25 Aralık 2026 (Bugün Son!)",
-        "title": "Ankara — Kazanbel Sınav Ve Belgelendirme İnşaat Turizm Sanayi Ve Ticaret Limited Şirketi",
-        "summary": "Ankara ilinde Kazanbel Sınav Ve Belgelendirme İnşaat Turizm Sanayi Ve Ticaret Limited Şirketi tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "title": "Ağrı Yücekapı Belediyesi Pers.Ltd.Şti",
+        "summary": "Ağrı ilinde Ağrı Yücekapı Belediyesi Pers.Ltd.Şti tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
-        "sourceUrl": "https://www.iskur.gov.tr/medya/3d1hunmb/22156139_33304042-2-1.pdf",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/pntitvwv/a%C4%9Fr%C4%B1-yuecekap%C4%B1-belediyesi-persltd%C5%9Fti-25122026.pdf",
         "videoUrl": "",
         "order": 49
       },
@@ -2727,6 +2707,26 @@
         "importanceLevel": "ORTA",
         "portalSource": "KURUMDISI_ISCI",
         "provinces": [
+          "Ankara"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Ankara)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "26 Aralık 2026 (Son 1 Gün!)",
+        "title": "Bel-pa Ankara EĞT. SAĞ. HİZ. İNŞ. Enerji Gıda TEM. İTH. İHR. TİC. A.Ş.",
+        "summary": "Ankara ilinde Bel-pa Ankara EĞT. SAĞ. HİZ. İNŞ. Enerji Gıda TEM. İTH. İHR. TİC. A.Ş. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/j4dly3xh/kep-iletisi-ilan-hk_ek_460128_kurumd%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m-ilan-form.pdf",
+        "videoUrl": "",
+        "order": 60
+      },
+      {
+        "importanceScore": 5,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
           "Antalya"
         ],
         "category": "İŞKUR Kurum Dışı İşçi (Antalya)",
@@ -2740,7 +2740,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/omuk1bzh/finike-sydv-25122026.pdf",
         "videoUrl": "",
-        "order": 60
+        "order": 61
       },
       {
         "importanceScore": 5,
@@ -2760,7 +2760,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/phgmjko5/kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-ilan-formlar%C4%B1-%C5%9Fav%C5%9Fat.pdf",
         "videoUrl": "",
-        "order": 61
+        "order": 62
       },
       {
         "importanceScore": 5,
@@ -2780,7 +2780,27 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/k3xln0tu/ayd%C4%B1n-ku%C5%9Fadas%C4%B1-belediyesi-personel-a%C5%9F-25122026.pdf",
         "videoUrl": "",
-        "order": 62
+        "order": 63
+      },
+      {
+        "importanceScore": 5,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Aydın"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Aydın)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "28 Aralık 2026",
+        "title": "Aydın Büyükşehir Belediyesi Personel A.Ş.",
+        "summary": "Aydın ilinde Aydın Büyükşehir Belediyesi Personel A.Ş. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/dq3bjhq5/ayd%C4%B1n-bueyuek%C5%9Fehir-belediyesi-personel-a%C5%9F-28122026.pdf",
+        "videoUrl": "",
+        "order": 64
       },
       {
         "importanceScore": 5,
@@ -2800,7 +2820,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/rchnxcnm/kepsut-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-25122026.pdf",
         "videoUrl": "",
-        "order": 63
+        "order": 65
       },
       {
         "importanceScore": 5,
@@ -2820,7 +2840,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/czzbi25v/goenen-sydv.pdf",
         "videoUrl": "",
-        "order": 64
+        "order": 66
       },
       {
         "importanceScore": 5,
@@ -2840,7 +2860,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/pr5hv5v2/doc09789420261221062220.pdf",
         "videoUrl": "",
-        "order": 65
+        "order": 67
       },
       {
         "importanceScore": 5,
@@ -2860,7 +2880,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/vrxfskiu/doc09791020261221092425.pdf",
         "videoUrl": "",
-        "order": 66
+        "order": 68
       },
       {
         "importanceScore": 5,
@@ -2880,7 +2900,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/isueulpm/doc09792120261222063224.pdf",
         "videoUrl": "",
-        "order": 67
+        "order": 69
       },
       {
         "importanceScore": 5,
@@ -2900,7 +2920,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/1pda4koc/doc09793820261223063339.pdf",
         "videoUrl": "",
-        "order": 68
+        "order": 70
       },
       {
         "importanceScore": 5,
@@ -2920,7 +2940,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/hvjh4n4k/doc09795320261223091340.pdf",
         "videoUrl": "",
-        "order": 69
+        "order": 71
       },
       {
         "importanceScore": 5,
@@ -2940,7 +2960,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/1adh1zf3/%C3%A7ank%C4%B1r%C4%B1-ye%C5%9Fil-eldivan-in%C5%9F-mad-san-ve-tic-ltd-%C5%9Fti-25122026.pdf",
         "videoUrl": "",
-        "order": 70
+        "order": 72
       },
       {
         "importanceScore": 5,
@@ -2960,7 +2980,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/xbknv2ny/%C3%A7ank%C4%B1r%C4%B1-merkez-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-25122026.pdf",
         "videoUrl": "",
-        "order": 71
+        "order": 73
       },
       {
         "importanceScore": 5,
@@ -2980,7 +3000,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/03sfn5jz/%C3%A7ank%C4%B1r%C4%B1-merkez-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-25122026.pdf",
         "videoUrl": "",
-        "order": 72
+        "order": 74
       },
       {
         "importanceScore": 5,
@@ -3000,7 +3020,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/5rcnwsqj/denizli-beya%C4%9Fa%C3%A7-esbey-in%C5%9Faat-maden-temzhizmetleri-limited-%C5%9Firketi.pdf",
         "videoUrl": "",
-        "order": 73
+        "order": 75
       },
       {
         "importanceScore": 5,
@@ -3020,7 +3040,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/m5kejanz/denizli-merkezefendi-temizlik-ula%C5%9F%C4%B1m-in%C5%9Faat-taahhuet-sanayi-ve-ticaret-a%C5%9F.pdf",
         "videoUrl": "",
-        "order": 74
+        "order": 76
       },
       {
         "importanceScore": 5,
@@ -3040,7 +3060,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/l0hjxwld/denizli-pamukkale-personel-a%C5%9F.pdf",
         "videoUrl": "",
-        "order": 75
+        "order": 77
       },
       {
         "importanceScore": 5,
@@ -3060,7 +3080,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/x4ipglyj/denizli-bueyuek%C5%9Fehir-belediyesi-ula%C5%9Fim-a%C5%9F-31122026.pdf",
         "videoUrl": "",
-        "order": 76
+        "order": 78
       },
       {
         "importanceScore": 5,
@@ -3080,7 +3100,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/wxof5jdz/denizli-bueyuek%C5%9Fehir-belediyesi-uls%C5%9F%C4%B1m-santica%C5%9F.pdf",
         "videoUrl": "",
-        "order": 77
+        "order": 79
       },
       {
         "importanceScore": 5,
@@ -3100,7 +3120,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/pr5btlpf/diyarbak%C4%B1r-lice-bld-personel-ltd-%C5%9Fti-23122026.pdf",
         "videoUrl": "",
-        "order": 78
+        "order": 80
       },
       {
         "importanceScore": 5,
@@ -3120,7 +3140,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/a3ejpjyi/diyarbak%C4%B1r-kulp-bld-personel-ltd-%C5%9Fti-24122026.pdf",
         "videoUrl": "",
-        "order": 79
+        "order": 81
       },
       {
         "importanceScore": 5,
@@ -3140,7 +3160,27 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/bundnz0g/narman-sydv-vefa.pdf",
         "videoUrl": "",
-        "order": 80
+        "order": 82
+      },
+      {
+        "importanceScore": 5,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Erzurum"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Erzurum)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "26 Aralık 2026 (Son 1 Gün!)",
+        "title": "Erzurum — Ejder Kayak Merkezleri Turizm İnşaat Taahhüt Hayvancılık Danışmanlık Organizasyon Sanayi Ve Ticaret Anonim Şirketi (satış Pazarlama Görevlisi, Aşçı, Garson)",
+        "summary": "Erzurum ilinde Ejder Kayak Merkezleri Turizm İnşaat Taahhüt Hayvancılık Danışmanlık Organizasyon Sanayi Ve Ticaret Anonim Şirketi (satış Pazarlama Görevlisi, Aşçı, Garson) tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/hfadzthj/ejder.pdf",
+        "videoUrl": "",
+        "order": 83
       },
       {
         "importanceScore": 5,
@@ -3160,7 +3200,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/awancbfd/scan.pdf",
         "videoUrl": "",
-        "order": 81
+        "order": 84
       },
       {
         "importanceScore": 5,
@@ -3180,7 +3220,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/ns5a5ajy/kurum-di%C5%9Fi-kamu-i%C5%9F%C3%A7i-alimi-ilan-formu.pdf",
         "videoUrl": "",
-        "order": 82
+        "order": 85
       },
       {
         "importanceScore": 5,
@@ -3200,7 +3240,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/iwljbx13/bilgisayar-programc%C4%B1s%C4%B1.pdf",
         "videoUrl": "",
-        "order": 83
+        "order": 86
       },
       {
         "importanceScore": 5,
@@ -3220,7 +3260,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/ghbdpojb/isparta-aksu-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-ba%C5%9Fkanl%C4%B1%C4%9F%C4%B1-25122026.pdf",
         "videoUrl": "",
-        "order": 84
+        "order": 87
       },
       {
         "importanceScore": 5,
@@ -3240,7 +3280,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/4vtmoktm/esenyurt-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-ilan%C4%B1-hk_ek_kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-ilan-formu-25122026.pdf",
         "videoUrl": "",
-        "order": 85
+        "order": 88
       },
       {
         "importanceScore": 5,
@@ -3260,7 +3300,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/5wel1xpt/isper-kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m-ilan-formlar%C4%B1-hk_ek_9684257.pdf",
         "videoUrl": "",
-        "order": 86
+        "order": 89
       },
       {
         "importanceScore": 5,
@@ -3280,7 +3320,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/fhlcpbur/isper-kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m-ilan-formlar%C4%B1-hk_ek_buero-goerevlisi.pdf",
         "videoUrl": "",
-        "order": 87
+        "order": 90
       },
       {
         "importanceScore": 5,
@@ -3300,7 +3340,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/ewhpiagm/isper-kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m-ilan-formlar%C4%B1-hk_6816528128-22-26.pdf",
         "videoUrl": "",
-        "order": 88
+        "order": 91
       },
       {
         "importanceScore": 5,
@@ -3320,7 +3360,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/5bebgaov/izmir-izenerji-insan-kayn-bak-onar%C4%B1m-enerji-guev-hiz-ila%C3%A7lama-ve-turizm-santic-a%C5%9F.pdf",
         "videoUrl": "",
-        "order": 89
+        "order": 92
       },
       {
         "importanceScore": 5,
@@ -3340,7 +3380,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/bjjoajba/izmir-izelman-gen-hiz-otopark-oezel-e%C4%9Fit-dan%C4%B1%C5%9Fm-itfaiye-sa%C4%9F-hiz-tic-a%C5%9F.pdf",
         "videoUrl": "",
-        "order": 90
+        "order": 93
       },
       {
         "importanceScore": 5,
@@ -3360,7 +3400,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/noymitz2/goeksun-sydv.pdf",
         "videoUrl": "",
-        "order": 91
+        "order": 94
       },
       {
         "importanceScore": 5,
@@ -3380,7 +3420,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/vocbsyst/eflani-sosyal-yard%C4%B1mla%C5%9Fma.pdf",
         "videoUrl": "",
-        "order": 92
+        "order": 95
       },
       {
         "importanceScore": 5,
@@ -3400,7 +3440,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/vo5gszi3/azdavay-sydv-25122026.pdf",
         "videoUrl": "",
-        "order": 93
+        "order": 96
       },
       {
         "importanceScore": 5,
@@ -3420,7 +3460,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/knwfups1/incesu-sydv-ilan%C4%B1.pdf",
         "videoUrl": "",
-        "order": 94
+        "order": 97
       },
       {
         "importanceScore": 5,
@@ -3440,7 +3480,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/jnuhl5fb/sario%C4%9Flan-belediyesi-guene%C5%9F-enerji-santralleri-san-ve-ticltd%C5%9Fti.pdf",
         "videoUrl": "",
-        "order": 95
+        "order": 98
       },
       {
         "importanceScore": 5,
@@ -3460,7 +3500,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/0ndnykiv/i%C5%9Fkur-ilan-23122026-servis-komisi-2.pdf",
         "videoUrl": "",
-        "order": 96
+        "order": 99
       },
       {
         "importanceScore": 5,
@@ -3480,7 +3520,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/2rzpk0af/alt%C4%B1nekin-kurum-d%C4%B1%C5%9F%C4%B1.pdf",
         "videoUrl": "",
-        "order": 97
+        "order": 100
       },
       {
         "importanceScore": 5,
@@ -3500,7 +3540,27 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/hfohsjax/image10664.pdf",
         "videoUrl": "",
-        "order": 98
+        "order": 101
+      },
+      {
+        "importanceScore": 5,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Konya"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Konya)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "25 Aralık 2026 (Bugün Son!)",
+        "title": "Konya Cihanbeyli Belediyesi Yılmaz Hizmet Taah. Peyzaj Mim. San. Tic. Ltd. Şti",
+        "summary": "Konya ilinde Konya Cihanbeyli Belediyesi Yılmaz Hizmet Taah. Peyzaj Mim. San. Tic. Ltd. Şti tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/ismh3ktb/cihanyeli-kurum-d%C4%B1%C5%9F%C4%B1.pdf",
+        "videoUrl": "",
+        "order": 102
       },
       {
         "importanceScore": 5,
@@ -3520,7 +3580,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/b1hdnavp/aslanapa-engelli-tarama20261223_09115277_0113.pdf",
         "videoUrl": "",
-        "order": 99
+        "order": 103
       },
       {
         "importanceScore": 5,
@@ -3540,7 +3600,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/53ye3oqy/doc13619520261222145534.pdf",
         "videoUrl": "",
-        "order": 100
+        "order": 104
       },
       {
         "importanceScore": 5,
@@ -3560,7 +3620,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/w0rhfbgf/aslanpa-beden-i%C5%9F%C3%A7isi-tarama20261223_09121203_0114.pdf",
         "videoUrl": "",
-        "order": 101
+        "order": 105
       },
       {
         "importanceScore": 5,
@@ -3580,7 +3640,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/ukjjbeno/tarama20261221_16004630_0092.pdf",
         "videoUrl": "",
-        "order": 102
+        "order": 106
       },
       {
         "importanceScore": 5,
@@ -3600,7 +3660,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/vgahgzre/mardin-savur-belediyesi-personel-limited-%C5%9Firketi.pdf",
         "videoUrl": "",
-        "order": 103
+        "order": 107
       },
       {
         "importanceScore": 5,
@@ -3620,7 +3680,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/eeddtomr/mu%C4%9Fla-bueyuek%C5%9Fehir-belediyesi-emek-personel-ltd%C5%9Fti-29122026.pdf",
         "videoUrl": "",
-        "order": 104
+        "order": 108
       },
       {
         "importanceScore": 5,
@@ -3640,7 +3700,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/ofbptqln/nev%C5%9Fehir-merkez-il%C3%A7e-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-ba%C5%9Fkanl%C4%B1%C4%9F%C4%B1.pdf",
         "videoUrl": "",
-        "order": 105
+        "order": 109
       },
       {
         "importanceScore": 5,
@@ -3660,7 +3720,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/yodlbpor/nev%C5%9Fehir-uerguep-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1.pdf",
         "videoUrl": "",
-        "order": 106
+        "order": 110
       },
       {
         "importanceScore": 5,
@@ -3680,7 +3740,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/mpsbhz3g/akbel-kurum-di%C5%9Fi-personel-alimi-talep-formu.pdf",
         "videoUrl": "",
-        "order": 107
+        "order": 111
       },
       {
         "importanceScore": 5,
@@ -3700,7 +3760,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/jodna3a0/kaynak%C3%A7%C4%B1-al%C4%B1m-ilan-formu-birle%C5%9Ftirildi-uenbel.pdf",
         "videoUrl": "",
-        "order": 108
+        "order": 112
       },
       {
         "importanceScore": 5,
@@ -3720,7 +3780,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/ryvcs52a/oski-24122026-ilan-formu.pdf",
         "videoUrl": "",
-        "order": 109
+        "order": 113
       },
       {
         "importanceScore": 5,
@@ -3740,7 +3800,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/adibjrr5/sakarya-sapa%C5%9F-tur-g%C4%B1da-in%C5%9F-ve-tic-a%C5%9F-25122026.pdf",
         "videoUrl": "",
-        "order": 110
+        "order": 114
       },
       {
         "importanceScore": 5,
@@ -3760,7 +3820,47 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/spdhmvyd/havza-sosyal-yard%C4%B1mla%C5%9Fma.pdf",
         "videoUrl": "",
-        "order": 111
+        "order": 115
+      },
+      {
+        "importanceScore": 5,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Samsun"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Samsun)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "25 Aralık 2026 (Bugün Son!)",
+        "title": "Samsun Kültür Turizm Ticaret A.Ş.",
+        "summary": "Samsun ilinde Samsun Kültür Turizm Ticaret A.Ş. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/5fdhh5bt/kueltuer7.pdf",
+        "videoUrl": "",
+        "order": 116
+      },
+      {
+        "importanceScore": 5,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Samsun"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Samsun)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "25 Aralık 2026 (Bugün Son!)",
+        "title": "Samsun Kültür Turizm Ticaret A.Ş.",
+        "summary": "Samsun ilinde Samsun Kültür Turizm Ticaret A.Ş. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/qgqd24uj/kueltuer8.pdf",
+        "videoUrl": "",
+        "order": 117
       },
       {
         "importanceScore": 5,
@@ -3780,7 +3880,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/4a0d01r0/ayanc%C4%B1k-sydv.pdf",
         "videoUrl": "",
-        "order": 112
+        "order": 118
       },
       {
         "importanceScore": 5,
@@ -3800,7 +3900,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/xgmn1tn0/sivas-goelova-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-25122026.pdf",
         "videoUrl": "",
-        "order": 113
+        "order": 119
       },
       {
         "importanceScore": 5,
@@ -3820,7 +3920,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/cdrhysca/sivas-buruciye-a%C5%9F-25122026.pdf",
         "videoUrl": "",
-        "order": 114
+        "order": 120
       },
       {
         "importanceScore": 5,
@@ -3840,7 +3940,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/12icty53/teski_261222_144951.pdf",
         "videoUrl": "",
-        "order": 115
+        "order": 121
       },
       {
         "importanceScore": 5,
@@ -3860,7 +3960,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/iqohlo3c/erbaa-oe%C4%9Fretmenevi-a%C5%9F%C3%A7%C4%B1-ilan-talep-formu-birle%C5%9Ftirildi.pdf",
         "videoUrl": "",
-        "order": 116
+        "order": 122
       },
       {
         "importanceScore": 5,
@@ -3880,7 +3980,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/0vgllrct/arsin.pdf",
         "videoUrl": "",
-        "order": 117
+        "order": 123
       },
       {
         "importanceScore": 5,
@@ -3900,7 +4000,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/jcihhodv/yalova-belediyesi-personel-anonim-%C5%9Firketi-26122026.pdf",
         "videoUrl": "",
-        "order": 118
+        "order": 124
       },
       {
         "importanceScore": 5,
@@ -3920,7 +4020,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/f5bpr3ui/yalova-arjemek-jeotermal-i%C5%9Fletme-meyvecilik-turizm-sanayi-ve-ticaret-a%C5%9F-25122026-26122026.pdf",
         "videoUrl": "",
-        "order": 119
+        "order": 125
       },
       {
         "importanceScore": 5,
@@ -3940,7 +4040,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/sbwnvuva/yerkoeysydv211226.pdf",
         "videoUrl": "",
-        "order": 120
+        "order": 126
       },
       {
         "importanceScore": 5,
@@ -3960,7 +4060,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/lkzeibhz/sarbel241226.pdf",
         "videoUrl": "",
-        "order": 121
+        "order": 127
       },
       {
         "importanceScore": 5,
@@ -3980,10 +4080,10 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/u3xkuvb0/kilimli-belediye-%C5%9Firketi-aral%C4%B1k-2026.pdf",
         "videoUrl": "",
-        "order": 122
+        "order": 128
       },
       {
-        "order": 123,
+        "order": 129,
         "importanceScore": 4,
         "importanceLevel": "ORTA",
         "category": "TİKA",
@@ -4001,7 +4101,7 @@
         "provinces": []
       },
       {
-        "order": 124,
+        "order": 130,
         "importanceScore": 4,
         "importanceLevel": "ORTA",
         "category": "Kıyı Emniyeti Genel Müdürlüğü",
@@ -4060,7 +4160,7 @@
         "iskurPortalTag": "ESUBE_KAMU"
       },
       {
-        "order": 125,
+        "order": 131,
         "importanceScore": 4,
         "importanceLevel": "ORTA",
         "category": "Doğa Koruma ve Milli Parklar Genel Müdürlüğü",
@@ -4078,7 +4178,8 @@
         "provinces": [
           "Ankara"
         ],
-        "iskurPortalTag": "KAMU_MEMUR"
+        "iskurPortalTag": "KAMU_MEMUR",
+        "officialPdfUrl": "https://www.iskur.gov.tr/medya/mjhdlau5/do%C4%9Fa-ve-milli-parklar-genel-mueduerlue%C4%9Fue-soezle%C5%9Fmeli-bili%C5%9Fim-personeli-al%C4%B1m-ilan%C4%B1-27122026.pdf"
       },
       {
         "importanceScore": 4,
@@ -4098,7 +4199,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/3gwbo00r/1234.pdf",
         "videoUrl": "",
-        "order": 126
+        "order": 132
       },
       {
         "importanceScore": 4,
@@ -4118,7 +4219,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/tfoes2cb/besni-sydv-vefa.pdf",
         "videoUrl": "",
-        "order": 127
+        "order": 133
       },
       {
         "importanceScore": 4,
@@ -4138,7 +4239,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/abvowwtz/afyonkarahisar-bolgiysan-yat%C4%B1r%C4%B1m-a%C5%9F-28122026.pdf",
         "videoUrl": "",
-        "order": 128
+        "order": 134
       },
       {
         "importanceScore": 4,
@@ -4158,7 +4259,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/ibmd05mk/afyonkarahisar-evciler-ta%C5%9F-pet-ve-pet-uern-tem-in%C5%9F-turz-san-tic-ltd-%C5%9Fti-28122026.pdf",
         "videoUrl": "",
-        "order": 129
+        "order": 135
       },
       {
         "importanceScore": 4,
@@ -4178,7 +4279,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/g5tfhefu/afyonkarahisar-susuz-bel-tur-ta%C5%9F-ltd-%C5%9Fti-28122026.pdf",
         "videoUrl": "",
-        "order": 130
+        "order": 136
       },
       {
         "importanceScore": 4,
@@ -4198,7 +4299,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/psjltawq/afyonkarahisar-sultanda%C4%9F%C4%B1-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-31122026.pdf",
         "videoUrl": "",
-        "order": 131
+        "order": 137
       },
       {
         "importanceScore": 4,
@@ -4218,7 +4319,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/ueefm11w/kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-ilan-formu-hk_ustyazi.pdf",
         "videoUrl": "",
-        "order": 132
+        "order": 138
       },
       {
         "importanceScore": 4,
@@ -4238,7 +4339,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/qrij1odh/etimesgut-sosyal.pdf",
         "videoUrl": "",
-        "order": 133
+        "order": 139
       },
       {
         "importanceScore": 4,
@@ -4258,7 +4359,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/dzpjnop2/haymana-sydv-21-12-2026.pdf",
         "videoUrl": "",
-        "order": 134
+        "order": 140
       },
       {
         "importanceScore": 4,
@@ -4278,7 +4379,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/fhxgszrv/u-st-yaz%C4%B1l%C4%B1-hasta-ve-yas-l%C4%B1-bak%C4%B1m-eleman%C4%B1.pdf",
         "videoUrl": "",
-        "order": 135
+        "order": 141
       },
       {
         "importanceScore": 4,
@@ -4298,7 +4399,27 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/tmggnawu/kep-iletisi-personel-al%C4%B1m-ilan%C4%B1_ustyazi-%C3%A7aml%C4%B1dere.pdf",
         "videoUrl": "",
-        "order": 136
+        "order": 142
+      },
+      {
+        "importanceScore": 4,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Ankara"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Ankara)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "31 Aralık 2026",
+        "title": "Ankara — Keçiören-SYDV",
+        "summary": "Ankara ilinde Keçiören-SYDV tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/wxybjw2w/ke%C3%A7ioeren-sydv.pdf",
+        "videoUrl": "",
+        "order": 143
       },
       {
         "importanceScore": 4,
@@ -4318,7 +4439,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/tlkj0qmk/gueduel-bel-ilan.pdf",
         "videoUrl": "",
-        "order": 137
+        "order": 144
       },
       {
         "importanceScore": 4,
@@ -4338,7 +4459,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/yehfpa1t/i%C5%9F-makineleri-tamircisi.pdf",
         "videoUrl": "",
-        "order": 138
+        "order": 145
       },
       {
         "importanceScore": 4,
@@ -4358,7 +4479,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/q03dbmel/oto-elektrik%C3%A7isi.pdf",
         "videoUrl": "",
-        "order": 139
+        "order": 146
       },
       {
         "importanceScore": 4,
@@ -4378,7 +4499,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/yylp4hqx/oto-mekanikeri.pdf",
         "videoUrl": "",
-        "order": 140
+        "order": 147
       },
       {
         "importanceScore": 4,
@@ -4398,7 +4519,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/0hajmg4j/fren-tamircisi.pdf",
         "videoUrl": "",
-        "order": 141
+        "order": 148
       },
       {
         "importanceScore": 4,
@@ -4418,7 +4539,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/1cxhnwyg/a%C4%9F%C4%B1r-vas%C4%B1ta-mekanik.pdf",
         "videoUrl": "",
-        "order": 142
+        "order": 149
       },
       {
         "importanceScore": 4,
@@ -4438,7 +4559,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/0qalgnyd/dizel-motor.pdf",
         "videoUrl": "",
-        "order": 143
+        "order": 150
       },
       {
         "importanceScore": 4,
@@ -4458,7 +4579,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/jtqf1uzp/dizel-yak%C4%B1t-pompas%C4%B1.pdf",
         "videoUrl": "",
-        "order": 144
+        "order": 151
       },
       {
         "importanceScore": 4,
@@ -4478,7 +4599,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/4w3dckon/egzos-tamircisi.pdf",
         "videoUrl": "",
-        "order": 145
+        "order": 152
       },
       {
         "importanceScore": 4,
@@ -4498,7 +4619,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/w0cpwxj4/i%C5%9F-makinesi-tamircisi.pdf",
         "videoUrl": "",
-        "order": 146
+        "order": 153
       },
       {
         "importanceScore": 4,
@@ -4518,7 +4639,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/3j4pegbe/makas%C3%A7%C4%B1-ustas%C4%B1.pdf",
         "videoUrl": "",
-        "order": 147
+        "order": 154
       },
       {
         "importanceScore": 4,
@@ -4538,7 +4659,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/gekltedo/oto-lastik%C3%A7i.pdf",
         "videoUrl": "",
-        "order": 148
+        "order": 155
       },
       {
         "importanceScore": 4,
@@ -4558,7 +4679,27 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/zozbfmz1/radyatoer-tamircisi.pdf",
         "videoUrl": "",
-        "order": 149
+        "order": 156
+      },
+      {
+        "importanceScore": 4,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Antalya"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Antalya)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "30 Aralık 2026",
+        "title": "Antalya — Manavgat Toros Et Süt Ticaret A.Ş.",
+        "summary": "Antalya ilinde Manavgat Toros Et Süt Ticaret A.Ş. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/d5opyyvh/25-toros.pdf",
+        "videoUrl": "",
+        "order": 157
       },
       {
         "importanceScore": 4,
@@ -4578,7 +4719,27 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/edpn1utp/artvin-bor%C3%A7ka-belediye-personel-limited-%C5%9Firketi-27122026.pdf",
         "videoUrl": "",
-        "order": 150
+        "order": 158
+      },
+      {
+        "importanceScore": 4,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Aydın"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Aydın)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "29 Aralık 2026",
+        "title": "Aydın Kuşadası Belediyesi Personel A.Ş.",
+        "summary": "Aydın ilinde Aydın Kuşadası Belediyesi Personel A.Ş. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/cjzjgta1/ayd%C4%B1n-ku%C5%9Fadas%C4%B1-belediyesi-personel-a%C5%9F-29122026.pdf",
+        "videoUrl": "",
+        "order": 159
       },
       {
         "importanceScore": 4,
@@ -4598,7 +4759,27 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/vhclrvzs/ayd%C4%B1n-ku%C5%9Fadas%C4%B1-arya-turistik-tesisleri-a%C5%9F-23012027.pdf",
         "videoUrl": "",
-        "order": 151
+        "order": 160
+      },
+      {
+        "importanceScore": 4,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Balıkesir"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Balıkesir)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "30 Aralık 2026",
+        "title": "Balıkesir Edremit Altınoluk Öğretmenevi ve ASO Ticari İşletmesi",
+        "summary": "Balıkesir ilinde Balıkesir Edremit Altınoluk Öğretmenevi ve ASO Ticari İşletmesi tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/po3ccykz/bal%C4%B1kesir-edremit-alt%C4%B1noluk-oe%C4%9Fretmenevi-ve-aso-ticari-i%C5%9Fletmesi-30122026.pdf",
+        "videoUrl": "",
+        "order": 161
       },
       {
         "importanceScore": 4,
@@ -4618,7 +4799,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/155mafrh/bart%C4%B1n-ulus-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1.pdf",
         "videoUrl": "",
-        "order": 152
+        "order": 162
       },
       {
         "importanceScore": 4,
@@ -4638,7 +4819,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/zi0arfip/osmaneli-sydv.pdf",
         "videoUrl": "",
-        "order": 153
+        "order": 163
       },
       {
         "importanceScore": 4,
@@ -4658,7 +4839,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/4m4bx5y5/mutki-belediyesi-personel-limited-%C5%9Firketi.pdf",
         "videoUrl": "",
-        "order": 154
+        "order": 164
       },
       {
         "importanceScore": 4,
@@ -4678,7 +4859,27 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/15ajm4k4/burdur-mehmet-akif-ersoy-oe%C4%9Fretmenevi-ve-aso-iktisadi-i%C5%9Fletmesi-28122026.pdf",
         "videoUrl": "",
-        "order": 155
+        "order": 165
+      },
+      {
+        "importanceScore": 4,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Burdur"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Burdur)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "28 Aralık 2026",
+        "title": "Burdur Mehmet Akif Ersoy Öğretmenevi ve ASO İktisadi İşletmesi 28.12.2026 2",
+        "summary": "Burdur ilinde Burdur Mehmet Akif Ersoy Öğretmenevi ve ASO İktisadi İşletmesi 28.12.2026 2 tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/0zklglqp/burdur-mehmet-akif-ersoy-oe%C4%9Fretmenevi-ve-aso-iktisadi-i%C5%9Fletmesi-28122026-2.pdf",
+        "videoUrl": "",
+        "order": 166
       },
       {
         "importanceScore": 4,
@@ -4698,7 +4899,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/blwn0heq/bursa-keles-sosyal-yardimla%C5%9Fma-ve-dayani%C5%9Fma-vakfi-28122026.pdf",
         "videoUrl": "",
-        "order": 156
+        "order": 167
       },
       {
         "importanceScore": 4,
@@ -4718,7 +4919,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/nvnnqyht/bursa-inegoel-belediyesi-personel-hizmetleri-ltd%C5%9Fti-31122026.pdf",
         "videoUrl": "",
-        "order": 157
+        "order": 168
       },
       {
         "importanceScore": 4,
@@ -4738,7 +4939,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/5lhhdrkp/bursa-inegoel-belediyesi-personel-hizmetleri-ltd%C5%9Fti-31122026.pdf",
         "videoUrl": "",
-        "order": 158
+        "order": 169
       },
       {
         "importanceScore": 4,
@@ -4758,7 +4959,27 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/3isbftft/doc09796520261224064205.pdf",
         "videoUrl": "",
-        "order": 159
+        "order": 170
+      },
+      {
+        "importanceScore": 4,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Çanakkale"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Çanakkale)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "28 Aralık 2026",
+        "title": "Çanakkale Ezine SYDV Başkanlığı",
+        "summary": "Çanakkale ilinde Çanakkale Ezine SYDV Başkanlığı tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/qdhhxvy3/doc09799320261225064158.pdf",
+        "videoUrl": "",
+        "order": 171
       },
       {
         "importanceScore": 4,
@@ -4778,7 +4999,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/5i3bfi4x/doc09795220261223084528.pdf",
         "videoUrl": "",
-        "order": 160
+        "order": 172
       },
       {
         "importanceScore": 4,
@@ -4798,7 +5019,27 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/lqvnuyyf/ezine-22-eyluel-engelli-3-ki%C5%9Filik.pdf",
         "videoUrl": "",
-        "order": 161
+        "order": 173
+      },
+      {
+        "importanceScore": 4,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Çanakkale"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Çanakkale)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "30 Aralık 2026",
+        "title": "Çanakkale Bayramiç Belediyesi Pers. Ltd. Şti.",
+        "summary": "Çanakkale ilinde Çanakkale Bayramiç Belediyesi Pers. Ltd. Şti. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/1tzfo3wq/i%C5%9F-ilan%C4%B1.pdf",
+        "videoUrl": "",
+        "order": 174
       },
       {
         "importanceScore": 4,
@@ -4818,7 +5059,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/ikppbygi/%C3%A7ank%C4%B1r%C4%B1-ilgaz-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-29122026.pdf",
         "videoUrl": "",
-        "order": 162
+        "order": 175
       },
       {
         "importanceScore": 4,
@@ -4838,7 +5079,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/f4cb01kc/%C3%A7orum-bo%C4%9Fazkale-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-15012027.pdf",
         "videoUrl": "",
-        "order": 163
+        "order": 176
       },
       {
         "importanceScore": 4,
@@ -4858,7 +5099,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/21ijge2c/denizli-serinhisar-sydv.pdf",
         "videoUrl": "",
-        "order": 164
+        "order": 177
       },
       {
         "importanceScore": 4,
@@ -4878,7 +5119,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/jhscyxqn/denizli-pamukkale-sydv.pdf",
         "videoUrl": "",
-        "order": 165
+        "order": 178
       },
       {
         "importanceScore": 4,
@@ -4898,7 +5139,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/1u2nafww/denizli-pamukkale-sydv.pdf",
         "videoUrl": "",
-        "order": 166
+        "order": 179
       },
       {
         "importanceScore": 4,
@@ -4918,7 +5159,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/rrfbwnbv/denizli-ye%C5%9Fil-%C3%A7al-turizm-tekstil-petrol-in%C5%9Faat-taahhuet-inakliyat-g%C4%B1da-ve-tar%C4%B1m-ueruenleri-san-ve-tica%C5%9F.pdf",
         "videoUrl": "",
-        "order": 167
+        "order": 180
       },
       {
         "importanceScore": 4,
@@ -4938,7 +5179,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/mhipipa4/er-idare.pdf",
         "videoUrl": "",
-        "order": 168
+        "order": 181
       },
       {
         "importanceScore": 4,
@@ -4958,7 +5199,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/pompvn2p/goezlemevi.pdf",
         "videoUrl": "",
-        "order": 169
+        "order": 182
       },
       {
         "importanceScore": 4,
@@ -4978,7 +5219,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/qvyneiad/makine-operatoerue.pdf",
         "videoUrl": "",
-        "order": 170
+        "order": 183
       },
       {
         "importanceScore": 4,
@@ -4998,27 +5239,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/cnmae1ck/esker.pdf",
         "videoUrl": "",
-        "order": 171
-      },
-      {
-        "importanceScore": 4,
-        "importanceLevel": "ORTA",
-        "portalSource": "KURUMDISI_ISCI",
-        "provinces": [
-          "Erzurum"
-        ],
-        "category": "İŞKUR Kurum Dışı İşçi (Erzurum)",
-        "quota": "İlan Kılavuzunda",
-        "quotaCount": 0,
-        "education": "İlköğretim, Lise, Önlisans, Lisans",
-        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
-        "deadline": "31 Aralık 2026",
-        "title": "Erzurum Esker İnş. Taah. Enerji Üretim Gıda ve Deri Mam. San. Tic. A.Ş (Tecrübeli Dikiş Personeli)",
-        "summary": "Erzurum ilinde Erzurum Esker İnş. Taah. Enerji Üretim Gıda ve Deri Mam. San. Tic. A.Ş (Tecrübeli Dikiş Personeli) tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
-        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
-        "sourceUrl": "https://www.iskur.gov.tr/medya/npyogmu5/esker.pdf",
-        "videoUrl": "",
-        "order": 172
+        "order": 184
       },
       {
         "importanceScore": 4,
@@ -5038,7 +5259,67 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/u4nhq0g2/palandoeken-a%C5%9F.pdf",
         "videoUrl": "",
-        "order": 173
+        "order": 185
+      },
+      {
+        "importanceScore": 4,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Eskişehir"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Eskişehir)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "29 Aralık 2026",
+        "title": "Eskisehir Mihallıçık Belediyesi Personel Ltd.Şti.",
+        "summary": "Eskişehir ilinde Eskisehir Mihallıçık Belediyesi Personel Ltd.Şti. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/zowd11n1/12104831.pdf",
+        "videoUrl": "",
+        "order": 186
+      },
+      {
+        "importanceScore": 4,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Eskişehir"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Eskişehir)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "31 Aralık 2026",
+        "title": "Eskişehir Çifteler Belediyesi Per.Ltd.Şti.",
+        "summary": "Eskişehir ilinde Eskişehir Çifteler Belediyesi Per.Ltd.Şti. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/bhejidvd/img_0005.pdf",
+        "videoUrl": "",
+        "order": 187
+      },
+      {
+        "importanceScore": 4,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Eskişehir"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Eskişehir)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "31 Aralık 2026",
+        "title": "Eskişehir ESTRAM Hafif Raylı Sis.Ulş.San.Tic.A.Ş.",
+        "summary": "Eskişehir ilinde Eskişehir ESTRAM Hafif Raylı Sis.Ulş.San.Tic.A.Ş. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/rkxo2gow/scan.pdf",
+        "videoUrl": "",
+        "order": 188
       },
       {
         "importanceScore": 4,
@@ -5058,27 +5339,47 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/y3bhdwr4/vefa-personel-al%C4%B1m-ilan%C4%B1-hk-449-nurda%C4%9Fi-sosyal-yardimla%C5%9Fma-ve-dayani%C5%9Fma-vakfi-ba%C5%9Fkanli%C4%9Fi_ek_al%C4%B1m-ilan-formu-ek.pdf",
         "videoUrl": "",
-        "order": 174
+        "order": 189
       },
       {
         "importanceScore": 4,
         "importanceLevel": "ORTA",
         "portalSource": "KURUMDISI_ISCI",
         "provinces": [
-          "Giresun"
+          "Gümüşhane"
         ],
-        "category": "İŞKUR Kurum Dışı İşçi (Giresun)",
+        "category": "İŞKUR Kurum Dışı İşçi (Gümüşhane)",
         "quota": "İlan Kılavuzunda",
         "quotaCount": 0,
         "education": "İlköğretim, Lise, Önlisans, Lisans",
         "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
-        "deadline": "29 Aralık 2026",
-        "title": "Giresun Piraziz Öğretmenevi ve Akşam Sanat Okulu İktisadi İşletmesi",
-        "summary": "Giresun ilinde Giresun Piraziz Öğretmenevi ve Akşam Sanat Okulu İktisadi İşletmesi tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "deadline": "31 Aralık 2026",
+        "title": "Gümüşhane — Gümüşgöze Belediyesi GÜMÜŞBEL Personel Ltd. Şti.",
+        "summary": "Gümüşhane ilinde Gümüşgöze Belediyesi GÜMÜŞBEL Personel Ltd. Şti. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
-        "sourceUrl": "https://www.iskur.gov.tr/medya/mbgccnaa/a%C5%9F%C3%A7%C4%B1-yarrd.pdf",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/xmwgaapx/kep-iletisi-i%C5%9F%C3%A7i-talebi-hk_ek_1-image_002-1.pdf",
         "videoUrl": "",
-        "order": 175
+        "order": 190
+      },
+      {
+        "importanceScore": 4,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Gümüşhane"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Gümüşhane)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "31 Aralık 2026",
+        "title": "Gümüşhane — Gümüşgöze Belediyesi GÜMÜŞBEL Personel Ltd. Şti.",
+        "summary": "Gümüşhane ilinde Gümüşgöze Belediyesi GÜMÜŞBEL Personel Ltd. Şti. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/uonlile4/kep-iletisi-i%C5%9F%C3%A7i-talebi-hk_ek_1-image_002-2.pdf",
+        "videoUrl": "",
+        "order": 191
       },
       {
         "importanceScore": 4,
@@ -5098,7 +5399,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/e2ojatts/yayladag-%C4%B1-sydv.pdf",
         "videoUrl": "",
-        "order": 176
+        "order": 192
       },
       {
         "importanceScore": 4,
@@ -5118,7 +5419,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/srkdoxv2/arsuz-syvd.pdf",
         "videoUrl": "",
-        "order": 177
+        "order": 193
       },
       {
         "importanceScore": 4,
@@ -5138,7 +5439,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/z5jmvie1/erzin-ilan.pdf",
         "videoUrl": "",
-        "order": 178
+        "order": 194
       },
       {
         "importanceScore": 4,
@@ -5158,7 +5459,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/h15odw4z/kep-iletisi-i%C5%9F%C3%A7i-talep-formu_ek_1-doc00236220261221151345.pdf",
         "videoUrl": "",
-        "order": 179
+        "order": 195
       },
       {
         "importanceScore": 4,
@@ -5178,7 +5479,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/0pvmtykt/kurumd%C4%B1%C5%9F%C4%B1-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-ipa-stratejik-dan%C4%B1%C5%9Fmanl%C4%B1k-a%C5%9F-_ek_ipa-stratejik-dan%C4%B1%C5%9Fmanl%C4%B1k-a%C5%9F.pdf",
         "videoUrl": "",
-        "order": 180
+        "order": 196
       },
       {
         "importanceScore": 4,
@@ -5198,7 +5499,27 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/ilijzboy/kurum-d%C4%B1%C5%9F%C4%B1-kamu-ilan%C4%B1-hk-kasda%C5%9F-kad%C4%B1koey-sa%C4%9Fture%C4%9Fitim-%C3%A7evre-tem-otopark-hizmetleri-in%C5%9Fyaysan-ve-tic-a%C5%9F_ek_kasda%C5%9F-kad-ikoey-sa%C4%9Fl%C4%B1k-turizm-e%C4%9Fitim-%C3%A7evre-temizli%C4%9Fi-otopark-hizmetleri-in%C5%9Faat-y.pdf",
         "videoUrl": "",
-        "order": 181
+        "order": 197
+      },
+      {
+        "importanceScore": 4,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "İstanbul"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (İstanbul)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "28 Aralık 2026",
+        "title": "İstanbul Personel Yönetim A.Ş. (İSPER A.Ş.)",
+        "summary": "İstanbul ilinde İstanbul Personel Yönetim A.Ş. (İSPER A.Ş.) tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/cojnhwr5/ilan.pdf",
+        "videoUrl": "",
+        "order": 198
       },
       {
         "importanceScore": 4,
@@ -5218,7 +5539,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/r1cpqc3w/kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1_ek_i%C5%9F-ilan%C4%B112.pdf",
         "videoUrl": "",
-        "order": 182
+        "order": 199
       },
       {
         "importanceScore": 4,
@@ -5238,7 +5559,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/rmmjhg0i/kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1_ek_kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-ilan-formu.pdf",
         "videoUrl": "",
-        "order": 183
+        "order": 200
       },
       {
         "importanceScore": 4,
@@ -5258,7 +5579,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/iwhl5f2v/beylikduezue-31-122026.pdf",
         "videoUrl": "",
-        "order": 184
+        "order": 201
       },
       {
         "importanceScore": 4,
@@ -5278,7 +5599,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/qmtix0rg/esenyurt-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-ilan%C4%B1-hk_ek_kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-ilan-formu-31122026.pdf",
         "videoUrl": "",
-        "order": 185
+        "order": 202
       },
       {
         "importanceScore": 4,
@@ -5298,7 +5619,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/0thnvuyj/ilan.pdf",
         "videoUrl": "",
-        "order": 186
+        "order": 203
       },
       {
         "importanceScore": 4,
@@ -5318,7 +5639,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/0elp2aqe/kurumd%C4%B1%C5%9F%C4%B1-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-kue%C3%A7uek%C3%A7ekmece-in%C5%9Faat-taah-san-ve-tic-a%C5%9F-_ek_3879_261209235333_001.pdf",
         "videoUrl": "",
-        "order": 187
+        "order": 204
       },
       {
         "importanceScore": 4,
@@ -5338,7 +5659,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/i4sc5v0b/kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1_ek_kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-ilan-formu.pdf",
         "videoUrl": "",
-        "order": 188
+        "order": 205
       },
       {
         "importanceScore": 4,
@@ -5358,7 +5679,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/q0xlyq35/isbak2.pdf",
         "videoUrl": "",
-        "order": 189
+        "order": 206
       },
       {
         "importanceScore": 4,
@@ -5378,7 +5699,27 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/i43lfreq/isbak1.pdf",
         "videoUrl": "",
-        "order": 190
+        "order": 207
+      },
+      {
+        "importanceScore": 4,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "İzmir"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (İzmir)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "29 Aralık 2026",
+        "title": "İzmir Buca İmar ve İnşaat Sanayi Teknik Hizmetler A.Ş",
+        "summary": "İzmir ilinde İzmir Buca İmar ve İnşaat Sanayi Teknik Hizmetler A.Ş tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/qp4g0s2v/izmir-buca-imar-ve-in%C5%9Faat-sanayi-teknik-hizmetler-a%C5%9F.pdf",
+        "videoUrl": "",
+        "order": 208
       },
       {
         "importanceScore": 4,
@@ -5398,7 +5739,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/3vvfx30i/izmir-oedemi%C5%9F-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1.pdf",
         "videoUrl": "",
-        "order": 191
+        "order": 209
       },
       {
         "importanceScore": 4,
@@ -5418,7 +5759,47 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/vedj5zaw/20261223103405.pdf",
         "videoUrl": "",
-        "order": 192
+        "order": 210
+      },
+      {
+        "importanceScore": 4,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Kahramanmaraş"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Kahramanmaraş)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "28 Aralık 2026",
+        "title": "Kahramanmaraş — Onikişubat Sosyal Yardımlaşma ve Dayanışma Vakfı",
+        "summary": "Kahramanmaraş ilinde Onikişubat Sosyal Yardımlaşma ve Dayanışma Vakfı tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/yuslzpl2/brnb422008d3ee0_022476.pdf",
+        "videoUrl": "",
+        "order": 211
+      },
+      {
+        "importanceScore": 4,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Kastamonu"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Kastamonu)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "31 Aralık 2026",
+        "title": "Kastamonu Pınarbaşı SYDV",
+        "summary": "Kastamonu ilinde Kastamonu Pınarbaşı SYDV tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/4nrg24h2/p%C4%B1narba%C5%9F%C4%B1-sydv-31122026.pdf",
+        "videoUrl": "",
+        "order": 212
       },
       {
         "importanceScore": 4,
@@ -5438,7 +5819,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/xwnnhked/kay-tur.pdf",
         "videoUrl": "",
-        "order": 193
+        "order": 213
       },
       {
         "importanceScore": 4,
@@ -5458,7 +5839,27 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/bqxfw3wd/k%C4%B1rklareli-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-2-3.pdf",
         "videoUrl": "",
-        "order": 194
+        "order": 214
+      },
+      {
+        "importanceScore": 4,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Kırklareli"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Kırklareli)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "31 Aralık 2026",
+        "title": "Kırklareli Vize Sosyal Dayanışma ve Yardımlaşma Vakfı",
+        "summary": "Kırklareli ilinde Kırklareli Vize Sosyal Dayanışma ve Yardımlaşma Vakfı tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/gmbj5dyi/k%C4%B1rklareli-vize-sosyal-dayan%C4%B1%C5%9Fma-ve-yard%C4%B1mla%C5%9Fma-vakf%C4%B1.pdf",
+        "videoUrl": "",
+        "order": 215
       },
       {
         "importanceScore": 4,
@@ -5478,7 +5879,27 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/0yfnadhs/tarama20261221_115928.pdf",
         "videoUrl": "",
-        "order": 195
+        "order": 216
+      },
+      {
+        "importanceScore": 4,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Konya"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Konya)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "31 Aralık 2026",
+        "title": "Konya Tuzlukçu İlçesi Sosyal Yardımlaşma ve Dayanışma Vakfı Başkanlığı",
+        "summary": "Konya ilinde Konya Tuzlukçu İlçesi Sosyal Yardımlaşma ve Dayanışma Vakfı Başkanlığı tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/n52dtbhk/tuzluk%C3%A7u-sydvb.pdf",
+        "videoUrl": "",
+        "order": 217
       },
       {
         "importanceScore": 4,
@@ -5498,7 +5919,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/yvcccolh/malatya-su-ve-kanalizasyon-idaresi-personel-a%C5%9F.pdf",
         "videoUrl": "",
-        "order": 196
+        "order": 218
       },
       {
         "importanceScore": 4,
@@ -5518,7 +5939,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/d0qldmvj/arapgir-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-ba%C5%9Fkanl%C4%B1%C4%9F%C4%B1.pdf",
         "videoUrl": "",
-        "order": 197
+        "order": 219
       },
       {
         "importanceScore": 4,
@@ -5538,7 +5959,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/42xfi2wr/guelnar.pdf",
         "videoUrl": "",
-        "order": 198
+        "order": 220
       },
       {
         "importanceScore": 4,
@@ -5558,7 +5979,27 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/h3idbwfx/erdemli-sosyal-yardimla%C5%9Fma-kurum-di%C5%9Fi-i%C5%9F%C3%A7i-alim-ilani-2-3.pdf",
         "videoUrl": "",
-        "order": 199
+        "order": 221
+      },
+      {
+        "importanceScore": 4,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Mersin"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Mersin)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "29 Aralık 2026",
+        "title": "Mersin Tarsus İmar Tic. Ltd. Şti.",
+        "summary": "Mersin ilinde Mersin Tarsus İmar Tic. Ltd. Şti. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/jluipvg3/20261225-008-2.pdf",
+        "videoUrl": "",
+        "order": 222
       },
       {
         "importanceScore": 4,
@@ -5578,7 +6019,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/yhtl1h11/mu%C4%9Fla-mutta%C5%9F-mu%C4%9Fla-kent-hizmetleri-ta%C5%9F-in%C5%9F-tur-tic-i%C5%9Fl-ilet-san-ve-tic-a%C5%9F-29122026.pdf",
         "videoUrl": "",
-        "order": 200
+        "order": 223
       },
       {
         "importanceScore": 4,
@@ -5598,7 +6039,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/s0jecpfr/osmaniye-hasanbeyli-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-ba%C5%9Fkanl%C4%B1%C4%9F%C4%B1-30122026.pdf",
         "videoUrl": "",
-        "order": 201
+        "order": 224
       },
       {
         "importanceScore": 4,
@@ -5618,7 +6059,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/hg4pyd4q/%C5%9Fanliurfa-halfeti-sosyal-yardimla%C5%9Fma-ve-dayani%C5%9Fma-vakfi-3.pdf",
         "videoUrl": "",
-        "order": 202
+        "order": 225
       },
       {
         "importanceScore": 4,
@@ -5638,7 +6079,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/qe1jlwld/%C5%9Fanliurfa-halfeti-sosyal-yardimla%C5%9Fma-ve-dayani%C5%9Fma-vakfi-1.pdf",
         "videoUrl": "",
-        "order": 203
+        "order": 226
       },
       {
         "importanceScore": 4,
@@ -5658,7 +6099,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/aunkqt0i/idil-belediyesi-personel-limited-%C5%9Firketi-30122026.pdf",
         "videoUrl": "",
-        "order": 204
+        "order": 227
       },
       {
         "importanceScore": 4,
@@ -5678,7 +6119,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/p2ipiflb/cizre-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-08012027.pdf",
         "videoUrl": "",
-        "order": 205
+        "order": 228
       },
       {
         "importanceScore": 4,
@@ -5698,7 +6139,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/3uzhs1bx/ilovepdf_merged.pdf",
         "videoUrl": "",
-        "order": 206
+        "order": 229
       },
       {
         "importanceScore": 4,
@@ -5718,7 +6159,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/iymny2nd/%C3%A7ar%C5%9Fiba%C5%9Fi.pdf",
         "videoUrl": "",
-        "order": 207
+        "order": 230
       },
       {
         "importanceScore": 4,
@@ -5738,7 +6179,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/wsinqxvu/dernekpazari.pdf",
         "videoUrl": "",
-        "order": 208
+        "order": 231
       },
       {
         "importanceScore": 4,
@@ -5758,7 +6199,27 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/ot3prrvn/ulubey-sydv.pdf",
         "videoUrl": "",
-        "order": 209
+        "order": 232
+      },
+      {
+        "importanceScore": 4,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Van"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Van)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "11 Ocak 2027",
+        "title": "Van Çaldıran Sosyal Yardımlaşma ve Dayanışma Vakfı",
+        "summary": "Van ilinde Van Çaldıran Sosyal Yardımlaşma ve Dayanışma Vakfı tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/gxspmpdw/%C3%A7aldiran-sydv-25122026.pdf",
+        "videoUrl": "",
+        "order": 233
       },
       {
         "importanceScore": 4,
@@ -5778,7 +6239,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/diomdwn3/yalova-yabelta%C5%9F-in%C5%9F-otomotiv-uia%C5%9F%C4%B1m-%C3%A7evre-reklam-turizm-kueltuer-sanat-tar%C4%B1m-ve-hayvanc%C4%B1l%C4%B1k-taah-san-tic-a%C5%9F-28122026.pdf",
         "videoUrl": "",
-        "order": 210
+        "order": 234
       },
       {
         "importanceScore": 4,
@@ -5798,7 +6259,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/bufekusd/zonguldak-merkez-sydv-aral%C4%B1k-2026.pdf",
         "videoUrl": "",
-        "order": 211
+        "order": 235
       },
       {
         "importanceScore": 4,
@@ -5818,18 +6279,18 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/ks1fwwhm/ormanl%C4%B1-lmtd-%C5%9Fti.pdf",
         "videoUrl": "",
-        "order": 212
+        "order": 236
       }
     ],
     "iskurStats": {
-      "analyzedAt": "2026-12-25T05:44:36.212603+00:00",
+      "analyzedAt": "2026-12-25T12:47:15.974363+00:00",
       "sbbKamuIlan": {},
       "kariyerKapisi": {},
       "esubeKamu": {
         "totalPages": 11,
-        "rawOpenListings": 162,
-        "groupedEmployers": 7,
-        "totalOpenPositions": 9106
+        "rawOpenListings": 160,
+        "groupedEmployers": 6,
+        "totalOpenPositions": 9100
       },
       "kamuMemur": {
         "activeCities": 13,
@@ -5837,12 +6298,12 @@
         "uniqueAnnouncements": 33
       },
       "kurumdisiIsci": {
-        "activeCities": 56,
-        "rawRows": 168,
-        "uniqueAnnouncements": 168
+        "activeCities": 58,
+        "rawRows": 193,
+        "uniqueAnnouncements": 193
       },
       "iskurIstatistik": {
-        "checkedAt": "2026-12-25T05:44:35.928207+00:00",
+        "checkedAt": "2026-12-25T12:47:15.740873+00:00",
         "status": "OK",
         "portalUrl": "https://www.iskur.gov.tr/kurumsal/istatistikler/",
         "sections": [
@@ -5869,8 +6330,8 @@
         ]
       },
       "enrichedExisting": 7,
-      "addedFromOfficialPortals": 201,
-      "totalCombinedItems": 212
+      "addedFromOfficialPortals": 225,
+      "totalCombinedItems": 236
     }
   },
   "archive": [
@@ -7476,7 +7937,8 @@
           "provinces": [
             "Ankara"
           ],
-          "iskurPortalTag": "KAMU_MEMUR"
+          "iskurPortalTag": "KAMU_MEMUR",
+          "officialPdfUrl": "https://www.iskur.gov.tr/medya/wfbjq1z0/orman-genel-mueduerlue%C4%9Fue-soezle%C5%9Fmeli-koruma-ve-guevenlik-goerevlisi-al%C4%B1m-ilan%C4%B1-28122026.pdf"
         },
         {
           "order": 7,
@@ -7891,42 +8353,21 @@
         {
           "importanceScore": 5,
           "importanceLevel": "ORTA",
-          "portalSource": "ESUBE_KAMU",
+          "portalSource": "KURUMDISI_ISCI",
           "provinces": [
-            "Kastamonu",
-            "Uşak"
+            "Erzurum"
           ],
-          "category": "İŞKUR Açık İş (Daimi)",
-          "quota": "6 Kişi",
-          "quotaCount": 6,
-          "education": "İlan Detayında (İŞKUR)",
-          "kpss": "İŞKUR / Kura veya KPSS",
-          "deadline": "29 Aralık 2026",
-          "title": "Türkiye Şeker Fabrikaları Anonim Şirketi 2 İlde 6 Daimi Kamu İşçisi Alımı (Marangoz(İnşaat Marangozu))",
-          "summary": "Türkiye Şeker Fabrikaları Anonim Şirketi bünyesinde (Daimi) Marangoz(İnşaat Marangozu) kadrolarında toplam 6 Kişi açık kamu iş pozisyonu için İŞKUR e-Şube başvuruları alınıyor (Kastamonu, Uşak). Adaylar e-Şube açık iş ilanları ekranından ilan numarasıyla doğrudan başvuru yapabilir.",
-          "sourceName": "İŞKUR Açık İş İlanları (2 İlan)",
-          "sourceUrl": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=dJYCokhriC7ow%2b9YUSvNfQ%3d%3d",
+          "category": "İŞKUR Kurum Dışı İşçi (Erzurum)",
+          "quota": "25 Kişi",
+          "quotaCount": 25,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "8 Ocak 2027",
+          "title": "Erzurum Esker İnş. Taah. Enerji Üretim Gıda ve Deri Mam. San. Tic. A.Ş (Tecrübeli Dikiş Personeli 25 kişi)",
+          "summary": "Erzurum ilinde Erzurum Esker İnş. Taah. Enerji Üretim Gıda ve Deri Mam. San. Tic. A.Ş (Tecrübeli Dikiş Personeli 25 kişi) tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/ujift1tr/esker.pdf",
           "videoUrl": "",
-          "subItems": [
-            {
-              "jobNo": "00009941864",
-              "province": "Uşak",
-              "profession": "Marangoz(İnşaat Marangozu)",
-              "quota": 4,
-              "period": "Daimi",
-              "deadline": "29 Aralık 2026",
-              "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=dJYCokhriC7ow%2b9YUSvNfQ%3d%3d"
-            },
-            {
-              "jobNo": "00009941754",
-              "province": "Kastamonu",
-              "profession": "Marangoz(İnşaat Marangozu)",
-              "quota": 2,
-              "period": "Daimi",
-              "deadline": "29 Aralık 2026",
-              "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=mVseAHlcx0YR7JlctU4cbg%3d%3d"
-            }
-          ],
           "order": 27
         },
         {
@@ -8378,18 +8819,18 @@
           "importanceLevel": "ORTA",
           "portalSource": "KURUMDISI_ISCI",
           "provinces": [
-            "Ankara"
+            "Ağrı"
           ],
-          "category": "İŞKUR Kurum Dışı İşçi (Ankara)",
+          "category": "İŞKUR Kurum Dışı İşçi (Ağrı)",
           "quota": "İlan Kılavuzunda",
           "quotaCount": 0,
           "education": "İlköğretim, Lise, Önlisans, Lisans",
           "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
           "deadline": "25 Aralık 2026 (Bugün Son!)",
-          "title": "Ankara — Kazanbel Sınav Ve Belgelendirme İnşaat Turizm Sanayi Ve Ticaret Limited Şirketi",
-          "summary": "Ankara ilinde Kazanbel Sınav Ve Belgelendirme İnşaat Turizm Sanayi Ve Ticaret Limited Şirketi tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "title": "Ağrı Yücekapı Belediyesi Pers.Ltd.Şti",
+          "summary": "Ağrı ilinde Ağrı Yücekapı Belediyesi Pers.Ltd.Şti tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
-          "sourceUrl": "https://www.iskur.gov.tr/medya/3d1hunmb/22156139_33304042-2-1.pdf",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/pntitvwv/a%C4%9Fr%C4%B1-yuecekap%C4%B1-belediyesi-persltd%C5%9Fti-25122026.pdf",
           "videoUrl": "",
           "order": 49
         },
@@ -8598,6 +9039,26 @@
           "importanceLevel": "ORTA",
           "portalSource": "KURUMDISI_ISCI",
           "provinces": [
+            "Ankara"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Ankara)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "26 Aralık 2026 (Son 1 Gün!)",
+          "title": "Bel-pa Ankara EĞT. SAĞ. HİZ. İNŞ. Enerji Gıda TEM. İTH. İHR. TİC. A.Ş.",
+          "summary": "Ankara ilinde Bel-pa Ankara EĞT. SAĞ. HİZ. İNŞ. Enerji Gıda TEM. İTH. İHR. TİC. A.Ş. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/j4dly3xh/kep-iletisi-ilan-hk_ek_460128_kurumd%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m-ilan-form.pdf",
+          "videoUrl": "",
+          "order": 60
+        },
+        {
+          "importanceScore": 5,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
             "Antalya"
           ],
           "category": "İŞKUR Kurum Dışı İşçi (Antalya)",
@@ -8611,7 +9072,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/omuk1bzh/finike-sydv-25122026.pdf",
           "videoUrl": "",
-          "order": 60
+          "order": 61
         },
         {
           "importanceScore": 5,
@@ -8631,7 +9092,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/phgmjko5/kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-ilan-formlar%C4%B1-%C5%9Fav%C5%9Fat.pdf",
           "videoUrl": "",
-          "order": 61
+          "order": 62
         },
         {
           "importanceScore": 5,
@@ -8651,7 +9112,27 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/k3xln0tu/ayd%C4%B1n-ku%C5%9Fadas%C4%B1-belediyesi-personel-a%C5%9F-25122026.pdf",
           "videoUrl": "",
-          "order": 62
+          "order": 63
+        },
+        {
+          "importanceScore": 5,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Aydın"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Aydın)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "28 Aralık 2026",
+          "title": "Aydın Büyükşehir Belediyesi Personel A.Ş.",
+          "summary": "Aydın ilinde Aydın Büyükşehir Belediyesi Personel A.Ş. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/dq3bjhq5/ayd%C4%B1n-bueyuek%C5%9Fehir-belediyesi-personel-a%C5%9F-28122026.pdf",
+          "videoUrl": "",
+          "order": 64
         },
         {
           "importanceScore": 5,
@@ -8671,7 +9152,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/rchnxcnm/kepsut-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-25122026.pdf",
           "videoUrl": "",
-          "order": 63
+          "order": 65
         },
         {
           "importanceScore": 5,
@@ -8691,7 +9172,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/czzbi25v/goenen-sydv.pdf",
           "videoUrl": "",
-          "order": 64
+          "order": 66
         },
         {
           "importanceScore": 5,
@@ -8711,7 +9192,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/pr5hv5v2/doc09789420261221062220.pdf",
           "videoUrl": "",
-          "order": 65
+          "order": 67
         },
         {
           "importanceScore": 5,
@@ -8731,7 +9212,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/vrxfskiu/doc09791020261221092425.pdf",
           "videoUrl": "",
-          "order": 66
+          "order": 68
         },
         {
           "importanceScore": 5,
@@ -8751,7 +9232,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/isueulpm/doc09792120261222063224.pdf",
           "videoUrl": "",
-          "order": 67
+          "order": 69
         },
         {
           "importanceScore": 5,
@@ -8771,7 +9252,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/1pda4koc/doc09793820261223063339.pdf",
           "videoUrl": "",
-          "order": 68
+          "order": 70
         },
         {
           "importanceScore": 5,
@@ -8791,7 +9272,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/hvjh4n4k/doc09795320261223091340.pdf",
           "videoUrl": "",
-          "order": 69
+          "order": 71
         },
         {
           "importanceScore": 5,
@@ -8811,7 +9292,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/1adh1zf3/%C3%A7ank%C4%B1r%C4%B1-ye%C5%9Fil-eldivan-in%C5%9F-mad-san-ve-tic-ltd-%C5%9Fti-25122026.pdf",
           "videoUrl": "",
-          "order": 70
+          "order": 72
         },
         {
           "importanceScore": 5,
@@ -8831,7 +9312,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/xbknv2ny/%C3%A7ank%C4%B1r%C4%B1-merkez-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-25122026.pdf",
           "videoUrl": "",
-          "order": 71
+          "order": 73
         },
         {
           "importanceScore": 5,
@@ -8851,7 +9332,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/03sfn5jz/%C3%A7ank%C4%B1r%C4%B1-merkez-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-25122026.pdf",
           "videoUrl": "",
-          "order": 72
+          "order": 74
         },
         {
           "importanceScore": 5,
@@ -8871,7 +9352,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/5rcnwsqj/denizli-beya%C4%9Fa%C3%A7-esbey-in%C5%9Faat-maden-temzhizmetleri-limited-%C5%9Firketi.pdf",
           "videoUrl": "",
-          "order": 73
+          "order": 75
         },
         {
           "importanceScore": 5,
@@ -8891,7 +9372,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/m5kejanz/denizli-merkezefendi-temizlik-ula%C5%9F%C4%B1m-in%C5%9Faat-taahhuet-sanayi-ve-ticaret-a%C5%9F.pdf",
           "videoUrl": "",
-          "order": 74
+          "order": 76
         },
         {
           "importanceScore": 5,
@@ -8911,7 +9392,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/l0hjxwld/denizli-pamukkale-personel-a%C5%9F.pdf",
           "videoUrl": "",
-          "order": 75
+          "order": 77
         },
         {
           "importanceScore": 5,
@@ -8931,7 +9412,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/x4ipglyj/denizli-bueyuek%C5%9Fehir-belediyesi-ula%C5%9Fim-a%C5%9F-31122026.pdf",
           "videoUrl": "",
-          "order": 76
+          "order": 78
         },
         {
           "importanceScore": 5,
@@ -8951,7 +9432,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/wxof5jdz/denizli-bueyuek%C5%9Fehir-belediyesi-uls%C5%9F%C4%B1m-santica%C5%9F.pdf",
           "videoUrl": "",
-          "order": 77
+          "order": 79
         },
         {
           "importanceScore": 5,
@@ -8971,7 +9452,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/pr5btlpf/diyarbak%C4%B1r-lice-bld-personel-ltd-%C5%9Fti-23122026.pdf",
           "videoUrl": "",
-          "order": 78
+          "order": 80
         },
         {
           "importanceScore": 5,
@@ -8991,7 +9472,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/a3ejpjyi/diyarbak%C4%B1r-kulp-bld-personel-ltd-%C5%9Fti-24122026.pdf",
           "videoUrl": "",
-          "order": 79
+          "order": 81
         },
         {
           "importanceScore": 5,
@@ -9011,7 +9492,27 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/bundnz0g/narman-sydv-vefa.pdf",
           "videoUrl": "",
-          "order": 80
+          "order": 82
+        },
+        {
+          "importanceScore": 5,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Erzurum"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Erzurum)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "26 Aralık 2026 (Son 1 Gün!)",
+          "title": "Erzurum — Ejder Kayak Merkezleri Turizm İnşaat Taahhüt Hayvancılık Danışmanlık Organizasyon Sanayi Ve Ticaret Anonim Şirketi (satış Pazarlama Görevlisi, Aşçı, Garson)",
+          "summary": "Erzurum ilinde Ejder Kayak Merkezleri Turizm İnşaat Taahhüt Hayvancılık Danışmanlık Organizasyon Sanayi Ve Ticaret Anonim Şirketi (satış Pazarlama Görevlisi, Aşçı, Garson) tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/hfadzthj/ejder.pdf",
+          "videoUrl": "",
+          "order": 83
         },
         {
           "importanceScore": 5,
@@ -9031,7 +9532,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/awancbfd/scan.pdf",
           "videoUrl": "",
-          "order": 81
+          "order": 84
         },
         {
           "importanceScore": 5,
@@ -9051,7 +9552,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/ns5a5ajy/kurum-di%C5%9Fi-kamu-i%C5%9F%C3%A7i-alimi-ilan-formu.pdf",
           "videoUrl": "",
-          "order": 82
+          "order": 85
         },
         {
           "importanceScore": 5,
@@ -9071,7 +9572,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/iwljbx13/bilgisayar-programc%C4%B1s%C4%B1.pdf",
           "videoUrl": "",
-          "order": 83
+          "order": 86
         },
         {
           "importanceScore": 5,
@@ -9091,7 +9592,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/ghbdpojb/isparta-aksu-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-ba%C5%9Fkanl%C4%B1%C4%9F%C4%B1-25122026.pdf",
           "videoUrl": "",
-          "order": 84
+          "order": 87
         },
         {
           "importanceScore": 5,
@@ -9111,7 +9612,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/4vtmoktm/esenyurt-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-ilan%C4%B1-hk_ek_kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-ilan-formu-25122026.pdf",
           "videoUrl": "",
-          "order": 85
+          "order": 88
         },
         {
           "importanceScore": 5,
@@ -9131,7 +9632,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/5wel1xpt/isper-kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m-ilan-formlar%C4%B1-hk_ek_9684257.pdf",
           "videoUrl": "",
-          "order": 86
+          "order": 89
         },
         {
           "importanceScore": 5,
@@ -9151,7 +9652,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/fhlcpbur/isper-kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m-ilan-formlar%C4%B1-hk_ek_buero-goerevlisi.pdf",
           "videoUrl": "",
-          "order": 87
+          "order": 90
         },
         {
           "importanceScore": 5,
@@ -9171,7 +9672,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/ewhpiagm/isper-kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m-ilan-formlar%C4%B1-hk_6816528128-22-26.pdf",
           "videoUrl": "",
-          "order": 88
+          "order": 91
         },
         {
           "importanceScore": 5,
@@ -9191,7 +9692,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/5bebgaov/izmir-izenerji-insan-kayn-bak-onar%C4%B1m-enerji-guev-hiz-ila%C3%A7lama-ve-turizm-santic-a%C5%9F.pdf",
           "videoUrl": "",
-          "order": 89
+          "order": 92
         },
         {
           "importanceScore": 5,
@@ -9211,7 +9712,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/bjjoajba/izmir-izelman-gen-hiz-otopark-oezel-e%C4%9Fit-dan%C4%B1%C5%9Fm-itfaiye-sa%C4%9F-hiz-tic-a%C5%9F.pdf",
           "videoUrl": "",
-          "order": 90
+          "order": 93
         },
         {
           "importanceScore": 5,
@@ -9231,7 +9732,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/noymitz2/goeksun-sydv.pdf",
           "videoUrl": "",
-          "order": 91
+          "order": 94
         },
         {
           "importanceScore": 5,
@@ -9251,7 +9752,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/vocbsyst/eflani-sosyal-yard%C4%B1mla%C5%9Fma.pdf",
           "videoUrl": "",
-          "order": 92
+          "order": 95
         },
         {
           "importanceScore": 5,
@@ -9271,7 +9772,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/vo5gszi3/azdavay-sydv-25122026.pdf",
           "videoUrl": "",
-          "order": 93
+          "order": 96
         },
         {
           "importanceScore": 5,
@@ -9291,7 +9792,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/knwfups1/incesu-sydv-ilan%C4%B1.pdf",
           "videoUrl": "",
-          "order": 94
+          "order": 97
         },
         {
           "importanceScore": 5,
@@ -9311,7 +9812,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/jnuhl5fb/sario%C4%9Flan-belediyesi-guene%C5%9F-enerji-santralleri-san-ve-ticltd%C5%9Fti.pdf",
           "videoUrl": "",
-          "order": 95
+          "order": 98
         },
         {
           "importanceScore": 5,
@@ -9331,7 +9832,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/0ndnykiv/i%C5%9Fkur-ilan-23122026-servis-komisi-2.pdf",
           "videoUrl": "",
-          "order": 96
+          "order": 99
         },
         {
           "importanceScore": 5,
@@ -9351,7 +9852,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/2rzpk0af/alt%C4%B1nekin-kurum-d%C4%B1%C5%9F%C4%B1.pdf",
           "videoUrl": "",
-          "order": 97
+          "order": 100
         },
         {
           "importanceScore": 5,
@@ -9371,7 +9872,27 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/hfohsjax/image10664.pdf",
           "videoUrl": "",
-          "order": 98
+          "order": 101
+        },
+        {
+          "importanceScore": 5,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Konya"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Konya)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "25 Aralık 2026 (Bugün Son!)",
+          "title": "Konya Cihanbeyli Belediyesi Yılmaz Hizmet Taah. Peyzaj Mim. San. Tic. Ltd. Şti",
+          "summary": "Konya ilinde Konya Cihanbeyli Belediyesi Yılmaz Hizmet Taah. Peyzaj Mim. San. Tic. Ltd. Şti tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/ismh3ktb/cihanyeli-kurum-d%C4%B1%C5%9F%C4%B1.pdf",
+          "videoUrl": "",
+          "order": 102
         },
         {
           "importanceScore": 5,
@@ -9391,7 +9912,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/b1hdnavp/aslanapa-engelli-tarama20261223_09115277_0113.pdf",
           "videoUrl": "",
-          "order": 99
+          "order": 103
         },
         {
           "importanceScore": 5,
@@ -9411,7 +9932,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/53ye3oqy/doc13619520261222145534.pdf",
           "videoUrl": "",
-          "order": 100
+          "order": 104
         },
         {
           "importanceScore": 5,
@@ -9431,7 +9952,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/w0rhfbgf/aslanpa-beden-i%C5%9F%C3%A7isi-tarama20261223_09121203_0114.pdf",
           "videoUrl": "",
-          "order": 101
+          "order": 105
         },
         {
           "importanceScore": 5,
@@ -9451,7 +9972,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/ukjjbeno/tarama20261221_16004630_0092.pdf",
           "videoUrl": "",
-          "order": 102
+          "order": 106
         },
         {
           "importanceScore": 5,
@@ -9471,7 +9992,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/vgahgzre/mardin-savur-belediyesi-personel-limited-%C5%9Firketi.pdf",
           "videoUrl": "",
-          "order": 103
+          "order": 107
         },
         {
           "importanceScore": 5,
@@ -9491,7 +10012,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/eeddtomr/mu%C4%9Fla-bueyuek%C5%9Fehir-belediyesi-emek-personel-ltd%C5%9Fti-29122026.pdf",
           "videoUrl": "",
-          "order": 104
+          "order": 108
         },
         {
           "importanceScore": 5,
@@ -9511,7 +10032,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/ofbptqln/nev%C5%9Fehir-merkez-il%C3%A7e-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-ba%C5%9Fkanl%C4%B1%C4%9F%C4%B1.pdf",
           "videoUrl": "",
-          "order": 105
+          "order": 109
         },
         {
           "importanceScore": 5,
@@ -9531,7 +10052,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/yodlbpor/nev%C5%9Fehir-uerguep-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1.pdf",
           "videoUrl": "",
-          "order": 106
+          "order": 110
         },
         {
           "importanceScore": 5,
@@ -9551,7 +10072,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/mpsbhz3g/akbel-kurum-di%C5%9Fi-personel-alimi-talep-formu.pdf",
           "videoUrl": "",
-          "order": 107
+          "order": 111
         },
         {
           "importanceScore": 5,
@@ -9571,7 +10092,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/jodna3a0/kaynak%C3%A7%C4%B1-al%C4%B1m-ilan-formu-birle%C5%9Ftirildi-uenbel.pdf",
           "videoUrl": "",
-          "order": 108
+          "order": 112
         },
         {
           "importanceScore": 5,
@@ -9591,7 +10112,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/ryvcs52a/oski-24122026-ilan-formu.pdf",
           "videoUrl": "",
-          "order": 109
+          "order": 113
         },
         {
           "importanceScore": 5,
@@ -9611,7 +10132,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/adibjrr5/sakarya-sapa%C5%9F-tur-g%C4%B1da-in%C5%9F-ve-tic-a%C5%9F-25122026.pdf",
           "videoUrl": "",
-          "order": 110
+          "order": 114
         },
         {
           "importanceScore": 5,
@@ -9631,7 +10152,47 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/spdhmvyd/havza-sosyal-yard%C4%B1mla%C5%9Fma.pdf",
           "videoUrl": "",
-          "order": 111
+          "order": 115
+        },
+        {
+          "importanceScore": 5,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Samsun"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Samsun)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "25 Aralık 2026 (Bugün Son!)",
+          "title": "Samsun Kültür Turizm Ticaret A.Ş.",
+          "summary": "Samsun ilinde Samsun Kültür Turizm Ticaret A.Ş. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/5fdhh5bt/kueltuer7.pdf",
+          "videoUrl": "",
+          "order": 116
+        },
+        {
+          "importanceScore": 5,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Samsun"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Samsun)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "25 Aralık 2026 (Bugün Son!)",
+          "title": "Samsun Kültür Turizm Ticaret A.Ş.",
+          "summary": "Samsun ilinde Samsun Kültür Turizm Ticaret A.Ş. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/qgqd24uj/kueltuer8.pdf",
+          "videoUrl": "",
+          "order": 117
         },
         {
           "importanceScore": 5,
@@ -9651,7 +10212,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/4a0d01r0/ayanc%C4%B1k-sydv.pdf",
           "videoUrl": "",
-          "order": 112
+          "order": 118
         },
         {
           "importanceScore": 5,
@@ -9671,7 +10232,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/xgmn1tn0/sivas-goelova-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-25122026.pdf",
           "videoUrl": "",
-          "order": 113
+          "order": 119
         },
         {
           "importanceScore": 5,
@@ -9691,7 +10252,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/cdrhysca/sivas-buruciye-a%C5%9F-25122026.pdf",
           "videoUrl": "",
-          "order": 114
+          "order": 120
         },
         {
           "importanceScore": 5,
@@ -9711,7 +10272,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/12icty53/teski_261222_144951.pdf",
           "videoUrl": "",
-          "order": 115
+          "order": 121
         },
         {
           "importanceScore": 5,
@@ -9731,7 +10292,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/iqohlo3c/erbaa-oe%C4%9Fretmenevi-a%C5%9F%C3%A7%C4%B1-ilan-talep-formu-birle%C5%9Ftirildi.pdf",
           "videoUrl": "",
-          "order": 116
+          "order": 122
         },
         {
           "importanceScore": 5,
@@ -9751,7 +10312,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/0vgllrct/arsin.pdf",
           "videoUrl": "",
-          "order": 117
+          "order": 123
         },
         {
           "importanceScore": 5,
@@ -9771,7 +10332,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/jcihhodv/yalova-belediyesi-personel-anonim-%C5%9Firketi-26122026.pdf",
           "videoUrl": "",
-          "order": 118
+          "order": 124
         },
         {
           "importanceScore": 5,
@@ -9791,7 +10352,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/f5bpr3ui/yalova-arjemek-jeotermal-i%C5%9Fletme-meyvecilik-turizm-sanayi-ve-ticaret-a%C5%9F-25122026-26122026.pdf",
           "videoUrl": "",
-          "order": 119
+          "order": 125
         },
         {
           "importanceScore": 5,
@@ -9811,7 +10372,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/sbwnvuva/yerkoeysydv211226.pdf",
           "videoUrl": "",
-          "order": 120
+          "order": 126
         },
         {
           "importanceScore": 5,
@@ -9831,7 +10392,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/lkzeibhz/sarbel241226.pdf",
           "videoUrl": "",
-          "order": 121
+          "order": 127
         },
         {
           "importanceScore": 5,
@@ -9851,10 +10412,10 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/u3xkuvb0/kilimli-belediye-%C5%9Firketi-aral%C4%B1k-2026.pdf",
           "videoUrl": "",
-          "order": 122
+          "order": 128
         },
         {
-          "order": 123,
+          "order": 129,
           "importanceScore": 4,
           "importanceLevel": "ORTA",
           "category": "TİKA",
@@ -9872,7 +10433,7 @@
           "provinces": []
         },
         {
-          "order": 124,
+          "order": 130,
           "importanceScore": 4,
           "importanceLevel": "ORTA",
           "category": "Kıyı Emniyeti Genel Müdürlüğü",
@@ -9931,7 +10492,7 @@
           "iskurPortalTag": "ESUBE_KAMU"
         },
         {
-          "order": 125,
+          "order": 131,
           "importanceScore": 4,
           "importanceLevel": "ORTA",
           "category": "Doğa Koruma ve Milli Parklar Genel Müdürlüğü",
@@ -9949,7 +10510,8 @@
           "provinces": [
             "Ankara"
           ],
-          "iskurPortalTag": "KAMU_MEMUR"
+          "iskurPortalTag": "KAMU_MEMUR",
+          "officialPdfUrl": "https://www.iskur.gov.tr/medya/mjhdlau5/do%C4%9Fa-ve-milli-parklar-genel-mueduerlue%C4%9Fue-soezle%C5%9Fmeli-bili%C5%9Fim-personeli-al%C4%B1m-ilan%C4%B1-27122026.pdf"
         },
         {
           "importanceScore": 4,
@@ -9969,7 +10531,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/3gwbo00r/1234.pdf",
           "videoUrl": "",
-          "order": 126
+          "order": 132
         },
         {
           "importanceScore": 4,
@@ -9989,7 +10551,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/tfoes2cb/besni-sydv-vefa.pdf",
           "videoUrl": "",
-          "order": 127
+          "order": 133
         },
         {
           "importanceScore": 4,
@@ -10009,7 +10571,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/abvowwtz/afyonkarahisar-bolgiysan-yat%C4%B1r%C4%B1m-a%C5%9F-28122026.pdf",
           "videoUrl": "",
-          "order": 128
+          "order": 134
         },
         {
           "importanceScore": 4,
@@ -10029,7 +10591,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/ibmd05mk/afyonkarahisar-evciler-ta%C5%9F-pet-ve-pet-uern-tem-in%C5%9F-turz-san-tic-ltd-%C5%9Fti-28122026.pdf",
           "videoUrl": "",
-          "order": 129
+          "order": 135
         },
         {
           "importanceScore": 4,
@@ -10049,7 +10611,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/g5tfhefu/afyonkarahisar-susuz-bel-tur-ta%C5%9F-ltd-%C5%9Fti-28122026.pdf",
           "videoUrl": "",
-          "order": 130
+          "order": 136
         },
         {
           "importanceScore": 4,
@@ -10069,7 +10631,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/psjltawq/afyonkarahisar-sultanda%C4%9F%C4%B1-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-31122026.pdf",
           "videoUrl": "",
-          "order": 131
+          "order": 137
         },
         {
           "importanceScore": 4,
@@ -10089,7 +10651,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/ueefm11w/kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-ilan-formu-hk_ustyazi.pdf",
           "videoUrl": "",
-          "order": 132
+          "order": 138
         },
         {
           "importanceScore": 4,
@@ -10109,7 +10671,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/qrij1odh/etimesgut-sosyal.pdf",
           "videoUrl": "",
-          "order": 133
+          "order": 139
         },
         {
           "importanceScore": 4,
@@ -10129,7 +10691,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/dzpjnop2/haymana-sydv-21-12-2026.pdf",
           "videoUrl": "",
-          "order": 134
+          "order": 140
         },
         {
           "importanceScore": 4,
@@ -10149,7 +10711,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/fhxgszrv/u-st-yaz%C4%B1l%C4%B1-hasta-ve-yas-l%C4%B1-bak%C4%B1m-eleman%C4%B1.pdf",
           "videoUrl": "",
-          "order": 135
+          "order": 141
         },
         {
           "importanceScore": 4,
@@ -10169,7 +10731,27 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/tmggnawu/kep-iletisi-personel-al%C4%B1m-ilan%C4%B1_ustyazi-%C3%A7aml%C4%B1dere.pdf",
           "videoUrl": "",
-          "order": 136
+          "order": 142
+        },
+        {
+          "importanceScore": 4,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Ankara"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Ankara)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "31 Aralık 2026",
+          "title": "Ankara — Keçiören-SYDV",
+          "summary": "Ankara ilinde Keçiören-SYDV tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/wxybjw2w/ke%C3%A7ioeren-sydv.pdf",
+          "videoUrl": "",
+          "order": 143
         },
         {
           "importanceScore": 4,
@@ -10189,7 +10771,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/tlkj0qmk/gueduel-bel-ilan.pdf",
           "videoUrl": "",
-          "order": 137
+          "order": 144
         },
         {
           "importanceScore": 4,
@@ -10209,7 +10791,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/yehfpa1t/i%C5%9F-makineleri-tamircisi.pdf",
           "videoUrl": "",
-          "order": 138
+          "order": 145
         },
         {
           "importanceScore": 4,
@@ -10229,7 +10811,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/q03dbmel/oto-elektrik%C3%A7isi.pdf",
           "videoUrl": "",
-          "order": 139
+          "order": 146
         },
         {
           "importanceScore": 4,
@@ -10249,7 +10831,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/yylp4hqx/oto-mekanikeri.pdf",
           "videoUrl": "",
-          "order": 140
+          "order": 147
         },
         {
           "importanceScore": 4,
@@ -10269,7 +10851,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/0hajmg4j/fren-tamircisi.pdf",
           "videoUrl": "",
-          "order": 141
+          "order": 148
         },
         {
           "importanceScore": 4,
@@ -10289,7 +10871,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/1cxhnwyg/a%C4%9F%C4%B1r-vas%C4%B1ta-mekanik.pdf",
           "videoUrl": "",
-          "order": 142
+          "order": 149
         },
         {
           "importanceScore": 4,
@@ -10309,7 +10891,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/0qalgnyd/dizel-motor.pdf",
           "videoUrl": "",
-          "order": 143
+          "order": 150
         },
         {
           "importanceScore": 4,
@@ -10329,7 +10911,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/jtqf1uzp/dizel-yak%C4%B1t-pompas%C4%B1.pdf",
           "videoUrl": "",
-          "order": 144
+          "order": 151
         },
         {
           "importanceScore": 4,
@@ -10349,7 +10931,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/4w3dckon/egzos-tamircisi.pdf",
           "videoUrl": "",
-          "order": 145
+          "order": 152
         },
         {
           "importanceScore": 4,
@@ -10369,7 +10951,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/w0cpwxj4/i%C5%9F-makinesi-tamircisi.pdf",
           "videoUrl": "",
-          "order": 146
+          "order": 153
         },
         {
           "importanceScore": 4,
@@ -10389,7 +10971,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/3j4pegbe/makas%C3%A7%C4%B1-ustas%C4%B1.pdf",
           "videoUrl": "",
-          "order": 147
+          "order": 154
         },
         {
           "importanceScore": 4,
@@ -10409,7 +10991,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/gekltedo/oto-lastik%C3%A7i.pdf",
           "videoUrl": "",
-          "order": 148
+          "order": 155
         },
         {
           "importanceScore": 4,
@@ -10429,7 +11011,27 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/zozbfmz1/radyatoer-tamircisi.pdf",
           "videoUrl": "",
-          "order": 149
+          "order": 156
+        },
+        {
+          "importanceScore": 4,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Antalya"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Antalya)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "30 Aralık 2026",
+          "title": "Antalya — Manavgat Toros Et Süt Ticaret A.Ş.",
+          "summary": "Antalya ilinde Manavgat Toros Et Süt Ticaret A.Ş. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/d5opyyvh/25-toros.pdf",
+          "videoUrl": "",
+          "order": 157
         },
         {
           "importanceScore": 4,
@@ -10449,7 +11051,27 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/edpn1utp/artvin-bor%C3%A7ka-belediye-personel-limited-%C5%9Firketi-27122026.pdf",
           "videoUrl": "",
-          "order": 150
+          "order": 158
+        },
+        {
+          "importanceScore": 4,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Aydın"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Aydın)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "29 Aralık 2026",
+          "title": "Aydın Kuşadası Belediyesi Personel A.Ş.",
+          "summary": "Aydın ilinde Aydın Kuşadası Belediyesi Personel A.Ş. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/cjzjgta1/ayd%C4%B1n-ku%C5%9Fadas%C4%B1-belediyesi-personel-a%C5%9F-29122026.pdf",
+          "videoUrl": "",
+          "order": 159
         },
         {
           "importanceScore": 4,
@@ -10469,7 +11091,27 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/vhclrvzs/ayd%C4%B1n-ku%C5%9Fadas%C4%B1-arya-turistik-tesisleri-a%C5%9F-23012027.pdf",
           "videoUrl": "",
-          "order": 151
+          "order": 160
+        },
+        {
+          "importanceScore": 4,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Balıkesir"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Balıkesir)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "30 Aralık 2026",
+          "title": "Balıkesir Edremit Altınoluk Öğretmenevi ve ASO Ticari İşletmesi",
+          "summary": "Balıkesir ilinde Balıkesir Edremit Altınoluk Öğretmenevi ve ASO Ticari İşletmesi tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/po3ccykz/bal%C4%B1kesir-edremit-alt%C4%B1noluk-oe%C4%9Fretmenevi-ve-aso-ticari-i%C5%9Fletmesi-30122026.pdf",
+          "videoUrl": "",
+          "order": 161
         },
         {
           "importanceScore": 4,
@@ -10489,7 +11131,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/155mafrh/bart%C4%B1n-ulus-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1.pdf",
           "videoUrl": "",
-          "order": 152
+          "order": 162
         },
         {
           "importanceScore": 4,
@@ -10509,7 +11151,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/zi0arfip/osmaneli-sydv.pdf",
           "videoUrl": "",
-          "order": 153
+          "order": 163
         },
         {
           "importanceScore": 4,
@@ -10529,7 +11171,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/4m4bx5y5/mutki-belediyesi-personel-limited-%C5%9Firketi.pdf",
           "videoUrl": "",
-          "order": 154
+          "order": 164
         },
         {
           "importanceScore": 4,
@@ -10549,7 +11191,27 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/15ajm4k4/burdur-mehmet-akif-ersoy-oe%C4%9Fretmenevi-ve-aso-iktisadi-i%C5%9Fletmesi-28122026.pdf",
           "videoUrl": "",
-          "order": 155
+          "order": 165
+        },
+        {
+          "importanceScore": 4,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Burdur"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Burdur)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "28 Aralık 2026",
+          "title": "Burdur Mehmet Akif Ersoy Öğretmenevi ve ASO İktisadi İşletmesi 28.12.2026 2",
+          "summary": "Burdur ilinde Burdur Mehmet Akif Ersoy Öğretmenevi ve ASO İktisadi İşletmesi 28.12.2026 2 tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/0zklglqp/burdur-mehmet-akif-ersoy-oe%C4%9Fretmenevi-ve-aso-iktisadi-i%C5%9Fletmesi-28122026-2.pdf",
+          "videoUrl": "",
+          "order": 166
         },
         {
           "importanceScore": 4,
@@ -10569,7 +11231,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/blwn0heq/bursa-keles-sosyal-yardimla%C5%9Fma-ve-dayani%C5%9Fma-vakfi-28122026.pdf",
           "videoUrl": "",
-          "order": 156
+          "order": 167
         },
         {
           "importanceScore": 4,
@@ -10589,7 +11251,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/nvnnqyht/bursa-inegoel-belediyesi-personel-hizmetleri-ltd%C5%9Fti-31122026.pdf",
           "videoUrl": "",
-          "order": 157
+          "order": 168
         },
         {
           "importanceScore": 4,
@@ -10609,7 +11271,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/5lhhdrkp/bursa-inegoel-belediyesi-personel-hizmetleri-ltd%C5%9Fti-31122026.pdf",
           "videoUrl": "",
-          "order": 158
+          "order": 169
         },
         {
           "importanceScore": 4,
@@ -10629,7 +11291,27 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/3isbftft/doc09796520261224064205.pdf",
           "videoUrl": "",
-          "order": 159
+          "order": 170
+        },
+        {
+          "importanceScore": 4,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Çanakkale"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Çanakkale)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "28 Aralık 2026",
+          "title": "Çanakkale Ezine SYDV Başkanlığı",
+          "summary": "Çanakkale ilinde Çanakkale Ezine SYDV Başkanlığı tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/qdhhxvy3/doc09799320261225064158.pdf",
+          "videoUrl": "",
+          "order": 171
         },
         {
           "importanceScore": 4,
@@ -10649,7 +11331,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/5i3bfi4x/doc09795220261223084528.pdf",
           "videoUrl": "",
-          "order": 160
+          "order": 172
         },
         {
           "importanceScore": 4,
@@ -10669,7 +11351,27 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/lqvnuyyf/ezine-22-eyluel-engelli-3-ki%C5%9Filik.pdf",
           "videoUrl": "",
-          "order": 161
+          "order": 173
+        },
+        {
+          "importanceScore": 4,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Çanakkale"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Çanakkale)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "30 Aralık 2026",
+          "title": "Çanakkale Bayramiç Belediyesi Pers. Ltd. Şti.",
+          "summary": "Çanakkale ilinde Çanakkale Bayramiç Belediyesi Pers. Ltd. Şti. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/1tzfo3wq/i%C5%9F-ilan%C4%B1.pdf",
+          "videoUrl": "",
+          "order": 174
         },
         {
           "importanceScore": 4,
@@ -10689,7 +11391,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/ikppbygi/%C3%A7ank%C4%B1r%C4%B1-ilgaz-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-29122026.pdf",
           "videoUrl": "",
-          "order": 162
+          "order": 175
         },
         {
           "importanceScore": 4,
@@ -10709,7 +11411,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/f4cb01kc/%C3%A7orum-bo%C4%9Fazkale-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-15012027.pdf",
           "videoUrl": "",
-          "order": 163
+          "order": 176
         },
         {
           "importanceScore": 4,
@@ -10729,7 +11431,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/21ijge2c/denizli-serinhisar-sydv.pdf",
           "videoUrl": "",
-          "order": 164
+          "order": 177
         },
         {
           "importanceScore": 4,
@@ -10749,7 +11451,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/jhscyxqn/denizli-pamukkale-sydv.pdf",
           "videoUrl": "",
-          "order": 165
+          "order": 178
         },
         {
           "importanceScore": 4,
@@ -10769,7 +11471,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/1u2nafww/denizli-pamukkale-sydv.pdf",
           "videoUrl": "",
-          "order": 166
+          "order": 179
         },
         {
           "importanceScore": 4,
@@ -10789,7 +11491,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/rrfbwnbv/denizli-ye%C5%9Fil-%C3%A7al-turizm-tekstil-petrol-in%C5%9Faat-taahhuet-inakliyat-g%C4%B1da-ve-tar%C4%B1m-ueruenleri-san-ve-tica%C5%9F.pdf",
           "videoUrl": "",
-          "order": 167
+          "order": 180
         },
         {
           "importanceScore": 4,
@@ -10809,7 +11511,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/mhipipa4/er-idare.pdf",
           "videoUrl": "",
-          "order": 168
+          "order": 181
         },
         {
           "importanceScore": 4,
@@ -10829,7 +11531,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/pompvn2p/goezlemevi.pdf",
           "videoUrl": "",
-          "order": 169
+          "order": 182
         },
         {
           "importanceScore": 4,
@@ -10849,7 +11551,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/qvyneiad/makine-operatoerue.pdf",
           "videoUrl": "",
-          "order": 170
+          "order": 183
         },
         {
           "importanceScore": 4,
@@ -10869,27 +11571,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/cnmae1ck/esker.pdf",
           "videoUrl": "",
-          "order": 171
-        },
-        {
-          "importanceScore": 4,
-          "importanceLevel": "ORTA",
-          "portalSource": "KURUMDISI_ISCI",
-          "provinces": [
-            "Erzurum"
-          ],
-          "category": "İŞKUR Kurum Dışı İşçi (Erzurum)",
-          "quota": "İlan Kılavuzunda",
-          "quotaCount": 0,
-          "education": "İlköğretim, Lise, Önlisans, Lisans",
-          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
-          "deadline": "31 Aralık 2026",
-          "title": "Erzurum Esker İnş. Taah. Enerji Üretim Gıda ve Deri Mam. San. Tic. A.Ş (Tecrübeli Dikiş Personeli)",
-          "summary": "Erzurum ilinde Erzurum Esker İnş. Taah. Enerji Üretim Gıda ve Deri Mam. San. Tic. A.Ş (Tecrübeli Dikiş Personeli) tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
-          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
-          "sourceUrl": "https://www.iskur.gov.tr/medya/npyogmu5/esker.pdf",
-          "videoUrl": "",
-          "order": 172
+          "order": 184
         },
         {
           "importanceScore": 4,
@@ -10909,7 +11591,67 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/u4nhq0g2/palandoeken-a%C5%9F.pdf",
           "videoUrl": "",
-          "order": 173
+          "order": 185
+        },
+        {
+          "importanceScore": 4,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Eskişehir"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Eskişehir)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "29 Aralık 2026",
+          "title": "Eskisehir Mihallıçık Belediyesi Personel Ltd.Şti.",
+          "summary": "Eskişehir ilinde Eskisehir Mihallıçık Belediyesi Personel Ltd.Şti. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/zowd11n1/12104831.pdf",
+          "videoUrl": "",
+          "order": 186
+        },
+        {
+          "importanceScore": 4,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Eskişehir"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Eskişehir)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "31 Aralık 2026",
+          "title": "Eskişehir Çifteler Belediyesi Per.Ltd.Şti.",
+          "summary": "Eskişehir ilinde Eskişehir Çifteler Belediyesi Per.Ltd.Şti. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/bhejidvd/img_0005.pdf",
+          "videoUrl": "",
+          "order": 187
+        },
+        {
+          "importanceScore": 4,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Eskişehir"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Eskişehir)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "31 Aralık 2026",
+          "title": "Eskişehir ESTRAM Hafif Raylı Sis.Ulş.San.Tic.A.Ş.",
+          "summary": "Eskişehir ilinde Eskişehir ESTRAM Hafif Raylı Sis.Ulş.San.Tic.A.Ş. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/rkxo2gow/scan.pdf",
+          "videoUrl": "",
+          "order": 188
         },
         {
           "importanceScore": 4,
@@ -10929,27 +11671,47 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/y3bhdwr4/vefa-personel-al%C4%B1m-ilan%C4%B1-hk-449-nurda%C4%9Fi-sosyal-yardimla%C5%9Fma-ve-dayani%C5%9Fma-vakfi-ba%C5%9Fkanli%C4%9Fi_ek_al%C4%B1m-ilan-formu-ek.pdf",
           "videoUrl": "",
-          "order": 174
+          "order": 189
         },
         {
           "importanceScore": 4,
           "importanceLevel": "ORTA",
           "portalSource": "KURUMDISI_ISCI",
           "provinces": [
-            "Giresun"
+            "Gümüşhane"
           ],
-          "category": "İŞKUR Kurum Dışı İşçi (Giresun)",
+          "category": "İŞKUR Kurum Dışı İşçi (Gümüşhane)",
           "quota": "İlan Kılavuzunda",
           "quotaCount": 0,
           "education": "İlköğretim, Lise, Önlisans, Lisans",
           "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
-          "deadline": "29 Aralık 2026",
-          "title": "Giresun Piraziz Öğretmenevi ve Akşam Sanat Okulu İktisadi İşletmesi",
-          "summary": "Giresun ilinde Giresun Piraziz Öğretmenevi ve Akşam Sanat Okulu İktisadi İşletmesi tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "deadline": "31 Aralık 2026",
+          "title": "Gümüşhane — Gümüşgöze Belediyesi GÜMÜŞBEL Personel Ltd. Şti.",
+          "summary": "Gümüşhane ilinde Gümüşgöze Belediyesi GÜMÜŞBEL Personel Ltd. Şti. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
-          "sourceUrl": "https://www.iskur.gov.tr/medya/mbgccnaa/a%C5%9F%C3%A7%C4%B1-yarrd.pdf",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/xmwgaapx/kep-iletisi-i%C5%9F%C3%A7i-talebi-hk_ek_1-image_002-1.pdf",
           "videoUrl": "",
-          "order": 175
+          "order": 190
+        },
+        {
+          "importanceScore": 4,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Gümüşhane"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Gümüşhane)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "31 Aralık 2026",
+          "title": "Gümüşhane — Gümüşgöze Belediyesi GÜMÜŞBEL Personel Ltd. Şti.",
+          "summary": "Gümüşhane ilinde Gümüşgöze Belediyesi GÜMÜŞBEL Personel Ltd. Şti. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/uonlile4/kep-iletisi-i%C5%9F%C3%A7i-talebi-hk_ek_1-image_002-2.pdf",
+          "videoUrl": "",
+          "order": 191
         },
         {
           "importanceScore": 4,
@@ -10969,7 +11731,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/e2ojatts/yayladag-%C4%B1-sydv.pdf",
           "videoUrl": "",
-          "order": 176
+          "order": 192
         },
         {
           "importanceScore": 4,
@@ -10989,7 +11751,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/srkdoxv2/arsuz-syvd.pdf",
           "videoUrl": "",
-          "order": 177
+          "order": 193
         },
         {
           "importanceScore": 4,
@@ -11009,7 +11771,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/z5jmvie1/erzin-ilan.pdf",
           "videoUrl": "",
-          "order": 178
+          "order": 194
         },
         {
           "importanceScore": 4,
@@ -11029,7 +11791,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/h15odw4z/kep-iletisi-i%C5%9F%C3%A7i-talep-formu_ek_1-doc00236220261221151345.pdf",
           "videoUrl": "",
-          "order": 179
+          "order": 195
         },
         {
           "importanceScore": 4,
@@ -11049,7 +11811,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/0pvmtykt/kurumd%C4%B1%C5%9F%C4%B1-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-ipa-stratejik-dan%C4%B1%C5%9Fmanl%C4%B1k-a%C5%9F-_ek_ipa-stratejik-dan%C4%B1%C5%9Fmanl%C4%B1k-a%C5%9F.pdf",
           "videoUrl": "",
-          "order": 180
+          "order": 196
         },
         {
           "importanceScore": 4,
@@ -11069,7 +11831,27 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/ilijzboy/kurum-d%C4%B1%C5%9F%C4%B1-kamu-ilan%C4%B1-hk-kasda%C5%9F-kad%C4%B1koey-sa%C4%9Fture%C4%9Fitim-%C3%A7evre-tem-otopark-hizmetleri-in%C5%9Fyaysan-ve-tic-a%C5%9F_ek_kasda%C5%9F-kad-ikoey-sa%C4%9Fl%C4%B1k-turizm-e%C4%9Fitim-%C3%A7evre-temizli%C4%9Fi-otopark-hizmetleri-in%C5%9Faat-y.pdf",
           "videoUrl": "",
-          "order": 181
+          "order": 197
+        },
+        {
+          "importanceScore": 4,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "İstanbul"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (İstanbul)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "28 Aralık 2026",
+          "title": "İstanbul Personel Yönetim A.Ş. (İSPER A.Ş.)",
+          "summary": "İstanbul ilinde İstanbul Personel Yönetim A.Ş. (İSPER A.Ş.) tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/cojnhwr5/ilan.pdf",
+          "videoUrl": "",
+          "order": 198
         },
         {
           "importanceScore": 4,
@@ -11089,7 +11871,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/r1cpqc3w/kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1_ek_i%C5%9F-ilan%C4%B112.pdf",
           "videoUrl": "",
-          "order": 182
+          "order": 199
         },
         {
           "importanceScore": 4,
@@ -11109,7 +11891,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/rmmjhg0i/kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1_ek_kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-ilan-formu.pdf",
           "videoUrl": "",
-          "order": 183
+          "order": 200
         },
         {
           "importanceScore": 4,
@@ -11129,7 +11911,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/iwhl5f2v/beylikduezue-31-122026.pdf",
           "videoUrl": "",
-          "order": 184
+          "order": 201
         },
         {
           "importanceScore": 4,
@@ -11149,7 +11931,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/qmtix0rg/esenyurt-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-ilan%C4%B1-hk_ek_kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-ilan-formu-31122026.pdf",
           "videoUrl": "",
-          "order": 185
+          "order": 202
         },
         {
           "importanceScore": 4,
@@ -11169,7 +11951,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/0thnvuyj/ilan.pdf",
           "videoUrl": "",
-          "order": 186
+          "order": 203
         },
         {
           "importanceScore": 4,
@@ -11189,7 +11971,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/0elp2aqe/kurumd%C4%B1%C5%9F%C4%B1-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-kue%C3%A7uek%C3%A7ekmece-in%C5%9Faat-taah-san-ve-tic-a%C5%9F-_ek_3879_261209235333_001.pdf",
           "videoUrl": "",
-          "order": 187
+          "order": 204
         },
         {
           "importanceScore": 4,
@@ -11209,7 +11991,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/i4sc5v0b/kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1_ek_kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-ilan-formu.pdf",
           "videoUrl": "",
-          "order": 188
+          "order": 205
         },
         {
           "importanceScore": 4,
@@ -11229,7 +12011,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/q0xlyq35/isbak2.pdf",
           "videoUrl": "",
-          "order": 189
+          "order": 206
         },
         {
           "importanceScore": 4,
@@ -11249,7 +12031,27 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/i43lfreq/isbak1.pdf",
           "videoUrl": "",
-          "order": 190
+          "order": 207
+        },
+        {
+          "importanceScore": 4,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "İzmir"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (İzmir)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "29 Aralık 2026",
+          "title": "İzmir Buca İmar ve İnşaat Sanayi Teknik Hizmetler A.Ş",
+          "summary": "İzmir ilinde İzmir Buca İmar ve İnşaat Sanayi Teknik Hizmetler A.Ş tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/qp4g0s2v/izmir-buca-imar-ve-in%C5%9Faat-sanayi-teknik-hizmetler-a%C5%9F.pdf",
+          "videoUrl": "",
+          "order": 208
         },
         {
           "importanceScore": 4,
@@ -11269,7 +12071,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/3vvfx30i/izmir-oedemi%C5%9F-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1.pdf",
           "videoUrl": "",
-          "order": 191
+          "order": 209
         },
         {
           "importanceScore": 4,
@@ -11289,7 +12091,47 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/vedj5zaw/20261223103405.pdf",
           "videoUrl": "",
-          "order": 192
+          "order": 210
+        },
+        {
+          "importanceScore": 4,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Kahramanmaraş"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Kahramanmaraş)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "28 Aralık 2026",
+          "title": "Kahramanmaraş — Onikişubat Sosyal Yardımlaşma ve Dayanışma Vakfı",
+          "summary": "Kahramanmaraş ilinde Onikişubat Sosyal Yardımlaşma ve Dayanışma Vakfı tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/yuslzpl2/brnb422008d3ee0_022476.pdf",
+          "videoUrl": "",
+          "order": 211
+        },
+        {
+          "importanceScore": 4,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Kastamonu"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Kastamonu)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "31 Aralık 2026",
+          "title": "Kastamonu Pınarbaşı SYDV",
+          "summary": "Kastamonu ilinde Kastamonu Pınarbaşı SYDV tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/4nrg24h2/p%C4%B1narba%C5%9F%C4%B1-sydv-31122026.pdf",
+          "videoUrl": "",
+          "order": 212
         },
         {
           "importanceScore": 4,
@@ -11309,7 +12151,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/xwnnhked/kay-tur.pdf",
           "videoUrl": "",
-          "order": 193
+          "order": 213
         },
         {
           "importanceScore": 4,
@@ -11329,7 +12171,27 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/bqxfw3wd/k%C4%B1rklareli-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-2-3.pdf",
           "videoUrl": "",
-          "order": 194
+          "order": 214
+        },
+        {
+          "importanceScore": 4,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Kırklareli"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Kırklareli)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "31 Aralık 2026",
+          "title": "Kırklareli Vize Sosyal Dayanışma ve Yardımlaşma Vakfı",
+          "summary": "Kırklareli ilinde Kırklareli Vize Sosyal Dayanışma ve Yardımlaşma Vakfı tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/gmbj5dyi/k%C4%B1rklareli-vize-sosyal-dayan%C4%B1%C5%9Fma-ve-yard%C4%B1mla%C5%9Fma-vakf%C4%B1.pdf",
+          "videoUrl": "",
+          "order": 215
         },
         {
           "importanceScore": 4,
@@ -11349,7 +12211,27 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/0yfnadhs/tarama20261221_115928.pdf",
           "videoUrl": "",
-          "order": 195
+          "order": 216
+        },
+        {
+          "importanceScore": 4,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Konya"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Konya)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "31 Aralık 2026",
+          "title": "Konya Tuzlukçu İlçesi Sosyal Yardımlaşma ve Dayanışma Vakfı Başkanlığı",
+          "summary": "Konya ilinde Konya Tuzlukçu İlçesi Sosyal Yardımlaşma ve Dayanışma Vakfı Başkanlığı tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/n52dtbhk/tuzluk%C3%A7u-sydvb.pdf",
+          "videoUrl": "",
+          "order": 217
         },
         {
           "importanceScore": 4,
@@ -11369,7 +12251,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/yvcccolh/malatya-su-ve-kanalizasyon-idaresi-personel-a%C5%9F.pdf",
           "videoUrl": "",
-          "order": 196
+          "order": 218
         },
         {
           "importanceScore": 4,
@@ -11389,7 +12271,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/d0qldmvj/arapgir-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-ba%C5%9Fkanl%C4%B1%C4%9F%C4%B1.pdf",
           "videoUrl": "",
-          "order": 197
+          "order": 219
         },
         {
           "importanceScore": 4,
@@ -11409,7 +12291,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/42xfi2wr/guelnar.pdf",
           "videoUrl": "",
-          "order": 198
+          "order": 220
         },
         {
           "importanceScore": 4,
@@ -11429,7 +12311,27 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/h3idbwfx/erdemli-sosyal-yardimla%C5%9Fma-kurum-di%C5%9Fi-i%C5%9F%C3%A7i-alim-ilani-2-3.pdf",
           "videoUrl": "",
-          "order": 199
+          "order": 221
+        },
+        {
+          "importanceScore": 4,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Mersin"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Mersin)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "29 Aralık 2026",
+          "title": "Mersin Tarsus İmar Tic. Ltd. Şti.",
+          "summary": "Mersin ilinde Mersin Tarsus İmar Tic. Ltd. Şti. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/jluipvg3/20261225-008-2.pdf",
+          "videoUrl": "",
+          "order": 222
         },
         {
           "importanceScore": 4,
@@ -11449,7 +12351,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/yhtl1h11/mu%C4%9Fla-mutta%C5%9F-mu%C4%9Fla-kent-hizmetleri-ta%C5%9F-in%C5%9F-tur-tic-i%C5%9Fl-ilet-san-ve-tic-a%C5%9F-29122026.pdf",
           "videoUrl": "",
-          "order": 200
+          "order": 223
         },
         {
           "importanceScore": 4,
@@ -11469,7 +12371,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/s0jecpfr/osmaniye-hasanbeyli-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-ba%C5%9Fkanl%C4%B1%C4%9F%C4%B1-30122026.pdf",
           "videoUrl": "",
-          "order": 201
+          "order": 224
         },
         {
           "importanceScore": 4,
@@ -11489,7 +12391,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/hg4pyd4q/%C5%9Fanliurfa-halfeti-sosyal-yardimla%C5%9Fma-ve-dayani%C5%9Fma-vakfi-3.pdf",
           "videoUrl": "",
-          "order": 202
+          "order": 225
         },
         {
           "importanceScore": 4,
@@ -11509,7 +12411,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/qe1jlwld/%C5%9Fanliurfa-halfeti-sosyal-yardimla%C5%9Fma-ve-dayani%C5%9Fma-vakfi-1.pdf",
           "videoUrl": "",
-          "order": 203
+          "order": 226
         },
         {
           "importanceScore": 4,
@@ -11529,7 +12431,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/aunkqt0i/idil-belediyesi-personel-limited-%C5%9Firketi-30122026.pdf",
           "videoUrl": "",
-          "order": 204
+          "order": 227
         },
         {
           "importanceScore": 4,
@@ -11549,7 +12451,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/p2ipiflb/cizre-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-08012027.pdf",
           "videoUrl": "",
-          "order": 205
+          "order": 228
         },
         {
           "importanceScore": 4,
@@ -11569,7 +12471,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/3uzhs1bx/ilovepdf_merged.pdf",
           "videoUrl": "",
-          "order": 206
+          "order": 229
         },
         {
           "importanceScore": 4,
@@ -11589,7 +12491,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/iymny2nd/%C3%A7ar%C5%9Fiba%C5%9Fi.pdf",
           "videoUrl": "",
-          "order": 207
+          "order": 230
         },
         {
           "importanceScore": 4,
@@ -11609,7 +12511,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/wsinqxvu/dernekpazari.pdf",
           "videoUrl": "",
-          "order": 208
+          "order": 231
         },
         {
           "importanceScore": 4,
@@ -11629,7 +12531,27 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/ot3prrvn/ulubey-sydv.pdf",
           "videoUrl": "",
-          "order": 209
+          "order": 232
+        },
+        {
+          "importanceScore": 4,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Van"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Van)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "11 Ocak 2027",
+          "title": "Van Çaldıran Sosyal Yardımlaşma ve Dayanışma Vakfı",
+          "summary": "Van ilinde Van Çaldıran Sosyal Yardımlaşma ve Dayanışma Vakfı tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/gxspmpdw/%C3%A7aldiran-sydv-25122026.pdf",
+          "videoUrl": "",
+          "order": 233
         },
         {
           "importanceScore": 4,
@@ -11649,7 +12571,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/diomdwn3/yalova-yabelta%C5%9F-in%C5%9F-otomotiv-uia%C5%9F%C4%B1m-%C3%A7evre-reklam-turizm-kueltuer-sanat-tar%C4%B1m-ve-hayvanc%C4%B1l%C4%B1k-taah-san-tic-a%C5%9F-28122026.pdf",
           "videoUrl": "",
-          "order": 210
+          "order": 234
         },
         {
           "importanceScore": 4,
@@ -11669,7 +12591,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/bufekusd/zonguldak-merkez-sydv-aral%C4%B1k-2026.pdf",
           "videoUrl": "",
-          "order": 211
+          "order": 235
         },
         {
           "importanceScore": 4,
@@ -11689,18 +12611,18 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/ks1fwwhm/ormanl%C4%B1-lmtd-%C5%9Fti.pdf",
           "videoUrl": "",
-          "order": 212
+          "order": 236
         }
       ],
       "iskurStats": {
-        "analyzedAt": "2026-12-25T05:44:36.212603+00:00",
+        "analyzedAt": "2026-12-25T12:47:15.974363+00:00",
         "sbbKamuIlan": {},
         "kariyerKapisi": {},
         "esubeKamu": {
           "totalPages": 11,
-          "rawOpenListings": 162,
-          "groupedEmployers": 7,
-          "totalOpenPositions": 9106
+          "rawOpenListings": 160,
+          "groupedEmployers": 6,
+          "totalOpenPositions": 9100
         },
         "kamuMemur": {
           "activeCities": 13,
@@ -11708,12 +12630,12 @@
           "uniqueAnnouncements": 33
         },
         "kurumdisiIsci": {
-          "activeCities": 56,
-          "rawRows": 168,
-          "uniqueAnnouncements": 168
+          "activeCities": 58,
+          "rawRows": 193,
+          "uniqueAnnouncements": 193
         },
         "iskurIstatistik": {
-          "checkedAt": "2026-12-25T05:44:35.928207+00:00",
+          "checkedAt": "2026-12-25T12:47:15.740873+00:00",
           "status": "OK",
           "portalUrl": "https://www.iskur.gov.tr/kurumsal/istatistikler/",
           "sections": [
@@ -11740,8 +12662,8 @@
           ]
         },
         "enrichedExisting": 7,
-        "addedFromOfficialPortals": 201,
-        "totalCombinedItems": 212
+        "addedFromOfficialPortals": 225,
+        "totalCombinedItems": 236
       }
     },
     {
@@ -12183,7 +13105,7 @@
     {
       "dateIso": "2026-12-25",
       "dateLabel": "25 Aralık 2026",
-      "itemCount": 212
+      "itemCount": 236
     },
     {
       "dateIso": "2026-12-24",
