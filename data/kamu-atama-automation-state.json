@@ -23,6 +23,14 @@
     "2026-12-24:order-2": {
       "file": "kamu-atama/videos/2026-12-24-ilan-2.mp4",
       "renderedAt": "2026-12-24T05:45:45.368036+00:00"
+    },
+    "2026-12-25:order-1": {
+      "file": "kamu-atama/videos/2026-12-25-ilan-1.mp4",
+      "renderedAt": "2026-12-25T05:44:53.807607+00:00"
+    },
+    "2026-12-25:order-2": {
+      "file": "kamu-atama/videos/2026-12-25-ilan-2.mp4",
+      "renderedAt": "2026-12-25T05:45:05.641406+00:00"
     }
   },
   "fbPostedVideos": {
