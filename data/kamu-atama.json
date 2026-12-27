@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-27T05:44:33.208363+00:00",
+  "updatedAt": "2026-12-27T12:15:15.421463+00:00",
   "schedule": "Her gün 08:15 otomatik tarama",
   "totalDays": 5,
   "latest": {
@@ -4350,7 +4350,7 @@
       }
     ],
     "iskurStats": {
-      "analyzedAt": "2026-12-27T05:44:33.208344+00:00",
+      "analyzedAt": "2026-12-27T12:15:15.421444+00:00",
       "sbbKamuIlan": {},
       "kariyerKapisi": {},
       "esubeKamu": {
@@ -4370,7 +4370,7 @@
         "uniqueAnnouncements": 121
       },
       "iskurIstatistik": {
-        "checkedAt": "2026-12-27T05:44:33.071338+00:00",
+        "checkedAt": "2026-12-27T12:15:15.294098+00:00",
         "status": "OK",
         "portalUrl": "https://www.iskur.gov.tr/kurumsal/istatistikler/",
         "sections": [
@@ -8749,7 +8749,7 @@
         }
       ],
       "iskurStats": {
-        "analyzedAt": "2026-12-27T05:44:33.208344+00:00",
+        "analyzedAt": "2026-12-27T12:15:15.421444+00:00",
         "sbbKamuIlan": {},
         "kariyerKapisi": {},
         "esubeKamu": {
@@ -8769,7 +8769,7 @@
           "uniqueAnnouncements": 121
         },
         "iskurIstatistik": {
-          "checkedAt": "2026-12-27T05:44:33.071338+00:00",
+          "checkedAt": "2026-12-27T12:15:15.294098+00:00",
           "status": "OK",
           "portalUrl": "https://www.iskur.gov.tr/kurumsal/istatistikler/",
           "sections": [
