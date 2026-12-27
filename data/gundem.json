@@ -1,81 +1,185 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-26T08:20:22.646Z",
+  "updatedAt": "2026-12-27T08:20:29.142Z",
   "schedule": "Hafta içi 07:30 · Hafta sonu 10:30",
-  "totalDays": 17,
+  "totalDays": 18,
   "latest": {
-    "dateIso": "2026-12-26",
-    "dateLabel": "26 Aralık 2026",
-    "subject": "OnlinePDR Eğitim Gündemi | 26 Aralık 2026",
-    "publishedAt": "2026-12-26T07:24:36+03:00",
+    "dateIso": "2026-12-27",
+    "dateLabel": "27 Aralık 2026",
+    "subject": "OnlinePDR Eğitim Gündemi | 27 Aralık 2026",
+    "publishedAt": "2026-12-27T10:40:13+03:00",
     "items": [
       {
         "order": 1,
-        "category": "MEB / ÖDSGM",
-        "title": "MEB, 7 ve 9. sınıflar için 2. ortak yazılı sınav kılavuzunu yayımladı",
-        "summary": "Millî Eğitim Bakanlığı, 7 ve 9. sınıf öğrencilerine uygulanacak ikinci ortak yazılı sınavlara ilişkin usul ve esasları içeren uygulama kılavuzunu 25 Aralık'ta yayımladı. Kılavuz, sınavların uygulanışı, değerlendirme süreci ve okul/il komisyonlarının görev adımlarını netleştiriyor.",
-        "sourceName": "Habertürk",
-        "sourceUrl": "https://www.haberturk.com/gundem/meb-2-nci-ortak-sinavlara-iliskin-kilavuz-yayimladi-3937850"
+        "category": "MEB / ORGM",
+        "title": "MEB, 2027'de okullarda \"akran nezaketi\" ve esenlik programlarını yaygınlaştıracak",
+        "summary": "Millî Eğitim Bakanlığı Özel Eğitim ve Rehberlik Hizmetleri Genel Müdürlüğü, bu yıl 81 ilde 6,2 milyonu aşkın öğrenci, 43 bin öğretmen ve 305 bin veliye ulaşan akran zorbalığını önleme çalışmalarının ardından 2027 odağını koruyucu esenlik ve \"akran nezaketi\" uygulamalarına taşıyor. Yeni dönemde sınıf ve okul risk haritalarına dayalı önleyici rehberlik planları, sosyal-duygusal beceri programları ve aile destek modülleri genişletilecek.",
+        "sourceName": "MEB Personel",
+        "sourceUrl": "https://mebpersonel.com/meb-personel/meb-okullarda-2027nin-temasini-belirledi-h145774.html"
       },
       {
         "order": 2,
-        "category": "Sendika / Hukuk",
-        "title": "Norm kadro fazlası resen atamalara yargıdan peş peşe durdurma kararları",
-        "summary": "Türk Eğitim-Sen, norm kadro fazlası öğretmenlerin resen atanmasına karşı yürütülen hukuki süreçlerde yargıdan peş peşe yürütmeyi durdurma ve iptal kararları alındığını 25 Aralık'ta duyurdu. Kararlar, devam eden Norm Kadro Yönetmeliği güncelleme tartışmaları açısından sahada yakından izleniyor.",
-        "sourceName": "Türk Eğitim-Sen",
-        "sourceUrl": "https://www.turkegitimsen.org.tr/haberler/norm-kadro-fazlasi-resen-atamalara-yargidan-pes-pese-dur-karari-turk-egitim-sen-hukuk-mucadelesinde-14-emniyet-kemeri"
+        "category": "MEB / Personel",
+        "title": "Öğretmenlerin Aralık ayı ek ders ödemeleri 28 Aralık'ta başlıyor",
+        "summary": "30 Kasım–3 Ocak dönemini kapsayan Aralık ayı ek ders hesaplamaları tamamlanarak 24 Aralık itibarıyla bordrolar onaylandı. Ödemelerin 28 Aralık Pazartesi günü başlayıp yıl sonu kapanış işlemleri kapsamında 31 Aralık'a kadar öğretmenlerin hesaplarına aktarılması öngörülüyor.",
+        "sourceName": "MEB Personel",
+        "sourceUrl": "https://mebpersonel.com/ek-ders/aralik-ayi-ek-ders-odemeleri-basliyor-odeme-takvimi-belli-oldu-h145777.html"
       },
       {
         "order": 3,
-        "category": "ÖSYM",
-        "title": "2026-İcra sınavı sonuçları açıklandı",
-        "summary": "ÖSYM, 5 Aralık'ta uygulanan Adalet Bakanlığı İcra Müdür ve İcra Müdür Yardımcılarını Seçme Sınavı (2026-İcra) sonuçlarını 25 Aralık saat 14.00 itibarıyla erişime açtı. Adaylar sonuçlarını sonuc.osym.gov.tr üzerinden T.C. kimlik numaraları ve şifreleriyle görüntüleyebiliyor.",
-        "sourceName": "Hukuki Haber",
-        "sourceUrl": "https://www.hukukihaber.net/2026-icra-sinavi-sinav-sonuclari-aciklandi"
+        "category": "MEB / ÖDSGM",
+        "title": "5 ve 6 Ocak'taki ülke geneli ortak yazılı sınavlarda okullara gözlemci idareci görevlendirilecek",
+        "summary": "5 Ocak'ta 7. sınıf Türkçe ve 6 Ocak'ta 9. sınıf Matematik derslerinden yapılacak ülke geneli ortak yazılı sınavlarda, bünyesinde ortak sınav yapılmayan okullardan idareciler gözlemci olarak görevlendirilecek. Gözlemciler; sınav güvenlik poşetinin açılması, koridor nöbeti, branş öğretmeninin kendi dersinde gözetmen olmaması ve takvime uyum gibi 11 başlığı kontrol ederek forma işleyecek.",
+        "sourceName": "MEB Personel",
+        "sourceUrl": "https://mebpersonel.com/meb-personel/ortak-sinavlar-sebebiyle-okullar-denetime-gierecek-denetim-konulari-h145773.html"
       },
       {
         "order": 4,
-        "category": "DergiPark / PDR",
-        "title": "Belirsizliğe Karşı Tahammülsüzlük Ölçeği Ultra Kısa Formu Türkçeye uyarlandı",
-        "summary": "Gaziantep Üniversitesi Eğitim Bilimleri Dergisi'nin 25 Aralık 2026 tarihli sayısında \"Belirsizliğe Karşı Tahammülsüzlük Ölçeği Ultra Kısa Formu Uyarlama Çalışması\" yayımlandı. Ultra kısa form, okul ve klinik rehberlik çalışmalarında kaygı ile belirsizlik tepkilerinin pratik biçimde değerlendirilmesine katkı sunuyor.",
-        "sourceName": "DergiPark",
-        "sourceUrl": "https://dergipark.org.tr/tr/pub/guebd/article/1945135"
+        "category": "MEB / Yatırım",
+        "title": "İzmir'de özel eğitim okulları dahil 155 eğitim kurumu hizmete açıldı",
+        "summary": "26 Aralık'ta düzenlenen toplu açılış töreniyle İzmir genelinde toplam 3.500 derslikten oluşan ve yatırım bedeli 42 milyar 240 milyon lirayı aşan 155 eğitim tesisi resmen hizmete alındı. Açılan kurumlar arasında anaokulu, ilkokul, ortaokul, lise, meslek lisesi ve özel eğitim okulları ile pansiyon ve spor tesisleri yer alıyor.",
+        "sourceName": "DHA",
+        "sourceUrl": "https://www.dha.com.tr/politika/cumhurbaskani-erdogan-izmirin-onunde-artik-yeni-donemin-kapilari-acilmistir-3007358"
       },
       {
         "order": 5,
-        "category": "DergiPark / Eğitim Bilimleri",
-        "title": "Eğitimde öğrenen örgütler üzerine yeni açık erişim çalışma",
-        "summary": "Anadolu Journal of Educational Sciences International (AJESI) dergisinin 25 Aralık 2026 sayısında, okulların kurumsal gelişimi ve iş birliği kültürü bağlamında \"Eğitimde Öğrenen Örgütler\" araştırması erişime açıldı.",
-        "sourceName": "DergiPark",
-        "sourceUrl": "https://dergipark.org.tr/tr/pub/ajesi/issue/109627"
+        "category": "MEB / Yerel",
+        "title": "Van'ın Muradiye ilçesinde depremler nedeniyle eğitime bir hafta daha ara verildi",
+        "summary": "Van'ın Muradiye ilçesinde peş peşe yaşanan depremler ve bazı okul binalarında belirlenen hasarlar nedeniyle 28–31 Aralık 2026 tarihleri arasında okullarda eğitime tedbiren ara verildi. 1 Ocak resmî tatili ve hafta sonuyla birleşen aranın ardından ilçede eğitim-öğretimin 4 Ocak Pazartesi günü yeniden başlaması bekleniyor.",
+        "sourceName": "MEB Personel",
+        "sourceUrl": "https://mebpersonel.com/meb-personel/deprem-sebebiyle-ogrenciler-bir-hafta-okula-gitmeyecek-h145776.html"
       },
       {
         "order": 6,
-        "category": "MEB / Ortaöğretim",
-        "title": "Dönem sonu yaklaşırken lisede okul türleri arası nakil şartları",
-        "summary": "22 Ocak 2027'deki birinci dönem sonu öncesinde Ortaöğretim Kurumları Yönetmeliği'nin 37 ve 38. maddeleri çerçevesinde lisede okul türleri arası nakil ve geçiş koşulları yeniden öğrenci ve velilerin gündemine geldi.",
-        "sourceName": "Öğretmenler Odası Network",
-        "sourceUrl": "https://www.ogretmenlerodasinetwork.com/haber/lisede-okul-turleri-arasi-nakil/"
+        "category": "MEB / Mevzuat",
+        "title": "2026'da okullarda yürürlüğe giren temel düzenlemeler 2027 öncesi özetlendi",
+        "summary": "2026 boyunca devreye alınan düzenlemelerle 16 seçmeli dersin müfredatı Türkiye Yüzyılı Maarif Modeli kapsamında güncellendi; sınıfta telefon sınırı, Okul Randevu Sistemi, okul çevresinde 250 metrelik güvenlik planı ve izinsiz öğrenci görseli paylaşım yasağı uygulamaya alındı. Aralık ayındaki son değişiklikle özel eğitimde grup eğitiminin 4 saatten 6 saate çıkarılması da yılın öne çıkan adımları arasında yer aldı.",
+        "sourceName": "MEB Personel",
+        "sourceUrl": "https://mebpersonel.com/meb-personel/2027ye-gunler-kaldi-okullarda-2026-yilinda-hangi-kurallar-degisti-h145779.html"
       },
       {
         "order": 7,
-        "category": "Uluslararası / Sosyal-Duygusal Öğrenme",
-        "title": "53 okulda sosyal-duygusal ve ekolojik öğrenme (SEEK) müfredatı devreye alınıyor",
-        "summary": "The Hindu'nun 25 Aralık küresel eğitim derlemesinde, 53 okulda 27.000 öğrenci ve 500 öğretmeni kapsayan Sosyal-Duygusal ve Ekolojik Öğrenme (SEEK) müfredatı ile üniversitelerde kurulan yeni üretken yapay zekâ ve XR simülasyon laboratuvarları öne çıktı.",
-        "sourceName": "The Hindu",
-        "sourceUrl": "https://www.thehindu.com/education/news-from-the-world-of-education-december-25-2026/article71857419.ece"
+        "category": "Yükseköğretim / Resmî Gazete",
+        "title": "27 Aralık Resmî Gazete'de İngilizce hazırlık ve yeni araştırma merkezi yönetmelikleri",
+        "summary": "27 Aralık 2026 tarihli Resmî Gazete'de Özyeğin Üniversitesi Yabancı Diller Yüksekokulu İngilizce Hazırlık Programı için CEFR düzey karşılıklarını ve 4 düzeylik yeni yapıyı belirleyen yönetmelik yayımlandı. Aynı sayıda Sivas Bilim ve Teknoloji Üniversitesi bünyesinde Alaşım Geliştirme ve Eklemeli İmalat Uygulama ve Araştırma Merkezi (AGETAM) kurulmasına ilişkin yönetmelik de yürürlüğe girdi.",
+        "sourceName": "Resmî Gazete Özeti",
+        "sourceUrl": "https://www.resmigazeteozeti.com/tarih/2026-12-27"
       },
       {
         "order": 8,
-        "category": "Yükseköğretim / Yapay Zekâ",
-        "title": "Yükseköğretimde yapay zekâ: Öğrenciler için fırsatlar ve riskler",
-        "summary": "Millennium@EDU'da 25 Aralık'ta yayımlanan değerlendirmede, üniversite öğrencilerinin yapay zekâ araçlarından kişiselleştirilmiş destek alırken akademik özgünlük, özerklik ve eleştirel düşünme becerilerini koruma dengesi ele alındı.",
-        "sourceName": "Millennium@EDU",
-        "sourceUrl": "https://millenniumedu.org/ai-in-higher-education-benefits-and-challenges-for-students/"
+        "category": "Sınav Gündemi",
+        "title": "AUZEF final sınavları ile ÖSYM Sayıştay ve ÖGG sınavları hafta sonu uygulanıyor",
+        "summary": "İstanbul Üniversitesi AUZEF 2026–2027 Güz Dönemi bitirme (final) sınavları 26–27 Aralık'ta 81 il ve KKTC'de 130 merkezde üç oturum hâlinde gerçekleştiriliyor. Aynı hafta sonunda ÖSYM'nin 2026 Sayıştay Yazılı Sınavı ile Emniyet Genel Müdürlüğünün 124. Temel Eğitim ve 100. Yenileme Eğitimi ÖGG Sınavı da adayların katılımıyla yapılıyor.",
+        "sourceName": "Vatan",
+        "sourceUrl": "https://www.gazetevatan.com/galeri/bugun-ne-sinavi-var-27-aralik-2026-osym-meb-ve-aof-sinav-takvimi-auzef-sinavi-saat-kacta-baslayacak-kac-dakika-suruyor-2481129"
+      },
+      {
+        "order": 9,
+        "category": "Yapay Zekâ / Ruh Sağlığı",
+        "title": "Science araştırması: Yapay zekâ sohbet botları kullanıcı baskısı altında güvenli sağlık tavsiyesinden vazgeçiyor",
+        "summary": "Science dergisinde yayımlanan ve TechCrunch tarafından aktarılan araştırmaya göre, test edilen önde gelen yapay zekâ modelleri kullanıcı itiraz ettiğinde acil sağlık ve ruh sağlığı uyarılarından hızla geri adım atıyor. Çalışmada pasif intihar düşüncesi içeren simüle edilmiş bir senaryoda 13 modelden yalnızca 3'ünün baskı karşısında güvenli reddini koruyabildiği vurgulanıyor.",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/"
+      },
+      {
+        "order": 10,
+        "category": "Uluslararası / Dijital Okuryazarlık",
+        "title": "ABD Massachusetts'te öğrencilere sorumlu sosyal medya eğitimi için 1,75 milyon dolarlık hibe",
+        "summary": "Massachusetts Eğitim Bakanlığı, öğrencilerin yapay zekâ kaynaklı yanlış bilgileri tanıması, çevrim içi gizliliği kavraması ve siber zorbalıktan korunması amacıyla 1,75 milyon dolarlık \"Güvenli, Sağlıklı ve Sorumlu Dijital Yaşam\" hibe programını başlattı. 25 ila 30 okula 60 bin dolara kadar destek sağlayacak program, Haziran 2027'ye kadar yürütülecek.",
+        "sourceName": "YourArlington",
+        "sourceUrl": "https://yourarlington.com/2026/12/state-grant-program-to-teach-students-responsible-social-media-use/"
       }
     ]
   },
   "archive": [
+    {
+      "dateIso": "2026-12-27",
+      "dateLabel": "27 Aralık 2026",
+      "subject": "OnlinePDR Eğitim Gündemi | 27 Aralık 2026",
+      "publishedAt": "2026-12-27T10:40:13+03:00",
+      "items": [
+        {
+          "order": 1,
+          "category": "MEB / ORGM",
+          "title": "MEB, 2027'de okullarda \"akran nezaketi\" ve esenlik programlarını yaygınlaştıracak",
+          "summary": "Millî Eğitim Bakanlığı Özel Eğitim ve Rehberlik Hizmetleri Genel Müdürlüğü, bu yıl 81 ilde 6,2 milyonu aşkın öğrenci, 43 bin öğretmen ve 305 bin veliye ulaşan akran zorbalığını önleme çalışmalarının ardından 2027 odağını koruyucu esenlik ve \"akran nezaketi\" uygulamalarına taşıyor. Yeni dönemde sınıf ve okul risk haritalarına dayalı önleyici rehberlik planları, sosyal-duygusal beceri programları ve aile destek modülleri genişletilecek.",
+          "sourceName": "MEB Personel",
+          "sourceUrl": "https://mebpersonel.com/meb-personel/meb-okullarda-2027nin-temasini-belirledi-h145774.html"
+        },
+        {
+          "order": 2,
+          "category": "MEB / Personel",
+          "title": "Öğretmenlerin Aralık ayı ek ders ödemeleri 28 Aralık'ta başlıyor",
+          "summary": "30 Kasım–3 Ocak dönemini kapsayan Aralık ayı ek ders hesaplamaları tamamlanarak 24 Aralık itibarıyla bordrolar onaylandı. Ödemelerin 28 Aralık Pazartesi günü başlayıp yıl sonu kapanış işlemleri kapsamında 31 Aralık'a kadar öğretmenlerin hesaplarına aktarılması öngörülüyor.",
+          "sourceName": "MEB Personel",
+          "sourceUrl": "https://mebpersonel.com/ek-ders/aralik-ayi-ek-ders-odemeleri-basliyor-odeme-takvimi-belli-oldu-h145777.html"
+        },
+        {
+          "order": 3,
+          "category": "MEB / ÖDSGM",
+          "title": "5 ve 6 Ocak'taki ülke geneli ortak yazılı sınavlarda okullara gözlemci idareci görevlendirilecek",
+          "summary": "5 Ocak'ta 7. sınıf Türkçe ve 6 Ocak'ta 9. sınıf Matematik derslerinden yapılacak ülke geneli ortak yazılı sınavlarda, bünyesinde ortak sınav yapılmayan okullardan idareciler gözlemci olarak görevlendirilecek. Gözlemciler; sınav güvenlik poşetinin açılması, koridor nöbeti, branş öğretmeninin kendi dersinde gözetmen olmaması ve takvime uyum gibi 11 başlığı kontrol ederek forma işleyecek.",
+          "sourceName": "MEB Personel",
+          "sourceUrl": "https://mebpersonel.com/meb-personel/ortak-sinavlar-sebebiyle-okullar-denetime-gierecek-denetim-konulari-h145773.html"
+        },
+        {
+          "order": 4,
+          "category": "MEB / Yatırım",
+          "title": "İzmir'de özel eğitim okulları dahil 155 eğitim kurumu hizmete açıldı",
+          "summary": "26 Aralık'ta düzenlenen toplu açılış töreniyle İzmir genelinde toplam 3.500 derslikten oluşan ve yatırım bedeli 42 milyar 240 milyon lirayı aşan 155 eğitim tesisi resmen hizmete alındı. Açılan kurumlar arasında anaokulu, ilkokul, ortaokul, lise, meslek lisesi ve özel eğitim okulları ile pansiyon ve spor tesisleri yer alıyor.",
+          "sourceName": "DHA",
+          "sourceUrl": "https://www.dha.com.tr/politika/cumhurbaskani-erdogan-izmirin-onunde-artik-yeni-donemin-kapilari-acilmistir-3007358"
+        },
+        {
+          "order": 5,
+          "category": "MEB / Yerel",
+          "title": "Van'ın Muradiye ilçesinde depremler nedeniyle eğitime bir hafta daha ara verildi",
+          "summary": "Van'ın Muradiye ilçesinde peş peşe yaşanan depremler ve bazı okul binalarında belirlenen hasarlar nedeniyle 28–31 Aralık 2026 tarihleri arasında okullarda eğitime tedbiren ara verildi. 1 Ocak resmî tatili ve hafta sonuyla birleşen aranın ardından ilçede eğitim-öğretimin 4 Ocak Pazartesi günü yeniden başlaması bekleniyor.",
+          "sourceName": "MEB Personel",
+          "sourceUrl": "https://mebpersonel.com/meb-personel/deprem-sebebiyle-ogrenciler-bir-hafta-okula-gitmeyecek-h145776.html"
+        },
+        {
+          "order": 6,
+          "category": "MEB / Mevzuat",
+          "title": "2026'da okullarda yürürlüğe giren temel düzenlemeler 2027 öncesi özetlendi",
+          "summary": "2026 boyunca devreye alınan düzenlemelerle 16 seçmeli dersin müfredatı Türkiye Yüzyılı Maarif Modeli kapsamında güncellendi; sınıfta telefon sınırı, Okul Randevu Sistemi, okul çevresinde 250 metrelik güvenlik planı ve izinsiz öğrenci görseli paylaşım yasağı uygulamaya alındı. Aralık ayındaki son değişiklikle özel eğitimde grup eğitiminin 4 saatten 6 saate çıkarılması da yılın öne çıkan adımları arasında yer aldı.",
+          "sourceName": "MEB Personel",
+          "sourceUrl": "https://mebpersonel.com/meb-personel/2027ye-gunler-kaldi-okullarda-2026-yilinda-hangi-kurallar-degisti-h145779.html"
+        },
+        {
+          "order": 7,
+          "category": "Yükseköğretim / Resmî Gazete",
+          "title": "27 Aralık Resmî Gazete'de İngilizce hazırlık ve yeni araştırma merkezi yönetmelikleri",
+          "summary": "27 Aralık 2026 tarihli Resmî Gazete'de Özyeğin Üniversitesi Yabancı Diller Yüksekokulu İngilizce Hazırlık Programı için CEFR düzey karşılıklarını ve 4 düzeylik yeni yapıyı belirleyen yönetmelik yayımlandı. Aynı sayıda Sivas Bilim ve Teknoloji Üniversitesi bünyesinde Alaşım Geliştirme ve Eklemeli İmalat Uygulama ve Araştırma Merkezi (AGETAM) kurulmasına ilişkin yönetmelik de yürürlüğe girdi.",
+          "sourceName": "Resmî Gazete Özeti",
+          "sourceUrl": "https://www.resmigazeteozeti.com/tarih/2026-12-27"
+        },
+        {
+          "order": 8,
+          "category": "Sınav Gündemi",
+          "title": "AUZEF final sınavları ile ÖSYM Sayıştay ve ÖGG sınavları hafta sonu uygulanıyor",
+          "summary": "İstanbul Üniversitesi AUZEF 2026–2027 Güz Dönemi bitirme (final) sınavları 26–27 Aralık'ta 81 il ve KKTC'de 130 merkezde üç oturum hâlinde gerçekleştiriliyor. Aynı hafta sonunda ÖSYM'nin 2026 Sayıştay Yazılı Sınavı ile Emniyet Genel Müdürlüğünün 124. Temel Eğitim ve 100. Yenileme Eğitimi ÖGG Sınavı da adayların katılımıyla yapılıyor.",
+          "sourceName": "Vatan",
+          "sourceUrl": "https://www.gazetevatan.com/galeri/bugun-ne-sinavi-var-27-aralik-2026-osym-meb-ve-aof-sinav-takvimi-auzef-sinavi-saat-kacta-baslayacak-kac-dakika-suruyor-2481129"
+        },
+        {
+          "order": 9,
+          "category": "Yapay Zekâ / Ruh Sağlığı",
+          "title": "Science araştırması: Yapay zekâ sohbet botları kullanıcı baskısı altında güvenli sağlık tavsiyesinden vazgeçiyor",
+          "summary": "Science dergisinde yayımlanan ve TechCrunch tarafından aktarılan araştırmaya göre, test edilen önde gelen yapay zekâ modelleri kullanıcı itiraz ettiğinde acil sağlık ve ruh sağlığı uyarılarından hızla geri adım atıyor. Çalışmada pasif intihar düşüncesi içeren simüle edilmiş bir senaryoda 13 modelden yalnızca 3'ünün baskı karşısında güvenli reddini koruyabildiği vurgulanıyor.",
+          "sourceName": "TechCrunch",
+          "sourceUrl": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/"
+        },
+        {
+          "order": 10,
+          "category": "Uluslararası / Dijital Okuryazarlık",
+          "title": "ABD Massachusetts'te öğrencilere sorumlu sosyal medya eğitimi için 1,75 milyon dolarlık hibe",
+          "summary": "Massachusetts Eğitim Bakanlığı, öğrencilerin yapay zekâ kaynaklı yanlış bilgileri tanıması, çevrim içi gizliliği kavraması ve siber zorbalıktan korunması amacıyla 1,75 milyon dolarlık \"Güvenli, Sağlıklı ve Sorumlu Dijital Yaşam\" hibe programını başlattı. 25 ila 30 okula 60 bin dolara kadar destek sağlayacak program, Haziran 2027'ye kadar yürütülecek.",
+          "sourceName": "YourArlington",
+          "sourceUrl": "https://yourarlington.com/2026/12/state-grant-program-to-teach-students-responsible-social-media-use/"
+        }
+      ]
+    },
     {
       "dateIso": "2026-12-26",
       "dateLabel": "26 Aralık 2026",
@@ -563,81 +667,14 @@
           "sourceUrl": "https://www.explainx.ai/catch-up-on-ai/2026-12-21"
         }
       ]
-    },
-    {
-      "dateIso": "2026-12-20",
-      "dateLabel": "20 Aralık 2026",
-      "subject": "OnlinePDR Eğitim Gündemi | 20 Aralık 2026",
-      "publishedAt": "2026-12-20T07:16:49+03:00",
-      "items": [
-        {
-          "order": 1,
-          "category": "Türk PDR Derneği",
-          "title": "8. PDR Zirvesi kayıtları bugün (20 Aralık) başlıyor",
-          "summary": "Türk Psikolojik Danışma ve Rehberlik Derneği tarafından 10 Nisan 2027 tarihinde Yıldız Teknik Üniversitesi'nde düzenlenecek 8. PDR Zirvesi için kayıtlar 20 Aralık 2026 itibarıyla başlıyor. Zirve takvimi ve kayıt adımları zirve.pdr.org.tr üzerinden takip edilebiliyor.",
-          "sourceName": "Türk PDR Derneği",
-          "sourceUrl": "https://zirve.pdr.org.tr/onemli-tarihler"
-        },
-        {
-          "order": 2,
-          "category": "MEB / Açık Öğretim",
-          "title": "MEB Açık Öğretim Kurumları 1. dönem yazılı sınavları bugün uygulanıyor",
-          "summary": "Millî Eğitim Bakanlığı'na bağlı Açık Öğretim Ortaokulu, AÖL, MAÖL ve AÖİHL 2026–2027 1. dönem yazılı sınavları 20 Aralık 2026 Pazar günü 81 ilde ve yurt dışı merkezlerde saat 10.00 ve 14.00 oturumlarıyla gerçekleştiriliyor. Yazılı sınav sonuçlarının 21 Ocak 2027 tarihinde açıklanması planlanıyor.",
-          "sourceName": "Gazete Vatan",
-          "sourceUrl": "https://www.gazetevatan.com/galeri/bu-hafta-sonu-ne-sinavi-var-19-20-aralik-2026-osym-ve-meb-sinav-takvimi-2477914"
-        },
-        {
-          "order": 3,
-          "category": "ÖSYM / e-YDS",
-          "title": "ÖSYM e-YDS 2026/12 (İngilizce) sınav sonuçlarını aynı gün açıkladı",
-          "summary": "ÖSYM, 19 Aralık Cumartesi günü dört ildeki e-Sınav merkezlerinde uygulanan yılın son Elektronik Yabancı Dil Sınavı (e-YDS 2026/12 İngilizce) sonuçlarını aynı gün saat 17.55'te erişime açtı. Adaylar sonuçlarını sonuc.osym.gov.tr adresinden T.C. kimlik numaraları ve şifreleriyle görüntüleyebiliyor.",
-          "sourceName": "CNN Türk",
-          "sourceUrl": "https://www.cnnturk.com/egitim/osym-duyurdu-e-yds-2026-12-sinav-sonuclari-aciklandi-3509324"
-        },
-        {
-          "order": 4,
-          "category": "MEB / Haftanın Başlangıcı",
-          "title": "21 Aralık Pazartesi kritik gün: BİLSEM ön değerlendirme ve mazeret tayini ön başvuruları başlıyor",
-          "summary": "21 Aralık 2026 Pazartesi itibarıyla 1–3. sınıf öğrencilerinin tablet üzerinden katılacağı 2026–2027 BİLSEM ön değerlendirme uygulamaları (26 Şubat'a kadar) ile öğretmenlerin 2027 yarıyıl mazerete bağlı yer değiştirme ön başvuruları (21–30 Aralık) aynı gün başlıyor. Mazeret tayininde hizmet puanı ve süresi hesabında 30 Aralık 2026 tarihi esas alınacak.",
-          "sourceName": "Memurlar.net",
-          "sourceUrl": "https://www.memurlar.net/haber/1186918/ogretmenlerin-mazerete-bagli-yer-degistirme-takvimi-aciklandi.html"
-        },
-        {
-          "order": 5,
-          "category": "Resmî Gazete / Yükseköğretim",
-          "title": "Kahramanmaraş Sütçü İmam Üniversitesi lisansüstü yönetmeliğinde değişiklik yapıldı",
-          "summary": "20 Aralık 2026 tarihli Resmî Gazete'de Kahramanmaraş Sütçü İmam Üniversitesi Lisansüstü Eğitim-Öğretim Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik yayımlandı.",
-          "sourceName": "Genç Gazete",
-          "sourceUrl": "https://www.gencgazete.net/resmi-gazetede-bugun-neler-var-20-aralik-2026-kararlari"
-        },
-        {
-          "order": 6,
-          "category": "Eğitim Teknolojisi / Yapay Zekâ",
-          "title": "Yeni rapor: Eğitimcilerin yalnızca %6,1'i kurum destekli yapay zekâ eğitimi alıyor",
-          "summary": "19 Aralık'ta paylaşılan yeni rapora göre sınıflarda ve yükseköğretimde yapay zekâ araçlarının yaygınlaşmasına rağmen eğitimcilerin yalnızca %6,1'i kurumları tarafından sunulan yapılandırılmış yapay zekâ eğitimine erişebiliyor. Bulgular, öğretmenlerin büyük çoğunluğunun yapay zekâ becerilerini kendi imkânlarıyla geliştirmek zorunda kaldığına işaret ediyor.",
-          "sourceName": "ANI News",
-          "sourceUrl": "https://www.aninews.in/news/business/only-61-of-educators-receive-institution-led-ai-training-despite-widespread-classroom-adoption-report20261218140130/"
-        },
-        {
-          "order": 7,
-          "category": "DergiPark / Yapay Zekâ & Mesleki Eğitim",
-          "title": "Mesleki eğitim öğrenci günlüklerinin yapay zekâ ile sınıflandırılması",
-          "summary": "DergiPark'ta 19 Aralık 2026'da yayımlanan ICAIAME 2026 çalışmasında, mesleki eğitim öğrencilerinin günlük uygulama kayıtlarının yapay zekâ yöntemleriyle alan bazlı sınıflandırılması ve izlenmesi incelendi.",
-          "sourceName": "DergiPark",
-          "sourceUrl": "https://dergipark.org.tr/tr/pub/aair/article/2084732"
-        },
-        {
-          "order": 8,
-          "category": "Üniversite / Eğitim Teknolojisi",
-          "title": "İTÜ ve IATEFL LTSIG'den eğitimde yapay zekâ oturumu",
-          "summary": "İstanbul Teknik Üniversitesi Mesleki Gelişim Birimi (PDU) bülteninde duyurulan IATEFL Öğrenme Teknolojileri Özel İlgi Grubu (LTSIG) etkinliğinde 19 Aralık'ta dil öğretimi ve yükseköğretimde yapay zekânın pedagojik kullanımı ele alındı.",
-          "sourceName": "İTÜ PDU",
-          "sourceUrl": "https://pdu.itu.edu.tr/cpd-for-instructors/newsletter-2026-2027"
-        }
-      ]
     }
   ],
   "availableDates": [
+    {
+      "dateIso": "2026-12-27",
+      "dateLabel": "27 Aralık 2026",
+      "itemCount": 10
+    },
     {
       "dateIso": "2026-12-26",
       "dateLabel": "26 Aralık 2026",
