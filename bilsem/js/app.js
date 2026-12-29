@@ -858,6 +858,15 @@
         </div>
 
         <div class="segmented-group">
+          <span class="seg-label">🎚️ Zorluk:</span>
+          ${(App.DIFFICULTY_ORDER || ['easy', 'normal', 'hard']).map((mid) => {
+            const dm = App.DIFFICULTY_MODES[mid];
+            const curMode = (s.settings && s.settings.difficultyMode) || 'normal';
+            return `<button class="seg-btn ${curMode === mid ? 'active' : ''}" data-home-diff="${mid}" title="${escapeHtml(dm.desc)}">${dm.icon} ${dm.label}</button>`;
+          }).join('')}
+        </div>
+
+        <div class="segmented-group">
           <span class="seg-label">🎨 Tema:</span>
           ${App.THEME_ORDER.map((tid) => {
             const th = App.THEMES[tid];
@@ -871,6 +880,11 @@
           <div class="hero-badge-row">
             <span class="pill-tag">${s.profile.avatar} ${escapeHtml(s.profile.name)}</span>
             <span class="pill-tag">🎒 ${gConf.label} (${gConf.ageLabel})</span>
+            ${
+              s.settings && s.settings.difficultyMode && s.settings.difficultyMode !== 'normal' && App.DIFFICULTY_MODES[s.settings.difficultyMode]
+                ? `<span class="pill-tag">${App.DIFFICULTY_MODES[s.settings.difficultyMode].icon} ${App.DIFFICULTY_MODES[s.settings.difficultyMode].label} Modu</span>`
+                : ''
+            }
             <span class="pill-tag">${rank.icon} ${rank.name}</span>
           </div>
           <h1 class="hero-title">${dailyDone ? 'Bugünün BİLSEM Görevi Tamamlandı! 🎉' : `Bugünkü ${gConf.label} BİLSEM Görevine Hazır mısın?`}</h1>
@@ -997,6 +1011,17 @@
         refreshTopbar();
         renderHome();
         showToast(`🎒 ${App.GRADES[g].label} seçildi! (İlerlemen korundu)`);
+      };
+    });
+
+    document.querySelectorAll('[data-home-diff]').forEach((btn) => {
+      btn.onclick = () => {
+        App.Audio.playClick();
+        const mid = btn.dataset.homeDiff;
+        App.Storage.setDifficultyMode(mid);
+        renderHome();
+        const dm = App.DIFFICULTY_MODES[mid];
+        showToast(`${dm.icon} ${dm.label} zorluk modu aktif! (${dm.desc})`);
       };
     });
 
@@ -2515,6 +2540,19 @@
             </div>
 
             <div class="field-group">
+              <label>Zorluk Ayarı (Sınıf İçi Kalibrasyon)</label>
+              <select id="set-difficulty-mode" class="field-select">
+                ${(App.DIFFICULTY_ORDER || ['easy', 'normal', 'hard'])
+                  .map((mid) => {
+                    const dm = App.DIFFICULTY_MODES[mid];
+                    const cur = (s.settings && s.settings.difficultyMode) || 'normal';
+                    return `<option value="${mid}" ${cur === mid ? 'selected' : ''}>${dm.icon} ${dm.label} — ${dm.desc}</option>`;
+                  })
+                  .join('')}
+              </select>
+            </div>
+
+            <div class="field-group">
               <label>Günlük Görev Hedefi</label>
               <select id="set-daily-count" class="field-select">
                 ${[8, 10, 12, 15, 20, 24]
@@ -2633,6 +2671,10 @@
         App.Storage.setGrade(newGrade);
       }
       s.settings.dailyGoalQuestions = Number($('set-daily-count').value);
+      const diffEl = $('set-difficulty-mode');
+      if (diffEl && App.DIFFICULTY_MODES[diffEl.value]) {
+        s.settings.difficultyMode = diffEl.value;
+      }
       s.settings.allLevelsUnlocked = $('set-unlock-all').checked;
       App.Storage.save(true);
       refreshTopbar();

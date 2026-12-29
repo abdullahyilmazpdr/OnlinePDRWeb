@@ -1,6 +1,6 @@
 # OnlinePDR — BİLSEM Zeka Akademisi (Ücretsiz 1., 2. ve 3. Sınıf BİLSEM Hazırlık Oyunu)
 
-> OnlinePDR tarafından geliştirilen **BİLSEM Zeka Akademisi** (https://onlinepdr.com/bilsem/), Bilim ve Sanat Merkezleri (BİLSEM) Genel Zihinsel Yetenek Grup Tarama Sınavı'na hazırlanan ilkokul 1., 2. ve 3. sınıf (6-9 yaş) öğrencileri için tamamen ücretsiz, Türkçe sesli destekli, 25 bilişsel alanı kapsayan, 3 aşamalı gerçek tablet sınav provası sunan, PWA mobil uygulama olarak indirilebilen ve veli takip paneline sahip etkileşimli bir zeka ve sınav hazırlık platformudur.
+> OnlinePDR tarafından geliştirilen **BİLSEM Zeka Akademisi** (https://onlinepdr.com/bilsem/), Bilim ve Sanat Merkezleri (BİLSEM) Genel Zihinsel Yetenek Grup Tarama Sınavı'na hazırlanan ilkokul 1., 2. ve 3. sınıf (6-9 yaş) öğrencileri için tamamen ücretsiz, Türkçe sesli destekli, 26 bilişsel alanı kapsayan, Kolay/Normal/Şampiyon zorluk modlu, 3 aşamalı gerçek tablet sınav provası sunan, PWA mobil uygulama olarak indirilebilen ve veli takip paneline sahip etkileşimli bir zeka ve sınav hazırlık platformudur.
 
 ## Temel Özellikler
 - **URL:** https://onlinepdr.com/bilsem/
@@ -10,10 +10,10 @@
 - **Platform:** Web (PC/Mac), Tablet ve Mobil PWA ("Uygulamayı İndir" ile Android/iOS ana ekran kurulumu ve çevrimdışı çalışma)
 - **Temalar:** 3 seçilebilir tema — Uzay Akademisi, Ekoloji Kaşifi ve Bulut Bahçesi (açık renkli ferah tema)
 - **Erişilebilirlik:** 1. sınıf öğrencileri için okuma yükü gerektirmeyen otomatik Türkçe sesli soru okuma (Web Speech API)
-- **Veli Takibi ve Kalıcı Hafıza:** Çarpma işlemi korumalı Veli Paneli, son 14 günlük çalışma grafiği, 25 alan başarı yüzdeleri, ortalama cevap süresi, LocalStorage + IndexedDB çift katmanlı yerel koruma ve isteğe bağlı ücretsiz Google E-Tablolar bulut eşitlemesi.
+- **Veli Takibi ve Kalıcı Hafıza:** Çarpma işlemi korumalı Veli Paneli, son 14 günlük çalışma grafiği, 26 alan başarı yüzdeleri, ortalama cevap süresi, LocalStorage + IndexedDB çift katmanlı yerel koruma ve isteğe bağlı ücretsiz Google E-Tablolar bulut eşitlemesi.
 - **KVKK ve Gizlilik:** 6698 sayılı KVKK uyumlu ilk açılış veli onay ekranı, hassas veri (T.C. Kimlik No, okul, telefon vb.) toplanmaması, misafir modu (kayıt tutmama) ve tek tıkla veri silme hakkı.
 
-## Kapsanan Tüm 25 BİLSEM Bilişsel Alanı (Her Biri Seviye 1 → 10)
+## Kapsanan Tüm 26 BİLSEM Bilişsel Alanı (Her Biri Seviye 1 → 10)
 
 ### 1. Şekil ve Uzay Galaksisi (6 Alan)
 - **Şekil Çevirme:** 90°, 180°, 270° asimetrik şekil döndürme ve ayna tuzakları
@@ -31,13 +31,14 @@
 - **Algoritma:** Asteroid engelli ızgarada ok komutlarıyla kodlama rotası bulma
 - **Terazi ve Denge:** 1, 2 ve 3 terazili görsel ağırlık eşitliği ve yerine koyma çıkarımı
 
-### 3. Görsel Zeka Galaksisi (6 Alan)
-- **Parça Bütün:** Eksik köşe/parça tamamlama ve çoklu parça birleştirme
+### 3. Görsel Zeka Galaksisi (7 Alan)
+- **Parça Bütün:** Eksik köşe/parça tamamlama, çoklu parça birleştirme, polyomino 3×3 kare tamamlama ve iç içe renkli çerçeve mozaikleri
 - **Negatif Şekiller:** Siyah-beyaz şekil-zemin ters çevirme ve 3×3/4×4 negatif tablolar
-- **Görsel Zeka:** Şeffaf kart üst üste bindirme (+), çıkarma (−) ve çakışan silme (XOR)
+- **Görsel Zeka:** Şeffaf kart üst üste bindirme (+), çıkarma (−), XOR ve çizgi kafesinde gizli şekil (embedded figure) tarama
 - **İlişkilendirme:** Kavramsal nesne eşleştirme, ortak grup bulma ve görsel analoji
 - **Görsel Sıralama:** Adet, boyut, yakıt seviyesi, açısal dönme ve yörünge ilerlemesi
-- **Sınıflama (Kural Bozucu):** Dolu/boş, köşeli/yuvarlak, iç-dış eşleşme, kenar sayısı = nokta sayısı ve döndürme/ayna ayrımı
+- **Sınıflama (Kural Bozucu):** Dolu/boş, köşeli/yuvarlak, Venn içinde/dışında konum kuralı, iç-dış eşleşme ve ikili görsel dönüşüm kural bozucu
+- **Resfebe ve Kavram İlişkisi:** 2–3 parçalı görsel/harfli resfebe, sayısal resfebe (100+ME=YÜZME), MEB 2016 kavram analojisi ve farklı anlam ilişkisi bulma
 
 ### 4. Dikkat, Sayısal, Saat ve Bellek Galaksisi (7 Alan)
 - **Dikkat:** Farklı robotu yakalama, hedef tarama-sayma ve 3×3 mikro fark karşılaştırma
@@ -48,10 +49,11 @@
 - **Görsel Takip (Yol Bulma):** Kesişen kabloları gözle kesintisiz takip ederek hedefi bulma
 - **Saatler:** Analog-dijital eşleştirme, tek/çift adımlı zaman kaydırma, ilerleyen ve hızlanan saat örüntüleri, saat analojisi, 2×2/3×3 saat matrisi ve rakamsız duvar saati ayna simetrisi
 
-## Sınıf Seviyelerine Göre Zorluk Kalibrasyonu
-- **1. Sınıf (6-7 yaş):** Zorluk bandı 1–6, günde 10 soru, +750 ms destekleyici bellek süresi, 19 dk 25 Alan Tarama Sınavı ve 3 Aşamalı Gerçek Tablet Sınav Provası.
-- **2. Sınıf (7-8 yaş):** Zorluk bandı 3–8, günde 12 soru, 21 dk 25 Alan Tarama Sınavı ve 3 Aşamalı Gerçek Tablet Sınav Provası.
-- **3. Sınıf (8-9 yaş):** Zorluk bandı 5–10, günde 15 soru, hızlı bellek modu, 25 dk 30 Soruluk Tam Deneme.
+## Sınıf Seviyelerine Göre Zorluk Kalibrasyonu (+ Kolay / Normal / Şampiyon Modu)
+- **1. Sınıf (6-7 yaş):** Zorluk bandı 1–6, günde 10 soru, +750 ms destekleyici bellek süresi, 20 dk 26 Alan Tarama Sınavı ve 3 Aşamalı Gerçek Tablet Sınav Provası.
+- **2. Sınıf (7-8 yaş):** Zorluk bandı 3–8, günde 12 soru, 22 dk 26 Alan Tarama Sınavı ve 3 Aşamalı Gerçek Tablet Sınav Provası.
+- **3. Sınıf (8-9 yaş):** Zorluk bandı 5–10 (eski 4. sınıf üst düzey BİLSEM soru tarzları dâhil), günde 15 soru, hızlı bellek modu, 25 dk 30 Soruluk Tam Deneme.
+- **Zorluk Ayarı:** Her sınıf içinde veliler ve öğrenciler tek tıkla **Kolay (-1)**, **Normal (0)** veya **Şampiyon (+1)** zorluk modunu seçebilir.
 
 ## OnlinePDR Ekosistemi ve İletişim
 - [OnlinePDR Ana Sayfa](https://onlinepdr.com/)

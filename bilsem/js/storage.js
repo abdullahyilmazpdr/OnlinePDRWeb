@@ -148,6 +148,7 @@
         sfxEnabled: true,
         allLevelsUnlocked: false,
         dailyGoalQuestions: gConf.dailyCount,
+        difficultyMode: 'normal',
       },
       stats: {
         totalStars: 0,
@@ -196,7 +197,14 @@
         grade,
         theme: App.THEMES[raw.profile && raw.profile.theme] ? raw.profile.theme : base.profile.theme,
       },
-      settings: { ...base.settings, ...(raw.settings || {}) },
+      settings: {
+        ...base.settings,
+        ...(raw.settings || {}),
+        difficultyMode:
+          App.DIFFICULTY_MODES && raw.settings && App.DIFFICULTY_MODES[raw.settings.difficultyMode]
+            ? raw.settings.difficultyMode
+            : 'normal',
+      },
       stats: { ...base.stats, ...(raw.stats || {}) },
       dailyLogs: raw.dailyLogs && typeof raw.dailyLogs === 'object' ? { ...raw.dailyLogs } : {},
       badges: Array.isArray(raw.badges) ? Array.from(new Set(raw.badges)) : [],
@@ -731,6 +739,9 @@
     if (((s.domains.saatler && s.domains.saatler.correct) || 0) >= 10) {
       grant('time_master');
     }
+    if (((s.domains.resfebe && s.domains.resfebe.correct) || 0) >= 10) {
+      grant('resfebe_master');
+    }
 
     return earned;
   }
@@ -759,6 +770,14 @@
     if (!App.THEMES[themeId]) return;
     const s = getState();
     s.profile.theme = themeId;
+    save(true);
+    return s;
+  }
+
+  function setDifficultyMode(modeId) {
+    if (!App.DIFFICULTY_MODES || !App.DIFFICULTY_MODES[modeId]) return;
+    const s = getState();
+    s.settings.difficultyMode = modeId;
     save(true);
     return s;
   }
@@ -903,6 +922,7 @@
     recordExamResult,
     setGrade,
     setTheme,
+    setDifficultyMode,
     getCurrentRank,
     getNextRank,
     getDomainAccuracy,

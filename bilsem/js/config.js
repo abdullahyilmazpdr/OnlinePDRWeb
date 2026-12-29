@@ -20,7 +20,7 @@
       shortName: 'Uzay',
       icon: '🚀',
       brandTitle: 'BİLSEM Uzay Akademisi',
-      mapTitle: '🌌 25 BİLSEM Gezegeni — Seviye Seviye Çalış',
+      mapTitle: '🌌 26 BİLSEM Gezegeni — Seviye Seviye Çalış',
       metaThemeColor: '#0b1026',
       desc: 'Yıldızlar, gezegenler ve uzay keşfi teması',
       previewColors: ['#0b1026', '#4f46e5', '#f59e0b'],
@@ -31,7 +31,7 @@
       shortName: 'Ekoloji',
       icon: '🌿',
       brandTitle: 'BİLSEM Ekoloji Kaşifi',
-      mapTitle: '🌳 25 BİLSEM Doğa İstasyonu — Seviye Seviye Çalış',
+      mapTitle: '🌳 26 BİLSEM Doğa İstasyonu — Seviye Seviye Çalış',
       metaThemeColor: '#082f23',
       desc: 'Orman, doğa ve ekolojik keşif teması',
       previewColors: ['#082f23', '#10b981', '#eab308'],
@@ -42,7 +42,7 @@
       shortName: 'Bulut Bahçesi',
       icon: '☀️',
       brandTitle: 'BİLSEM Bulut Bahçesi',
-      mapTitle: '☁️ 25 BİLSEM Zeka Durağı — Seviye Seviye Çalış',
+      mapTitle: '☁️ 26 BİLSEM Zeka Durağı — Seviye Seviye Çalış',
       metaThemeColor: '#eff6ff',
       desc: 'Açık renkli, aydınlık ve göz yormayan ferah tema',
       previewColors: ['#eff6ff', '#2563eb', '#f97316'],
@@ -50,6 +50,36 @@
   };
 
   App.THEME_ORDER = ['space', 'eco', 'light'];
+
+  // 3-Kademeli Zorluk / Kolaylık Ayarı (Her sınıf & seviye üzerine uygulanır)
+  App.DIFFICULTY_MODES = {
+    easy: {
+      id: 'easy',
+      label: 'Kolay',
+      icon: '🌱',
+      delta: -1,
+      memoryBonusMs: 400,
+      desc: 'Daha rahat alıştırma (-1 zorluk adımı, ekstra bellek süresi)',
+    },
+    normal: {
+      id: 'normal',
+      label: 'Normal',
+      icon: '⚖️',
+      delta: 0,
+      memoryBonusMs: 0,
+      desc: 'Gerçek MEB BİLSEM sınıf düzeyine göre dengeli zorluk',
+    },
+    hard: {
+      id: 'hard',
+      label: 'Şampiyon',
+      icon: '🔥',
+      delta: 1,
+      memoryBonusMs: -250,
+      desc: 'İleri düzey meydan okuma (+1 zorluk adımı; 3. sınıfta üst düzey sorular)',
+    },
+  };
+
+  App.DIFFICULTY_ORDER = ['easy', 'normal', 'hard'];
 
   // =========================================================================
   // 1., 2. VE 3. SINIF MÜFREDAT VE ZORLUK KALİBRASYONU
@@ -81,11 +111,11 @@
       minDiff: 3,       // Seviye 1 -> Generator Difficulty 3 (2. sınıf düzeyi başlangıç)
       maxDiff: 8,       // Seviye 10 -> Generator Difficulty 8 (2. sınıf şampiyon düzeyi)
       examBaseDiff: 3,
-      examMaxDiff: 7,
+      examMaxDiff: 8,
       dailyCount: 12,
       memoryBonusMs: 0,
       voiceDefault: true,
-      desc: 'Çok kurallı örüntüler, 2×2/3×3 matris, küp açılımı, iki aşamalı terazi, 4×4 algoritma ve önden perspektif (7-8 yaş).',
+      desc: 'Çok kurallı örüntüler, 2×2/3×3 matris, geçerli/geçersiz küp açılımı, çapraz katlama, 4×4 mini sudoku, sayısal terazi ve resfebe (7-8 yaş).',
     },
     3: {
       grade: 3,
@@ -94,13 +124,13 @@
       badge: '3. Sınıf Şampiyon',
       startLevel: 1,
       minDiff: 5,       // Seviye 1 -> Generator Difficulty 5 (İleri başlangıç)
-      maxDiff: 10,      // Seviye 10 -> Generator Difficulty 10 (Gerçek 3. sınıf ileri BİLSEM!)
+      maxDiff: 10,      // Seviye 10 -> Generator Difficulty 10 (Gerçek 3. sınıf + üst düzey şampiyon!)
       examBaseDiff: 6,
       examMaxDiff: 10,
       dailyCount: 15,
       memoryBonusMs: -550,
       voiceDefault: false,
-      desc: '3×3 Latin matrisler, çift katlama, yandan perspektif, bileşik terazi, tekrarlı 4’lü şifreleme, XOR sentez ve 5×5 algoritma (8-9 yaş).',
+      desc: 'Çift nesneli ve XOR 3×3 matrisler, dönen zar, kiralite döndürme, çapraz katlama, 3 terazili denklem, kriptogram, sudoku ve ileri resfebe (8-9 yaş).',
     },
   };
 
@@ -322,8 +352,19 @@
       icon: '🔍',
       color: '#9D174D',
       isNew: true,
-      shortDesc: 'Üçü aynı kurala uyuyor, kuralı bozanı yakala!',
-      parentTip: 'MEB BİLSEM’in temel alt testlerinden soyut sınıflama ve kural dışı olanı ayırt etme becerisi.',
+      shortDesc: 'Üçü aynı kurala uyuyor, kuralı bozanı veya Venn bölgesini yakala!',
+      parentTip: 'MEB BİLSEM’in temel alt testlerinden soyut sınıflama, Venn bölge algısı ve ikili ilişki kural dışı tespiti.',
+    },
+    {
+      id: 'resfebe',
+      name: 'Resfebe ve Kavram',
+      planetName: 'Sözcük Galaksisi',
+      galaxy: 'visual',
+      icon: '🔡',
+      color: '#C026D3',
+      isNew: true,
+      shortDesc: 'Görsel, sayı ve harfleri birleştirip gizli kelimeyi veya kavram bağını bul!',
+      parentTip: 'BİLSEM örnek sınavlarında ve 2016 MEB kitapçıklarında öne çıkan görsel-sözel resfebe, kavram analojisi ve anlam ilişkisi becerisi.',
     },
 
     // --- Galaxy 4: Dikkat, Sayısal ve Bellek (6) ---
@@ -427,6 +468,7 @@
     { id: 'cube_architect', name: 'Küp Mimarı', icon: '🧊', desc: 'Küpler, Perspektif veya Küp Açılımında 10 doğru!' },
     { id: 'cipher_hero', name: 'Şifre ve Denge Ustası', icon: '🔐', desc: 'Şifreleme, Algoritma veya Terazide 10 doğru!' },
     { id: 'time_master', name: 'Zaman Ustası', icon: '🕒', desc: 'Saatler kategorisinde 10 doğru yaptın!' },
+    { id: 'resfebe_master', name: 'Resfebe Ustası', icon: '🔡', desc: 'Resfebe ve Kavram alanında 10 doğru yaptın!' },
     { id: 'exam_hero', name: 'Sınav Kahramanı', icon: '🎓', desc: 'İlk BİLSEM Deneme Sınavını tamamladın!' },
     { id: 'hundred_club', name: '100 Doğru Kulübü', icon: '⭐', desc: 'Toplam 100 doğru cevaba ulaştın!' },
   ];

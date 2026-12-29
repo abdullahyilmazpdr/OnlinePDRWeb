@@ -34,31 +34,34 @@
     return true;
   }
 
-  // Maps student's visible Seviye (1..10) + Grade (1, 2, 3) into true pedagogical generator difficulty (1..10):
-  //   1. Sınıf: Seviye 1..10 -> Generator Diff 1..6  (concrete, accessible, zero overwhelm)
-  //   2. Sınıf: Seviye 1..10 -> Generator Diff 3..8  (intermediate, multi-rule, balanced)
-  //   3. Sınıf: Seviye 1..10 -> Generator Diff 5..10 (advanced BİLSEM championship tier)
-  function mapGradeDifficulty(userLevel, gradeNum) {
+  // Maps student's visible Seviye (1..10) + Grade (1, 2, 3) + Difficulty Mode ('easy'|'normal'|'hard') into generator difficulty (1..10):
+  //   1. Sınıf: Seviye 1..10 -> Diff 1..6  (Kolay: 1..5, Şampiyon: 2..7)
+  //   2. Sınıf: Seviye 1..10 -> Diff 3..8  (Kolay: 2..7, Şampiyon: 4..9)
+  //   3. Sınıf: Seviye 1..10 -> Diff 5..10 (Kolay: 4..9, Şampiyon: 6..10)
+  function mapGradeDifficulty(userLevel, gradeNum, diffModeId = 'normal') {
     const g = App.GRADES[gradeNum] || App.GRADES[1];
+    const dm = (App.DIFFICULTY_MODES && App.DIFFICULTY_MODES[diffModeId]) || { delta: 0 };
     const clamped = Math.max(1, Math.min(App.MAX_LEVEL, Math.round(userLevel)));
     const ratio = (clamped - 1) / (App.MAX_LEVEL - 1);
-    const mapped = Math.round(g.minDiff + ratio * (g.maxDiff - g.minDiff));
+    const mapped = Math.round(g.minDiff + ratio * (g.maxDiff - g.minDiff)) + (dm.delta || 0);
     return Math.max(1, Math.min(App.MAX_LEVEL, mapped));
   }
 
-  function applyGradeCalibration(q, displayLevel, gradeNum) {
+  function applyGradeCalibration(q, displayLevel, gradeNum, diffModeId = 'normal') {
     const gConf = App.GRADES[gradeNum] || App.GRADES[1];
+    const dm = (App.DIFFICULTY_MODES && App.DIFFICULTY_MODES[diffModeId]) || { memoryBonusMs: 0 };
     if (q) {
       q.displayLevel = displayLevel;
       q.grade = gConf.grade;
+      q.difficultyMode = dm.id || 'normal';
       if (q.isMemory && q.memoryDurationMs) {
-        q.memoryDurationMs = Math.max(3200, q.memoryDurationMs + (gConf.memoryBonusMs || 0));
+        q.memoryDurationMs = Math.max(2800, q.memoryDurationMs + (gConf.memoryBonusMs || 0) + (dm.memoryBonusMs || 0));
       }
     }
     return q;
   }
 
-  // Generate question with explicit grade calibration (or raw internal difficulty if opts.rawDifficulty = true)
+  // Generate question with explicit grade + difficultyMode calibration (or raw internal difficulty if opts.rawDifficulty = true)
   function generateQuestion(domainId, level = 1, opts = {}) {
     const gen = App.Generators[domainId];
     if (!gen) {
@@ -66,8 +69,9 @@
     }
     const state = App.Storage.getState();
     const gradeNum = opts.grade || state.profile.grade || 1;
+    const diffModeId = opts.difficultyMode || (state.settings && state.settings.difficultyMode) || 'normal';
     const displayLevel = Math.max(1, Math.min(App.MAX_LEVEL, Math.round(level)));
-    const effectiveDiff = opts.rawDifficulty ? displayLevel : mapGradeDifficulty(displayLevel, gradeNum);
+    const effectiveDiff = opts.rawDifficulty ? displayLevel : mapGradeDifficulty(displayLevel, gradeNum, diffModeId);
 
     let lastQ = null;
     for (let attempt = 0; attempt < 15; attempt++) {
@@ -75,14 +79,14 @@
         const q = gen(effectiveDiff);
         lastQ = q;
         if (validateQuestion(q)) {
-          return applyGradeCalibration(q, displayLevel, gradeNum);
+          return applyGradeCalibration(q, displayLevel, gradeNum, diffModeId);
         }
       } catch (err) {
         console.warn(`Generator retry for ${domainId} D${effectiveDiff}:`, err);
       }
     }
     if (lastQ && lastQ.options && lastQ.options.length === 4) {
-      return applyGradeCalibration(lastQ, displayLevel, gradeNum);
+      return applyGradeCalibration(lastQ, displayLevel, gradeNum, diffModeId);
     }
     throw new Error(`Soru üretilemedi: ${domainId} Seviye ${displayLevel} (Zorluk ${effectiveDiff})`);
   }
@@ -155,34 +159,35 @@
     };
   }
 
-  // Authentic MEB BİLSEM Group Screening Exam Simulation calibrated per Grade (1, 2, 3)
+  // Authentic MEB BİLSEM Group Screening Exam Simulation calibrated per Grade (1, 2, 3) + Difficulty Mode
   function generateExamSession(examType = 'scan24') {
     const state = App.Storage.getState();
     const gConf = App.GRADES[state.profile.grade] || App.GRADES[1];
-    const baseDiff = gConf.examBaseDiff;
-    const maxDiff = gConf.examMaxDiff;
+    const diffModeId = (state.settings && state.settings.difficultyMode) || 'normal';
+    const dm = (App.DIFFICULTY_MODES && App.DIFFICULTY_MODES[diffModeId]) || { delta: 0 };
+    const baseDiff = Math.max(1, Math.min(App.MAX_LEVEL, gConf.examBaseDiff + (dm.delta || 0)));
+    const maxDiff = Math.max(baseDiff, Math.min(App.MAX_LEVEL, gConf.examMaxDiff + (dm.delta || 0)));
 
     let domainQueue = [];
-    let durationSec = 21 * 60;
+    let durationSec = 22 * 60;
     let title = `${gConf.label} ${App.DOMAINS.length} Alan Tarama Sınavı`;
 
     if (examType === 'full30') {
       const coreExtras = [
         'matris',
-        'sekil_cevirme',
-        'kupler',
-        'perspektif',
         'kup_acilimi',
         'terazi_denge',
-        'saatler',
+        'sayisal_mantik',
+        'sekil_cevirme',
+        'resfebe',
       ].slice(0, Math.max(0, 30 - App.DOMAINS.length));
       domainQueue = R.shuffle([...App.DOMAINS.map((d) => d.id), ...coreExtras]);
       durationSec = gConf.grade === 3 ? 25 * 60 : 22 * 60;
       title = `${gConf.label} Tam BİLSEM Denemesi (30 Soru)`;
     } else {
-      // Exact 1 question from EVERY SINGLE BİLSEM cognitive domain (25 domains)!
+      // Exact 1 question from EVERY SINGLE BİLSEM cognitive domain (26 domains)!
       domainQueue = R.shuffle(App.DOMAINS.map((d) => d.id));
-      durationSec = gConf.grade === 1 ? 19 * 60 : 21 * 60;
+      durationSec = gConf.grade === 1 ? 20 * 60 : 22 * 60;
       title = `${gConf.label} ${App.DOMAINS.length} Alan Tarama Sınavı`;
     }
 
@@ -190,7 +195,7 @@
       const progress = idx / Math.max(1, domainQueue.length - 1);
       const span = Math.max(1, maxDiff - baseDiff);
       const diff = Math.min(App.MAX_LEVEL, Math.max(1, Math.round(baseDiff + progress * span)));
-      return generateQuestion(domId, diff, { grade: gConf.grade, rawDifficulty: true });
+      return generateQuestion(domId, diff, { grade: gConf.grade, difficultyMode: diffModeId, rawDifficulty: true });
     });
 
     return {
