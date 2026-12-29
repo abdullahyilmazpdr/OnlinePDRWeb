@@ -1,0 +1,65 @@
+{
+  "id": "2026-3",
+  "label": "KPSS 2026/3 (Sağlık Bakanlığı)",
+  "updatedAt": "2026-12-29 20:05",
+  "fingerprint": "f8b3832535acc035",
+  "toplamKadro": 7761,
+  "toplamKontenjan": 29061,
+  "ozelKosulSayisi": 5,
+  "tercihTarihleri": "30 Aralık 2026 - 7 Ocak 2027",
+  "tercihBaslangic": "2026-12-30T00:00:00+03:00",
+  "tercihBitis": "2027-01-07T23:59:59+03:00",
+  "duzeyler": {
+    "lisans": {
+      "kadroSayisi": 3252,
+      "toplamKontenjan": 16857,
+      "mezuniyetSayisi": 1247,
+      "nitelikSayisi": 23,
+      "ilSayisi": 82,
+      "kurumSayisi": 2058
+    },
+    "onlisans": {
+      "kadroSayisi": 3595,
+      "toplamKontenjan": 9582,
+      "mezuniyetSayisi": 873,
+      "nitelikSayisi": 35,
+      "ilSayisi": 81,
+      "kurumSayisi": 1890
+    },
+    "ortaogretim": {
+      "kadroSayisi": 914,
+      "toplamKontenjan": 2622,
+      "mezuniyetSayisi": 671,
+      "nitelikSayisi": 17,
+      "ilSayisi": 81,
+      "kurumSayisi": 630
+    }
+  },
+  "kaynakPdfler": {
+    "genel_bilgiler": "genel-bilgiler-6aqtc2-29124432.pdf",
+    "nitelik_birlesik": "nitelikler-aha8fi-29124722.pdf",
+    "tablo_1": "tablo-1-orj7s2-29124503.pdf",
+    "tablo_2": "tablo-2-ah4b3v-29124632.pdf",
+    "tablo_3": "tablo-3-9q439x-29124654.pdf"
+  },
+  "dogrulama": {
+    "lisans": {
+      "eksikNitelikKodlari": {},
+      "eslesmeyenMezunReferansSayisi": 0,
+      "eksikOzelKodlar": {},
+      "atlananOsymKodSayisi": 0
+    },
+    "onlisans": {
+      "eksikNitelikKodlari": {},
+      "eslesmeyenMezunReferansSayisi": 0,
+      "eksikOzelKodlar": {},
+      "atlananOsymKodSayisi": 0
+    },
+    "ortaogretim": {
+      "eksikNitelikKodlari": {},
+      "eslesmeyenMezunReferansSayisi": 0,
+      "eksikOzelKodlar": {},
+      "atlananOsymKodSayisi": 0
+    }
+  }
+}

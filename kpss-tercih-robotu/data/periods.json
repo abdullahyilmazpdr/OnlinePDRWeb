@@ -1,11 +1,50 @@
 {
-  "generatedAt": "2026-12-18 10:08",
-  "defaultPeriod": "2026-2",
+  "generatedAt": "2026-12-29 20:05",
+  "defaultPeriod": "2026-3",
   "periods": [
+    {
+      "id": "2026-3",
+      "label": "KPSS 2026/3 (Sağlık Bakanlığı)",
+      "updatedAt": "2026-12-29 20:05",
+      "toplamKadro": 7761,
+      "toplamKontenjan": 29061,
+      "duzeyler": {
+        "lisans": {
+          "kadroSayisi": 3252,
+          "toplamKontenjan": 16857,
+          "mezuniyetSayisi": 1247,
+          "nitelikSayisi": 23,
+          "ilSayisi": 82,
+          "kurumSayisi": 2058
+        },
+        "onlisans": {
+          "kadroSayisi": 3595,
+          "toplamKontenjan": 9582,
+          "mezuniyetSayisi": 873,
+          "nitelikSayisi": 35,
+          "ilSayisi": 81,
+          "kurumSayisi": 1890
+        },
+        "ortaogretim": {
+          "kadroSayisi": 914,
+          "toplamKontenjan": 2622,
+          "mezuniyetSayisi": 671,
+          "nitelikSayisi": 17,
+          "ilSayisi": 81,
+          "kurumSayisi": 630
+        }
+      },
+      "tercihTarihleri": "30 Aralık 2026 - 7 Ocak 2027",
+      "tercihBaslangic": "2026-12-30T00:00:00+03:00",
+      "tercihBitis": "2027-01-07T23:59:59+03:00"
+    },
     {
       "id": "2026-2",
       "label": "KPSS 2026/2",
       "updatedAt": "2026-12-18 09:32",
+      "tercihTarihleri": "17 Aralık 2026 - 24 Aralık 2026",
+      "tercihBaslangic": "2026-12-17T14:45:00+03:00",
+      "tercihBitis": "2026-12-24T23:59:59+03:00",
       "toplamKadro": 1822,
       "toplamKontenjan": 3778,
       "duzeyler": {

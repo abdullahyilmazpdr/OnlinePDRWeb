@@ -5,26 +5,34 @@
 > İletişim: abdullahyilmazpdr@gmail.com
 
 ## Özet
-OnlinePDR KPSS Tercih Robotu, ÖSYM tarafından yayımlanan resmî KPSS Merkezi Yerleştirme kılavuzlarına göre hazırlanmış, ücretsiz ve üyelik gerektirmeyen etkileşimli bir tercih aracıdır.
+OnlinePDR KPSS Tercih Robotu, ÖSYM tarafından yayımlanan resmî KPSS Tercih Kılavuzlarına göre hazırlanmış, ücretsiz ve üyelik gerektirmeyen çok dönemli etkileşimli bir tercih aracıdır.
 
-## Aktif Dönem Verileri (KPSS 2026/2)
-- **Lisans (Tablo-3):** 982 kadro satırı, 2.180 kontenjan, 1.247 mezuniyet programı, 527 nitelik kodu (genel kod: 4001)
-- **Ön Lisans (Tablo-2):** 656 kadro satırı, 1.030 kontenjan, 873 mezuniyet programı, 334 nitelik kodu (genel kod: 3001)
-- **Ortaöğretim / Lise (Tablo-1):** 184 kadro satırı, 568 kontenjan, 671 alan/dal kaydı, 99 nitelik kodu (genel kod: 2001)
-- **Özel Koşullar:** 263 kod (cinsiyet, sürücü belgesi, MEB sertifikası, YDS, vardiya ve kılavuz başvurma özel şartları)
+## Aktif Dönem Verileri — KPSS 2026/3 (Sağlık Bakanlığı)
+- **Tercih Tarihleri:** 30 Aralık 2026 - 7 Ocak 2027
+- **Lisans (Tablo-3):** 3.252 pozisyon satırı, 16.857 kontenjan, 22 öğrenim nitelik kodu + 5 özel koşul (7332–7336)
+- **Ön Lisans (Tablo-2):** 3.595 pozisyon satırı, 9.582 kontenjan, 34 öğrenim nitelik kodu
+- **Ortaöğretim / Lise (Tablo-1):** 914 pozisyon satırı, 2.622 kontenjan, 16 öğrenim nitelik kodu
+- **Toplam:** 7.761 pozisyon satırı, 29.061 kontenjan (663/45-A Sözleşmeli Sağlık Personeli ve 657/4-B Sözleşmeli Personel)
+- **Pozisyon Açıklamaları:** Aile Hekimliği 45/A görevlendirme, İlk ve Acil Yardım ambulans sürücülüğü ve yeni açılacak şehir/devlet hastanesi aktarım notları doğrudan kart ve detay ekranında gösterilir.
+
+## Arşiv Dönem Verileri — KPSS 2026/2 (Merkezi Yerleştirme)
+- **Lisans (Tablo-3):** 982 kadro satırı, 2.180 kontenjan (genel kod: 4001)
+- **Ön Lisans (Tablo-2):** 656 kadro satırı, 1.030 kontenjan (genel kod: 3001)
+- **Ortaöğretim / Lise (Tablo-1):** 184 kadro satırı, 568 kontenjan (genel kod: 2001)
+- **Özel Koşullar:** 263 kod
 - **Toplam:** 1.822 kadro satırı, 3.778 kontenjan
 
 ## Temel Özellikler
+- Üstteki dönem seçiciyle KPSS 2026/3 (Sağlık Bakanlığı) ve KPSS 2026/2 (Arşiv) arasında tek tıkla geçiş
 - Mezuniyet kodu veya bölüm/alan/dal adına göre tüm uygun nitelik kodlarını otomatik bulma
-- Bölüme özel ve genel kodlar (4001 / 3001 / 2001) arasında anlık geçiş ve genel kod akıllı arama
-- 9 haneli ÖSYM tercih kodu (çapraz düzey algılamalı), il, kurum, unvan, istihdam şekli, cinsiyet ve çoklu özel koşul hariç tutma filtreleri
+- 9 haneli ÖSYM tercih kodu (çapraz düzey algılamalı), il, kurum, unvan, istihdam şekli (657/4-B / 663/45-A), cinsiyet ve çoklu özel koşul hariç tutma filtreleri
 - 2022–2025 geçmiş yıllar taban puanları ve OnlinePDR nitelik kodu bazlı detaylı analiz sayfalarına bağlantılar
 - 30'lu sürükle-bırak kişisel tercih listesi, Excel/CSV indirme, Yazdır/PDF taslağı ve ÖSYM AİS adım adım kod aktarım yardımcısı
 
 ## URL Parametreleri
+- `https://onlinepdr.com/kpss-tercih-robotu/?period=2026-3` (veya arşiv için `?period=2026-2`)
 - `https://onlinepdr.com/kpss-tercih-robotu/?level=lisans` (veya `onlisans`, `ortaogretim`)
-- `https://onlinepdr.com/kpss-tercih-robotu/?q=4431` (tercih kodu, kurum, il veya nitelik kodu ile doğrudan arama)
-- `https://onlinepdr.com/kpss-tercih-robotu/?period=2026-2`
+- `https://onlinepdr.com/kpss-tercih-robotu/?q=4605` (tercih kodu, kurum, il, açıklama veya nitelik kodu ile doğrudan arama)
 
 ## İlgili OnlinePDR Sayfaları
 - KPSS Lisans Geçmiş Yıllar (2022–2025): https://onlinepdr.com/kpss-lisans-arastirmasi.html
@@ -34,4 +42,4 @@ OnlinePDR KPSS Tercih Robotu, ÖSYM tarafından yayımlanan resmî KPSS Merkezi 
 - Günlük Eğitim ve PDR Gündemi: https://onlinepdr.com/gundem.html
 
 ## Bilgilendirme
-Veriler ÖSYM resmî kılavuz tabloları esas alınarak ve yapay zekâ desteğiyle hazırlanmıştır. Adayların tercihlerini ais.osym.gov.tr üzerinden onaylamadan önce resmî ÖSYM kılavuzundaki tüm özel şartları kontrol etmesi gerekir.
+Veriler ÖSYM resmî kılavuz tabloları esas alınarak ve yapay zekâ desteğiyle hazırlanmıştır. Adayların tercihlerini ais.osym.gov.tr üzerinden onaylamadan önce resmî ÖSYM kılavuzundaki tüm özel şartları ve açıklamaları kontrol etmesi gerekir.

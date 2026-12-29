@@ -118,6 +118,8 @@
 
     // Modal & Shortlist & AIS Transfer
     activeDetailKod: null,
+    lastNoticedPeriodKey: null,
+    periodCountdownTimer: null,
     shortlist: [], // [{ kod, note }]
     aisModeOpen: false,
     aisStepIdx: 0,
@@ -393,11 +395,9 @@
         throw new Error("Yayınlanmış KPSS dönemi bulunamadı. Lütfen guncelle.bat dosyasını çalıştırın.");
       }
 
-      // Period select
+      // Period select (duruma göre Güncel / Son Gün / Arşiv etiketiyle)
       const pSel = document.getElementById("periodSelect");
-      pSel.innerHTML = periodsIndex.periods
-        .map((p, i) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.label)}${i === 0 ? " (Güncel)" : ""}</option>`)
-        .join("");
+      renderPeriodSelectOptions();
 
       const requestedPeriod = params.get("period");
       const validPeriod = periodsIndex.periods.find((p) => p.id === requestedPeriod);
@@ -449,6 +449,7 @@
       updateLevelUITexts();
       populateFilterDropdowns();
       renderAllViews();
+      evaluatePeriodNotice(periodMeta);
       setLoading(false);
     } catch (err) {
       console.error(err);
@@ -456,9 +457,314 @@
     }
   }
 
+  // =========================================================================
+  // Period Deadline & Archive Notice Modal (Türkiye Saati UTC+3)
+  // =========================================================================
+
+  function getTrDateKey(dateObj) {
+    // Türkiye yıl boyu sabit UTC+3 kullanır
+    const tr = new Date(dateObj.getTime() + 3 * 60 * 60 * 1000);
+    const y = tr.getUTCFullYear();
+    const m = String(tr.getUTCMonth() + 1).padStart(2, "0");
+    const d = String(tr.getUTCDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function formatTrDateFull(dateObj) {
+    const months = [
+      "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+      "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
+    ];
+    const tr = new Date(dateObj.getTime() + 3 * 60 * 60 * 1000);
+    return `${tr.getUTCDate()} ${months[tr.getUTCMonth()]} ${tr.getUTCFullYear()}`;
+  }
+
+  function formatRemainingTime(ms) {
+    const totalSec = Math.max(0, Math.floor(ms / 1000));
+    const hrs = Math.floor(totalSec / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${pad(hrs)} saat ${pad(mins)} dk ${pad(secs)} sn`;
+  }
+
+  function getPeriodTimeStatus(periodMeta, nowDate = new Date()) {
+    if (!periodMeta) return { status: "active", endDate: null, remainingMs: 0 };
+    if (periodMeta.tercihBitis) {
+      const endDate = new Date(periodMeta.tercihBitis);
+      if (!Number.isNaN(endDate.getTime())) {
+        const diff = endDate.getTime() - nowDate.getTime();
+        if (diff < 0) {
+          return { status: "expired", endDate, remainingMs: 0 };
+        }
+        if (getTrDateKey(nowDate) === getTrDateKey(endDate)) {
+          return { status: "last_day", endDate, remainingMs: diff };
+        }
+        return { status: "active", endDate, remainingMs: diff };
+      }
+    }
+    const defId = state.periodsIndex && state.periodsIndex.defaultPeriod;
+    if (defId && periodMeta.id !== defId) {
+      return { status: "expired", endDate: null, remainingMs: 0 };
+    }
+    return { status: "active", endDate: null, remainingMs: 0 };
+  }
+
+  function findBestActivePeriod(excludeId) {
+    if (!state.periodsIndex || !state.periodsIndex.periods) return null;
+    const now = new Date();
+    const defId = state.periodsIndex.defaultPeriod;
+    const defP = state.periodsIndex.periods.find((p) => p.id === defId && p.id !== excludeId);
+    if (defP && getPeriodTimeStatus(defP, now).status !== "expired") return defP;
+    return (
+      state.periodsIndex.periods.find(
+        (p) => p.id !== excludeId && getPeriodTimeStatus(p, now).status !== "expired"
+      ) || null
+    );
+  }
+
+  function getCompactPeriodLabel(p) {
+    if (!p) return "";
+    if (p.shortLabel) return p.shortLabel;
+    return String(p.label || p.id).replace(/\s*\(Sağlık Bakanlığı\)/i, " · Sağlık");
+  }
+
+  function renderPeriodSelectOptions() {
+    const pSel = document.getElementById("periodSelect");
+    if (!pSel || !state.periodsIndex || !state.periodsIndex.periods) return;
+    const now = new Date();
+    const currentVal = state.periodId;
+    pSel.innerHTML = state.periodsIndex.periods
+      .map((p, i) => {
+        const st = getPeriodTimeStatus(p, now).status;
+        let suffix = "";
+        if (st === "last_day") {
+          suffix = " (Son Gün!)";
+        } else if (st === "expired") {
+          suffix = i === 0 ? " (Sona Erdi)" : " (Arşiv)";
+        } else if (i === 0) {
+          suffix = " (Güncel)";
+        }
+        return `<option value="${escapeHtml(p.id)}">${escapeHtml(getCompactPeriodLabel(p))}${suffix}</option>`;
+      })
+      .join("");
+    if (currentVal) pSel.value = currentVal;
+  }
+
+  function stopPeriodCountdown() {
+    if (state.periodCountdownTimer) {
+      clearInterval(state.periodCountdownTimer);
+      state.periodCountdownTimer = null;
+    }
+  }
+
+  function updateBodyModalOpenClass() {
+    const detailHidden = document.getElementById("detailModal").classList.contains("hidden");
+    const drawerHidden = document.getElementById("shortlistDrawer").classList.contains("hidden");
+    const noticeEl = document.getElementById("periodNoticeModal");
+    const noticeHidden = !noticeEl || noticeEl.classList.contains("hidden");
+    if (detailHidden && drawerHidden && noticeHidden) {
+      document.body.classList.remove("modal-open");
+    } else {
+      document.body.classList.add("modal-open");
+    }
+  }
+
+  function renderPeriodStatusBanner(periodMeta, timeInfo) {
+    const banner = document.getElementById("periodStatusBanner");
+    if (!banner || !periodMeta) return;
+
+    if (timeInfo.status === "active") {
+      banner.classList.add("hidden");
+      banner.innerHTML = "";
+      return;
+    }
+
+    const activePeer = findBestActivePeriod(periodMeta.id);
+
+    if (timeInfo.status === "expired") {
+      const dateTxt = periodMeta.tercihTarihleri
+        ? ` (${escapeHtml(periodMeta.tercihTarihleri)})`
+        : timeInfo.endDate
+          ? ` (Son tarih: ${escapeHtml(formatTrDateFull(timeInfo.endDate))})`
+          : "";
+      banner.className = "period-status-banner is-expired";
+      banner.innerHTML = `
+        <div class="period-status-left">
+          <span>⏱️ <strong>${escapeHtml(periodMeta.label)}</strong> tercih süreci sona ermiştir${dateTxt}. Bu dönemi şu an <strong>arşiv / inceleme</strong> amaçlı görüntülüyorsunuz.</span>
+        </div>
+        <div class="period-status-actions">
+          ${
+            activePeer
+              ? `<button type="button" class="btn-switch-level" data-switch-period="${escapeHtml(activePeer.id)}">Güncel Döneme Geç (${escapeHtml(activePeer.label)}) &rarr;</button>`
+              : ""
+          }
+          <button type="button" class="btn-ghost-sm" data-open-period-notice="1">Detay</button>
+        </div>
+      `;
+      banner.classList.remove("hidden");
+      return;
+    }
+
+    // last_day
+    const endDayLabel = timeInfo.endDate ? formatTrDateFull(timeInfo.endDate) : "bugün";
+    banner.className = "period-status-banner is-lastday";
+    banner.innerHTML = `
+      <div class="period-status-left">
+        <span>🔔 <strong>${escapeHtml(periodMeta.label)} Tercihlerinde Son Gün!</strong> Başvurular bugün (${escapeHtml(endDayLabel)}) saat <strong>23:59</strong>'da sona erecektir. <strong id="periodBannerCountdown">${escapeHtml(formatRemainingTime(timeInfo.remainingMs))}</strong> kaldı.</span>
+      </div>
+      <div class="period-status-actions">
+        <a href="https://ais.osym.gov.tr" target="_blank" rel="noopener" class="btn-ais-link" style="padding:5px 11px;font-size:12.5px">ÖSYM AİS &#8599;</a>
+        <button type="button" class="btn-ghost-sm" data-open-period-notice="1">Hatırlatmayı Aç</button>
+      </div>
+    `;
+    banner.classList.remove("hidden");
+  }
+
+  function startPeriodCountdown(periodMeta, endDate) {
+    stopPeriodCountdown();
+    if (!endDate) return;
+    state.periodCountdownTimer = setInterval(() => {
+      const now = new Date();
+      const rem = endDate.getTime() - now.getTime();
+      if (rem <= 0) {
+        stopPeriodCountdown();
+        renderPeriodSelectOptions();
+        state.lastNoticedPeriodKey = null;
+        evaluatePeriodNotice(periodMeta, true);
+        return;
+      }
+      const txt = formatRemainingTime(rem);
+      const modalCd = document.getElementById("periodModalCountdown");
+      if (modalCd) modalCd.textContent = txt;
+      const bannerCd = document.getElementById("periodBannerCountdown");
+      if (bannerCd) bannerCd.textContent = txt;
+    }, 1000);
+  }
+
+  function openPeriodNoticeModal(periodMeta, timeInfo) {
+    const modal = document.getElementById("periodNoticeModal");
+    const badge = document.getElementById("periodNoticeBadge");
+    const title = document.getElementById("periodNoticeTitle");
+    const body = document.getElementById("periodNoticeBody");
+    const footer = document.getElementById("periodNoticeFooter");
+    if (!modal || !periodMeta) return;
+
+    const activePeer = findBestActivePeriod(periodMeta.id);
+
+    if (timeInfo.status === "expired") {
+      const endLabel = timeInfo.endDate ? `${formatTrDateFull(timeInfo.endDate)} saat 23:59` : null;
+      badge.className = "period-notice-badge is-expired";
+      badge.textContent = "⏱️ Tercih Süreci Sona Erdi (Arşiv)";
+      title.textContent = `${periodMeta.label} Tercih Süreci Sona Ermiştir`;
+
+      body.innerHTML = `
+        <p class="period-notice-lead">
+          <strong>${escapeHtml(periodMeta.label)}</strong> kılavuzu için ÖSYM tercih başvuru süreci${endLabel ? ` <strong>${escapeHtml(endLabel)}</strong> itibarıyla` : ""} sona ermiştir.
+        </p>
+        <div class="period-notice-box">
+          ${periodMeta.tercihTarihleri ? `<div><strong>Tercih Takvimi:</strong> ${escapeHtml(periodMeta.tercihTarihleri)}</div>` : ""}
+          <div style="margin-top:${periodMeta.tercihTarihleri ? "6px" : "0"}">
+            Bu döneme ait kadro, kontenjan, nitelik kodu ve özel koşul kayıtlarını <strong>arşiv ve inceleme amacıyla</strong> görüntülemeye devam edebilirsiniz; ancak ÖSYM AİS üzerinden yeni tercih bildirimi yapılamamaktadır.
+          </div>
+          ${
+            activePeer
+              ? `<div style="margin-top:8px;color:#0f2557"><strong>Aktif Dönem:</strong> Şu anda <strong>${escapeHtml(activePeer.label)}</strong>${activePeer.tercihTarihleri ? ` (${escapeHtml(activePeer.tercihTarihleri)})` : ""} tercih süreci devam etmektedir.</div>`
+              : ""
+          }
+        </div>
+      `;
+
+      footer.innerHTML = activePeer
+        ? `
+          <button type="button" class="btn-secondary" data-close-period-notice="1">Arşivi İncelemeye Devam Et</button>
+          <button type="button" class="btn-primary" data-switch-period="${escapeHtml(activePeer.id)}">Güncel Döneme Geç (${escapeHtml(activePeer.label)}) &rarr;</button>
+        `
+        : `<button type="button" class="btn-primary" data-close-period-notice="1">Anladım, Arşivi İncele</button>`;
+    } else if (timeInfo.status === "last_day") {
+      const endDayLabel = timeInfo.endDate ? formatTrDateFull(timeInfo.endDate) : "bugün";
+      badge.className = "period-notice-badge is-lastday";
+      badge.textContent = "🔔 Tercihlerde Son Gün!";
+      title.textContent = `${periodMeta.label} Tercihlerinde Son Gün!`;
+
+      body.innerHTML = `
+        <div class="period-countdown-box">
+          <span>Tercih bitişine kalan süre (TSİ 23:59)</span>
+          <strong id="periodModalCountdown">${escapeHtml(formatRemainingTime(timeInfo.remainingMs))}</strong>
+        </div>
+        <p class="period-notice-lead">
+          <strong>${escapeHtml(periodMeta.label)}</strong> tercih bildirim işlemleri <strong>bugün (${escapeHtml(endDayLabel)}) saat 23:59'da</strong> sona erecektir.
+        </p>
+        <div class="period-notice-box is-lastday">
+          <div>• ÖSYM tarafından tercih süresi uzatılmamaktadır.</div>
+          <div style="margin-top:4px">• Oluşturduğunuz tercih listenizi <strong>ais.osym.gov.tr</strong> üzerinden onaylayıp yerleştirme ücretini kılavuzda belirtilen son ödeme tarihine kadar yatırmayı unutmayınız.</div>
+        </div>
+      `;
+
+      footer.innerHTML = `
+        <a href="https://ais.osym.gov.tr" target="_blank" rel="noopener" class="btn-ais-link">ÖSYM AİS'e Git &#8599;</a>
+        <button type="button" class="btn-primary" data-close-period-notice="1">Anladım, Tercih Robotuna Devam Et</button>
+      `;
+    }
+
+    modal.classList.remove("hidden");
+    updateBodyModalOpenClass();
+    trackEvent("kpss_period_notice_open", { notice_status: timeInfo.status });
+  }
+
+  function closePeriodNoticeModal() {
+    const modal = document.getElementById("periodNoticeModal");
+    if (modal) modal.classList.add("hidden");
+    updateBodyModalOpenClass();
+  }
+
+  function evaluatePeriodNotice(periodMeta, forceOpen = false) {
+    if (!periodMeta) return;
+    stopPeriodCountdown();
+    renderPeriodSelectOptions();
+
+    const timeInfo = getPeriodTimeStatus(periodMeta, new Date());
+    renderPeriodStatusBanner(periodMeta, timeInfo);
+
+    const noticeKey = `${periodMeta.id}:${timeInfo.status}`;
+    if (timeInfo.status === "last_day" && timeInfo.endDate) {
+      startPeriodCountdown(periodMeta, timeInfo.endDate);
+    }
+
+    if (timeInfo.status === "expired" || timeInfo.status === "last_day") {
+      if (forceOpen || state.lastNoticedPeriodKey !== noticeKey) {
+        state.lastNoticedPeriodKey = noticeKey;
+        openPeriodNoticeModal(periodMeta, timeInfo);
+      }
+    } else {
+      state.lastNoticedPeriodKey = noticeKey;
+      closePeriodNoticeModal();
+    }
+  }
+
+  async function switchToPeriod(periodId) {
+    if (!periodId || !state.periodsIndex) return;
+    const valid = state.periodsIndex.periods.find((p) => p.id === periodId);
+    if (!valid) return;
+    closePeriodNoticeModal();
+    state.periodId = periodId;
+    state.lastNoticedPeriodKey = null;
+    const pSel = document.getElementById("periodSelect");
+    if (pSel) pSel.value = periodId;
+    await loadActivePeriodAndLevel();
+  }
+
+  function hasGeneralOpenings() {
+    if (!state.levelData) return false;
+    const uni = state.levelData.genelKod;
+    const nit = state.levelData.nitelikler && state.levelData.nitelikler[uni];
+    return Boolean(nit && nit.kadroSayisi > 0);
+  }
+
   function updateHeroAndLevelStats(periodMeta) {
     if (!periodMeta) return;
-    document.getElementById("heroEyebrow").textContent = `${periodMeta.label} · ÖSYM Resmî Kılavuz Verileri`;
+    const tarihPart = periodMeta.tercihTarihleri ? ` · Tercih: ${periodMeta.tercihTarihleri}` : "";
+    document.getElementById("heroEyebrow").textContent = `${periodMeta.label}${tarihPart} · ÖSYM Resmî Kılavuz Verileri`;
     document.getElementById("heroTitle").textContent = `${periodMeta.label} Tercih Robotu`;
     document.title = `${periodMeta.label} Tercih Robotu | OnlinePDR`;
 
@@ -488,7 +794,7 @@
     }
 
     document.getElementById("footerMeta").textContent =
-      `Aktif Dönem: ${periodMeta.label} · Son Güncelleme: ${periodMeta.updatedAt}`;
+      `Aktif Dönem: ${periodMeta.label}${periodMeta.tercihTarihleri ? ` · Tercih: ${periodMeta.tercihTarihleri}` : ""} · Son Güncelleme: ${periodMeta.updatedAt}`;
   }
 
   function buildIndexes() {
@@ -501,6 +807,7 @@
       const searchBlob = normSearch(
         [
           k.kod, k.sbb, k.kurum, k.unvan, k.il, k.ilce, k.birim, k.istihdam, k.teskilat,
+          k.aciklama || "",
           ...k.ogrenim, ...k.ozel
         ].join(" ")
       );
@@ -512,7 +819,7 @@
     state.mezunSearchIndex = ld.mezuniyet.map((m) => {
       const id = getMezunId(m);
       state.mezunMap.set(id, m);
-      const nits = ld.mezunToNitelik[id] || [uni];
+      const nits = Array.isArray(ld.mezunToNitelik[id]) ? ld.mezunToNitelik[id] : [uni];
       const specNits = nits.filter((c) => c !== uni);
 
       // Bölüme özel aktif kadro/kontenjan sayısını kesin hesapla (tek kadro 2 nitelikle eşleşirse çift sayma!)
@@ -874,7 +1181,9 @@
     }
     if (!state.selectedMezunId) return null;
     const uni = state.levelData.genelKod;
-    const allNits = state.levelData.mezunToNitelik[state.selectedMezunId] || [uni];
+    const allNits = Array.isArray(state.levelData.mezunToNitelik[state.selectedMezunId])
+      ? state.levelData.mezunToNitelik[state.selectedMezunId]
+      : [uni];
 
     if (state.mezunScope === "specific") {
       return new Set(allNits.filter((c) => c !== uni));
@@ -1093,7 +1402,7 @@
           <h3>Seçtiğiniz filtrelere uygun kadro bulunamadı</h3>
           <p>
             ${
-              state.selectedMezunId && state.mezunScope === "specific"
+              state.selectedMezunId && state.mezunScope === "specific" && hasGeneralOpenings()
                 ? `Bu mezuniyetin özel nitelik kodlarında bu dönem (veya seçtiğiniz ilde) kadro açılmamış olabilir. <strong>"Bölüme Özel + Genel (${escapeHtml(state.levelData.genelKod)})"</strong> seçeneğini deneyebilirsiniz.`
                 : "Arama kelimesini veya il/kurum/özel koşul filtrelerini genişleterek tekrar deneyebilirsiniz."
             }
@@ -1167,9 +1476,13 @@
             })
             .join("");
           ozelHtml = `<div class="ozel-list-inline">${rows}</div>`;
-        } else {
+        } else if (!k.aciklama) {
           ozelHtml = `<div class="no-ozel-note">✓ Ek özel koşul (sertifika, ehliyet, cinsiyet vb.) aranmamaktadır.</div>`;
         }
+
+        const aciklamaHtml = k.aciklama
+          ? `<div class="kadro-aciklama-note"><strong>📌 Kılavuz Açıklaması:</strong> <span>${escapeHtml(k.aciklama)}</span></div>`
+          : "";
 
         return `
           <article class="kadro-card ${isAdded ? "in-shortlist" : ""}">
@@ -1208,6 +1521,7 @@
                 ${ogrenimBadges}
               </div>
               ${ozelHtml}
+              ${aciklamaHtml}
             </div>
 
             <div class="kadro-footer">
@@ -1255,14 +1569,25 @@
             return `<span class="nit-badge ${matched ? "matched" : ""}" style="padding:1px 6px;margin:1px" data-open-detail="${escapeHtml(k.kod)}"><code>${escapeHtml(c)}</code></span>`;
           })
           .join(" ");
-        const ozelStr = k.ozel.length
-          ? k.ozel
+        const ozelParts = [];
+        if (k.ozel.length) {
+          ozelParts.push(
+            k.ozel
               .map((c) => {
                 const o = state.ozelData[c];
                 const cat = o ? o.kategori : "diger";
                 return `<span class="ozel-code-pill ozel-cat-${escapeHtml(cat)}" title="${escapeHtml(o ? o.aciklama : "")}" style="margin:1px;display:inline-block">${escapeHtml(c)}</span>`;
               })
               .join(" ")
+          );
+        }
+        if (k.aciklama) {
+          ozelParts.push(
+            `<button type="button" class="aciklama-table-pill" data-open-detail="${escapeHtml(k.kod)}" title="${escapeHtml(k.aciklama)}">📌 Açıklama</button>`
+          );
+        }
+        const ozelStr = ozelParts.length
+          ? ozelParts.join(" ")
           : `<span style="color:#0f766e;font-size:12px">Yok</span>`;
 
         return `
@@ -1477,7 +1802,7 @@
       (rawTrim.length >= 3 && uni.startsWith(rawTrim)) ||
       ["genel", "herhangi", "duz", "memur"].some((kw) => normVal.includes(kw));
 
-    if (isGeneralKeyword && uniNit) {
+    if (isGeneralKeyword && uniNit && uniNit.kadroSayisi > 0) {
       specialTopHtml += `
         <button type="button" class="combo-special-btn" data-pick-direct-nit="${escapeHtml(uni)}" role="option">
           <div class="combo-left">
@@ -1527,12 +1852,15 @@
         specialTopHtml && top.length
           ? `<div class="combo-section-divider">Mezuniyet Bölümü / Programı Seçin (${fmtNum(matches.length)})</div>`
           : "";
+      const hasGen = hasGeneralOpenings();
       const itemsHtml = top
         .map((m) => {
           const rightText =
             m.specKadroCount > 0
               ? `${fmtNum(m.specKadroCount)} özel kadro (${fmtNum(m.specKontenjan)} kont.)`
-              : `Sadece ${state.levelData.genelKod} genel`;
+              : hasGen
+                ? `Sadece ${state.levelData.genelKod} genel`
+                : "Bu dönem kadro yok";
           return `
             <button type="button" class="combo-item" data-pick-mezun="${escapeHtml(m.id)}" role="option">
               <div class="combo-left">
@@ -1725,9 +2053,23 @@
     document.getElementById("selMezunCodeBadge").textContent = entry.codeLabel;
     document.getElementById("selMezunName").textContent = entry.label;
 
+    const hasGen = hasGeneralOpenings();
     const scopeGroup = document.getElementById("mezunScopeGroup");
-    if (scopeGroup) scopeGroup.classList.remove("hidden");
+    if (scopeGroup) scopeGroup.classList.toggle("hidden", !hasGen || entry.nits.length === 0);
+
     const lbl = document.getElementById("eligibleNitsLabel");
+    if (entry.nits.length === 0) {
+      const pMeta = state.periodsIndex && state.periodsIndex.periods.find((p) => p.id === state.periodId);
+      if (lbl) {
+        lbl.textContent = `Bu bölüm/program için seçili dönemde (${pMeta ? pMeta.label : state.periodId}) açılmış kadro bulunmamaktadır. Üstteki dönem seçiciden önceki merkezi yerleştirme arşivine bakabilirsiniz.`;
+      }
+      document.getElementById("eligibleNitsPills").innerHTML = "";
+      const histStrip = document.getElementById("eligibleHistoricalStrip");
+      if (histStrip) histStrip.classList.add("hidden");
+      box.classList.remove("hidden");
+      return;
+    }
+
     if (lbl) {
       lbl.textContent =
         "Bu mezuniyetle tercih edebileceğiniz nitelik kodları (bir koda tıklayarak sadece o koda göre filtreleyebilirsiniz):";
@@ -1868,33 +2210,37 @@
       return;
     }
 
+    const hasGen = hasGeneralOpenings();
     grid.innerHTML = shown
       .map((m) => {
         const isSel = state.lookupSelectedId === m.id;
-        const pills = m.nits
-          .map((c) => {
-            const nit = state.levelData.nitelikler[c];
-            const isUni = c === uni;
-            const hasKadro = nit && nit.kadroSayisi > 0;
-            return `<span class="nit-badge ${!isUni && hasKadro ? "matched" : ""}" style="padding:2px 7px;cursor:default">
-              <code>${escapeHtml(c)}</code>
-              ${isUni ? "<span>Genel</span>" : `<span>${fmtNum(nit ? nit.kadroSayisi : 0)} kadro</span>`}
-            </span>`;
-          })
-          .join("");
+        const pills = m.nits.length
+          ? m.nits
+              .map((c) => {
+                const nit = state.levelData.nitelikler[c];
+                const isUni = c === uni;
+                const hasKadro = nit && nit.kadroSayisi > 0;
+                return `<span class="nit-badge ${!isUni && hasKadro ? "matched" : ""}" style="padding:2px 7px;cursor:default">
+                  <code>${escapeHtml(c)}</code>
+                  ${isUni ? "<span>Genel</span>" : `<span>${fmtNum(nit ? nit.kadroSayisi : 0)} kadro</span>`}
+                </span>`;
+              })
+              .join("")
+          : `<span style="font-size:12px;color:#94a3b8">Bu dönem nitelik eşleşmesi yok</span>`;
+
+        const subText =
+          m.specKadroCount > 0
+            ? `Bölüme özel <strong>${fmtNum(m.specKadroCount)} kadro</strong> (${fmtNum(m.specKontenjan)} kontenjan)${hasGen ? ` + ${escapeHtml(uni)} genel kadroları` : ""}`
+            : hasGen
+              ? `Bu dönem bölüme özel kadro yok · Genel ${escapeHtml(uni)} kadrolarına başvurabilir`
+              : "Bu dönem bu bölüm için kadro açılmamıştır";
 
         return `
           <div class="mezun-item-card ${isSel ? "selected" : ""}" data-lookup-mezun="${escapeHtml(m.id)}">
             <div class="mezun-item-head">
               <div>
                 <div class="mezun-item-title">${escapeHtml(m.label)}</div>
-                <div class="mezun-item-sub">
-                  ${
-                    m.specKadroCount > 0
-                      ? `Bölüme özel <strong>${fmtNum(m.specKadroCount)} kadro</strong> (${fmtNum(m.specKontenjan)} kontenjan) + ${escapeHtml(uni)} genel kadroları`
-                      : `Bu dönem bölüme özel kadro yok · Genel ${escapeHtml(uni)} kadrolarına başvurabilir`
-                  }
-                </div>
+                <div class="mezun-item-sub">${subText}</div>
               </div>
               <span class="combo-code">${escapeHtml(m.codeLabel)}</span>
             </div>
@@ -1962,6 +2308,12 @@
       })
       .join("");
 
+    const hasGen = hasGeneralOpenings();
+    const nitSummaryText =
+      entry.nits.length > 0
+        ? `Bu mezuniyetle toplam <strong>${entry.nits.length} nitelik kodunda</strong> (${entry.specNits.length} bölüme özel${hasGen ? ` + ${escapeHtml(uni)} genel` : ""}) tercih hakkınız bulunuyor. Bu dönem toplam <strong>${fmtNum(totalKadro)} kadro (${fmtNum(totalKont)} kontenjan)</strong> açılmıştır.`
+        : `Bu mezuniyet için seçili dönemde açılmış kadro bulunmamaktadır. Üstteki dönem seçiciden diğer KPSS dönemlerini inceleyebilirsiniz.`;
+
     panel.innerHTML = `
       <div class="lookup-detail-top">
         <div>
@@ -1969,16 +2321,15 @@
             <span class="badge-mezun-code">${escapeHtml(entry.codeLabel)}</span>
             <strong style="font-size:17px">${escapeHtml(entry.label)}</strong>
           </div>
-          <p class="section-desc">
-            Bu mezuniyetle toplam <strong>${entry.nits.length} nitelik kodunda</strong> (${entry.specNits.length} bölüme özel + ${escapeHtml(uni)} genel) tercih hakkınız bulunuyor.
-            Bu dönem toplam <strong>${fmtNum(totalKadro)} kadro (${fmtNum(totalKont)} kontenjan)</strong> açılmıştır.
-          </p>
+          <p class="section-desc">${nitSummaryText}</p>
         </div>
-        <button type="button" class="btn-primary" data-jump-mezun="${escapeHtml(entry.id)}">
-          Uygun ${fmtNum(totalKadro)} Kadroyu Robot'ta Listele &rarr;
-        </button>
+        ${
+          totalKadro > 0
+            ? `<button type="button" class="btn-primary" data-jump-mezun="${escapeHtml(entry.id)}">Uygun ${fmtNum(totalKadro)} Kadroyu Robot'ta Listele &rarr;</button>`
+            : ""
+        }
       </div>
-      <div class="lookup-detail-nits">${nitCards}</div>
+      ${nitCards ? `<div class="lookup-detail-nits">${nitCards}</div>` : ""}
     `;
     panel.classList.remove("hidden");
     renderMezuniyetLookup();
@@ -2145,7 +2496,7 @@
     state.activeDetailKod = kod;
 
     document.getElementById("detailOsymCode").textContent = k.kod;
-    document.getElementById("detailSbbNo").textContent = k.sbb ? `SBB Kayıt: ${k.sbb}` : "";
+    document.getElementById("detailSbbNo").textContent = k.sbb ? `Kayıt / SB Kodu: ${k.sbb}` : "";
     document.getElementById("detailModalTitle").textContent = k.kurum;
     document.getElementById("detailModalSub").textContent =
       `${k.unvan} · ${[k.il, k.ilce].filter(Boolean).join(" / ")}${k.birim ? ` · ${k.birim}` : ""}`;
@@ -2228,6 +2579,14 @@
 
       <h4 class="detail-section-title">İstenen Özel Koşullar ${k.ozel.length > 1 ? "<small style='font-weight:500;color:#64748b'>(Aşağıdaki tüm koşulların birlikte sağlanması gerekir)</small>" : ""}</h4>
       ${ozelHtml}
+      ${
+        k.aciklama
+          ? `<h4 class="detail-section-title">Kılavuz Pozisyon Açıklaması</h4>
+             <div class="detail-cond-card aciklama">
+               <p class="detail-cond-text"><strong>📌 Önemli Not:</strong> ${escapeHtml(k.aciklama)}</p>
+             </div>`
+          : ""
+      }
     `;
 
     updateDetailModalShortlistBtn();
@@ -2250,9 +2609,7 @@
   function closeDetailModal() {
     document.getElementById("detailModal").classList.add("hidden");
     state.activeDetailKod = null;
-    if (document.getElementById("shortlistDrawer").classList.contains("hidden")) {
-      document.body.classList.remove("modal-open");
-    }
+    updateBodyModalOpenClass();
   }
 
   // =========================================================================
@@ -2348,9 +2705,7 @@
 
   function closeShortlistDrawer() {
     document.getElementById("shortlistDrawer").classList.add("hidden");
-    if (document.getElementById("detailModal").classList.contains("hidden")) {
-      document.body.classList.remove("modal-open");
-    }
+    updateBodyModalOpenClass();
   }
 
   // =========================================================================
@@ -2905,7 +3260,7 @@
     }
     const headers = [
       "Sıra", "ÖSYM Kodu", "Kurum Adı", "Birim", "Kadro Unvanı", "İl", "İlçe",
-      "İstihdam Şekli", "Kontenjan", "Öğrenim Nitelikleri", "Özel Koşullar", "Özel Koşul Açıklamaları", "Notum"
+      "İstihdam Şekli", "Kontenjan", "Öğrenim Nitelikleri", "Özel Koşullar", "Özel Koşul / Kılavuz Açıklamaları", "Notum"
     ];
     const escCsv = (val) => `"${String(val || "").replace(/"/g, '""')}"`;
 
@@ -2913,9 +3268,9 @@
     state.shortlist.forEach((item, idx) => {
       const k = state.kadroMap.get(item.kod);
       if (!k) return;
-      const ozelDescs = k.ozel
-        .map((c) => `${c}: ${state.ozelData[c] ? state.ozelData[c].aciklama : ""}`)
-        .join(" | ");
+      const ozelParts = k.ozel.map((c) => `${c}: ${state.ozelData[c] ? state.ozelData[c].aciklama : ""}`);
+      if (k.aciklama) ozelParts.push(`Açıklama: ${k.aciklama}`);
+      const ozelDescs = ozelParts.join(" | ");
       lines.push(
         [
           idx + 1, k.kod, k.kurum, k.birim, k.unvan, k.il, k.ilce,
@@ -2954,11 +3309,18 @@
       .map((item, idx) => {
         const k = state.kadroMap.get(item.kod);
         if (!k) return "";
-        const ozelTxt = k.ozel.length
-          ? k.ozel
+        const ozelParts = [];
+        if (k.ozel.length) {
+          ozelParts.push(
+            k.ozel
               .map((c) => `<div><strong>${escapeHtml(c)}:</strong> ${escapeHtml(state.ozelData[c] ? state.ozelData[c].aciklama : "")}</div>`)
               .join("")
-          : "Yok";
+          );
+        }
+        if (k.aciklama) {
+          ozelParts.push(`<div><strong>Açıklama:</strong> ${escapeHtml(k.aciklama)}</div>`);
+        }
+        const ozelTxt = ozelParts.length ? ozelParts.join("") : "Yok";
         return `
           <tr>
             <td style="text-align:center;font-weight:700">${idx + 1}</td>
@@ -3036,8 +3398,40 @@
     // Dönem değişimi
     document.getElementById("periodSelect").addEventListener("change", async (e) => {
       state.periodId = e.target.value;
+      state.lastNoticedPeriodKey = null;
       await loadActivePeriodAndLevel();
     });
+
+    // Dönem durum şeridi ve bilgi modalı olayları
+    const statusBanner = document.getElementById("periodStatusBanner");
+    if (statusBanner) {
+      statusBanner.addEventListener("click", (e) => {
+        const sw = e.target.closest("[data-switch-period]");
+        if (sw) return switchToPeriod(sw.dataset.switchPeriod);
+        if (e.target.closest("[data-open-period-notice]")) {
+          const pMeta = state.periodsIndex && state.periodsIndex.periods.find((p) => p.id === state.periodId);
+          if (pMeta) evaluatePeriodNotice(pMeta, true);
+        }
+      });
+    }
+
+    const periodNoticeModal = document.getElementById("periodNoticeModal");
+    if (periodNoticeModal) {
+      periodNoticeModal.addEventListener("click", (e) => {
+        if (e.target.id === "periodNoticeModal" || e.target.closest("[data-close-period-notice]")) {
+          closePeriodNoticeModal();
+          return;
+        }
+        const sw = e.target.closest("[data-switch-period]");
+        if (sw) {
+          switchToPeriod(sw.dataset.switchPeriod);
+        }
+      });
+    }
+    const closePeriodNoticeBtn = document.getElementById("closePeriodNoticeModal");
+    if (closePeriodNoticeBtn) {
+      closePeriodNoticeBtn.addEventListener("click", closePeriodNoticeModal);
+    }
 
     // Öğrenim düzeyi değişimi
     document.querySelectorAll(".level-card").forEach((btn) => {
@@ -3603,8 +3997,11 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         const exclPop = document.getElementById("excludeOzelPopover");
+        const noticeModal = document.getElementById("periodNoticeModal");
         if (exclPop && !exclPop.classList.contains("hidden")) {
           closeExcludeOzelPopover();
+        } else if (noticeModal && !noticeModal.classList.contains("hidden")) {
+          closePeriodNoticeModal();
         } else if (!document.getElementById("detailModal").classList.contains("hidden")) {
           closeDetailModal();
         } else if (!document.getElementById("shortlistDrawer").classList.contains("hidden")) {

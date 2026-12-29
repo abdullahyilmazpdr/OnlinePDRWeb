@@ -144,6 +144,7 @@ body.modal-open {
   font-weight: 600;
   padding: 6px 10px;
   border-radius: 8px;
+  white-space: nowrap;
   transition: background 0.14s ease, color 0.14s ease;
 }
 
@@ -193,12 +194,14 @@ body.modal-open {
   font-size: 12px;
   color: var(--text-muted);
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .header-controls {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
 }
 
 .period-picker-wrap {
@@ -209,6 +212,9 @@ body.modal-open {
   border: 1px solid var(--border-strong);
   border-radius: 999px;
   padding: 5px 12px 5px 11px;
+  height: 36px;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .period-dot {
@@ -224,12 +230,19 @@ body.modal-open {
   border: none;
   background: transparent;
   font-family: var(--font-sans);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text);
   cursor: pointer;
   outline: none;
   padding-right: 4px;
+  height: 24px;
+  line-height: 24px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 225px;
+  min-width: 0;
 }
 
 .btn-shortlist-trigger {
@@ -243,6 +256,8 @@ body.modal-open {
   color: #fff;
   font-family: var(--font-sans);
   font-size: 13.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
@@ -1853,6 +1868,39 @@ body.modal-open {
   font-weight: 500;
 }
 
+.kadro-aciklama-note {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 12.6px;
+  line-height: 1.5;
+  color: #1e3a8a;
+}
+
+.kadro-aciklama-note strong {
+  color: #1d4ed8;
+}
+
+.aciklama-table-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin: 1px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.aciklama-table-pill:hover {
+  background: #dbeafe;
+}
+
 .kadro-footer {
   display: flex;
   align-items: center;
@@ -2446,6 +2494,157 @@ body.modal-open {
 .detail-cond-card.cinsiyet {
   border-color: var(--rose-border);
   background: var(--rose-soft);
+}
+
+.detail-cond-card.aciklama {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+}
+
+/* Period Status Banner & Auto Notice Modal (Last Day / Expired Archive) */
+.period-status-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  font-size: 13.6px;
+  line-height: 1.45;
+  border: 1px solid var(--amber-border);
+  background: #fffbeb;
+  color: #78350f;
+}
+
+.period-status-banner.is-lastday {
+  border-color: #fda4af;
+  background: linear-gradient(135deg, #fff1f2 0%, #fffbeb 100%);
+  color: #881337;
+}
+
+.period-status-banner.is-expired {
+  border-color: #fcd34d;
+  background: #fffbeb;
+  color: #78350f;
+}
+
+.period-status-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 320px;
+}
+
+.period-status-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.period-notice-dialog {
+  max-width: 540px;
+}
+
+.period-notice-header {
+  align-items: flex-start;
+}
+
+.period-notice-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.period-notice-badge.is-expired {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.period-notice-badge.is-lastday {
+  background: #ffe4e6;
+  color: #be123c;
+  border: 1px solid #fda4af;
+}
+
+.period-notice-lead {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.period-notice-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13.4px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.period-notice-box.is-lastday {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #881337;
+}
+
+.period-countdown-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #be123c 0%, #e11d48 100%);
+  color: #fff;
+}
+
+.period-countdown-box span {
+  font-size: 12.8px;
+  opacity: 0.92;
+  font-weight: 600;
+}
+
+.period-countdown-box strong {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.period-notice-footer {
+  flex-wrap: wrap;
+}
+
+.btn-ais-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 9px;
+  border: 1px solid var(--primary-border);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.14s ease;
+}
+
+.btn-ais-link:hover {
+  background: #dbeafe;
 }
 
 .detail-cond-head {
