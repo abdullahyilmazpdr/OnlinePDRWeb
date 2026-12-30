@@ -1,97 +1,169 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-29T05:14:22.867Z",
+  "updatedAt": "2026-12-30T05:14:22.142Z",
   "schedule": "Hafta içi 07:30 · Hafta sonu 10:30",
-  "totalDays": 20,
+  "totalDays": 21,
   "latest": {
-    "dateIso": "2026-12-29",
-    "dateLabel": "29 Aralık 2026",
-    "subject": "OnlinePDR Eğitim Gündemi | 29 Aralık 2026",
-    "publishedAt": "2026-12-29T07:17:59+03:00",
+    "dateIso": "2026-12-30",
+    "dateLabel": "30 Aralık 2026",
+    "subject": "OnlinePDR Eğitim Gündemi | 30 Aralık 2026",
+    "publishedAt": "2026-12-30T07:31:40+03:00",
     "items": [
       {
         "order": 1,
-        "category": "MEB / OECD / Yapay Zekâ",
-        "title": "MEB'in yapay zekâ alanındaki beş çalışması OECD tarafından iyi uygulama örneği gösterildi",
-        "summary": "Millî Eğitim Bakanlığının eğitimde yapay zekâ alanında yürüttüğü beş çalışma, OECD'nin Yapay Zekâ Politikaları Gözlemevi platformunda uluslararası kamuoyuna iyi uygulama örnekleri olarak sunuldu. Seçkide Eğitimde Yapay Zekâ Politika Belgesi ve Eylem Planı (2025–2029), yapay zekâ destekli dil öğrenme platformu \"DİLİM\", MEB Yapay Zekâ Destekli Mevzuat Asistanı, etik ilkeler ve YAZEK yer aldı.",
-        "sourceName": "Eğitim Ajans",
-        "sourceUrl": "https://www.egitimajans.com/mebin-yapay-zeka-alanindaki-calismalari-oecdde-ornek-gosterildi/"
+        "category": "ÖSYM / İstihdam",
+        "title": "Sağlık Bakanlığı 29.061 Sözleşmeli Personel Alımı İçin KPSS-2026/3 Tercihleri Başlıyor",
+        "summary": "ÖSYM'nin yayımladığı KPSS-2026/3 tercih kılavuzu kapsamında 657 sayılı Kanun 4/B ve 663 sayılı KHK 45/A statüsünde toplam 29.061 sözleşmeli personel alımı için tercihler 30 Aralık 2026 saat 11.00 itibarıyla açılıyor ve 7 Ocak 2027'ye kadar sürüyor. Lisans düzeyindeki 16.857 pozisyon arasında 150 klinik psikolog, 146 sosyal çalışmacı, 143 çocuk gelişimcisi, 61 dil ve konuşma terapisti, 50 psikolog, 41 odyolog, 325 fizyoterapist ve 188 diyetisyen kadrosu yer alıyor.",
+        "sourceName": "Memurlar.net",
+        "sourceUrl": "https://www.memurlar.net/haber/1188796/saglik-bakanligi-lisans-aliminda-16-bin-857-pozisyon-iste-kadrolar.html"
       },
       {
         "order": 2,
-        "category": "MEB / Personel GM",
-        "title": "2027 uzman öğretmenlik ve başöğretmenlikte MEBBİS kayıt güncelleme başladı, başvurular yarın açılıyor",
-        "summary": "Millî Eğitim Bakanlığı Personel Genel Müdürlüğünün 2027 Yılı Öğretmenlik Mesleği Kariyer Basamaklarında İlerleme Kılavuzu kapsamında MEBBİS kayıt güncelleme işlemleri 28 Aralık'ta başladı, il değerlendirme komisyonları 28–29 Aralık'ta oluşturuluyor. Uzman öğretmenlik ve başöğretmenlik eğitim programı başvuruları ise yarın (30 Aralık 2026) başlayıp 8 Ocak 2027'ye kadar MEBBİS üzerinden alınacak.",
-        "sourceName": "MEB Personel Genel Müdürlüğü",
-        "sourceUrl": "https://personel.meb.gov.tr/meb_iys_dosyalar/2026_12/6b2ba32f3a7f5837771644_2027_Y%C4%B1l%C4%B1_%C3%96%C4%9Fretmenlik_Mesle%C4%9Fi_Kariyer_Basamaklar%C4%B1nda_%C4%B0lerlemeye_%C4%B0li%C5%9Fkin_K%C4%B1lavuz.pdf"
+        "category": "MEB / Kariyer Basamakları",
+        "title": "2027 Uzman Öğretmenlik ve Başöğretmenlik Başvuruları Bugün Açıldı",
+        "summary": "Millî Eğitim Bakanlığının 2027 yılı uzman öğretmenlik ve başöğretmenlik ilk başvuru süreci 30 Aralık 2026 itibarıyla MEBBİS üzerinden başladı ve 8 Ocak 2027 tarihine kadar devam edecek. Başvuruların değerlendirme ve onay işlemleri 30 Aralık 2026 – 12 Ocak 2027 arasında yürütülecek; ilk dönemi kaçıran veya şartları sonradan oluşan adaylar için ek başvurular 15–19 Şubat 2027 tarihlerinde alınacak.",
+        "sourceName": "Kamudan Haber",
+        "sourceUrl": "https://www.kamudanhaber.net/mebden-ogretmenlere-basvuru-icin-onemli-uyari"
       },
       {
         "order": 3,
-        "category": "ÖSYM / KPSS",
-        "title": "KPSS-2026/2 merkezi yerleştirme sonuçları açıklandı: 3.778 kadronun tamamı doldu",
-        "summary": "ÖSYM, 17–24 Aralık'ta tercihleri alınan KPSS-2026/2 merkezi yerleştirme sonuçlarını 28 Aralık saat 15.30 itibarıyla erişime açtı. 1 milyon 519 bin 251 adayın tercih yaptığı yerleştirmede 3.778 kadronun tamamı dolarken, en düşük yerleştirme puanı lisansta 68,50, ortaöğretimde 70,27 ve ön lisansta 70,32 oldu.",
-        "sourceName": "Memurlar.net",
-        "sourceUrl": "https://www.memurlar.net/haberleri/kpss-2026"
+        "category": "Resmî Gazete / Mevzuat",
+        "title": "Hasta Hakları Yönetmeliği Değişikliği ile Psikososyal Destek Mekanizmaları Güçlendiriliyor",
+        "summary": "30 Aralık 2026 tarihli ve 33476 sayılı Resmî Gazete'de yayımlanan Hasta Hakları Yönetmeliği değişikliğiyle hasta ve çalışanların talep, şikâyet, görüş ve önerilerini dijital ortamda iletebileceği Hasta ve Çalışan Hakları Başvuru Sistemi kuruluyor. Düzenleme kapsamında sağlık çalışanlarına yönelik psikososyal destek mekanizmalarının da güçlendirilmesi öngörülüyor.",
+        "sourceName": "Hürriyet",
+        "sourceUrl": "https://www.hurriyet.com.tr/bilgi/galeri/resmi-gazete-kararlari-30-aralik-2026-bugun-resmi-gazete-atama-kararlari-neler-hasta-haklari-yonetmeliginde-yapilan-degisiklik-yayinlandi-43431303"
       },
       {
         "order": 4,
-        "category": "Üniversite / İŞKUR",
-        "title": "İŞKUR Gençlik Programı'nda üniversite öğrencilerine günlük ödeme 2027'de 1.790 TL'ye çıkıyor",
-        "summary": "Çalışma ve Sosyal Güvenlik Bakanı Vedat Işıkhan, 28 Aralık'ta yaptığı açıklamada İŞKUR Gençlik Programı ve İşgücü Uyum Programı (İUP) günlük ödemelerinin 1 Ocak 2027 itibarıyla yüzde 30 artışla 1.375 TL'den 1.790 TL'ye yükseltileceğini duyurdu. Düzenlemeyle programa ayda 14 gün katılan üniversite öğrencileri aylık 25 bin 60 TL'ye kadar destek alabilecek.",
-        "sourceName": "Anadolu Ajansı",
-        "sourceUrl": "https://aa.com.tr/tr/ekonomi/bakan-isikhan-is-sagligi-ve-guvenliginin-bir-yukumlulukten-ote-bir-yasam-kulturu-haline-gelmesini-istiyoruz/4173579"
+        "category": "MEB / Özlük ve Mali Haklar",
+        "title": "Açık Lise Sınav Görev Ücretleri Ocak 2027'ye Kaldı",
+        "summary": "Aralık ayında gerçekleştirilen açık öğretim lisesi sınavlarında görev alan öğretmenlerin sınav görev ücretlerinin Aralık dönemi ek ders ödemelerine yetişmediği bildirildi. Söz konusu sınav görev ücretlerinin Ocak 2027 dönemindeki ödemelerle birlikte öğretmenlerin hesaplarına yatırılması bekleniyor.",
+        "sourceName": "MEB'den Haber",
+        "sourceUrl": "https://www.mebdenhaber.com/acik-lise-sinav-gorevi-alan-ogretmenlere-ocak-ayinda-uc-odeme-birden-yapilacak.html"
       },
       {
         "order": 5,
-        "category": "MEB / OGM",
-        "title": "Lise öğrencileri için \"Bir Harita Bin Bakış\" CBS Yarışması başvuruları başladı",
-        "summary": "Millî Eğitim Bakanlığı Ortaöğretim Genel Müdürlüğü tarafından 9, 10, 11 ve 12. sınıf öğrencilerine yönelik düzenlenen \"Bir Harita Bin Bakış\" Coğrafi Bilgi Sistemleri Yarışması başvuruları 28 Aralık 2026'da açıldı. Öğrenciler \"Mekânsal Analiz\" ve \"Hikâye Haritası\" kategorilerindeki özgün projeleriyle 21 Şubat 2027'ye kadar yarışmaya başvurabilecek.",
-        "sourceName": "Eğitim Ajans",
-        "sourceUrl": "https://www.egitimajans.com/mebin-yapay-zeka-alanindaki-calismalari-oecdde-ornek-gosterildi/"
+        "category": "Eğitim Gündemi / Hava Durumu",
+        "title": "30 Aralık Kar Tatili Son Durum ve Doğu İllerinde Buzlanma Uyarısı",
+        "summary": "Hakkâri Valiliğinin olumsuz hava koşulları nedeniyle 29 Aralık Salı günü Hakkâri merkez ve Yüksekova'da eğitime 1 gün ara vermesinin ardından 30 Aralık Çarşamba için yeni bir il geneli kar tatili kararı açıklanmadı. Van Muradiye'de deprem kaynaklı eğitim arası 31 Aralık'a kadar devam ederken Meteoroloji Genel Müdürlüğü; Erzurum, Kars, Ardahan, Ağrı, Hakkâri, Şırnak ve Van'ın yüksek kesimleri için buzlanma ve tipi uyarısı yayımladı.",
+        "sourceName": "Yeni Şafak",
+        "sourceUrl": "https://www.yenisafak.com/kar-yagisi-etkisini-artiriyor-yarin-okullar-tatil-mi-30-aralik-van-hakkari-ve-erzurum-kar-tatili-son-durum-h-4887063"
       },
       {
         "order": 6,
-        "category": "MEB / Yönetim",
-        "title": "MEB'den resmî ve özel lise müdürlüklerine 28 Aralık tarihli nakil takvimi uyarısı",
-        "summary": "Millî Eğitim Bakanlığı, 28 Aralık 2026 tarihli duyurusuyla hem resmî hem de özel liseleri kapsayan dönem sonu nakil takvimini ve okul idarecilerinin zamanında tamamlaması gereken işlemleri hatırlattı. Uyarıda, birinci dönem sonu öncesinde öğrenci nakil ve kontenjan işlemlerinde aksama yaşanmaması için takvime uyulması istendi.",
-        "sourceName": "MEB Personel",
-        "sourceUrl": "https://mebpersonel.com/meb-personel/mebden-okul-mudurluklerine-onemli-uyari-h145823.html"
+        "category": "TÜBİTAK / STEM",
+        "title": "DENEYAP 5. Faz Final Sergisinde 81 İlde 13.906 Öğrenci Projelerini Sergiledi",
+        "summary": "Sanayi ve Teknoloji Bakanlığı, Gençlik ve Spor Bakanlığı, TÜBİTAK ve T3 Vakfı yürütücülüğünde 81 ilde düzenlenen DENEYAP 5. Faz Takımlar Dönemi Final Sergisi'nde 3.361 takımda yer alan 13.906 öğrenci projelerini sundu. Öte yandan program kapsamında 28 Aralık itibarıyla DENEYAP Kış Okulu duyurusu da paylaşıldı.",
+        "sourceName": "DENEYAP",
+        "sourceUrl": "https://deneyap.org/tr/duyurular/turkiyenin-genc-teknoloji-gelistiricileri-81-ilde-bulustu-deneyapta-13-bin-906-ogrenci-projelerini-sergiledi/"
       },
       {
         "order": 7,
-        "category": "TEKNOFEST / Öğretmenler",
-        "title": "TEKNOFEST 2027'de öğretmenlere gönüllü değerlendirici olma başvuruları sürüyor",
-        "summary": "TEKNOFEST 2027 teknoloji yarışmalarında görev alacak gönüllü değerlendirici üye başvuruları MEB öğretmenleri, BİLSEM ve DENEYAP eğitmenleri ile akademisyenlerin erişimine açıldı. İnsanlık Yararına Teknolojiler (ilkokul, ortaokul, lise) başta olmak üzere altı yarışma ve seviye alanı için başvurular 15 Ocak 2027'ye kadar devam ediyor.",
-        "sourceName": "TEKNOFEST",
-        "sourceUrl": "https://www.teknofest.org/tr/duyurular/teknofest-2027-gonullu-degerlendirici-uye-basvurulari-basladi/"
+        "category": "Eğitim Teknolojileri / OECD",
+        "title": "OECD PISA 2025 Türkiye Verisi: Öğrencilerin %52'si Haftalık Yapay Zekâ Sohbet Botu Kullanıyor",
+        "summary": "OECD PISA 2025 Türkiye ülke notuna ilişkin paylaşılan analizde, 15 yaşındaki öğrencilerin %52'sinin öğrenme desteği amacıyla en az haftada bir yapay zekâ sohbet botu kullandığı aktarıldı. Bu oran, %46 olan OECD ortalamasının 6 puan üzerinde seyrederek okullarda dijital rehberlik ve yapay zekâ okuryazarlığı ihtiyacını öne çıkarıyor.",
+        "sourceName": "Byte Akademi",
+        "sourceUrl": "https://byteakademi.tr/en/yazi/meb-egitimde-yapay-zeka-oecd-5-calisma-dilim-yazek"
       },
       {
         "order": 8,
-        "category": "MEB / Tatil Durumu",
-        "title": "29 Aralık Salı günü Van Muradiye dışında yeni okul tatili kararı bulunmuyor",
-        "summary": "Kış koşullarının etkili olduğu illerde gözler valilik duyurularına çevrilirken, 29 Aralık 2026 Salı günü için depremler nedeniyle 4 Ocak'a kadar ara verilen Van Muradiye dışında yeni bir il veya ilçe kar tatili kararı açıklanmadı. Okullar yılbaşı haftasında olağan ders düzeninde devam ediyor.",
-        "sourceName": "CNN Türk",
-        "sourceUrl": "https://www.cnnturk.com/turkiye/yarin-okullar-tatil-mi-29-aralik-sali-okullar-tatil-mi-hangi-illerde-kar-tatili-var-van-sanliurfa-kayseri-samsun-erzincan-3514670"
+        "category": "Yükseköğretim / Yapay Zekâ",
+        "title": "Üsküdar Üniversitesinden Yükseköğretimde \"Platform Mühendisliği\" Yapay Zekâ Yönetişim Modeli",
+        "summary": "Üsküdar Üniversitesi, yapay zekâ ile kod üretiminin üniversitelerde yedeklenmeyen \"gölge sistemler\" oluşturduğuna ve Veracode 2026 verilerine göre yaklaşık %44 düzeyinde güvenlik açığı riski barındırdığına dikkat çekti. Kurum, yapay zekâyı yasaklamak ya da sınırsız bırakmak yerine kontrollü ve güvenli geliştirme süreçlerini esas alan \"platform mühendisliği\" yönetişim modelini benimsediğini duyurdu.",
+        "sourceName": "Üsküdar Üniversitesi",
+        "sourceUrl": "https://uskudar.edu.tr/en/new/a-new-artificial-intelligence-model-in-higher-education-from-uskudar-university/97566"
       },
       {
         "order": 9,
-        "category": "ABD / EdTech",
-        "title": "ABD Eğitim Bilimleri Enstitüsü (IES), okullarda yapay zekâ planlaması ve aile iletişimi protokollerini yayımladı",
-        "summary": "ABD Eğitim Bakanlığına bağlı Eğitim Bilimleri Enstitüsü (IES / REL Northwest), 29 Aralık'ta okulların yapay zekâ kılavuzlarını somut uygulamalara dönüştürmesi için beş aşamalı \"AI Planning Protocols\" kaynağını paylaştı. CoSN 2026 anketine göre bölge yöneticilerinin yüzde 79'unun yapay zekâ kılavuzu bulunmasına karşın yalnızca üçte birinin veri gizliliği politikasına sahip olduğuna dikkat çekilen rehberde, aile iletişim planı ve araç risk denetimi öne çıkarılıyor.",
-        "sourceName": "IES",
-        "sourceUrl": "https://ies.ed.gov/learn/blog/planning-and-communicating-ai-use-schools-resource-getting-started"
-      },
-      {
-        "order": 10,
-        "category": "Uluslararası / Yapay Zekâ",
-        "title": "Uluslararası gündemde yapay zekâ okuryazarlığı: Müfredat reformu ve veli rehberliği çağrısı",
-        "summary": "28 Aralık'ta yayımlanan eğitim teknolojileri değerlendirmesinde, yapay zekânın yalnızca teknoloji dersleriyle sınırlı kalmayıp fen, matematik ve sosyal bilimlere entegre edilmesi gerektiği vurgulandı. Değerlendirmede sahte video, ses taklidi ve yanlış bilgi risklerine karşı okullarda erken yaşta yapay zekâ okuryazarlığı kazandırılması ve ebeveynlerin yasaklamak yerine sorumlu kullanıma rehberlik etmesi öneriliyor.",
-        "sourceName": "Nepal News",
-        "sourceUrl": "https://english.nepalnews.com/s/science-technology/can-nepal-afford-to-delay-ai-education/"
+        "category": "Uluslararası Eğitim",
+        "title": "Delhi'de \"Project Setu\" Kapsamında 75 Merkezde Kış Tatili Telafi Dersleri Başlıyor",
+        "summary": "Hindistan'ın Delhi yönetimi, \"Project Setu\" programı kapsamında 10. sınıf öğrencilerinin öğrenme kayıplarını gidermek amacıyla 1–8 Ocak 2027 tarihleri arasında 75 belirlenmiş çalışma merkezinde kış tatili telafi sınıfları düzenleyeceğini açıkladı. Aynı eğitim bülteninde Hindistan genelinde tıp kontenjanlarının 1,41 lakh'a yükseldiği ve 1 crore'un üzerinde kız öğrenciye HPV aşısı yapıldığı bildirildi.",
+        "sourceName": "The Indian Express",
+        "sourceUrl": "https://indianexpress.com/article/education/today-news-headlines-for-school-assembly-30-december-2026-mid-day-meals-drop-27-in-5-years-jersey-reaches-final-2027-cricket-world-cup-qualifiers-11025735/"
       }
     ]
   },
   "archive": [
+    {
+      "dateIso": "2026-12-30",
+      "dateLabel": "30 Aralık 2026",
+      "subject": "OnlinePDR Eğitim Gündemi | 30 Aralık 2026",
+      "publishedAt": "2026-12-30T07:31:40+03:00",
+      "items": [
+        {
+          "order": 1,
+          "category": "ÖSYM / İstihdam",
+          "title": "Sağlık Bakanlığı 29.061 Sözleşmeli Personel Alımı İçin KPSS-2026/3 Tercihleri Başlıyor",
+          "summary": "ÖSYM'nin yayımladığı KPSS-2026/3 tercih kılavuzu kapsamında 657 sayılı Kanun 4/B ve 663 sayılı KHK 45/A statüsünde toplam 29.061 sözleşmeli personel alımı için tercihler 30 Aralık 2026 saat 11.00 itibarıyla açılıyor ve 7 Ocak 2027'ye kadar sürüyor. Lisans düzeyindeki 16.857 pozisyon arasında 150 klinik psikolog, 146 sosyal çalışmacı, 143 çocuk gelişimcisi, 61 dil ve konuşma terapisti, 50 psikolog, 41 odyolog, 325 fizyoterapist ve 188 diyetisyen kadrosu yer alıyor.",
+          "sourceName": "Memurlar.net",
+          "sourceUrl": "https://www.memurlar.net/haber/1188796/saglik-bakanligi-lisans-aliminda-16-bin-857-pozisyon-iste-kadrolar.html"
+        },
+        {
+          "order": 2,
+          "category": "MEB / Kariyer Basamakları",
+          "title": "2027 Uzman Öğretmenlik ve Başöğretmenlik Başvuruları Bugün Açıldı",
+          "summary": "Millî Eğitim Bakanlığının 2027 yılı uzman öğretmenlik ve başöğretmenlik ilk başvuru süreci 30 Aralık 2026 itibarıyla MEBBİS üzerinden başladı ve 8 Ocak 2027 tarihine kadar devam edecek. Başvuruların değerlendirme ve onay işlemleri 30 Aralık 2026 – 12 Ocak 2027 arasında yürütülecek; ilk dönemi kaçıran veya şartları sonradan oluşan adaylar için ek başvurular 15–19 Şubat 2027 tarihlerinde alınacak.",
+          "sourceName": "Kamudan Haber",
+          "sourceUrl": "https://www.kamudanhaber.net/mebden-ogretmenlere-basvuru-icin-onemli-uyari"
+        },
+        {
+          "order": 3,
+          "category": "Resmî Gazete / Mevzuat",
+          "title": "Hasta Hakları Yönetmeliği Değişikliği ile Psikososyal Destek Mekanizmaları Güçlendiriliyor",
+          "summary": "30 Aralık 2026 tarihli ve 33476 sayılı Resmî Gazete'de yayımlanan Hasta Hakları Yönetmeliği değişikliğiyle hasta ve çalışanların talep, şikâyet, görüş ve önerilerini dijital ortamda iletebileceği Hasta ve Çalışan Hakları Başvuru Sistemi kuruluyor. Düzenleme kapsamında sağlık çalışanlarına yönelik psikososyal destek mekanizmalarının da güçlendirilmesi öngörülüyor.",
+          "sourceName": "Hürriyet",
+          "sourceUrl": "https://www.hurriyet.com.tr/bilgi/galeri/resmi-gazete-kararlari-30-aralik-2026-bugun-resmi-gazete-atama-kararlari-neler-hasta-haklari-yonetmeliginde-yapilan-degisiklik-yayinlandi-43431303"
+        },
+        {
+          "order": 4,
+          "category": "MEB / Özlük ve Mali Haklar",
+          "title": "Açık Lise Sınav Görev Ücretleri Ocak 2027'ye Kaldı",
+          "summary": "Aralık ayında gerçekleştirilen açık öğretim lisesi sınavlarında görev alan öğretmenlerin sınav görev ücretlerinin Aralık dönemi ek ders ödemelerine yetişmediği bildirildi. Söz konusu sınav görev ücretlerinin Ocak 2027 dönemindeki ödemelerle birlikte öğretmenlerin hesaplarına yatırılması bekleniyor.",
+          "sourceName": "MEB'den Haber",
+          "sourceUrl": "https://www.mebdenhaber.com/acik-lise-sinav-gorevi-alan-ogretmenlere-ocak-ayinda-uc-odeme-birden-yapilacak.html"
+        },
+        {
+          "order": 5,
+          "category": "Eğitim Gündemi / Hava Durumu",
+          "title": "30 Aralık Kar Tatili Son Durum ve Doğu İllerinde Buzlanma Uyarısı",
+          "summary": "Hakkâri Valiliğinin olumsuz hava koşulları nedeniyle 29 Aralık Salı günü Hakkâri merkez ve Yüksekova'da eğitime 1 gün ara vermesinin ardından 30 Aralık Çarşamba için yeni bir il geneli kar tatili kararı açıklanmadı. Van Muradiye'de deprem kaynaklı eğitim arası 31 Aralık'a kadar devam ederken Meteoroloji Genel Müdürlüğü; Erzurum, Kars, Ardahan, Ağrı, Hakkâri, Şırnak ve Van'ın yüksek kesimleri için buzlanma ve tipi uyarısı yayımladı.",
+          "sourceName": "Yeni Şafak",
+          "sourceUrl": "https://www.yenisafak.com/kar-yagisi-etkisini-artiriyor-yarin-okullar-tatil-mi-30-aralik-van-hakkari-ve-erzurum-kar-tatili-son-durum-h-4887063"
+        },
+        {
+          "order": 6,
+          "category": "TÜBİTAK / STEM",
+          "title": "DENEYAP 5. Faz Final Sergisinde 81 İlde 13.906 Öğrenci Projelerini Sergiledi",
+          "summary": "Sanayi ve Teknoloji Bakanlığı, Gençlik ve Spor Bakanlığı, TÜBİTAK ve T3 Vakfı yürütücülüğünde 81 ilde düzenlenen DENEYAP 5. Faz Takımlar Dönemi Final Sergisi'nde 3.361 takımda yer alan 13.906 öğrenci projelerini sundu. Öte yandan program kapsamında 28 Aralık itibarıyla DENEYAP Kış Okulu duyurusu da paylaşıldı.",
+          "sourceName": "DENEYAP",
+          "sourceUrl": "https://deneyap.org/tr/duyurular/turkiyenin-genc-teknoloji-gelistiricileri-81-ilde-bulustu-deneyapta-13-bin-906-ogrenci-projelerini-sergiledi/"
+        },
+        {
+          "order": 7,
+          "category": "Eğitim Teknolojileri / OECD",
+          "title": "OECD PISA 2025 Türkiye Verisi: Öğrencilerin %52'si Haftalık Yapay Zekâ Sohbet Botu Kullanıyor",
+          "summary": "OECD PISA 2025 Türkiye ülke notuna ilişkin paylaşılan analizde, 15 yaşındaki öğrencilerin %52'sinin öğrenme desteği amacıyla en az haftada bir yapay zekâ sohbet botu kullandığı aktarıldı. Bu oran, %46 olan OECD ortalamasının 6 puan üzerinde seyrederek okullarda dijital rehberlik ve yapay zekâ okuryazarlığı ihtiyacını öne çıkarıyor.",
+          "sourceName": "Byte Akademi",
+          "sourceUrl": "https://byteakademi.tr/en/yazi/meb-egitimde-yapay-zeka-oecd-5-calisma-dilim-yazek"
+        },
+        {
+          "order": 8,
+          "category": "Yükseköğretim / Yapay Zekâ",
+          "title": "Üsküdar Üniversitesinden Yükseköğretimde \"Platform Mühendisliği\" Yapay Zekâ Yönetişim Modeli",
+          "summary": "Üsküdar Üniversitesi, yapay zekâ ile kod üretiminin üniversitelerde yedeklenmeyen \"gölge sistemler\" oluşturduğuna ve Veracode 2026 verilerine göre yaklaşık %44 düzeyinde güvenlik açığı riski barındırdığına dikkat çekti. Kurum, yapay zekâyı yasaklamak ya da sınırsız bırakmak yerine kontrollü ve güvenli geliştirme süreçlerini esas alan \"platform mühendisliği\" yönetişim modelini benimsediğini duyurdu.",
+          "sourceName": "Üsküdar Üniversitesi",
+          "sourceUrl": "https://uskudar.edu.tr/en/new/a-new-artificial-intelligence-model-in-higher-education-from-uskudar-university/97566"
+        },
+        {
+          "order": 9,
+          "category": "Uluslararası Eğitim",
+          "title": "Delhi'de \"Project Setu\" Kapsamında 75 Merkezde Kış Tatili Telafi Dersleri Başlıyor",
+          "summary": "Hindistan'ın Delhi yönetimi, \"Project Setu\" programı kapsamında 10. sınıf öğrencilerinin öğrenme kayıplarını gidermek amacıyla 1–8 Ocak 2027 tarihleri arasında 75 belirlenmiş çalışma merkezinde kış tatili telafi sınıfları düzenleyeceğini açıkladı. Aynı eğitim bülteninde Hindistan genelinde tıp kontenjanlarının 1,41 lakh'a yükseldiği ve 1 crore'un üzerinde kız öğrenciye HPV aşısı yapıldığı bildirildi.",
+          "sourceName": "The Indian Express",
+          "sourceUrl": "https://indianexpress.com/article/education/today-news-headlines-for-school-assembly-30-december-2026-mid-day-meals-drop-27-in-5-years-jersey-reaches-final-2027-cricket-world-cup-qualifiers-11025735/"
+        }
+      ]
+    },
     {
       "dateIso": "2026-12-29",
       "dateLabel": "29 Aralık 2026",
@@ -587,97 +659,14 @@
           "sourceUrl": "https://indiaeducationdiary.in/organo-et-school-joins-unescos-greening-education-partnership-bringing-its-experiential-learning-approach-to-schools-across-telangana/"
         }
       ]
-    },
-    {
-      "dateIso": "2026-12-23",
-      "dateLabel": "23 Aralık 2026",
-      "subject": "OnlinePDR Eğitim Gündemi | 23 Aralık 2026",
-      "publishedAt": "2026-12-23T07:38:26+03:00",
-      "items": [
-        {
-          "order": 1,
-          "category": "MEB / Resmî Gazete / Özel Eğitim",
-          "title": "Özel Eğitim Kurumları Yönetmeliği değişti: Ders süresi 50 dakika, grup eğitimi 6 saat",
-          "summary": "23 Aralık 2026 tarihli ve 33469 sayılı Resmî Gazete'de yayımlanan değişiklikle özel eğitim ve rehabilitasyon merkezlerinde ders süresi 60 dakikadan 50 dakikaya (40 dakika ders, 10 dakika dinlenme/hazırlık) indirildi; aile bilgilendirmesi gün içinde yüz yüze veya uzaktan yapılacak. Grup eğitimi sınırı 4 saatten 6 saate çıkarılırken 1 Nisan 2027'de başlayacak erken telafi eğitimi, yıllık 96 saat bireysel ödeme üst sınırı, evde destek eğitiminde ÇÖZGER şartı ve her 350 bireye...",
-          "sourceName": "Memurlar.net",
-          "sourceUrl": "https://www.memurlar.net/haber/1188102/ozel-egitimde-ders-suresi-50-dakikaya-indirildi.html"
-        },
-        {
-          "order": 2,
-          "category": "Resmî Gazete / YÖK",
-          "title": "Yükseköğretim Kurulu (YÖK) üyeliklerine dört yeni atama yapıldı",
-          "summary": "23 Aralık 2026 tarihli Resmî Gazete'de yayımlanan Cumhurbaşkanlığı kararıyla Yükseköğretim Kurulu (YÖK) üyeliklerine Prof. Dr. Naci Gündoğan, Prof. Dr. Burhaneddin Sandıkçı, Prof. Dr. Erol Arcaklıoğlu ve Prof. Dr. Arif Bilgin seçildi.",
-          "sourceName": "Anadolu Ajansı",
-          "sourceUrl": "https://aa.com.tr/tr/gundem/yok-uyeliklerine-secme-karari-resmi-gazetede/4167881"
-        },
-        {
-          "order": 3,
-          "category": "ÖSYM / KPSS",
-          "title": "KPSS-2026/2 tercihlerinde son 48 saat: 102 kurumda 3.778 kadro",
-          "summary": "ÖSYM'nin 2026 yılının ikinci merkezi yerleştirme sürecinde 102 kamu kurumuna ait 1.822 unvanda toplam 3.778 kadro ve pozisyon için tercih süreci yarın (24 Aralık) saat 23.59'da sona eriyor. Adaylar ÖSYM AİS üzerinden en fazla 30 tercih yapabiliyor.",
-          "sourceName": "Memurlar.net",
-          "sourceUrl": "https://www.memurlar.net/haber/1188099/23-aralik-2026-dan-onemli-gundem-basliklari.html"
-        },
-        {
-          "order": 4,
-          "category": "Sendika / Norm Kadro",
-          "title": "Türk Eğitim-Sen'den 217 bin yeni norm önerisi",
-          "summary": "MEB'in 16–17 Aralık Norm Kadro Çalıştayı'na sunulan sahaya dayalı önerilerini 22 Aralık'ta paylaşan Türk Eğitim-Sen, öğretmen norm kadro barajının 21 saatten önce 18, ardından 15 saate indirilmesini ve toplam 217 bin yeni norm oluşturulmasını talep etti.",
-          "sourceName": "Türkiye Eğitim",
-          "sourceUrl": "https://www.turkiyeegitim.com/turk-egitim-senden-norm-kadro-reformu-217-bin-yeni-norm-onerisi-144181h.htm"
-        },
-        {
-          "order": 5,
-          "category": "Eğitimpedia / Dünyadan",
-          "title": "Japonya'da okul personeline sabıka taraması uygulaması başlıyor",
-          "summary": "Eğitimpedia'nın 22–23 Aralık dünya eğitim gündeminde öne çıkan habere göre Japonya, çocukların okul güvenliğini güçlendirmek amacıyla öğretmen ve okul personeline yönelik kapsamlı sabıka taraması sistemini devreye alıyor.",
-          "sourceName": "Eğitimpedia",
-          "sourceUrl": "https://egitimpedia.com/"
-        },
-        {
-          "order": 6,
-          "category": "Eğitim Teknolojisi / EdSurge",
-          "title": "2027'de eğitim ve EdTech: Yapay zekâ çağında öğrenci özerkliği ve iyi oluş öne çıkıyor",
-          "summary": "EdSurge'ün 22 Aralık'ta yayımladığı 2027 öngörülerine göre yapay zekânın temel bilgi hatırlamayı sıradanlaştırmasıyla birlikte eğitim sistemleri akademik becerilerin yanında öğrenci özerkliği, merak, amaç duygusu, aidiyet ve psikolojik iyi oluşu daha fazla ölçmeye yönelecek.",
-          "sourceName": "EdSurge",
-          "sourceUrl": "https://www.edsurge.com/news/whats-ahead-for-education-and-edtech-in-2027"
-        },
-        {
-          "order": 7,
-          "category": "Uluslararası / UNESCO",
-          "title": "UNESCO Campus programı 163 ülkede 11.800'ü aşkın öğrenci ve eğitimciye ulaştı",
-          "summary": "UNESCO ve Huawei iş birliğiyle yürütülen UNESCO Campus programının 22 Aralık'ta paylaşılan verilerine göre 2021'den bu yana 163 ülkede 5.045 öğrenci ve 6.800 eğitimci eleştirel düşünme ve küresel farkındalık oturumlarına katıldı.",
-          "sourceName": "Huawei / UNESCO",
-          "sourceUrl": "https://www.huawei.com/en/news/2026/12/unesco-campus-programme"
-        },
-        {
-          "order": 8,
-          "category": "DergiPark / Yapay Zekâ",
-          "title": "Eğitimde İlerlemeler Dergisi'nin yeni sayısı yayımlandı",
-          "summary": "DergiPark'ta yer alan Eğitimde İlerlemeler Dergisi'nin 22 Aralık 2026 tarihli yeni açık erişim sayısında eğitimde yapay zekâ uygulamalarını inceleyen güncel araştırma makalesi erişime açıldı.",
-          "sourceName": "DergiPark",
-          "sourceUrl": "https://dergipark.org.tr/tr/pub/jae/issue/109264"
-        },
-        {
-          "order": 9,
-          "category": "Yükseköğretim / Akademik İlan",
-          "title": "SDÜ öğretim görevlisi alımında özel şart tartışması",
-          "summary": "Süleyman Demirel Üniversitesi'nin yayımladığı öğretim görevlisi alım ilanında adaylardan Kültür ve Turizm Bakanlığı tarafından verilen Ebru branşında Sanatçı Tanıtma Kartı istenmesi, yükseköğretimde kişiye özel kadro şartı tartışmalarını yeniden gündeme taşıdı.",
-          "sourceName": "Memurlar.net",
-          "sourceUrl": "https://www.memurlar.net/haber/1188099/23-aralik-2026-dan-onemli-gundem-basliklari.html"
-        },
-        {
-          "order": 10,
-          "category": "Uluslararası Eğitim",
-          "title": "İklim dayanıklı okullar ve medya okuryazarlığı girişimleri",
-          "summary": "The Global Education Horizon'ın 22 Aralık sayısında Laos'un okulları ve öğrenme sürekliliğini iklim krizine karşı koruyan yeni eğitim planı ile Salamanca'da medya okuryazarlığı ve eleştirel düşünme programı öne çıktı.",
-          "sourceName": "The Global Education Horizon",
-          "sourceUrl": "https://globaleducationhorizon.com/edition-2026-12-22.html"
-        }
-      ]
     }
   ],
   "availableDates": [
+    {
+      "dateIso": "2026-12-30",
+      "dateLabel": "30 Aralık 2026",
+      "itemCount": 9
+    },
     {
       "dateIso": "2026-12-29",
       "dateLabel": "29 Aralık 2026",
