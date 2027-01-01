@@ -1,97 +1,185 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-31T05:14:23.403Z",
+  "updatedAt": "2027-01-01T05:14:21.574Z",
   "schedule": "Hafta içi 07:30 · Hafta sonu 10:30",
-  "totalDays": 22,
+  "totalDays": 23,
   "latest": {
-    "dateIso": "2026-12-31",
-    "dateLabel": "31 Aralık 2026",
-    "subject": "OnlinePDR Eğitim Gündemi | 31 Aralık 2026",
-    "publishedAt": "2026-12-31T07:14:14+03:00",
+    "dateIso": "2027-01-01",
+    "dateLabel": "1 Ocak 2027",
+    "subject": "OnlinePDR Eğitim Gündemi | 1 Ocak 2027",
+    "publishedAt": "2027-01-01T07:04:54+03:00",
     "items": [
       {
         "order": 1,
-        "category": "MEB / Mesleki Eğitim",
-        "title": "MEB'den MESEM Öğrencileri İçin Yeni İş Sağlığı ve Güvenliği Yönerge Taslağı",
-        "summary": "Millî Eğitim Bakanlığı, mesleki eğitim ve staj yapan öğrencilerin işletmelerdeki çalışma koşullarını yeniden düzenleyen İş Sağlığı ve Güvenliği Yönerge taslağını hazırladı. Taslağa göre öğrencilere eğitim programı dışında görev verilemeyecek; staj öncesinde en az 8 saat iş güvenliği farkındalık eğitimi ile 2 saat işe başlama eğitimi zorunlu olacak, sağlık muayenesi ve koruyucu donanım giderleri işletmelerce karşılanacak ve iş kazaları en geç 1 iş günü içinde okul yönetimin...",
-        "sourceName": "Manşet Haber",
-        "sourceUrl": "https://mansethaber.com/haber/egitim/mebden-mesem-ogrencileri-icin-yeni-guvenlik-duzenlemesi/"
+        "category": "MEB / Dijital Güvenlik ve PDR",
+        "title": "MEB, Çocukların Gelişimini Olumsuz Etkileyen Sosyal Medya Platformlarına Dava Açıyor",
+        "summary": "Millî Eğitim Bakanı Yusuf Tekin, çocuk ve ergen kullanıcıları algoritma ve zararlı içerik risklerine karşı yeterince korumadığı gerekçesiyle Meta (Facebook, Instagram), YouTube, TikTok ve X'e karşı maddi ve manevi tazminat davası açmak üzere dilekçelerin hazırlandığını açıkladı. Tekin, sosyal medya kaynaklı dikkat dağınıklığı, bağımlılık ve akran zorbalığı nedeniyle okullarda ekstra eğitim ve rehberlik çabası gerektiğini vurgulayarak hem içerik üreticilerinin hem de platfo...",
+        "sourceName": "Memurlar.net",
+        "sourceUrl": "https://www.memurlar.net/haber/1189012/meb-harekete-gecti-instagram-youtube-ve-tiktok-a-dava-acilacak.html"
       },
       {
         "order": 2,
-        "category": "MEB / Hava Durumu",
-        "title": "31 Aralık'ta 5 İlde Kar Tatili: RAM'lar ve Rehabilitasyon Merkezleri de Kapsamda",
-        "summary": "Yoğun kar yağışı ve buzlanma nedeniyle 31 Aralık 2026 Perşembe günü Kars il genelinde, Ağrı il merkezi ile 4 ilçesinde (Eleşkirt, Tutak, Taşlıçay, Hamur), Hakkâri merkez ve Yüksekova'da (Çukurca'da taşımalı eğitim), Muş'un Malazgirt ve Bulanık ilçelerinde ve Şırnak'ın Beytüşşebap ilçesinde eğitime 1 gün ara verildi. Hakkâri merkez ve Yüksekova'daki Rehberlik ve Araştırma Merkezleri (RAM) ile Kars ve Hakkâri'deki özel eğitim ve rehabilitasyon merkezleri de tatil kapsamına a...",
-        "sourceName": "Hürriyet",
-        "sourceUrl": "https://www.hurriyet.com.tr/bilgi/galeri/kar-tatili-haberleri-son-dakika-yarin-okullar-tatil-mi-31-aralik-2026-hakkari-van-ve-musta-okullar-tatil-mi-yarin-okul-var-mi-43432538"
+        "category": "MEB / Sınav ve Akademi",
+        "title": "Bakan Tekin'den 2027 Sınav, Yapay Zekâ ve Millî Eğitim Akademisi Açıklamaları",
+        "summary": "Millî Eğitim Bakanı Yusuf Tekin, LGS ve YKS'nin mevcut çoktan seçmeli formatta süreceğini ancak soru içeriklerinin yeni müfredata göre güncelleneceğini, soru hazırlama ve açık uçlu değerlendirme için yapay zekâ destekli sistemler geliştirildiğini bildirdi. Tekin ayrıca merkezi sınavların yapıldığı 4.244 okulun ardından bu yıl yaklaşık 20 bin dersliğe daha yapay zekâ destekli kamera kurulacağını; Millî Eğitim Akademisindeki ilk 10 bin öğretmen adayının eğitimini Şubat 2027'...",
+        "sourceName": "SDE",
+        "sourceUrl": "https://www.sde.org.tr/turkiye/milli-egitim-bakanligi-sosyal-medya-platformlarina-dava-aciyor-haberi-69334"
       },
       {
         "order": 3,
-        "category": "MEB / YEĞİTEK",
-        "title": "\"Okuldan Öğrendim Yapay Zekâ Turnuvası\" İlk Aşama Başvurularında Son Gün",
-        "summary": "MEB Yenilik ve Eğitim Teknolojileri Genel Müdürlüğü, Koç Holding ve Vehbi Koç Vakfı iş birliğiyle 5–8. sınıf öğrencilerine yönelik düzenlenen Okuldan Öğrendim Yapay Zekâ Turnuvası'nın \"Problemi Keşfet\" başlıklı ilk aşaması 31 Aralık 2026 saat 23.59'da sona eriyor. Kodlama ön şartı aranmayan turnuvada başvurular danışman öğretmen veya okul yöneticisi tarafından yapılıyor ve ilk aşamayı tamamlamayan takımlar sonraki aşamalara geçemiyor.",
-        "sourceName": "MEB Yenilikçi Sınıf (EBA)",
-        "sourceUrl": "https://yenilikcisinif.eba.gov.tr/duyuru/okuldan-ogrendim-yapay-zeka-turnuvasi-basvurulari-basladi-3"
+        "category": "MEB / e-Sınav",
+        "title": "MEB 2027 e-Sınav Kılavuzlarını Yayımladı: Görevliler İçin 30 Dakika Kuralı",
+        "summary": "Millî Eğitim Bakanlığı, 2027 yılına ait beş resmî e-sınav kılavuzunu (Kalfalık-Ustalık, MTSK, Ulaştırma Hizmetleri MYS, Amatör Telsizcilik ve Denklik Seviye Tespit e-Sınavı) yayımladı. Kılavuzlarda görevli öğretmenlerin oturumdan en az 30 dakika önce salonda hazır bulunup sistem girişini tamamlaması gerektiği, son 30 dakika içinde giriş yapan veya giriş yapmayanlara MEB Merkezî Sistem Sınav Yönergesi gereği görev verilmeme tedbiri uygulanacağı hatırlatıldı.",
+        "sourceName": "Öğretmenin Rotası",
+        "sourceUrl": "https://ogretmeninrotasi.com.tr/haberler/meb-2027-e-sinav-kilavuzlarini-yayimladi-gorevliler-30-dakika-kuralina-dikkat-etmeli-3mw0"
       },
       {
         "order": 4,
-        "category": "YÖK / Dijital Dönüşüm",
-        "title": "YÖK'ten Üniversitelere Tek Merkezli \"Lisansüstü Başvuru Sistemi\"",
-        "summary": "Yükseköğretim Kurulu (YÖK), üniversitelerin yüksek lisans ve doktora programlarına yapılacak başvuruları tek dijital platformda toplayan Lisansüstü Başvuru Sistemi'ni devreye aldı. e-Devlet üzerinden giriş yapılacak sistemde adayların kimlik, mezuniyet ve ÖSYM sınav bilgileri ilgili kurumlardan otomatik çekilecek; üniversitelerin sistemi kullanması isteğe bağlı olacak.",
-        "sourceName": "Akdeniz Gerçek",
-        "sourceUrl": "https://www.akdenizgercek.com.tr/egitim/yokten-universitelere-yeni-lisansustu-basvuru-sistemi-basvurular-tek-platformda-toplanacak/392591"
+        "category": "MEB / Özlük Hakları",
+        "title": "1 Ocak 2027 Yılbaşı Tatilinde Öğretmenlerin Ek Ders Ücretleri Kesilmeyecek",
+        "summary": "8. Dönem Toplu Sözleşme'nin 26. maddesi uyarınca 1 Ocak 2027 Cuma gününe denk gelen resmî tatilde kadrolu ve 4/B sözleşmeli öğretmenlerin normal ders görevleri yapılmış sayılacak ve ek ders ücretleri kesilmeyecek. Öğretmenlerin bu haktan yararlanmak için dilekçe vermesine gerek bulunmazken, işlemler okul yönetimlerince MEBBİS Ek Ders Modülü üzerinden otomatik olarak yürütülecek.",
+        "sourceName": "Öğretmenler İçin",
+        "sourceUrl": "https://www.ogretmenlericin.com/meb-personel/1-ocakta-kimlerin-ek-dersi-yatacak-kimlerinki-kesilecek-8-donem-toplu-169174h"
       },
       {
         "order": 5,
-        "category": "Resmî Gazete / Mevzuat",
-        "title": "İşyerlerinde Acil Durumlar Yönetmeliği Değişti: OED Zorunluluğu ve Tatbikat Takvimi",
-        "summary": "31 Aralık 2026 tarihli ve 33477 sayılı Resmî Gazete'de yayımlanarak yürürlüğe giren değişiklikle 100 ve üzeri çalışanı bulunan işyerlerine kademeli olarak taşınabilir otomatik şok cihazı (OED) bulundurma zorunluluğu getirildi (500+ çalışan için 1 Ocak 2027, 200–499 için 1 Ocak 2028, 100–199 için 1 Ocak 2029). Düzenleme ayrıca yangın tatbikatlarının her yıl yapılmasını ve mevcut acil durum planlarının 1 yıl içinde yenilenmesini öngörüyor.",
-        "sourceName": "Çanakkale Kalem",
-        "sourceUrl": "https://www.canakkalekalem.com/haber/29427352/isyerlerinde-acil-durum-yonetmeligi-degisti-o-cihaz-zorunlu-oldu"
+        "category": "Resmî Gazete / Bütçe ve Özlük",
+        "title": "2027 Fazla Mesai Ücretleri Yürürlüğe Girdi: Meslek Liseleri İdari Personeline 33,85 TL",
+        "summary": "31 Aralık 2026 tarihli 33477 sayılı mükerrer Resmî Gazete'de yayımlanan 2027 Yılı Merkezi Yönetim Bütçe Kanunu'na ekli (K) cetveliyle 1 Ocak 2027'den itibaren geçerli yeni fazla mesai ücretleri yürürlüğe girdi. Buna göre genel saatlik fazla çalışma ücreti 19,85 TL'ye yükselirken, MEB'e bağlı mesleki ve teknik eğitim kurumlarında görev yapan idari personel için saatlik fazla mesai ücreti ayda en fazla 100 saat olmak üzere 33,85 TL olarak belirlendi.",
+        "sourceName": "SonDakika",
+        "sourceUrl": "https://www.sondakika.com/ekonomi/haber-memurun-2027-fazla-mesai-ucreti-belli-oldu-zabita-20578854/"
       },
       {
         "order": 6,
-        "category": "MEB / Personel",
-        "title": "MEB İl Millî Eğitim Müdürlüklerinde Yönetici Değişiklikleri",
-        "summary": "Millî Eğitim Bakanlığında başlatılan yönetici atama süreci kapsamında Uşak İl Millî Eğitim Müdürlüğüne Balıkesir Karesi İlçe Millî Eğitim Müdürü Mutlu Aslan atandı. İlk etap değişikliklerin Konya, Adıyaman, Hatay, Muş ve Uşak il millî eğitim müdürlükleri ile bir genel müdür yardımcılığı görevini kapsadığı bildirildi.",
-        "sourceName": "Uşak Haber Merkezi",
-        "sourceUrl": "https://www.usakhabermerkezi.com/guncel/meb-de-atama-ruzgari-usak-il-milli-egitim-mudurlugu-ne-mutlu-aslan-atandi-h101634"
+        "category": "Yükseköğretim / KYK",
+        "title": "KYK Burs ve Öğrenim Kredilerinde Ocak 2027 Zammı Bekleniyor",
+        "summary": "Kredi ve Yurtlar Genel Müdürlüğünün (KYGM) açıklaması doğrultusunda üniversite öğrencilerinin Ocak 2027'den itibaren burs ve öğrenim kredilerini zamlı olarak alması bekleniyor. 31 Aralık 2026 itibarıyla ön lisans ve lisans düzeyinde 4.000 TL, yüksek lisansta 8.000 TL, doktorada 12.000 TL olarak ödenen tutarların 2027 yılı yeni rakamlarının kısa süre içinde açıklanması öngörülüyor.",
+        "sourceName": "Habertürk",
+        "sourceUrl": "https://www.haberturk.com/bilgi/foto/kyk-burs-zammi-aciklandi-mi-2027-ocak-kyk-burs-ve-kredi-zammi-ne-zaman-aciklanacak-ne-kadar-olacak-3939128"
       },
       {
         "order": 7,
-        "category": "Resmî Gazete / Bilim ve Ar-Ge",
-        "title": "Bilimsel ve Teknolojik Ar-Ge Kargolarında Gümrük Vergisi Düzenlemesi",
-        "summary": "31 Aralık 2026 tarihli ve 33477 sayılı Resmî Gazete'de yayımlanan 12193 sayılı Cumhurbaşkanı Kararı ile bilimsel ve teknolojik araştırma-geliştirme faaliyetlerinde kullanılmak üzere posta veya hızlı kargoyla gelen, brüt 30 kilogramı ve 30 avroyu geçmeyen ticari nitelik taşımayan eşyadan tek ve maktu vergi alınmasına karar verildi. Düzenleme 1 Ocak 2027 itibarıyla yürürlüğe girecek.",
-        "sourceName": "Foreks Haber",
-        "sourceUrl": "https://www.foreks.com/haber/detay/6b358ed28e9c854476983805/PICNEWS/tr/ar-ge-icin-kargoyla-urun-getirenler-dikkat-gumrukte-kural-degisiyor-31-12-26/"
+        "category": "Üniversiteler / Özel Eğitim",
+        "title": "Necmettin Erbakan Üniversitesinde \"Özel Eğitim ve Kaynaştırma\" Farkındalık Sergisi",
+        "summary": "Necmettin Erbakan Üniversitesi Eğitim Fakültesinde 2026 Güz Yarıyılı Özel Eğitim ve Kaynaştırma dersi kapsamında farklı branşlardan öğretmen adaylarının katılımıyla farkındalık poster sergisi açıldı. Biyoloji, Coğrafya, Fen Bilgisi, Müzik, Sosyal Bilgiler ve Türk Dili ve Edebiyatı öğretmen adaylarının hazırladığı çalışmalar, kapsayıcı eğitim ve kaynaştırma uygulamalarına dikkat çekti.",
+        "sourceName": "Necmettin Erbakan Üniversitesi",
+        "sourceUrl": "https://erbakan.edu.tr/tr/birim/egitim-fakultesi/haber/fakultemizde-ozel-egitim-ve-kaynastirma-dersi-kapsaminda-farkindalik-poster-sergisi-acildi-14419"
       },
       {
         "order": 8,
-        "category": "YÖK / Yükseköğretim",
-        "title": "YÖK, 2026'da Türk Üniversitelerinde İz Bırakan Bilimsel Gelişmeleri Paylaştı",
-        "summary": "Yükseköğretim Kurulu, 30 Aralık'ta yayımladığı derlemede 2026 yılı boyunca üniversitelerde öne çıkan bilimsel ve tıbbi çalışmaları paylaştı. Derlemede Hacettepe Üniversitesinde Türkiye'de ilk kez 26 haftalık bebeğe anne karnında fetoskopik spina bifida cerrahisi uygulanması, Necmettin Erbakan Üniversitesinde anne karnında altı kez kan nakli yapılan bebeğin sağlıklı doğumu ve yerli tıbbi cihaz ile kanser tedavisi araştırmaları öne çıktı.",
-        "sourceName": "YÖK",
-        "sourceUrl": "https://www.yok.gov.tr/tr/news/2026da-yuksekogretimde-iz-birakan-gelismeler-4-ZO7fF"
+        "category": "Uluslararası Yapay Zekâ ve Ruh Sağlığı",
+        "title": "1 Ocak 2027'de ABD'de 44 Yeni Yapay Zekâ Yasası Yürürlüğe Girdi: Çocuk Güvenliği ve Kriz Yönlendirmesi Zorunlu",
+        "summary": "ABD'de 17 eyalette kabul edilen 44 yeni yapay zekâ düzenlemesi 1 Ocak 2027 itibarıyla yürürlüğe girdi; düzenlemeler arasında eğitimde yapay zekâ (10 yasa) ve sohbet botları (16 yasa) öne çıkıyor. Kaliforniya'nın \"Adam's Law\" (SB 1119) yasası ile Oregon, Colorado (HB 26-1263), Rhode Island ve Connecticut yasaları; sohbet botu işletmecilerine yaş tahmini yapma, reşit olmayan kullanıcılara mola hatırlatması sunma ve intihar veya kendine zarar verme ifadelerinde 988 kriz hattı...",
+        "sourceName": "AI Laws by State",
+        "sourceUrl": "https://www.ailawsbystate.com/new-ai-laws/2027"
       },
       {
         "order": 9,
-        "category": "Uluslararası PDR / Okul İklimi",
-        "title": "Education Week: Öğrenci Davranışlarındaki Tablo Eğitimcileri Endişelendiriyor",
-        "summary": "Education Week'in 30 Aralık 2026 tarihli haberine göre, EdWeek Araştırma Merkezinin 5.800'den fazla öğretmenle yürüttüğü ankette öğretmenlerin %35'i öğrenci davranışlarının bir önceki yıla göre belirgin biçimde kötüleştiğini bildirdi. Eğitimciler ekran süresi, sosyal medya ve yönetsel destek eksikliğine dikkat çekerken; çözüm olarak travma duyarlı öğretim, Olumlu Davranışsal Müdahale ve Destekler (PBIS) ile onarıcı disiplin yaklaşımlarının birlikte uygulanmasını öneriyor.",
-        "sourceName": "Education Week",
-        "sourceUrl": "https://www.edweek.org/leadership/the-outlook-for-student-behavior-isnt-improving-educators-are-worried/2026/12"
+        "category": "Uluslararası Eğitim Teknolojileri",
+        "title": "New York'ta Yapay Zekâ Eğitim Verisi Şeffaflığı ve Deepfake Yasaları",
+        "summary": "New York eyaleti, Kaliforniya'nın ardından üretken yapay zekâ geliştiricilerine yönelik yeni şeffaflık yükümlülüklerini yasalaştırdı. \"Yapay Zekâ Eğitim Verisi Şeffaflık Yasası\" (A6578B) geliştiricilerin 1 Ocak 2027 itibarıyla modellerin eğitildiği veri setlerinin özetini yayımlamasını zorunlu kılarken, \"Stop Deepfakes Yasası\" (S6954B) sentetik görsel, ses ve videolara 17 Haziran 2027'den itibaren kaynak/köken bilgisi eklenmesini şart koşuyor.",
+        "sourceName": "Morrison Foerster",
+        "sourceUrl": "https://www.mofo.com/resources/insights/261230-new-york-enacts-ai-content-provenance"
       },
       {
         "order": 10,
-        "category": "Uluslararası Eğitim / Öğrenci Esenliği",
-        "title": "Education Week: Teneffüs Süreleri Ders Saatinden Sayılmalı mı?",
-        "summary": "Education Week'in 30 Aralık 2026 tarihli analizinde, ilkokul teneffüs sürelerini artıran eyaletlerde teneffüsün \"öğretim süresi\" sayılıp sayılmayacağının okul programlarını zorlaştırdığı vurgulandı. Uzmanlar, teneffüslerin kısaltılmasının akademik başarıyı artırdığına dair kanıt bulunmadığını, aksine serbest oyun ve hareket molalarının iş birliği, uyum becerisi ve akademik dayanıklılığı güçlendirdiğini belirtiyor.",
+        "category": "Uluslararası Okul Güvenliği",
+        "title": "Education Week: 2026 Yılı Okul Saldırıları Bilançosu",
+        "summary": "Education Week'in 31 Aralık 2026 / 1 Ocak 2027 tarihli yıllık değerlendirmesinde, 2026 yılında ABD okullarında yaşanan silahlı saldırılarda bir önceki yıla göre artış görüldüğü, hayatını kaybeden 18 kişiden birinin 5 yaşında bir çocuk olduğu aktarıldı. Rapor, okullarda önleyici güvenlik politikaları ile travma ve kriz müdahale kapasitesinin güçlendirilmesine yönelik tartışmaları yeniden gündeme taşıdı.",
         "sourceName": "Education Week",
-        "sourceUrl": "https://www.edweek.org/leadership/should-recess-count-as-instructional-time-heres-what-the-experts-say/2026/12"
+        "sourceUrl": "https://www.edweek.org/leadership/school-shootings-in-2026-more-than-last-year-fewer-than-previous-years/2026/12"
       }
     ]
   },
   "archive": [
+    {
+      "dateIso": "2027-01-01",
+      "dateLabel": "1 Ocak 2027",
+      "subject": "OnlinePDR Eğitim Gündemi | 1 Ocak 2027",
+      "publishedAt": "2027-01-01T07:04:54+03:00",
+      "items": [
+        {
+          "order": 1,
+          "category": "MEB / Dijital Güvenlik ve PDR",
+          "title": "MEB, Çocukların Gelişimini Olumsuz Etkileyen Sosyal Medya Platformlarına Dava Açıyor",
+          "summary": "Millî Eğitim Bakanı Yusuf Tekin, çocuk ve ergen kullanıcıları algoritma ve zararlı içerik risklerine karşı yeterince korumadığı gerekçesiyle Meta (Facebook, Instagram), YouTube, TikTok ve X'e karşı maddi ve manevi tazminat davası açmak üzere dilekçelerin hazırlandığını açıkladı. Tekin, sosyal medya kaynaklı dikkat dağınıklığı, bağımlılık ve akran zorbalığı nedeniyle okullarda ekstra eğitim ve rehberlik çabası gerektiğini vurgulayarak hem içerik üreticilerinin hem de platfo...",
+          "sourceName": "Memurlar.net",
+          "sourceUrl": "https://www.memurlar.net/haber/1189012/meb-harekete-gecti-instagram-youtube-ve-tiktok-a-dava-acilacak.html"
+        },
+        {
+          "order": 2,
+          "category": "MEB / Sınav ve Akademi",
+          "title": "Bakan Tekin'den 2027 Sınav, Yapay Zekâ ve Millî Eğitim Akademisi Açıklamaları",
+          "summary": "Millî Eğitim Bakanı Yusuf Tekin, LGS ve YKS'nin mevcut çoktan seçmeli formatta süreceğini ancak soru içeriklerinin yeni müfredata göre güncelleneceğini, soru hazırlama ve açık uçlu değerlendirme için yapay zekâ destekli sistemler geliştirildiğini bildirdi. Tekin ayrıca merkezi sınavların yapıldığı 4.244 okulun ardından bu yıl yaklaşık 20 bin dersliğe daha yapay zekâ destekli kamera kurulacağını; Millî Eğitim Akademisindeki ilk 10 bin öğretmen adayının eğitimini Şubat 2027'...",
+          "sourceName": "SDE",
+          "sourceUrl": "https://www.sde.org.tr/turkiye/milli-egitim-bakanligi-sosyal-medya-platformlarina-dava-aciyor-haberi-69334"
+        },
+        {
+          "order": 3,
+          "category": "MEB / e-Sınav",
+          "title": "MEB 2027 e-Sınav Kılavuzlarını Yayımladı: Görevliler İçin 30 Dakika Kuralı",
+          "summary": "Millî Eğitim Bakanlığı, 2027 yılına ait beş resmî e-sınav kılavuzunu (Kalfalık-Ustalık, MTSK, Ulaştırma Hizmetleri MYS, Amatör Telsizcilik ve Denklik Seviye Tespit e-Sınavı) yayımladı. Kılavuzlarda görevli öğretmenlerin oturumdan en az 30 dakika önce salonda hazır bulunup sistem girişini tamamlaması gerektiği, son 30 dakika içinde giriş yapan veya giriş yapmayanlara MEB Merkezî Sistem Sınav Yönergesi gereği görev verilmeme tedbiri uygulanacağı hatırlatıldı.",
+          "sourceName": "Öğretmenin Rotası",
+          "sourceUrl": "https://ogretmeninrotasi.com.tr/haberler/meb-2027-e-sinav-kilavuzlarini-yayimladi-gorevliler-30-dakika-kuralina-dikkat-etmeli-3mw0"
+        },
+        {
+          "order": 4,
+          "category": "MEB / Özlük Hakları",
+          "title": "1 Ocak 2027 Yılbaşı Tatilinde Öğretmenlerin Ek Ders Ücretleri Kesilmeyecek",
+          "summary": "8. Dönem Toplu Sözleşme'nin 26. maddesi uyarınca 1 Ocak 2027 Cuma gününe denk gelen resmî tatilde kadrolu ve 4/B sözleşmeli öğretmenlerin normal ders görevleri yapılmış sayılacak ve ek ders ücretleri kesilmeyecek. Öğretmenlerin bu haktan yararlanmak için dilekçe vermesine gerek bulunmazken, işlemler okul yönetimlerince MEBBİS Ek Ders Modülü üzerinden otomatik olarak yürütülecek.",
+          "sourceName": "Öğretmenler İçin",
+          "sourceUrl": "https://www.ogretmenlericin.com/meb-personel/1-ocakta-kimlerin-ek-dersi-yatacak-kimlerinki-kesilecek-8-donem-toplu-169174h"
+        },
+        {
+          "order": 5,
+          "category": "Resmî Gazete / Bütçe ve Özlük",
+          "title": "2027 Fazla Mesai Ücretleri Yürürlüğe Girdi: Meslek Liseleri İdari Personeline 33,85 TL",
+          "summary": "31 Aralık 2026 tarihli 33477 sayılı mükerrer Resmî Gazete'de yayımlanan 2027 Yılı Merkezi Yönetim Bütçe Kanunu'na ekli (K) cetveliyle 1 Ocak 2027'den itibaren geçerli yeni fazla mesai ücretleri yürürlüğe girdi. Buna göre genel saatlik fazla çalışma ücreti 19,85 TL'ye yükselirken, MEB'e bağlı mesleki ve teknik eğitim kurumlarında görev yapan idari personel için saatlik fazla mesai ücreti ayda en fazla 100 saat olmak üzere 33,85 TL olarak belirlendi.",
+          "sourceName": "SonDakika",
+          "sourceUrl": "https://www.sondakika.com/ekonomi/haber-memurun-2027-fazla-mesai-ucreti-belli-oldu-zabita-20578854/"
+        },
+        {
+          "order": 6,
+          "category": "Yükseköğretim / KYK",
+          "title": "KYK Burs ve Öğrenim Kredilerinde Ocak 2027 Zammı Bekleniyor",
+          "summary": "Kredi ve Yurtlar Genel Müdürlüğünün (KYGM) açıklaması doğrultusunda üniversite öğrencilerinin Ocak 2027'den itibaren burs ve öğrenim kredilerini zamlı olarak alması bekleniyor. 31 Aralık 2026 itibarıyla ön lisans ve lisans düzeyinde 4.000 TL, yüksek lisansta 8.000 TL, doktorada 12.000 TL olarak ödenen tutarların 2027 yılı yeni rakamlarının kısa süre içinde açıklanması öngörülüyor.",
+          "sourceName": "Habertürk",
+          "sourceUrl": "https://www.haberturk.com/bilgi/foto/kyk-burs-zammi-aciklandi-mi-2027-ocak-kyk-burs-ve-kredi-zammi-ne-zaman-aciklanacak-ne-kadar-olacak-3939128"
+        },
+        {
+          "order": 7,
+          "category": "Üniversiteler / Özel Eğitim",
+          "title": "Necmettin Erbakan Üniversitesinde \"Özel Eğitim ve Kaynaştırma\" Farkındalık Sergisi",
+          "summary": "Necmettin Erbakan Üniversitesi Eğitim Fakültesinde 2026 Güz Yarıyılı Özel Eğitim ve Kaynaştırma dersi kapsamında farklı branşlardan öğretmen adaylarının katılımıyla farkındalık poster sergisi açıldı. Biyoloji, Coğrafya, Fen Bilgisi, Müzik, Sosyal Bilgiler ve Türk Dili ve Edebiyatı öğretmen adaylarının hazırladığı çalışmalar, kapsayıcı eğitim ve kaynaştırma uygulamalarına dikkat çekti.",
+          "sourceName": "Necmettin Erbakan Üniversitesi",
+          "sourceUrl": "https://erbakan.edu.tr/tr/birim/egitim-fakultesi/haber/fakultemizde-ozel-egitim-ve-kaynastirma-dersi-kapsaminda-farkindalik-poster-sergisi-acildi-14419"
+        },
+        {
+          "order": 8,
+          "category": "Uluslararası Yapay Zekâ ve Ruh Sağlığı",
+          "title": "1 Ocak 2027'de ABD'de 44 Yeni Yapay Zekâ Yasası Yürürlüğe Girdi: Çocuk Güvenliği ve Kriz Yönlendirmesi Zorunlu",
+          "summary": "ABD'de 17 eyalette kabul edilen 44 yeni yapay zekâ düzenlemesi 1 Ocak 2027 itibarıyla yürürlüğe girdi; düzenlemeler arasında eğitimde yapay zekâ (10 yasa) ve sohbet botları (16 yasa) öne çıkıyor. Kaliforniya'nın \"Adam's Law\" (SB 1119) yasası ile Oregon, Colorado (HB 26-1263), Rhode Island ve Connecticut yasaları; sohbet botu işletmecilerine yaş tahmini yapma, reşit olmayan kullanıcılara mola hatırlatması sunma ve intihar veya kendine zarar verme ifadelerinde 988 kriz hattı...",
+          "sourceName": "AI Laws by State",
+          "sourceUrl": "https://www.ailawsbystate.com/new-ai-laws/2027"
+        },
+        {
+          "order": 9,
+          "category": "Uluslararası Eğitim Teknolojileri",
+          "title": "New York'ta Yapay Zekâ Eğitim Verisi Şeffaflığı ve Deepfake Yasaları",
+          "summary": "New York eyaleti, Kaliforniya'nın ardından üretken yapay zekâ geliştiricilerine yönelik yeni şeffaflık yükümlülüklerini yasalaştırdı. \"Yapay Zekâ Eğitim Verisi Şeffaflık Yasası\" (A6578B) geliştiricilerin 1 Ocak 2027 itibarıyla modellerin eğitildiği veri setlerinin özetini yayımlamasını zorunlu kılarken, \"Stop Deepfakes Yasası\" (S6954B) sentetik görsel, ses ve videolara 17 Haziran 2027'den itibaren kaynak/köken bilgisi eklenmesini şart koşuyor.",
+          "sourceName": "Morrison Foerster",
+          "sourceUrl": "https://www.mofo.com/resources/insights/261230-new-york-enacts-ai-content-provenance"
+        },
+        {
+          "order": 10,
+          "category": "Uluslararası Okul Güvenliği",
+          "title": "Education Week: 2026 Yılı Okul Saldırıları Bilançosu",
+          "summary": "Education Week'in 31 Aralık 2026 / 1 Ocak 2027 tarihli yıllık değerlendirmesinde, 2026 yılında ABD okullarında yaşanan silahlı saldırılarda bir önceki yıla göre artış görüldüğü, hayatını kaybeden 18 kişiden birinin 5 yaşında bir çocuk olduğu aktarıldı. Rapor, okullarda önleyici güvenlik politikaları ile travma ve kriz müdahale kapasitesinin güçlendirilmesine yönelik tartışmaları yeniden gündeme taşıdı.",
+          "sourceName": "Education Week",
+          "sourceUrl": "https://www.edweek.org/leadership/school-shootings-in-2026-more-than-last-year-fewer-than-previous-years/2026/12"
+        }
+      ]
+    },
     {
       "dateIso": "2026-12-31",
       "dateLabel": "31 Aralık 2026",
@@ -595,97 +683,14 @@
           "sourceUrl": "https://millenniumedu.org/ai-in-higher-education-benefits-and-challenges-for-students/"
         }
       ]
-    },
-    {
-      "dateIso": "2026-12-25",
-      "dateLabel": "25 Aralık 2026",
-      "subject": "OnlinePDR Eğitim Gündemi | 25 Aralık 2026",
-      "publishedAt": "2026-12-25T07:08:22+03:00",
-      "items": [
-        {
-          "order": 1,
-          "category": "MEB / ÖDSGM",
-          "title": "MEB'den dinleme, izleme ve konuşma sınavlarına yeni kılavuzlar ve örnek videolar",
-          "summary": "Millî Eğitim Bakanlığı Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğü (ÖDSGM), Türkiye Yüzyılı Maarif Modeli doğrultusunda Türkçe, Türk dili ve edebiyatı ile yabancı dil derslerindeki dinleme, izleme ve konuşma sınavlarına yönelik uygulama kılavuzları ve örnek videolar yayımladı. Yeni yaklaşımla konuşma sınavları tek ders saatiyle sınırlı kalmadan dönem geneline yayılabilecek ve değerlendirme ölçütleri sınav öncesinde öğrencilerle paylaşılacak.",
-          "sourceName": "Manşet Haber",
-          "sourceUrl": "https://mansethaber.com/news/mebden-dinleme-ve-konusma-sinavlarina-iliskin-yeni-duzenleme"
-        },
-        {
-          "order": 2,
-          "category": "MEB / Akademi",
-          "title": "MEA Sözleşmeli Eğitim Personeli Sözlü Sınavı'na katılacak adaylar açıklandı",
-          "summary": "Millî Eğitim Akademisi Sözleşmeli Eğitim Personeli Sözlü Sınavı'na katılmaya hak kazanan adayların listesi 24 Aralık akşamı ilan edildi. Sözlü sınavlar 4–14 Ocak 2027 tarihleri arasında Ankara'da gerçekleştirilecek.",
-          "sourceName": "Memurlar.net",
-          "sourceUrl": "https://memurlar.net/haber/1188331/mea-sozlesmeli-egitim-personeli-sozlu-sinavi-na-katilacak-adaylar-aciklandi.html"
-        },
-        {
-          "order": 3,
-          "category": "MEB / Yurt Dışı Görevlendirme",
-          "title": "MEB yurt dışı 432 öğretmen ve 30 okutman başvurularında bugün son gün",
-          "summary": "Millî Eğitim Bakanlığı'nın yurt dışında görevlendireceği 432 öğretmen ve 30 okutman için 14 Aralık'ta başlayan başvuru süreci 25 Aralık 2026 itibarıyla sona eriyor. En az 5 yıl hizmeti bulunan öğretmenler başvurularını MEBBİS üzerinden tamamlayabiliyor.",
-          "sourceName": "Memurlar.net",
-          "sourceUrl": "https://www.memurlar.net/haber/1186936/meb-yurt-disina-432-ogretmen-ve-30-okutman-gorevlendirecek.html"
-        },
-        {
-          "order": 4,
-          "category": "ÖSYM",
-          "title": "2026-DUS 2. Dönem ve 2026-EUS yerleştirme sonuçları açıklandı",
-          "summary": "ÖSYM, 11–17 Aralık tarihleri arasında tercihleri alınan 2026 Diş Hekimliğinde Uzmanlık (2026-DUS 2. Dönem) ile 2026 Eczacılıkta Uzmanlık (2026-EUS) yerleştirme sonuçlarını 24 Aralık'ta erişime açtı. Adaylar sonuçlarını sonuc.osym.gov.tr üzerinden sorgulayabiliyor.",
-          "sourceName": "Haberci TV",
-          "sourceUrl": "https://www.habercitv.com.tr/2026-dus-2-donem-ve-eus-yerlestirme-sonuclari-aciklandi"
-        },
-        {
-          "order": 5,
-          "category": "Resmî Gazete / Yükseköğretim",
-          "title": "25 Aralık Resmî Gazete: Dört üniversiteye 92 öğretim üyesi alınacak",
-          "summary": "25 Aralık 2026 tarihli ve 33471 sayılı Resmî Gazete'de yayımlanan ilanlara göre Düzce (42), Tekirdağ Namık Kemal (28), Kırklareli (17) ve Gebze Teknik (5) üniversiteleri toplam 92 öğretim üyesi istihdam edecek. Düzce Üniversitesi ayrıca 6 öğretim elemanı için ayrı bir alım ilanı paylaştı.",
-          "sourceName": "Sözcü",
-          "sourceUrl": "https://www.sozcu.com.tr/4-universiteye-92-ogretim-uyesi-alinacak-p393485"
-        },
-        {
-          "order": 6,
-          "category": "DergiPark / Yapay Zekâ",
-          "title": "Eğitimde Yapay Zekâ Eylem Planı'nda öğretmen eylemlerinin izlenebilirliği",
-          "summary": "Journal of Continuous Vocational Education and Training dergisinin 24 Aralık 2026 tarihli sayısında, Eğitimde Yapay Zekâ Eylem Planı çerçevesinde öğretmen uygulamalarının izlenebilirliği ve uygulama kayıtlarını analiz eden yeni bir araştırma makalesi yayımlandı.",
-          "sourceName": "DergiPark",
-          "sourceUrl": "https://dergipark.org.tr/tr/pub/jcvet/article/2090885"
-        },
-        {
-          "order": 7,
-          "category": "DergiPark / Özel Eğitim",
-          "title": "İşitme engelli bireylerin öğretiminde kullanılan materyaller incelendi",
-          "summary": "Değerler Eğitimi Dergisi'nin 25 Aralık 2026 tarihli açık erişim sayısında, işitme engelli bireylerin öğretim süreçlerinde kullanılan eğitim materyallerinin erişilebilirliğini ve etkililiğini ele alan araştırma makalesi yayımlandı.",
-          "sourceName": "DergiPark",
-          "sourceUrl": "https://dergipark.org.tr/tr/pub/ded/issue/109472"
-        },
-        {
-          "order": 8,
-          "category": "UNESCO / Küresel Eğitim",
-          "title": "UNESCO raporu: 2030'a kadar dünyada 44 milyon ek öğretmene ihtiyaç var",
-          "summary": "UNESCO'nun öğretmen açığına ilişkin analizine göre 2030 evrensel ilköğretim ve ortaöğretim hedefleri için dünya genelinde 44 milyon ek öğretmen gerekiyor. İhtiyacın yaklaşık %70'i ortaöğretim kademesinde yoğunlaşırken Avrupa ve Kuzey Amerika'daki açığın büyük bölümünün meslekten ayrılmalardan kaynaklandığı vurgulandı.",
-          "sourceName": "Free Press Journal",
-          "sourceUrl": "https://www.freepressjournal.in/analysis/unescos-report-shows-global-shortage-of-schoolteachers"
-        },
-        {
-          "order": 9,
-          "category": "Education Week / Eğitim Teknolojisi",
-          "title": "Okullarda yapay zekâ ve arama motoru ayrılıyor: Öğrenci güvenliği vurgusu",
-          "summary": "Education Week'in gündeme taşıdığı gelişmeye göre Google, K-12 okullarının yapay zekâ özelliklerini devre dışı bıraksa bile standart arama motorunu kullanmaya devam edebilmesine olanak tanıyacak. New York City Okullar Başkanı Kamar H. Samuels ise okulların öğrenci güvenliği ve yaşa uygun ekran süresi için teknoloji politikalarında etkin rol alması gerektiğini belirtti.",
-          "sourceName": "Education Week",
-          "sourceUrl": "https://www.edweek.org/"
-        },
-        {
-          "order": 10,
-          "category": "MEB / HBÖGM & Planlama",
-          "title": "Halk Eğitimi Merkezlerinden bu yıl yaklaşık 8 milyon kişi yararlandı",
-          "summary": "Hayat Boyu Öğrenme kapsamındaki Halk Eğitimi Merkezlerinden 2026 yılı boyunca yaklaşık 8 milyon vatandaşın faydalandığı bildirildi. Eğitim kamuoyunda ayrıca düşen doğum oranlarının önümüzdeki yıllarda öğretmen ihtiyacı ve norm kadro planlamasına olası etkileri de gündemde yer alıyor.",
-          "sourceName": "Ogretmenler.Net",
-          "sourceUrl": "https://www.ogretmenler.net/25-aralik-2026-tarihli-ve-33471-sayili-resmi-gazete"
-        }
-      ]
     }
   ],
   "availableDates": [
+    {
+      "dateIso": "2027-01-01",
+      "dateLabel": "1 Ocak 2027",
+      "itemCount": 10
+    },
     {
       "dateIso": "2026-12-31",
       "dateLabel": "31 Aralık 2026",
