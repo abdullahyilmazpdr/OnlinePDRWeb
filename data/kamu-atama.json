@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2027-01-01T05:43:45.502203+00:00",
+  "updatedAt": "2027-01-01T14:02:44.244193+00:00",
   "schedule": "Her gün 08:15 otomatik tarama",
   "totalDays": 10,
   "latest": {
@@ -2093,6 +2093,26 @@
         "importanceLevel": "ORTA",
         "portalSource": "KURUMDISI_ISCI",
         "provinces": [
+          "Çanakkale"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Çanakkale)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "3 Ocak 2027 (Son 1 Gün!)",
+        "title": "Çanakkale Karabiga Kent Hizmetleri Tur. San. ve Tic. Ltd.Şti.",
+        "summary": "Çanakkale ilinde Çanakkale Karabiga Kent Hizmetleri Tur. San. ve Tic. Ltd.Şti. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/bdblryxw/karabiga.pdf",
+        "videoUrl": "",
+        "order": 45
+      },
+      {
+        "importanceScore": 5,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
           "Denizli"
         ],
         "category": "İŞKUR Kurum Dışı İşçi (Denizli)",
@@ -2106,7 +2126,27 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/wxof5jdz/denizli-bueyuek%C5%9Fehir-belediyesi-uls%C5%9F%C4%B1m-santica%C5%9F.pdf",
         "videoUrl": "",
-        "order": 45
+        "order": 46
+      },
+      {
+        "importanceScore": 5,
+        "importanceLevel": "ORTA",
+        "portalSource": "KURUMDISI_ISCI",
+        "provinces": [
+          "Gaziantep"
+        ],
+        "category": "İŞKUR Kurum Dışı İşçi (Gaziantep)",
+        "quota": "İlan Kılavuzunda",
+        "quotaCount": 0,
+        "education": "İlköğretim, Lise, Önlisans, Lisans",
+        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+        "deadline": "3 Ocak 2027 (Son 1 Gün!)",
+        "title": "Gaziantep — Şekabel",
+        "summary": "Gaziantep ilinde Şekabel tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+        "sourceUrl": "https://www.iskur.gov.tr/medya/slqp2xnd/1111111.pdf",
+        "videoUrl": "",
+        "order": 47
       },
       {
         "importanceScore": 5,
@@ -2126,7 +2166,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/4rudz4mp/isparta-atabey-belediyesi-ertoku%C5%9F-haz%C4%B1r-beton-san-ticltd%C5%9Fti-02012027.pdf",
         "videoUrl": "",
-        "order": 46
+        "order": 48
       },
       {
         "importanceScore": 5,
@@ -2146,7 +2186,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/chmhpqao/kavak-imar8.pdf",
         "videoUrl": "",
-        "order": 47
+        "order": 49
       },
       {
         "importanceScore": 4,
@@ -2166,7 +2206,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/elhp3ote/kahta-sosyal-yard%C4%B1mla%C5%9Fma-ilan.pdf",
         "videoUrl": "",
-        "order": 48
+        "order": 50
       },
       {
         "importanceScore": 4,
@@ -2186,7 +2226,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/s50ho4si/afyonkarahisar-%C3%A7%C4%B1kr%C4%B1k-temizlik-ve-ta%C5%9F-pet-in%C5%9Fmad-07012027.pdf",
         "videoUrl": "",
-        "order": 49
+        "order": 51
       },
       {
         "importanceScore": 4,
@@ -2206,7 +2246,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/s0gfwhjp/sariyah%C5%9Fi-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-ba%C5%9Fkanl%C4%B1%C4%9F%C4%B1.pdf",
         "videoUrl": "",
-        "order": 50
+        "order": 52
       },
       {
         "importanceScore": 4,
@@ -2226,7 +2266,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/aybhfq15/goeynuecek-sosyal-yard%C4%B1mla%C5%9Fma-ve-yan%C4%B1%C5%9Fma-vakf%C4%B1-05012027.pdf",
         "videoUrl": "",
-        "order": 51
+        "order": 53
       },
       {
         "importanceScore": 4,
@@ -2246,7 +2286,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/udedvdbo/i%C5%9F%C3%A7i-alim-ilani.pdf",
         "videoUrl": "",
-        "order": 52
+        "order": 54
       },
       {
         "importanceScore": 4,
@@ -2266,7 +2306,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/tlkj0qmk/gueduel-bel-ilan.pdf",
         "videoUrl": "",
-        "order": 53
+        "order": 55
       },
       {
         "importanceScore": 4,
@@ -2286,7 +2326,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/yehfpa1t/i%C5%9F-makineleri-tamircisi.pdf",
         "videoUrl": "",
-        "order": 54
+        "order": 56
       },
       {
         "importanceScore": 4,
@@ -2306,7 +2346,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/q03dbmel/oto-elektrik%C3%A7isi.pdf",
         "videoUrl": "",
-        "order": 55
+        "order": 57
       },
       {
         "importanceScore": 4,
@@ -2326,7 +2366,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/yylp4hqx/oto-mekanikeri.pdf",
         "videoUrl": "",
-        "order": 56
+        "order": 58
       },
       {
         "importanceScore": 4,
@@ -2346,7 +2386,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/0hajmg4j/fren-tamircisi.pdf",
         "videoUrl": "",
-        "order": 57
+        "order": 59
       },
       {
         "importanceScore": 4,
@@ -2366,7 +2406,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/1cxhnwyg/a%C4%9F%C4%B1r-vas%C4%B1ta-mekanik.pdf",
         "videoUrl": "",
-        "order": 58
+        "order": 60
       },
       {
         "importanceScore": 4,
@@ -2386,7 +2426,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/0qalgnyd/dizel-motor.pdf",
         "videoUrl": "",
-        "order": 59
+        "order": 61
       },
       {
         "importanceScore": 4,
@@ -2406,7 +2446,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/jtqf1uzp/dizel-yak%C4%B1t-pompas%C4%B1.pdf",
         "videoUrl": "",
-        "order": 60
+        "order": 62
       },
       {
         "importanceScore": 4,
@@ -2426,7 +2466,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/4w3dckon/egzos-tamircisi.pdf",
         "videoUrl": "",
-        "order": 61
+        "order": 63
       },
       {
         "importanceScore": 4,
@@ -2446,7 +2486,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/w0cpwxj4/i%C5%9F-makinesi-tamircisi.pdf",
         "videoUrl": "",
-        "order": 62
+        "order": 64
       },
       {
         "importanceScore": 4,
@@ -2466,7 +2506,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/3j4pegbe/makas%C3%A7%C4%B1-ustas%C4%B1.pdf",
         "videoUrl": "",
-        "order": 63
+        "order": 65
       },
       {
         "importanceScore": 4,
@@ -2486,7 +2526,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/gekltedo/oto-lastik%C3%A7i.pdf",
         "videoUrl": "",
-        "order": 64
+        "order": 66
       },
       {
         "importanceScore": 4,
@@ -2506,7 +2546,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/zozbfmz1/radyatoer-tamircisi.pdf",
         "videoUrl": "",
-        "order": 65
+        "order": 67
       },
       {
         "importanceScore": 4,
@@ -2526,7 +2566,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/j1wl3nm4/abb29.pdf",
         "videoUrl": "",
-        "order": 66
+        "order": 68
       },
       {
         "importanceScore": 4,
@@ -2546,7 +2586,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/arhpazqn/ayd%C4%B1n-bozdo%C4%9Fan-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-04012027.pdf",
         "videoUrl": "",
-        "order": 67
+        "order": 69
       },
       {
         "importanceScore": 4,
@@ -2566,7 +2606,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/xmxaaekc/ayd%C4%B1n-didim-didper-per-hiz-turz-in%C5%9F-tem-g%C4%B1da-sanve-tic-a%C5%9F-06012027.pdf",
         "videoUrl": "",
-        "order": 68
+        "order": 70
       },
       {
         "importanceScore": 4,
@@ -2586,7 +2626,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/kvyktcfq/ayd%C4%B1n-didim-didper-turin%C5%9Ftemg%C4%B1da-santica%C5%9F-06012027.pdf",
         "videoUrl": "",
-        "order": 69
+        "order": 71
       },
       {
         "importanceScore": 4,
@@ -2606,7 +2646,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/3jqa1oze/kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-talep-formu.pdf",
         "videoUrl": "",
-        "order": 70
+        "order": 72
       },
       {
         "importanceScore": 4,
@@ -2626,7 +2666,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/eukb4fwo/ayd%C4%B1n-karpuzlu-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-08012027.pdf",
         "videoUrl": "",
-        "order": 71
+        "order": 73
       },
       {
         "importanceScore": 4,
@@ -2646,7 +2686,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/pzqovsbn/ayd%C4%B1n-didim-didper-per-hiz-turz-in%C5%9F-tem-g%C4%B1da-sanve-tic-a%C5%9F-08012027.pdf",
         "videoUrl": "",
-        "order": 72
+        "order": 74
       },
       {
         "importanceScore": 4,
@@ -2666,7 +2706,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/bnjlqeh4/ayd%C4%B1n-didim-didper-perturin%C5%9Ftemg%C4%B1da-santica%C5%9F-08012027.pdf",
         "videoUrl": "",
-        "order": 73
+        "order": 75
       },
       {
         "importanceScore": 4,
@@ -2686,7 +2726,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/xopjc5qe/ayd%C4%B1n-didim-didper-perturin%C5%9Ftemg%C4%B1da-santica%C5%9F-08012027.pdf",
         "videoUrl": "",
-        "order": 74
+        "order": 76
       },
       {
         "importanceScore": 4,
@@ -2706,7 +2746,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/vhclrvzs/ayd%C4%B1n-ku%C5%9Fadas%C4%B1-arya-turistik-tesisleri-a%C5%9F-23012027.pdf",
         "videoUrl": "",
-        "order": 75
+        "order": 77
       },
       {
         "importanceScore": 4,
@@ -2726,7 +2766,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/v3ofug0x/ivrindi-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-ba%C5%9Fkanl%C4%B1%C4%9F%C4%B1-04012027.pdf",
         "videoUrl": "",
-        "order": 76
+        "order": 78
       },
       {
         "importanceScore": 4,
@@ -2746,7 +2786,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/tujchywu/kurum-di%C5%9Fi-kamu-i%C5%9F%C3%A7i-alimi-ilan-formu.pdf",
         "videoUrl": "",
-        "order": 77
+        "order": 79
       },
       {
         "importanceScore": 4,
@@ -2766,7 +2806,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/yywimz0d/bolu-doertdivan-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-04012027.pdf",
         "videoUrl": "",
-        "order": 78
+        "order": 80
       },
       {
         "importanceScore": 4,
@@ -2786,7 +2826,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/ewtkyrix/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
         "videoUrl": "",
-        "order": 79
+        "order": 81
       },
       {
         "importanceScore": 4,
@@ -2806,7 +2846,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/ylzdtq3b/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
         "videoUrl": "",
-        "order": 80
+        "order": 82
       },
       {
         "importanceScore": 4,
@@ -2826,7 +2866,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/rlghunsf/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
         "videoUrl": "",
-        "order": 81
+        "order": 83
       },
       {
         "importanceScore": 4,
@@ -2846,7 +2886,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/0mop3oob/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
         "videoUrl": "",
-        "order": 82
+        "order": 84
       },
       {
         "importanceScore": 4,
@@ -2866,7 +2906,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/s3olnpy2/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
         "videoUrl": "",
-        "order": 83
+        "order": 85
       },
       {
         "importanceScore": 4,
@@ -2886,7 +2926,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/3u3h054w/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
         "videoUrl": "",
-        "order": 84
+        "order": 86
       },
       {
         "importanceScore": 4,
@@ -2906,7 +2946,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/mn4n52mm/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
         "videoUrl": "",
-        "order": 85
+        "order": 87
       },
       {
         "importanceScore": 4,
@@ -2926,7 +2966,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/akmlmrgd/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
         "videoUrl": "",
-        "order": 86
+        "order": 88
       },
       {
         "importanceScore": 4,
@@ -2946,7 +2986,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/sdbfjlqn/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
         "videoUrl": "",
-        "order": 87
+        "order": 89
       },
       {
         "importanceScore": 4,
@@ -2966,7 +3006,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/0cmiduzw/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
         "videoUrl": "",
-        "order": 88
+        "order": 90
       },
       {
         "importanceScore": 4,
@@ -2986,7 +3026,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/nvwhxe2j/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
         "videoUrl": "",
-        "order": 89
+        "order": 91
       },
       {
         "importanceScore": 4,
@@ -3006,7 +3046,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/51lj5o15/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
         "videoUrl": "",
-        "order": 90
+        "order": 92
       },
       {
         "importanceScore": 4,
@@ -3026,7 +3066,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/ro5awfl3/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
         "videoUrl": "",
-        "order": 91
+        "order": 93
       },
       {
         "importanceScore": 4,
@@ -3046,7 +3086,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/jfhlkvkb/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
         "videoUrl": "",
-        "order": 92
+        "order": 94
       },
       {
         "importanceScore": 4,
@@ -3066,7 +3106,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/gvmlamj3/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
         "videoUrl": "",
-        "order": 93
+        "order": 95
       },
       {
         "importanceScore": 4,
@@ -3086,7 +3126,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/sa0avjob/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
         "videoUrl": "",
-        "order": 94
+        "order": 96
       },
       {
         "importanceScore": 4,
@@ -3106,7 +3146,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/oouny01s/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
         "videoUrl": "",
-        "order": 95
+        "order": 97
       },
       {
         "importanceScore": 4,
@@ -3126,7 +3166,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/eo3jo1z1/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
         "videoUrl": "",
-        "order": 96
+        "order": 98
       },
       {
         "importanceScore": 4,
@@ -3146,7 +3186,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/wcbpmndq/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
         "videoUrl": "",
-        "order": 97
+        "order": 99
       },
       {
         "importanceScore": 4,
@@ -3166,7 +3206,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/3wchaatj/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
         "videoUrl": "",
-        "order": 98
+        "order": 100
       },
       {
         "importanceScore": 4,
@@ -3186,7 +3226,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/rfhdjmeo/bolu-seben-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-08012027.pdf",
         "videoUrl": "",
-        "order": 99
+        "order": 101
       },
       {
         "importanceScore": 4,
@@ -3206,27 +3246,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/gqiibibb/burdur-bucak-sydv-08012026.pdf",
         "videoUrl": "",
-        "order": 100
-      },
-      {
-        "importanceScore": 4,
-        "importanceLevel": "ORTA",
-        "portalSource": "KURUMDISI_ISCI",
-        "provinces": [
-          "Çanakkale"
-        ],
-        "category": "İŞKUR Kurum Dışı İşçi (Çanakkale)",
-        "quota": "İlan Kılavuzunda",
-        "quotaCount": 0,
-        "education": "İlköğretim, Lise, Önlisans, Lisans",
-        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
-        "deadline": "3 Ocak 2027",
-        "title": "Çanakkale Karabiga Kent Hizmetleri Tur. San. ve Tic. Ltd.Şti.",
-        "summary": "Çanakkale ilinde Çanakkale Karabiga Kent Hizmetleri Tur. San. ve Tic. Ltd.Şti. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
-        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
-        "sourceUrl": "https://www.iskur.gov.tr/medya/bdblryxw/karabiga.pdf",
-        "videoUrl": "",
-        "order": 101
+        "order": 102
       },
       {
         "importanceScore": 4,
@@ -3246,7 +3266,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/5tkbjzxm/%C3%A7ank%C4%B1r%C4%B1-orta-sosyal-dayan%C4%B1%C5%9Fma-yard%C4%B1mla%C5%9Fa-vakf%C4%B1-05012027_page-0002.jpg",
         "videoUrl": "",
-        "order": 102
+        "order": 103
       },
       {
         "importanceScore": 4,
@@ -3266,7 +3286,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/f4cb01kc/%C3%A7orum-bo%C4%9Fazkale-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-15012027.pdf",
         "videoUrl": "",
-        "order": 103
+        "order": 104
       },
       {
         "importanceScore": 4,
@@ -3286,7 +3306,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/uodgmz3d/denizli-bozkurt-sydv.pdf",
         "videoUrl": "",
-        "order": 104
+        "order": 105
       },
       {
         "importanceScore": 4,
@@ -3306,7 +3326,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/rrfbwnbv/denizli-ye%C5%9Fil-%C3%A7al-turizm-tekstil-petrol-in%C5%9Faat-taahhuet-inakliyat-g%C4%B1da-ve-tar%C4%B1m-ueruenleri-san-ve-tica%C5%9F.pdf",
         "videoUrl": "",
-        "order": 105
+        "order": 106
       },
       {
         "importanceScore": 4,
@@ -3326,7 +3346,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/ii0hsrrr/odak-ili%C3%A7.pdf",
         "videoUrl": "",
-        "order": 106
+        "order": 107
       },
       {
         "importanceScore": 4,
@@ -3346,7 +3366,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/u4nhq0g2/palandoeken-a%C5%9F.pdf",
         "videoUrl": "",
-        "order": 107
+        "order": 108
       },
       {
         "importanceScore": 4,
@@ -3366,7 +3386,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/43hnken0/%C5%9Fenkayam.pdf",
         "videoUrl": "",
-        "order": 108
+        "order": 109
       },
       {
         "importanceScore": 4,
@@ -3386,7 +3406,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/sbebwwt2/oltu-sydv.pdf",
         "videoUrl": "",
-        "order": 109
+        "order": 110
       },
       {
         "importanceScore": 4,
@@ -3406,7 +3426,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/fm0dbuta/espark-31-aral%C4%B1k-3-ocak.pdf",
         "videoUrl": "",
-        "order": 110
+        "order": 111
       },
       {
         "importanceScore": 4,
@@ -3426,7 +3446,7 @@
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/33gp1db5/espark-1-3-ocak-2027.pdf",
         "videoUrl": "",
-        "order": 111
+        "order": 112
       },
       {
         "importanceScore": 4,
@@ -3445,26 +3465,6 @@
         "summary": "Eskişehir ilinde Han Belediyesi Personel Limited Şirketi 04/01/2027 tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
         "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
         "sourceUrl": "https://www.iskur.gov.tr/medya/cvchfu5f/han-belediyesi-30-aral%C4%B1k-4-ocak.pdf",
-        "videoUrl": "",
-        "order": 112
-      },
-      {
-        "importanceScore": 4,
-        "importanceLevel": "ORTA",
-        "portalSource": "KURUMDISI_ISCI",
-        "provinces": [
-          "Gaziantep"
-        ],
-        "category": "İŞKUR Kurum Dışı İşçi (Gaziantep)",
-        "quota": "İlan Kılavuzunda",
-        "quotaCount": 0,
-        "education": "İlköğretim, Lise, Önlisans, Lisans",
-        "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
-        "deadline": "3 Ocak 2027",
-        "title": "Gaziantep — Şekabel",
-        "summary": "Gaziantep ilinde Şekabel tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
-        "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
-        "sourceUrl": "https://www.iskur.gov.tr/medya/slqp2xnd/1111111.pdf",
         "videoUrl": "",
         "order": 113
       },
@@ -4210,7 +4210,7 @@
       }
     ],
     "iskurStats": {
-      "analyzedAt": "2027-01-01T05:43:45.502186+00:00",
+      "analyzedAt": "2027-01-01T14:02:44.244172+00:00",
       "sbbKamuIlan": {},
       "kariyerKapisi": {},
       "esubeKamu": {
@@ -4230,7 +4230,7 @@
         "uniqueAnnouncements": 115
       },
       "iskurIstatistik": {
-        "checkedAt": "2027-01-01T05:43:45.339709+00:00",
+        "checkedAt": "2027-01-01T14:02:44.083218+00:00",
         "status": "OK",
         "portalUrl": "https://www.iskur.gov.tr/kurumsal/istatistikler/",
         "sections": [
@@ -6352,6 +6352,26 @@
           "importanceLevel": "ORTA",
           "portalSource": "KURUMDISI_ISCI",
           "provinces": [
+            "Çanakkale"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Çanakkale)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "3 Ocak 2027 (Son 1 Gün!)",
+          "title": "Çanakkale Karabiga Kent Hizmetleri Tur. San. ve Tic. Ltd.Şti.",
+          "summary": "Çanakkale ilinde Çanakkale Karabiga Kent Hizmetleri Tur. San. ve Tic. Ltd.Şti. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/bdblryxw/karabiga.pdf",
+          "videoUrl": "",
+          "order": 45
+        },
+        {
+          "importanceScore": 5,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
             "Denizli"
           ],
           "category": "İŞKUR Kurum Dışı İşçi (Denizli)",
@@ -6365,7 +6385,27 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/wxof5jdz/denizli-bueyuek%C5%9Fehir-belediyesi-uls%C5%9F%C4%B1m-santica%C5%9F.pdf",
           "videoUrl": "",
-          "order": 45
+          "order": 46
+        },
+        {
+          "importanceScore": 5,
+          "importanceLevel": "ORTA",
+          "portalSource": "KURUMDISI_ISCI",
+          "provinces": [
+            "Gaziantep"
+          ],
+          "category": "İŞKUR Kurum Dışı İşçi (Gaziantep)",
+          "quota": "İlan Kılavuzunda",
+          "quotaCount": 0,
+          "education": "İlköğretim, Lise, Önlisans, Lisans",
+          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
+          "deadline": "3 Ocak 2027 (Son 1 Gün!)",
+          "title": "Gaziantep — Şekabel",
+          "summary": "Gaziantep ilinde Şekabel tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
+          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
+          "sourceUrl": "https://www.iskur.gov.tr/medya/slqp2xnd/1111111.pdf",
+          "videoUrl": "",
+          "order": 47
         },
         {
           "importanceScore": 5,
@@ -6385,7 +6425,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/4rudz4mp/isparta-atabey-belediyesi-ertoku%C5%9F-haz%C4%B1r-beton-san-ticltd%C5%9Fti-02012027.pdf",
           "videoUrl": "",
-          "order": 46
+          "order": 48
         },
         {
           "importanceScore": 5,
@@ -6405,7 +6445,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/chmhpqao/kavak-imar8.pdf",
           "videoUrl": "",
-          "order": 47
+          "order": 49
         },
         {
           "importanceScore": 4,
@@ -6425,7 +6465,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/elhp3ote/kahta-sosyal-yard%C4%B1mla%C5%9Fma-ilan.pdf",
           "videoUrl": "",
-          "order": 48
+          "order": 50
         },
         {
           "importanceScore": 4,
@@ -6445,7 +6485,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/s50ho4si/afyonkarahisar-%C3%A7%C4%B1kr%C4%B1k-temizlik-ve-ta%C5%9F-pet-in%C5%9Fmad-07012027.pdf",
           "videoUrl": "",
-          "order": 49
+          "order": 51
         },
         {
           "importanceScore": 4,
@@ -6465,7 +6505,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/s0gfwhjp/sariyah%C5%9Fi-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-ba%C5%9Fkanl%C4%B1%C4%9F%C4%B1.pdf",
           "videoUrl": "",
-          "order": 50
+          "order": 52
         },
         {
           "importanceScore": 4,
@@ -6485,7 +6525,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/aybhfq15/goeynuecek-sosyal-yard%C4%B1mla%C5%9Fma-ve-yan%C4%B1%C5%9Fma-vakf%C4%B1-05012027.pdf",
           "videoUrl": "",
-          "order": 51
+          "order": 53
         },
         {
           "importanceScore": 4,
@@ -6505,7 +6545,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/udedvdbo/i%C5%9F%C3%A7i-alim-ilani.pdf",
           "videoUrl": "",
-          "order": 52
+          "order": 54
         },
         {
           "importanceScore": 4,
@@ -6525,7 +6565,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/tlkj0qmk/gueduel-bel-ilan.pdf",
           "videoUrl": "",
-          "order": 53
+          "order": 55
         },
         {
           "importanceScore": 4,
@@ -6545,7 +6585,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/yehfpa1t/i%C5%9F-makineleri-tamircisi.pdf",
           "videoUrl": "",
-          "order": 54
+          "order": 56
         },
         {
           "importanceScore": 4,
@@ -6565,7 +6605,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/q03dbmel/oto-elektrik%C3%A7isi.pdf",
           "videoUrl": "",
-          "order": 55
+          "order": 57
         },
         {
           "importanceScore": 4,
@@ -6585,7 +6625,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/yylp4hqx/oto-mekanikeri.pdf",
           "videoUrl": "",
-          "order": 56
+          "order": 58
         },
         {
           "importanceScore": 4,
@@ -6605,7 +6645,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/0hajmg4j/fren-tamircisi.pdf",
           "videoUrl": "",
-          "order": 57
+          "order": 59
         },
         {
           "importanceScore": 4,
@@ -6625,7 +6665,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/1cxhnwyg/a%C4%9F%C4%B1r-vas%C4%B1ta-mekanik.pdf",
           "videoUrl": "",
-          "order": 58
+          "order": 60
         },
         {
           "importanceScore": 4,
@@ -6645,7 +6685,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/0qalgnyd/dizel-motor.pdf",
           "videoUrl": "",
-          "order": 59
+          "order": 61
         },
         {
           "importanceScore": 4,
@@ -6665,7 +6705,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/jtqf1uzp/dizel-yak%C4%B1t-pompas%C4%B1.pdf",
           "videoUrl": "",
-          "order": 60
+          "order": 62
         },
         {
           "importanceScore": 4,
@@ -6685,7 +6725,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/4w3dckon/egzos-tamircisi.pdf",
           "videoUrl": "",
-          "order": 61
+          "order": 63
         },
         {
           "importanceScore": 4,
@@ -6705,7 +6745,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/w0cpwxj4/i%C5%9F-makinesi-tamircisi.pdf",
           "videoUrl": "",
-          "order": 62
+          "order": 64
         },
         {
           "importanceScore": 4,
@@ -6725,7 +6765,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/3j4pegbe/makas%C3%A7%C4%B1-ustas%C4%B1.pdf",
           "videoUrl": "",
-          "order": 63
+          "order": 65
         },
         {
           "importanceScore": 4,
@@ -6745,7 +6785,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/gekltedo/oto-lastik%C3%A7i.pdf",
           "videoUrl": "",
-          "order": 64
+          "order": 66
         },
         {
           "importanceScore": 4,
@@ -6765,7 +6805,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/zozbfmz1/radyatoer-tamircisi.pdf",
           "videoUrl": "",
-          "order": 65
+          "order": 67
         },
         {
           "importanceScore": 4,
@@ -6785,7 +6825,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/j1wl3nm4/abb29.pdf",
           "videoUrl": "",
-          "order": 66
+          "order": 68
         },
         {
           "importanceScore": 4,
@@ -6805,7 +6845,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/arhpazqn/ayd%C4%B1n-bozdo%C4%9Fan-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-04012027.pdf",
           "videoUrl": "",
-          "order": 67
+          "order": 69
         },
         {
           "importanceScore": 4,
@@ -6825,7 +6865,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/xmxaaekc/ayd%C4%B1n-didim-didper-per-hiz-turz-in%C5%9F-tem-g%C4%B1da-sanve-tic-a%C5%9F-06012027.pdf",
           "videoUrl": "",
-          "order": 68
+          "order": 70
         },
         {
           "importanceScore": 4,
@@ -6845,7 +6885,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/kvyktcfq/ayd%C4%B1n-didim-didper-turin%C5%9Ftemg%C4%B1da-santica%C5%9F-06012027.pdf",
           "videoUrl": "",
-          "order": 69
+          "order": 71
         },
         {
           "importanceScore": 4,
@@ -6865,7 +6905,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/3jqa1oze/kurum-d%C4%B1%C5%9F%C4%B1-kamu-i%C5%9F%C3%A7i-al%C4%B1m%C4%B1-talep-formu.pdf",
           "videoUrl": "",
-          "order": 70
+          "order": 72
         },
         {
           "importanceScore": 4,
@@ -6885,7 +6925,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/eukb4fwo/ayd%C4%B1n-karpuzlu-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-08012027.pdf",
           "videoUrl": "",
-          "order": 71
+          "order": 73
         },
         {
           "importanceScore": 4,
@@ -6905,7 +6945,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/pzqovsbn/ayd%C4%B1n-didim-didper-per-hiz-turz-in%C5%9F-tem-g%C4%B1da-sanve-tic-a%C5%9F-08012027.pdf",
           "videoUrl": "",
-          "order": 72
+          "order": 74
         },
         {
           "importanceScore": 4,
@@ -6925,7 +6965,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/bnjlqeh4/ayd%C4%B1n-didim-didper-perturin%C5%9Ftemg%C4%B1da-santica%C5%9F-08012027.pdf",
           "videoUrl": "",
-          "order": 73
+          "order": 75
         },
         {
           "importanceScore": 4,
@@ -6945,7 +6985,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/xopjc5qe/ayd%C4%B1n-didim-didper-perturin%C5%9Ftemg%C4%B1da-santica%C5%9F-08012027.pdf",
           "videoUrl": "",
-          "order": 74
+          "order": 76
         },
         {
           "importanceScore": 4,
@@ -6965,7 +7005,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/vhclrvzs/ayd%C4%B1n-ku%C5%9Fadas%C4%B1-arya-turistik-tesisleri-a%C5%9F-23012027.pdf",
           "videoUrl": "",
-          "order": 75
+          "order": 77
         },
         {
           "importanceScore": 4,
@@ -6985,7 +7025,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/v3ofug0x/ivrindi-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-ba%C5%9Fkanl%C4%B1%C4%9F%C4%B1-04012027.pdf",
           "videoUrl": "",
-          "order": 76
+          "order": 78
         },
         {
           "importanceScore": 4,
@@ -7005,7 +7045,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/tujchywu/kurum-di%C5%9Fi-kamu-i%C5%9F%C3%A7i-alimi-ilan-formu.pdf",
           "videoUrl": "",
-          "order": 77
+          "order": 79
         },
         {
           "importanceScore": 4,
@@ -7025,7 +7065,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/yywimz0d/bolu-doertdivan-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-04012027.pdf",
           "videoUrl": "",
-          "order": 78
+          "order": 80
         },
         {
           "importanceScore": 4,
@@ -7045,7 +7085,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/ewtkyrix/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
           "videoUrl": "",
-          "order": 79
+          "order": 81
         },
         {
           "importanceScore": 4,
@@ -7065,7 +7105,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/ylzdtq3b/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
           "videoUrl": "",
-          "order": 80
+          "order": 82
         },
         {
           "importanceScore": 4,
@@ -7085,7 +7125,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/rlghunsf/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
           "videoUrl": "",
-          "order": 81
+          "order": 83
         },
         {
           "importanceScore": 4,
@@ -7105,7 +7145,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/0mop3oob/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
           "videoUrl": "",
-          "order": 82
+          "order": 84
         },
         {
           "importanceScore": 4,
@@ -7125,7 +7165,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/s3olnpy2/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
           "videoUrl": "",
-          "order": 83
+          "order": 85
         },
         {
           "importanceScore": 4,
@@ -7145,7 +7185,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/3u3h054w/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
           "videoUrl": "",
-          "order": 84
+          "order": 86
         },
         {
           "importanceScore": 4,
@@ -7165,7 +7205,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/mn4n52mm/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
           "videoUrl": "",
-          "order": 85
+          "order": 87
         },
         {
           "importanceScore": 4,
@@ -7185,7 +7225,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/akmlmrgd/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
           "videoUrl": "",
-          "order": 86
+          "order": 88
         },
         {
           "importanceScore": 4,
@@ -7205,7 +7245,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/sdbfjlqn/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
           "videoUrl": "",
-          "order": 87
+          "order": 89
         },
         {
           "importanceScore": 4,
@@ -7225,7 +7265,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/0cmiduzw/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
           "videoUrl": "",
-          "order": 88
+          "order": 90
         },
         {
           "importanceScore": 4,
@@ -7245,7 +7285,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/nvwhxe2j/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
           "videoUrl": "",
-          "order": 89
+          "order": 91
         },
         {
           "importanceScore": 4,
@@ -7265,7 +7305,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/51lj5o15/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
           "videoUrl": "",
-          "order": 90
+          "order": 92
         },
         {
           "importanceScore": 4,
@@ -7285,7 +7325,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/ro5awfl3/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
           "videoUrl": "",
-          "order": 91
+          "order": 93
         },
         {
           "importanceScore": 4,
@@ -7305,7 +7345,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/jfhlkvkb/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
           "videoUrl": "",
-          "order": 92
+          "order": 94
         },
         {
           "importanceScore": 4,
@@ -7325,7 +7365,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/gvmlamj3/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
           "videoUrl": "",
-          "order": 93
+          "order": 95
         },
         {
           "importanceScore": 4,
@@ -7345,7 +7385,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/sa0avjob/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
           "videoUrl": "",
-          "order": 94
+          "order": 96
         },
         {
           "importanceScore": 4,
@@ -7365,7 +7405,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/oouny01s/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
           "videoUrl": "",
-          "order": 95
+          "order": 97
         },
         {
           "importanceScore": 4,
@@ -7385,7 +7425,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/eo3jo1z1/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
           "videoUrl": "",
-          "order": 96
+          "order": 98
         },
         {
           "importanceScore": 4,
@@ -7405,7 +7445,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/wcbpmndq/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
           "videoUrl": "",
-          "order": 97
+          "order": 99
         },
         {
           "importanceScore": 4,
@@ -7425,7 +7465,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/3wchaatj/bolu-boluyu-seviyorum-personel-a%C5%9F-04012027.pdf",
           "videoUrl": "",
-          "order": 98
+          "order": 100
         },
         {
           "importanceScore": 4,
@@ -7445,7 +7485,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/rfhdjmeo/bolu-seben-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-08012027.pdf",
           "videoUrl": "",
-          "order": 99
+          "order": 101
         },
         {
           "importanceScore": 4,
@@ -7465,27 +7505,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/gqiibibb/burdur-bucak-sydv-08012026.pdf",
           "videoUrl": "",
-          "order": 100
-        },
-        {
-          "importanceScore": 4,
-          "importanceLevel": "ORTA",
-          "portalSource": "KURUMDISI_ISCI",
-          "provinces": [
-            "Çanakkale"
-          ],
-          "category": "İŞKUR Kurum Dışı İşçi (Çanakkale)",
-          "quota": "İlan Kılavuzunda",
-          "quotaCount": 0,
-          "education": "İlköğretim, Lise, Önlisans, Lisans",
-          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
-          "deadline": "3 Ocak 2027",
-          "title": "Çanakkale Karabiga Kent Hizmetleri Tur. San. ve Tic. Ltd.Şti.",
-          "summary": "Çanakkale ilinde Çanakkale Karabiga Kent Hizmetleri Tur. San. ve Tic. Ltd.Şti. tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
-          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
-          "sourceUrl": "https://www.iskur.gov.tr/medya/bdblryxw/karabiga.pdf",
-          "videoUrl": "",
-          "order": 101
+          "order": 102
         },
         {
           "importanceScore": 4,
@@ -7505,7 +7525,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/5tkbjzxm/%C3%A7ank%C4%B1r%C4%B1-orta-sosyal-dayan%C4%B1%C5%9Fma-yard%C4%B1mla%C5%9Fa-vakf%C4%B1-05012027_page-0002.jpg",
           "videoUrl": "",
-          "order": 102
+          "order": 103
         },
         {
           "importanceScore": 4,
@@ -7525,7 +7545,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/f4cb01kc/%C3%A7orum-bo%C4%9Fazkale-sosyal-yard%C4%B1mla%C5%9Fma-ve-dayan%C4%B1%C5%9Fma-vakf%C4%B1-15012027.pdf",
           "videoUrl": "",
-          "order": 103
+          "order": 104
         },
         {
           "importanceScore": 4,
@@ -7545,7 +7565,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/uodgmz3d/denizli-bozkurt-sydv.pdf",
           "videoUrl": "",
-          "order": 104
+          "order": 105
         },
         {
           "importanceScore": 4,
@@ -7565,7 +7585,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/rrfbwnbv/denizli-ye%C5%9Fil-%C3%A7al-turizm-tekstil-petrol-in%C5%9Faat-taahhuet-inakliyat-g%C4%B1da-ve-tar%C4%B1m-ueruenleri-san-ve-tica%C5%9F.pdf",
           "videoUrl": "",
-          "order": 105
+          "order": 106
         },
         {
           "importanceScore": 4,
@@ -7585,7 +7605,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/ii0hsrrr/odak-ili%C3%A7.pdf",
           "videoUrl": "",
-          "order": 106
+          "order": 107
         },
         {
           "importanceScore": 4,
@@ -7605,7 +7625,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/u4nhq0g2/palandoeken-a%C5%9F.pdf",
           "videoUrl": "",
-          "order": 107
+          "order": 108
         },
         {
           "importanceScore": 4,
@@ -7625,7 +7645,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/43hnken0/%C5%9Fenkayam.pdf",
           "videoUrl": "",
-          "order": 108
+          "order": 109
         },
         {
           "importanceScore": 4,
@@ -7645,7 +7665,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/sbebwwt2/oltu-sydv.pdf",
           "videoUrl": "",
-          "order": 109
+          "order": 110
         },
         {
           "importanceScore": 4,
@@ -7665,7 +7685,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/fm0dbuta/espark-31-aral%C4%B1k-3-ocak.pdf",
           "videoUrl": "",
-          "order": 110
+          "order": 111
         },
         {
           "importanceScore": 4,
@@ -7685,7 +7705,7 @@
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/33gp1db5/espark-1-3-ocak-2027.pdf",
           "videoUrl": "",
-          "order": 111
+          "order": 112
         },
         {
           "importanceScore": 4,
@@ -7704,26 +7724,6 @@
           "summary": "Eskişehir ilinde Han Belediyesi Personel Limited Şirketi 04/01/2027 tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
           "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
           "sourceUrl": "https://www.iskur.gov.tr/medya/cvchfu5f/han-belediyesi-30-aral%C4%B1k-4-ocak.pdf",
-          "videoUrl": "",
-          "order": 112
-        },
-        {
-          "importanceScore": 4,
-          "importanceLevel": "ORTA",
-          "portalSource": "KURUMDISI_ISCI",
-          "provinces": [
-            "Gaziantep"
-          ],
-          "category": "İŞKUR Kurum Dışı İşçi (Gaziantep)",
-          "quota": "İlan Kılavuzunda",
-          "quotaCount": 0,
-          "education": "İlköğretim, Lise, Önlisans, Lisans",
-          "kpss": "KPSS Şartsız (Kurum Dışı İşçi)",
-          "deadline": "3 Ocak 2027",
-          "title": "Gaziantep — Şekabel",
-          "summary": "Gaziantep ilinde Şekabel tarafından İŞKUR kurum dışı kamu işçi alımı kapsamında personel istihdam edilecek. Başvuru yeri, istenen belgeler ve kadro dağılımı doğrudan resmî İŞKUR PDF duyurusunda yer almaktadır.",
-          "sourceName": "İŞKUR Kurum Dışı Kamu İşçi",
-          "sourceUrl": "https://www.iskur.gov.tr/medya/slqp2xnd/1111111.pdf",
           "videoUrl": "",
           "order": 113
         },
@@ -8469,7 +8469,7 @@
         }
       ],
       "iskurStats": {
-        "analyzedAt": "2027-01-01T05:43:45.502186+00:00",
+        "analyzedAt": "2027-01-01T14:02:44.244172+00:00",
         "sbbKamuIlan": {},
         "kariyerKapisi": {},
         "esubeKamu": {
@@ -8489,7 +8489,7 @@
           "uniqueAnnouncements": 115
         },
         "iskurIstatistik": {
-          "checkedAt": "2027-01-01T05:43:45.339709+00:00",
+          "checkedAt": "2027-01-01T14:02:44.083218+00:00",
           "status": "OK",
           "portalUrl": "https://www.iskur.gov.tr/kurumsal/istatistikler/",
           "sections": [
