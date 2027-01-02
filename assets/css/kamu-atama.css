@@ -766,3 +766,29 @@
 .ka-coverage-row:last-child {
   border-bottom: none;
 }
+
+/* Ortak İlan (Çoklu Resmî Platform) Rozeti ve Ek Kanal Butonları */
+.ka-multi-portal-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ecfeff;
+  color: #0e7490;
+  border: 1px solid #a5f3fc;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.ka-icon-btn.ka-alt-portal-btn {
+  background: #f0f9ff;
+  color: #0369a1;
+  border-color: #bae6fd;
+}
+
+.ka-icon-btn.ka-alt-portal-btn:hover {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+}

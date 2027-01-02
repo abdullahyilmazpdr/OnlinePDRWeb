@@ -173,7 +173,7 @@ def parse_quota_from_text(text: str) -> int:
     # Türkçe binlik ayraçlı sayıları ("8.939" -> "8939") birleştir, tarihleri ("24.12.2026") koru
     t = re.sub(r"(?<!\.)\b(\d{1,2})\.(\d{3})\b(?!\.)", r"\1\2", t)
     matches = re.findall(
-        r"\b(\d{1,5})\s*(?:kisi|personel|isci|surekli isci|sozlesmeli|memur|uzman|mufettis|zabita|itfaiye|komiser|kadro|ogretim)",
+        r"\b(\d{1,5})\s*(?:adet\s+)?(?:kisi|personel|isci|surekli isci|sozlesmeli|memur|uzman|mufettis|zabita|itfaiye|komiser|kadro|ogretim|koruma|muhendis|mimar|veri hazirlama)",
         t,
     )
     if matches:
@@ -938,10 +938,134 @@ GENERIC_PORTAL_URLS = {
     "https://www.resmigazete.gov.tr",
 }
 
+TR_PROVINCES_NORM = {
+    "adana", "adiyaman", "afyonkarahisar", "agri", "aksaray", "amasya", "ankara", "antalya",
+    "ardahan", "artvin", "aydin", "balikesir", "bartin", "batman", "bayburt", "bilecik",
+    "bingol", "bitlis", "bolu", "burdur", "bursa", "canakkale", "cankiri", "corum",
+    "denizli", "diyarbakir", "duzce", "edirne", "elazig", "erzincan", "erzurum", "eskisehir",
+    "gaziantep", "giresun", "gumushane", "hakkari", "hatay", "igdir", "isparta", "istanbul",
+    "izmir", "kahramanmaras", "karabuk", "karaman", "kars", "kastamonu", "kayseri", "kilis",
+    "kirikkale", "kirklareli", "kirsehir", "kocaeli", "konya", "kutahya", "malatya", "manisa",
+    "mardin", "mersin", "mugla", "mus", "nevsehir", "nigde", "ordu", "osmaniye",
+    "rize", "sakarya", "samsun", "sanliurfa", "siirt", "sinop", "sirnak", "sivas",
+    "tekirdag", "tokat", "trabzon", "tunceli", "usak", "van", "yalova", "yozgat", "zonguldak",
+}
+
+PORTAL_SHORT_LABELS = {
+    "SBB_KAMUILAN": "SBB Kamu İlan",
+    "KARIYER_KAPISI": "Kariyer Kapısı Başvuru",
+    "ESUBE_KAMU": "İŞKUR e-Şube Açık İş",
+    "KAMU_MEMUR": "İŞKUR Kamu Memur (PDF)",
+    "KURUMDISI_ISCI": "İŞKUR Kurum Dışı (PDF)",
+    "GENEL_KAMU": "Resmî Başvuru Ekranı",
+}
+
 
 def significant_tokens(text: str) -> set[str]:
     norm = re.sub(r"[^a-z0-9\s]", " ", normalize_tr(text))
     return {w for w in norm.split() if len(w) >= 3 and not w.isdigit() and w not in STOP_WORDS}
+
+
+def extract_deadline_date(deadline_str: str) -> Optional[dt.date]:
+    s = re.sub(r"\s*\(.*?\)", "", str(deadline_str or "")).strip()
+    if not s or "guncel" in normalize_tr(s):
+        return None
+    m_iso = re.match(r"^(\d{4})-(\d{2})-(\d{2})", s)
+    if m_iso:
+        try:
+            return dt.date(int(m_iso.group(1)), int(m_iso.group(2)), int(m_iso.group(3)))
+        except ValueError:
+            return None
+    m_dot = re.search(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", s)
+    if m_dot:
+        try:
+            return dt.date(int(m_dot.group(3)), int(m_dot.group(2)), int(m_dot.group(1)))
+        except ValueError:
+            return None
+    m_tr = re.search(r"(\d{1,2})\s+([A-Za-zÇĞİÖŞÜçğıöşü]+)\s+(\d{4})", s)
+    if m_tr:
+        d_num = int(m_tr.group(1))
+        m_name = m_tr.group(2).replace("İ", "i").replace("I", "ı").lower()
+        m_idx = TR_MONTH_INDEX.get(m_name) or TR_MONTH_INDEX.get(normalize_tr(m_name))
+        y_num = int(m_tr.group(3))
+        if m_idx:
+            try:
+                return dt.date(y_num, m_idx, d_num)
+            except ValueError:
+                return None
+    return None
+
+
+def extract_deadline_key(deadline_str: str) -> str:
+    d_obj = extract_deadline_date(deadline_str)
+    return d_obj.isoformat() if d_obj else ""
+
+
+def extract_cadre_class(title: str) -> str:
+    t = normalize_tr(title)
+    if any(k in t for k in ("ogretim uyesi", "ogretim elemani", "arastirma gorevlisi", "ogretim gorevlisi", "doktor ogretim")):
+        return "AKADEMIK"
+    if any(k in t for k in ("daimi isci", "surekli isci", "gecici isci", "beden iscisi", "iscisi", "isci al")):
+        return "ISCI"
+    if any(k in t for k in ("mufettis", "uzman yardimci", "uzmani yardimci", "kontrolor", "denetci", "komiser yardimci")):
+        return "KARIYER_UZMAN"
+    return "MEMUR_SOZLESMELI"
+
+
+def extract_core_institution(item: Dict[str, Any]) -> str:
+    raw_t = normalize_tr(item.get("title", ""))
+    if not raw_t:
+        return ""
+
+    # İŞKUR il öneki ("ankara — saglik bakanligi...") varsa önce ili soy
+    m_prov_lead = re.match(r"^([a-z]{3,15})\s+—\s+(.+)$", raw_t)
+    if m_prov_lead and m_prov_lead.group(1) in TR_PROVINCES_NORM:
+        raw_t = m_prov_lead.group(2).strip()
+
+    # SBB ("Kurum — 30 ... Alacak") veya Kariyer Kapısı ("Kurum - İlan Başlığı") ayracı
+    parts = re.split(r"\s+(?:—|-)\s+", raw_t, maxsplit=1)
+    if len(parts) > 1:
+        inst = parts[0]
+    else:
+        inst = re.split(
+            r"\b(?:\d+|memur|sozlesmeli|personel|surekli|daimi|gecici|isci|iscisi|zabita|itfaiye|mufettis|uzman|ogretim|arastirma|mimar|muhendis|alimi|alim|sinav)\b",
+            raw_t,
+            maxsplit=1,
+        )[0]
+
+    inst = re.sub(r"\([^)]*\)", " ", inst)
+    for junk in (
+        "turkiye cumhuriyeti", "t.c.", "tc ", "cumhurbaskanligi",
+        "belediye baskanligi", "belediyesi", "belediye",
+        "rektorlugu", "genel mudurlugu", "mudurlugu",
+        "baskanligi", "bakanligi", "isletmesi", "teskilati",
+    ):
+        inst = inst.replace(junk, " ")
+
+    inst = re.sub(r"[^a-z0-9\s]", " ", inst)
+    words = [w for w in inst.split() if len(w) >= 2 and not w.isdigit() and w not in ("ilde", "ilinde")]
+
+    # İlçe belediyelerinde baştaki il adını soy ("antalya gundogmus" -> "gundogmus"),
+    # ancak büyükşehir / üniversite / kalkınma ajanslarında koru
+    if (
+        len(words) >= 2
+        and words[0] in TR_PROVINCES_NORM
+        and words[1] not in ("buyuksehir", "universitesi", "kalkinma", "valiligi", "teknik", "bilim")
+        and "universitesi" not in words
+    ):
+        words = words[1:]
+
+    core = " ".join(words).strip()
+    aliases = {
+        "cevre": "cevre sehircilik",
+        "cevre sehircilik ve iklim degisikligi": "cevre sehircilik",
+        "devlet demiryollari": "tcdd",
+        "devlet su isleri": "dsi",
+        "gelir idaresi": "gib",
+        "aile ve sosyal hizmetler": "ashb",
+        "emniyet": "egm",
+    }
+    return aliases.get(core, core)
 
 
 def is_same_announcement(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
@@ -971,6 +1095,27 @@ def is_same_announcement(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
     if qa > 0 and qb > 0 and abs(qa - qb) > max(2, int(max(qa, qb) * 0.05)):
         return False
 
+    cls_a = extract_cadre_class(ta)
+    cls_b = extract_cadre_class(tb)
+
+    # Kariyer uzman/müfettiş sınavlarında alt unvan çelişkisi varsa (örn. Vergi Müfettişi vs Hazine Müfettişi) birleştirme
+    if cls_a == "KARIYER_UZMAN" and cls_b == "KARIYER_UZMAN":
+        if ("vergi" in ta) != ("vergi" in tb):
+            return False
+
+    # 1. KATMAN: 4-Boyutlu Ortak İlan Parmak İzi (Kurum Çekirdeği + Son Başvuru Tarihi + Kadro Sınıfı)
+    # Kurum Dışı İşçi (belediye şirketleri / SYDV) ilanlarını 657 memur/sözleşmeli ilanlarla karıştırma
+    if "KURUMDISI_ISCI" not in (pa, pb):
+        inst_a = extract_core_institution(a)
+        inst_b = extract_core_institution(b)
+        end_a = extract_deadline_key(a.get("deadline", ""))
+        end_b = extract_deadline_key(b.get("deadline", ""))
+        if inst_a and len(inst_a) >= 3 and inst_a == inst_b and cls_a == cls_b:
+            if end_a and end_b and end_a == end_b:
+                return True
+            if qa > 0 and qb > 0 and qa == qb and (not end_a or not end_b or end_a == end_b):
+                return True
+
     # Bilinen büyük kurum kısaltmaları (örn. TCDD vs Devlet Demiryolları)
     if ("tcdd" in ta or "devlet demiryollari" in ta) and ("tcdd" in tb or "devlet demiryollari" in tb):
         if qa > 0 and qb > 0 and abs(qa - qb) <= 5:
@@ -994,10 +1139,84 @@ def is_same_announcement(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
             return True
         return False
 
-    # Kontenjanlardan biri 0 ise (örn. PDF başlığında sayı yoksa) en az 3 anlamlı başlık kelimesi örtüşmeli
+    # Kontenjanlardan biri 0 ise en az 3 anlamlı başlık kelimesi örtüşmeli ve son tarihler çelişmemeli
     if min_len >= 3 and (len(overlap) / min_len) >= 0.8:
-        return True
+        end_a = extract_deadline_key(a.get("deadline", ""))
+        end_b = extract_deadline_key(b.get("deadline", ""))
+        if not end_a or not end_b or end_a == end_b:
+            return True
     return False
+
+
+def ensure_portal_tracking(item: Dict[str, Any]) -> None:
+    p_code = str(item.get("portalSource") or "GENEL_KAMU")
+    mp = list(item.get("matchedPortals") or [])
+    if p_code and p_code != "GENEL_KAMU" and p_code not in mp:
+        mp.append(p_code)
+    tag = str(item.get("iskurPortalTag") or "")
+    if tag and tag not in mp:
+        mp.append(tag)
+    item["matchedPortals"] = mp
+
+    plinks = list(item.get("portalLinks") or [])
+    cur_u = str(item.get("sourceUrl") or "").strip()
+    if is_official_url(cur_u) and cur_u.rstrip("/").lower() not in GENERIC_PORTAL_URLS:
+        if not any(x.get("url") == cur_u for x in plinks):
+            lbl = PORTAL_SHORT_LABELS.get(p_code) or str(item.get("sourceName") or "Resmî İlan")
+            plinks.append({"portal": p_code, "label": lbl, "url": cur_u})
+    pdf_u = str(item.get("officialPdfUrl") or "").strip()
+    if is_official_url(pdf_u) and not any(x.get("url") == pdf_u for x in plinks):
+        plinks.append({"portal": "KAMU_MEMUR", "label": "İŞKUR Resmî PDF", "url": pdf_u})
+    item["portalLinks"] = plinks
+
+
+def merge_announcement_records(matched: Dict[str, Any], cand: Dict[str, Any]) -> None:
+    """Farklı resmî platformlarda ortak paylaşılan aynı ilanı tek kartta birleştirir;
+    eksik kontenjanı tamamlar ve tüm resmî başvuru/PDF linklerini portalLinks altında korur."""
+    ensure_portal_tracking(matched)
+    ensure_portal_tracking(cand)
+
+    cand_portal = str(cand.get("portalSource") or "")
+    if cand_portal and cand_portal != "GENEL_KAMU" and cand_portal not in matched["matchedPortals"]:
+        matched["matchedPortals"].append(cand_portal)
+
+    for clink in cand.get("portalLinks") or []:
+        cu = str(clink.get("url") or "").strip()
+        if cu and not any(x.get("url") == cu for x in matched["portalLinks"]):
+            matched["portalLinks"].append(clink)
+
+    # Mevcut ana link genel bir portal ana sayfasıysa veya 3. tarafsa, doğrudan ilan detay sayfasına yükselt
+    cur_u = str(matched.get("sourceUrl") or "").strip()
+    cand_u = str(cand.get("sourceUrl") or "").strip()
+    if is_official_url(cand_u):
+        if (not is_official_url(cur_u)) or (
+            cur_u.rstrip("/").lower() in GENERIC_PORTAL_URLS
+            and cand_u.rstrip("/").lower() not in GENERIC_PORTAL_URLS
+        ):
+            matched["sourceUrl"] = cand_u
+            matched["sourceName"] = cand.get("sourceName") or matched.get("sourceName")
+
+    if "/medya/" in cand_u and not matched.get("officialPdfUrl"):
+        matched["officialPdfUrl"] = cand_u
+
+    # Kontenjan sayısını (varsa) zenginleştir
+    if int(matched.get("quotaCount") or 0) == 0 and int(cand.get("quotaCount") or 0) > 0:
+        matched["quotaCount"] = cand["quotaCount"]
+        matched["quota"] = cand["quota"]
+
+    if int(cand.get("importanceScore") or 0) > int(matched.get("importanceScore") or 0):
+        matched["importanceScore"] = cand["importanceScore"]
+        matched["importanceLevel"] = cand.get("importanceLevel") or matched.get("importanceLevel")
+
+    if (not matched.get("deadline") or matched.get("deadline") == "Güncel İlan") and cand.get("deadline"):
+        matched["deadline"] = cand["deadline"]
+
+    if cand.get("subItems") and not matched.get("subItems"):
+        matched["subItems"] = cand["subItems"]
+    if cand.get("provinces"):
+        matched["provinces"] = sorted(set(matched.get("provinces") or []) | set(cand["provinces"]))
+    if not matched.get("iskurPortalTag") and cand_portal:
+        matched["iskurPortalTag"] = cand_portal
 
 
 def enforce_official_source_fallback(item: Dict[str, Any]) -> None:
@@ -1108,7 +1327,35 @@ def merge_into_feed() -> None:
         print(f"  [İŞKUR İstatistik Uyarı] {err}", flush=True)
 
     latest = feed.get("latest") or {}
+    today_obj = dt.date.today()
     crawled_prefixes = ("SBB_KAMUILAN", "KARIYER_KAPISI", "ESUBE_KAMU", "KAMU_MEMUR", "KURUMDISI_ISCI")
+
+    # Yurt dışı (GitHub Actions) IP engeli nedeniyle SBB veya Kariyer Kapısı boş dönerse,
+    # son başvuru tarihi geçmemiş önceki aktif kayıtları koru
+    def recover_unexpired_portal_items(portal_code: str) -> List[Dict[str, Any]]:
+        recovered: List[Dict[str, Any]] = []
+        seen_urls = set()
+        for ed in [latest] + list(feed.get("archive") or []):
+            for old_it in ed.get("items") or []:
+                if old_it.get("portalSource") != portal_code:
+                    continue
+                u = str(old_it.get("sourceUrl") or "").strip()
+                if u in seen_urls:
+                    continue
+                d_end = extract_deadline_date(old_it.get("deadline", ""))
+                if d_end and d_end >= today_obj:
+                    seen_urls.add(u)
+                    recovered.append(dict(old_it))
+        return recovered
+
+    if not sbb_items:
+        sbb_items = recover_unexpired_portal_items("SBB_KAMUILAN")
+        if sbb_items:
+            sbb_stats = {"recoveredActiveFromArchive": len(sbb_items)}
+    if not kk_items:
+        kk_items = recover_unexpired_portal_items("KARIYER_KAPISI")
+        if kk_items:
+            kk_stats = {"recoveredActiveFromArchive": len(kk_items)}
 
     # Gemini raporundan gelen temel kayıtları al (önceki otomatik tarama satırlarını tazelemek için ayır)
     base_items: List[Dict[str, Any]] = [
@@ -1118,29 +1365,19 @@ def merge_into_feed() -> None:
     for it in base_items:
         it.setdefault("portalSource", "GENEL_KAMU")
         it.setdefault("provinces", [])
+        ensure_portal_tracking(it)
 
-    # Öncelik sırası: e-Şube (alt il/kadro dökümlü) -> SBB Kamu İlan -> Kariyer Kapısı -> İŞKUR Kamu Memur -> İŞKUR Kurum Dışı İşçi
-    official_candidates = esube_items + sbb_items + kk_items + memur_items + kurumdisi_items
+    # Öncelik sırası: SBB Kamu İlan (net kontenjanlı) -> Kariyer Kapısı -> e-Şube (alt il/kadro dökümlü) -> İŞKUR Kamu Memur -> İŞKUR Kurum Dışı İşçi
+    official_candidates = sbb_items + kk_items + esube_items + memur_items + kurumdisi_items
 
     added_count = 0
     enriched_count = 0
 
     for cand in official_candidates:
+        ensure_portal_tracking(cand)
         matched = next((ex for ex in base_items if is_same_announcement(ex, cand)), None)
         if matched is not None:
-            # Eğer mevcut kaydın linki resmî değilse (örn. memurlar.net), doğrudan bu resmî ilan linkiyle değiştir!
-            if not is_official_url(matched.get("sourceUrl", "")):
-                matched["sourceUrl"] = cand["sourceUrl"]
-                matched["sourceName"] = cand["sourceName"]
-            elif "/medya/" in str(cand.get("sourceUrl", "")) and not matched.get("officialPdfUrl"):
-                matched["officialPdfUrl"] = cand["sourceUrl"]
-
-            if cand.get("subItems") and not matched.get("subItems"):
-                matched["subItems"] = cand["subItems"]
-            if cand.get("provinces"):
-                matched["provinces"] = sorted(set(matched.get("provinces") or []) | set(cand["provinces"]))
-            if not matched.get("iskurPortalTag"):
-                matched["iskurPortalTag"] = cand["portalSource"]
+            merge_announcement_records(matched, cand)
             enriched_count += 1
         else:
             base_items.append(cand)

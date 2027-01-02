@@ -384,16 +384,26 @@
     renderJobCards();
   }
 
-  function getItemPortalGroup(it) {
+  function getItemPortalGroups(it) {
+    var groups = [];
+    var addGrp = function (g) {
+      if (g && groups.indexOf(g) === -1) groups.push(g);
+    };
+    if (Array.isArray(it.matchedPortals)) {
+      it.matchedPortals.forEach(function (mp) {
+        if (mp && mp !== 'GENEL_KAMU') addGrp(mp);
+      });
+    }
     var p = String(it.portalSource || '');
     var tag = String(it.iskurPortalTag || '');
     var sUrl = String(it.sourceUrl || '').toLowerCase();
-    if (p === 'SBB_KAMUILAN' || tag === 'SBB_KAMUILAN' || sUrl.indexOf('kamuilan.sbb.gov.tr') !== -1) return 'SBB_KAMUILAN';
-    if (p === 'KARIYER_KAPISI' || tag === 'KARIYER_KAPISI' || sUrl.indexOf('kariyerkapisi') !== -1 || sUrl.indexOf('osym.gov.tr') !== -1) return 'KARIYER_KAPISI';
-    if (p === 'ESUBE_KAMU' || tag === 'ESUBE_KAMU' || sUrl.indexOf('esube.iskur.gov.tr') !== -1) return 'ESUBE_KAMU';
-    if (p === 'KURUMDISI_ISCI' || tag === 'KURUMDISI_ISCI' || sUrl.indexOf('kurumdisi') !== -1) return 'KURUMDISI_ISCI';
-    if (p === 'KAMU_MEMUR' || tag === 'KAMU_MEMUR') return 'KAMU_MEMUR';
-    return 'SBB_KAMUILAN';
+    if (p === 'SBB_KAMUILAN' || tag === 'SBB_KAMUILAN' || sUrl.indexOf('kamuilan.sbb.gov.tr') !== -1) addGrp('SBB_KAMUILAN');
+    if (p === 'KARIYER_KAPISI' || tag === 'KARIYER_KAPISI' || sUrl.indexOf('kariyerkapisi') !== -1 || sUrl.indexOf('osym.gov.tr') !== -1) addGrp('KARIYER_KAPISI');
+    if (p === 'ESUBE_KAMU' || tag === 'ESUBE_KAMU' || sUrl.indexOf('esube.iskur.gov.tr') !== -1) addGrp('ESUBE_KAMU');
+    if (p === 'KURUMDISI_ISCI' || tag === 'KURUMDISI_ISCI' || sUrl.indexOf('kurumdisi') !== -1) addGrp('KURUMDISI_ISCI');
+    if (p === 'KAMU_MEMUR' || tag === 'KAMU_MEMUR') addGrp('KAMU_MEMUR');
+    if (!groups.length) addGrp('SBB_KAMUILAN');
+    return groups;
   }
 
   function updatePortalPillCounts() {
@@ -401,8 +411,9 @@
     var items = state.activeEdition.items;
     var counts = { ALL: items.length, SBB_KAMUILAN: 0, KARIYER_KAPISI: 0, ESUBE_KAMU: 0, KURUMDISI_ISCI: 0, KAMU_MEMUR: 0 };
     items.forEach(function (it) {
-      var g = getItemPortalGroup(it);
-      counts[g] = (counts[g] || 0) + 1;
+      getItemPortalGroups(it).forEach(function (g) {
+        counts[g] = (counts[g] || 0) + 1;
+      });
     });
     var labels = {
       ALL: 'Tüm Kaynaklar (' + counts.ALL + ')',
@@ -693,8 +704,8 @@
 
     var filtered = state.activeEdition.items.filter(function (it) {
       if (state.portalFilter !== 'ALL') {
-        var grp = getItemPortalGroup(it);
-        if (grp !== state.portalFilter && !(state.portalFilter === 'ESUBE_KAMU' && it.iskurPortalTag === 'ESUBE_KAMU')) {
+        var grps = getItemPortalGroups(it);
+        if (grps.indexOf(state.portalFilter) === -1) {
           return false;
         }
       }
@@ -808,7 +819,34 @@
         ? '<a href="' + escapeHtml(vUrl) + '" target="_blank" rel="noopener noreferrer" class="ka-icon-btn" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;"><i class="bi bi-play-circle-fill"></i> Videoyu İzle</a>'
         : '';
 
-      var pdfBtnHtml = it.officialPdfUrl
+      var portalGroups = getItemPortalGroups(it);
+      var multiPortalBadge = portalGroups.length > 1
+        ? '<span class="ka-multi-portal-tag" title="Birden fazla resmî kamu platformunda ortak yayımlanan ilan tek kartta birleştirildi"><i class="bi bi-layers-fill"></i> ' + portalGroups.length + ' Resmî Platformda Ortak İlan</span>'
+        : '';
+
+      var extraLinks = [];
+      var primaryUrlNorm = String(it.sourceUrl || '').trim();
+      var seenExtraPortals = {};
+      if (it.portalSource && it.portalSource !== 'GENEL_KAMU') {
+        seenExtraPortals[it.portalSource] = true;
+      }
+      if (Array.isArray(it.portalLinks)) {
+        it.portalLinks.forEach(function (pl) {
+          var u = String((pl && pl.url) || '').trim();
+          var pKey = String((pl && pl.portal) || pl.label || u);
+          if (u && u !== primaryUrlNorm && u !== it.officialPdfUrl && !seenExtraPortals[pKey]) {
+            seenExtraPortals[pKey] = true;
+            extraLinks.push(
+              '<a href="' + escapeHtml(u) + '" target="_blank" rel="noopener noreferrer" class="ka-icon-btn ka-alt-portal-btn">' +
+                '<i class="bi bi-box-arrow-up-right"></i> ' + escapeHtml(pl.label || 'Ek Resmî Kanal') +
+              '</a>'
+            );
+          }
+        });
+      }
+      var extraLinksHtml = extraLinks.join('');
+
+      var pdfBtnHtml = it.officialPdfUrl && it.officialPdfUrl !== primaryUrlNorm
         ? '<a href="' + escapeHtml(it.officialPdfUrl) + '" target="_blank" rel="noopener noreferrer" class="ka-icon-btn" style="background:#fef2f2;color:#b91c1c;border-color:#fecaca;"><i class="bi bi-file-earmark-pdf-fill"></i> Resmî PDF</a>'
         : '';
 
@@ -816,9 +854,12 @@
         '<div class="col-12">' +
           '<article class="ka-job-card" style="border-left-color:' + theme.accent + ';">' +
             '<div class="ka-card-header">' +
-              '<span class="ka-cat-badge" style="background:' + theme.badgeBg + ';color:' + theme.badgeColor + ';border:1px solid ' + theme.badgeBorder + ';">' +
-                '<i class="bi ' + theme.icon + '"></i> ' + escapeHtml(it.category || 'Kamu İlanı') +
-              '</span>' +
+              '<div class="d-flex flex-wrap align-items-center gap-2">' +
+                '<span class="ka-cat-badge" style="background:' + theme.badgeBg + ';color:' + theme.badgeColor + ';border:1px solid ' + theme.badgeBorder + ';">' +
+                  '<i class="bi ' + theme.icon + '"></i> ' + escapeHtml(it.category || 'Kamu İlanı') +
+                '</span>' +
+                multiPortalBadge +
+              '</div>' +
               '<span class="ka-source-tag"><i class="bi bi-link-45deg"></i> ' + escapeHtml(it.sourceName || 'Resmî İlan') + '</span>' +
             '</div>' +
 
@@ -840,6 +881,7 @@
                 '<i class="bi bi-box-arrow-up-right"></i> Başvuru &amp; Kaynak (' + escapeHtml(it.sourceName || 'Resmî İlan') + ')' +
               '</a>' +
               '<div class="ka-share-group">' +
+                extraLinksHtml +
                 pdfBtnHtml +
                 videoBtnHtml +
                 '<a href="' + fbHref + '" target="_blank" rel="noopener noreferrer" class="ka-icon-btn ka-fb-share" title="Facebook\'ta Paylaş"><i class="bi bi-facebook"></i> Paylaş</a>' +
