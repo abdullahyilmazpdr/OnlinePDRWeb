@@ -34,6 +34,7 @@ from requests.adapters import HTTPAdapter
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA_JSON_PATH = REPO_ROOT / "data" / "kamu-atama.json"
+OFFICIAL_CACHE_PATH = REPO_ROOT / "data" / "kamu-atama-official-cache.json"
 
 URL_SBB_KAMUILAN = "https://kamuilan.sbb.gov.tr/"
 URL_KARIYER_KAPISI_UI = "https://kariyerkapisi.gov.tr/isealim"
@@ -1330,32 +1331,53 @@ def merge_into_feed() -> None:
     today_obj = dt.date.today()
     crawled_prefixes = ("SBB_KAMUILAN", "KARIYER_KAPISI", "ESUBE_KAMU", "KAMU_MEMUR", "KURUMDISI_ISCI")
 
-    # Yurt dışı (GitHub Actions) IP engeli nedeniyle SBB veya Kariyer Kapısı boş dönerse,
-    # son başvuru tarihi geçmemiş önceki aktif kayıtları koru
+    # Yurt dışı (GitHub Actions) IP engeli veya Apps Script üzerine yazması durumunda
+    # son başvuru tarihi geçmemiş aktif SBB & Kariyer Kapısı kayıtlarını ayrı önbellekten koru
+    cache_data: Dict[str, Any] = {}
+    if OFFICIAL_CACHE_PATH.exists():
+        try:
+            cache_data = json.loads(OFFICIAL_CACHE_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            cache_data = {}
+
     def recover_unexpired_portal_items(portal_code: str) -> List[Dict[str, Any]]:
         recovered: List[Dict[str, Any]] = []
         seen_urls = set()
-        for ed in [latest] + list(feed.get("archive") or []):
-            for old_it in ed.get("items") or []:
-                if old_it.get("portalSource") != portal_code:
-                    continue
-                u = str(old_it.get("sourceUrl") or "").strip()
-                if u in seen_urls:
-                    continue
-                d_end = extract_deadline_date(old_it.get("deadline", ""))
-                if d_end and d_end >= today_obj:
-                    seen_urls.add(u)
-                    recovered.append(dict(old_it))
+        cached_list = list(cache_data.get(portal_code) or [])
+        sources = cached_list + [
+            old_it
+            for ed in [latest] + list(feed.get("archive") or [])
+            for old_it in (ed.get("items") or [])
+            if old_it.get("portalSource") == portal_code
+        ]
+        for old_it in sources:
+            u = str(old_it.get("sourceUrl") or "").strip()
+            if u in seen_urls:
+                continue
+            d_end = extract_deadline_date(old_it.get("deadline", ""))
+            if d_end and d_end >= today_obj:
+                seen_urls.add(u)
+                recovered.append(dict(old_it))
         return recovered
 
-    if not sbb_items:
+    if sbb_items:
+        cache_data["SBB_KAMUILAN"] = sbb_items
+        cache_data["sbbUpdatedAt"] = dt.datetime.now(dt.timezone.utc).isoformat()
+    else:
         sbb_items = recover_unexpired_portal_items("SBB_KAMUILAN")
         if sbb_items:
-            sbb_stats = {"recoveredActiveFromArchive": len(sbb_items)}
-    if not kk_items:
+            sbb_stats = {"recoveredActiveFromCache": len(sbb_items)}
+
+    if kk_items:
+        cache_data["KARIYER_KAPISI"] = kk_items
+        cache_data["kkUpdatedAt"] = dt.datetime.now(dt.timezone.utc).isoformat()
+    else:
         kk_items = recover_unexpired_portal_items("KARIYER_KAPISI")
         if kk_items:
-            kk_stats = {"recoveredActiveFromArchive": len(kk_items)}
+            kk_stats = {"recoveredActiveFromCache": len(kk_items)}
+
+    if cache_data:
+        OFFICIAL_CACHE_PATH.write_text(json.dumps(cache_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # Gemini raporundan gelen temel kayıtları al (önceki otomatik tarama satırlarını tazelemek için ayır)
     base_items: List[Dict[str, Any]] = [

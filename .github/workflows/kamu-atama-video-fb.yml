@@ -79,7 +79,7 @@ jobs:
         run: |
           git config user.name "OnlinePDR Kamu Atama Bot"
           git config user.email "bot@onlinepdr.com"
-          git add data/kamu-atama.json data/kamu-atama-automation-state.json kamu-atama/videos/
+          git add data/kamu-atama.json data/kamu-atama-official-cache.json data/kamu-atama-automation-state.json kamu-atama/videos/
           if ! git diff --cached --quiet; then
             git commit -m "chore(kamu-atama): otomatik mp4 reels ve ig ozet karti [skip ci]"
             git push origin HEAD:main
